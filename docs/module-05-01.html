@@ -1,0 +1,196 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.512812"><title>Partie 1 &mdash; nano, l'&eacute;diteur accessible | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final-de-la-partie","level":0,"title":"Exercice final de la partie","anchor":"#exercice-final-de-la-partie"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 1 &mdash; nano, l'&eacute;diteur accessible | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 1 &mdash; nano, l'&eacute;diteur accessible | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05-01.html#webpage",
+    "url": "writerside-documentation/module-05-01.html",
+    "name": "Partie 1 &mdash; nano, l'&eacute;diteur accessible | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05-01" data-main-title="Partie 1 — nano, l'éditeur accessible" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-05-00.md|Module 5 — Éditeurs de texte en ligne de commande"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05-01" id="module-05-01.md">Partie 1 — nano, l'éditeur accessible</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z73me73_6">Avez-vous d&eacute;j&agrave; eu le r&eacute;flexe d'ouvrir un fichier avec un outil et de vous retrouver compl&egrave;tement bloqu&eacute;, incapable m&ecirc;me de fermer le programme ? C'est l'exp&eacute;rience classique de quiconque ouvre <code class="code" id="z73me73_12">vim</code> pour la premi&egrave;re fois sans pr&eacute;paration. <code class="code" id="z73me73_13">nano</code> existe pr&eacute;cis&eacute;ment pour &eacute;viter cette frustration.</p><p id="z73me73_7"><code class="code" id="z73me73_14">nano</code> est l'&eacute;quivalent du bloc-notes de Windows dans le monde du terminal Linux. Ses commandes sont affich&eacute;es en permanence en bas de l'&eacute;cran, sa prise en main est imm&eacute;diate, et il ne n&eacute;cessite aucune connaissance pr&eacute;alable. C'est l'&eacute;diteur id&eacute;al pour les modifications rapides, les fichiers de configuration et les situations o&ugrave; vous avez besoin d'&ecirc;tre op&eacute;rationnel en trente secondes.</p><p id="z73me73_8">Dans cette partie, vous apprendrez &agrave; ma&icirc;triser <code class="code" id="z73me73_15">nano</code> pour les t&acirc;ches quotidiennes d'un d&eacute;veloppeur : modifier un fichier de configuration, cr&eacute;er un script, rechercher et remplacer du texte.</p><section class="chapter"><h3 id="d-couvrir-l-interface-de-nano" data-toc="d-couvrir-l-interface-de-nano">D&eacute;couvrir l'interface de nano</h3><p id="z73me73_16"><code class="code" id="z73me73_24">nano</code> est souvent pr&eacute;sent&eacute; comme &quot;l'&eacute;diteur pour les d&eacute;butants&quot;, mais ne vous y trompez pas : les d&eacute;veloppeurs exp&eacute;riment&eacute;s l'utilisent quotidiennement pour les modifications rapides. Sa force est pr&eacute;cis&eacute;ment sa simplicit&eacute;.</p><p id="z73me73_17">Ouvrir un fichier est aussi direct que possible :</p><div class="code-block" data-lang="bash">
+# Ouvrir un fichier existant
+nano fichier.txt
+
+# Créer un nouveau fichier
+nano nouveau-fichier.txt
+
+# Ouvrir en lecture seule
+nano -v fichier.txt
+
+# Ouvrir avec la numérotation des lignes
+nano -l fichier.txt
+
+# Ouvrir à une ligne précise (utile pour les erreurs de log)
+nano +42 fichier.txt
+</div><p id="z73me73_19">D&egrave;s l'ouverture, vous remarquerez la zone de contenu au centre et, tout en bas, deux lignes de raccourcis. Le symbole <code class="code" id="z73me73_25">^</code> repr&eacute;sente la touche <code class="code" id="z73me73_26">Ctrl</code>. Ainsi, <code class="code" id="z73me73_27">^X</code> signifie <code class="code" id="z73me73_28">Ctrl+X</code>.</p><div class="code-block" data-lang="none">
+  GNU nano 6.2                  fichier.txt
+
+Voici le contenu du fichier.
+Vous pouvez écrire directement ici.
+_
+
+^G Aide    ^O Enregistrer  ^W Chercher  ^K Couper    ^T Vérif. ortho
+^X Quitter ^R Insérer fich ^\ Remplacer ^U Coller    ^J Justifier
+</div><p id="z73me73_21">L'interface est volontairement minimaliste. Pas de menus, pas de barres d'outils. Uniquement l'essentiel.</p><section class="chapter"><h4 id="exemple-pratique-1" data-toc="exemple-pratique-1">Exemple pratique &mdash; Ouvrir et modifier un fichier de configuration</h4><p id="z73me73_29">Vous devez modifier le fichier <code class="code" id="z73me73_34">/etc/hosts</code> pour ajouter un alias local de d&eacute;veloppement. Voici comment proc&eacute;der :</p><div class="code-block" data-lang="bash">
+# Ouverture avec les droits superutilisateur
+sudo nano /etc/hosts
+</div><p id="z73me73_31">Une fois dans l'&eacute;diteur :</p><ol class="list _decimal" id="z73me73_32" type="1"><li class="list__item" id="z73me73_35"><p id="z73me73_40">Utilisez les fl&egrave;ches ou <code class="code" id="z73me73_41">Ctrl+V</code> (page suivante) pour naviguer</p></li><li class="list__item" id="z73me73_36"><p id="z73me73_42">Placez le curseur &agrave; la fin du fichier</p></li><li class="list__item" id="z73me73_37"><p id="z73me73_43">Tapez votre nouvelle ligne : <code class="code" id="z73me73_44">127.0.0.1 monapp.local</code></p></li><li class="list__item" id="z73me73_38"><p id="z73me73_45">Sauvegardez avec <code class="code" id="z73me73_46">Ctrl+O</code>, confirmez avec <code class="code" id="z73me73_47">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_39"><p id="z73me73_48">Quittez avec <code class="code" id="z73me73_49">Ctrl+X</code></p></li></ol><div class="code-block" data-lang="none">
+  GNU nano 6.2                  /etc/hosts
+
+127.0.0.1   localhost
+127.0.1.1   mymachine
+::1         localhost ip6-localhost ip6-loopback
+
+# Développement local
+127.0.0.1   monapp.local
+_
+
+^G Aide    ^O Enregistrer  ^X Quitter
+</div></section><section class="chapter"><h4 id="exercice-1-cr-er-un-script-simple" data-toc="exercice-1-cr-er-un-script-simple">Exercice 1 &mdash; Cr&eacute;er un script simple</h4><p id="z73me73_50">Cr&eacute;ez un fichier <code class="code" id="z73me73_53">hello.sh</code> contenant un script Bash qui affiche &quot;Bonjour depuis nano !&quot; et la date du jour. Rendez-le ex&eacute;cutable et ex&eacute;cutez-le.</p><p id="z73me73_51">Vous devrez cr&eacute;er le fichier avec <code class="code" id="z73me73_54">nano</code>, &eacute;crire les deux lignes de script n&eacute;cessaires, sauvegarder et quitter, puis utiliser <code class="code" id="z73me73_55">chmod</code> pour le rendre ex&eacute;cutable.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="z73me73_56">Ouvrez le fichier avec <code class="code" id="z73me73_65">nano hello.sh</code>, puis saisissez :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Affiche un message de bienvenue et la date courante
+echo &quot;Bonjour depuis nano !&quot;
+echo &quot;Nous sommes le : $(date)&quot;
+</div><p id="z73me73_58">S&eacute;quence de touches :</p><ul class="list _bullet" id="z73me73_59"><li class="list__item" id="z73me73_66"><p id="z73me73_68"><code class="code" id="z73me73_69">Ctrl+O</code> puis <code class="code" id="z73me73_70">Entr&eacute;e</code> pour sauvegarder</p></li><li class="list__item" id="z73me73_67"><p id="z73me73_71"><code class="code" id="z73me73_72">Ctrl+X</code> pour quitter</p></li></ul><p id="z73me73_60">Ensuite, dans le terminal :</p><div class="code-block" data-lang="bash">
+chmod +x hello.sh
+./hello.sh
+</div><p id="z73me73_62">R&eacute;sultat attendu :</p><div class="code-block" data-lang="none">
+Bonjour depuis nano !
+Nous sommes le : jeu. 26 fév. 2026 14:23:45 CET
+</div></div></div></section></section></section><section class="chapter"><h3 id="les-raccourcis-essentiels-de-nano" data-toc="les-raccourcis-essentiels-de-nano">Les raccourcis essentiels de nano</h3><p id="z73me73_73">Conna&icirc;tre les raccourcis de <code class="code" id="z73me73_85">nano</code> sur le bout des doigts vous fera gagner un temps pr&eacute;cieux. Voici les op&eacute;rations que vous effectuerez le plus souvent.</p><p id="z73me73_74"><span class="control" id="z73me73_86">Navigation dans le fichier :</span></p><div class="code-block" data-lang="none">
+Ctrl+A          Aller au début de la ligne courante
+Ctrl+E          Aller à la fin de la ligne courante
+Ctrl+Y          Page précédente
+Ctrl+V          Page suivante
+Ctrl+W          Chercher un texte (puis Entrée)
+Ctrl+_          Aller à une ligne précise (ex: 42,10 = ligne 42 col 10)
+Alt+\           Aller au début du fichier
+Alt+/           Aller à la fin du fichier
+</div><p id="z73me73_76"><span class="control" id="z73me73_87">&Eacute;dition :</span></p><div class="code-block" data-lang="none">
+Ctrl+K          Couper la ligne entière (ou la sélection)
+Ctrl+U          Coller le contenu coupé
+Alt+6           Copier la ligne (sans couper)
+Ctrl+\          Rechercher et remplacer
+Ctrl+T          Vérification orthographique (si installée)
+</div><p id="z73me73_78"><span class="control" id="z73me73_88">S&eacute;lection de texte :</span> Maintenez <code class="code" id="z73me73_89">Shift</code> et utilisez les fl&egrave;ches pour s&eacute;lectionner du texte. La s&eacute;lection devient alors la cible de <code class="code" id="z73me73_90">Ctrl+K</code> (couper) ou <code class="code" id="z73me73_91">Alt+6</code> (copier).</p><p id="z73me73_79"><span class="control" id="z73me73_92">Fichier :</span></p><div class="code-block" data-lang="none">
+Ctrl+O          Sauvegarder (Write Out)
+Ctrl+X          Quitter (propose de sauvegarder si non sauvegardé)
+Ctrl+R          Insérer le contenu d'un autre fichier
+</div><p id="z73me73_81"><span class="control" id="z73me73_93">Aide :</span></p><div class="code-block" data-lang="none">
+Ctrl+G          Afficher l'aide complète (q pour quitter l'aide)
+</div><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique &mdash; Recherche et remplacement</h4><p id="z73me73_94">Vous devez remplacer toutes les occurrences de <code class="code" id="z73me73_99">localhost</code> par <code class="code" id="z73me73_100">127.0.0.1</code> dans un fichier de configuration :</p><div class="code-block" data-lang="bash">
+nano config.conf
+</div><p id="z73me73_96">S&eacute;quence dans nano :</p><ol class="list _decimal" id="z73me73_97" type="1"><li class="list__item" id="z73me73_101"><p id="z73me73_105"><code class="code" id="z73me73_106">Ctrl+\</code> pour ouvrir le remplacement</p></li><li class="list__item" id="z73me73_102"><p id="z73me73_107">Tapez <code class="code" id="z73me73_108">localhost</code> &rarr; <code class="code" id="z73me73_109">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_103"><p id="z73me73_110">Tapez <code class="code" id="z73me73_111">127.0.0.1</code> &rarr; <code class="code" id="z73me73_112">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_104"><p id="z73me73_113">Nano demande : remplacer cette occurrence ? Tapez <code class="code" id="z73me73_114">A</code> pour tout remplacer (All), ou <code class="code" id="z73me73_115">Y</code> pour une par une</p></li></ol><div class="code-block" data-lang="none">
+Chercher        : localhost
+Remplacer par   : 127.0.0.1
+Remplacer cette instance ? (O/N/^C) A
+</div></section><section class="chapter"><h4 id="exercice-2-modifier-un-fichier-de-configuration" data-toc="exercice-2-modifier-un-fichier-de-configuration">Exercice 2 &mdash; Modifier un fichier de configuration</h4><p id="z73me73_116">Vous disposez d'un fichier <code class="code" id="z73me73_121">app.conf</code> avec le contenu suivant :</p><div class="code-block" data-lang="none">
+host=dev-server
+port=3000
+debug=true
+db_host=dev-database
+db_port=5432
+</div><p id="z73me73_118">Avec <code class="code" id="z73me73_122">nano</code>, effectuez les op&eacute;rations suivantes :</p><ul class="list _bullet" id="z73me73_119"><li class="list__item" id="z73me73_123"><p id="z73me73_127">Remplacez <code class="code" id="z73me73_128">dev-server</code> par <code class="code" id="z73me73_129">production-server</code></p></li><li class="list__item" id="z73me73_124"><p id="z73me73_130">Remplacez <code class="code" id="z73me73_131">dev-database</code> par <code class="code" id="z73me73_132">prod-database</code></p></li><li class="list__item" id="z73me73_125"><p id="z73me73_133">Changez <code class="code" id="z73me73_134">debug=true</code> en <code class="code" id="z73me73_135">debug=false</code></p></li><li class="list__item" id="z73me73_126"><p id="z73me73_136">Ajoutez une ligne <code class="code" id="z73me73_137">env=production</code> &agrave; la fin du fichier</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="z73me73_138"><span class="control" id="z73me73_149">&Eacute;tape 1 &mdash; Cr&eacute;er le fichier initial</span></p><div class="code-block" data-lang="bash">
+nano app.conf
+# Saisir le contenu, Ctrl+O, Entrée, Ctrl+X
+</div><p id="z73me73_140">* <span class="emphasis" id="z73me73_150">&Eacute;tape 2 &mdash; Remplacer les valeurs avec Ctrl+*</span></p><p id="z73me73_141">Pour chaque remplacement :</p><ol class="list _decimal" id="z73me73_142" type="1"><li class="list__item" id="z73me73_151"><p id="z73me73_155"><code class="code" id="z73me73_156">Ctrl+\</code></p></li><li class="list__item" id="z73me73_152"><p id="z73me73_157">Saisir l'ancien texte, <code class="code" id="z73me73_158">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_153"><p id="z73me73_159">Saisir le nouveau texte, <code class="code" id="z73me73_160">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_154"><p id="z73me73_161">Taper <code class="code" id="z73me73_162">A</code> pour tout remplacer</p></li></ol><p id="z73me73_143">Effectuez trois remplacements successifs.</p><p id="z73me73_144"><span class="control" id="z73me73_163">&Eacute;tape 3 &mdash; Ajouter la ligne finale</span></p><p id="z73me73_145">Utilisez <code class="code" id="z73me73_164">Alt+/</code> pour aller &agrave; la fin du fichier, puis tapez <code class="code" id="z73me73_165">env=production</code> sur une nouvelle ligne.</p><p id="z73me73_146"><span class="control" id="z73me73_166">R&eacute;sultat attendu :</span></p><div class="code-block" data-lang="none">
+host=production-server
+port=3000
+debug=false
+db_host=prod-database
+db_port=5432
+env=production
+</div></div></div></section></section></section><section class="chapter"><h3 id="configuration-de-nano" data-toc="configuration-de-nano">Configuration de nano</h3><p id="z73me73_167"><code class="code" id="z73me73_173">nano</code> est personnalisable via le fichier <code class="code" id="z73me73_174">~/.nanorc</code>. Cette configuration vous permettra d'activer des fonctionnalit&eacute;s pratiques d&eacute;sactiv&eacute;es par d&eacute;faut.</p><div class="code-block" data-lang="bash">
+# Ouvrir le fichier de configuration
+nano ~/.nanorc
+</div><p id="z73me73_169">Voici une configuration recommand&eacute;e pour le d&eacute;veloppement :</p><div class="code-block" data-lang="bash">
+# Afficher les numéros de ligne
+set linenumbers
+
+# Activer la coloration syntaxique automatique
+include &quot;/usr/share/nano/*.nanorc&quot;
+
+# Indentation automatique
+set autoindent
+
+# Afficher le curseur en bas de l'écran
+set constantshow
+
+# Taille des tabulations (4 espaces)
+set tabsize 4
+
+# Convertir les tabulations en espaces
+set tabstospaces
+
+# Mémoriser la position du curseur entre deux ouvertures
+set positionlog
+</div><p id="z73me73_171">Apr&egrave;s modification, rechargez simplement <code class="code" id="z73me73_175">nano</code>. La configuration est prise en compte &agrave; chaque ouverture.</p><section class="chapter"><h4 id="exercice-3-configurer-nano" data-toc="exercice-3-configurer-nano">Exercice 3 &mdash; Configurer nano</h4><p id="z73me73_176">Cr&eacute;ez ou modifiez votre fichier <code class="code" id="z73me73_180">~/.nanorc</code> pour activer :</p><ul class="list _bullet" id="z73me73_177"><li class="list__item" id="z73me73_181"><p id="z73me73_185">Les num&eacute;ros de ligne</p></li><li class="list__item" id="z73me73_182"><p id="z73me73_186">La coloration syntaxique</p></li><li class="list__item" id="z73me73_183"><p id="z73me73_187">L'indentation automatique</p></li><li class="list__item" id="z73me73_184"><p id="z73me73_188">Une taille de tabulation de 2 espaces (souvent pr&eacute;f&eacute;r&eacute; en JavaScript et YAML)</p></li></ul><p id="z73me73_178">V&eacute;rifiez ensuite que la configuration est bien appliqu&eacute;e en ouvrant un fichier <code class="code" id="z73me73_189">.js</code> ou <code class="code" id="z73me73_190">.sh</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+nano ~/.nanorc
+</div><p id="z73me73_192">Contenu du fichier :</p><div class="code-block" data-lang="bash">
+# Afficher les numéros de ligne
+set linenumbers
+
+# Activer la coloration syntaxique
+include &quot;/usr/share/nano/*.nanorc&quot;
+
+# Indentation automatique (hérite du niveau de la ligne précédente)
+set autoindent
+
+# 2 espaces pour les projets JS/YAML
+set tabsize 2
+set tabstospaces
+
+# Afficher position curseur en permanence
+set constantshow
+
+# Mémoriser la position entre les ouvertures
+set positionlog
+</div><p id="z73me73_194">Pour v&eacute;rifier, ouvrez un fichier JavaScript :</p><div class="code-block" data-lang="bash">
+nano test.js
+</div><p id="z73me73_196">Les mots-cl&eacute;s JavaScript devraient appara&icirc;tre en couleur, et les num&eacute;ros de ligne devraient s'afficher &agrave; gauche.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final-de-la-partie" data-toc="exercice-final-de-la-partie">Exercice final de la partie</h2><p id="z73me73_198">Vous travaillez en tant que d&eacute;veloppeur junior dans une entreprise. Votre responsable vous demande de pr&eacute;parer la configuration initiale d'un nouveau serveur de staging. Sans acc&egrave;s graphique, vous devez tout faire depuis le terminal avec <code class="code" id="z73me73_205">nano</code>.</p><p id="z73me73_199"><span class="control" id="z73me73_206">T&acirc;che 1</span>: Cr&eacute;ez un fichier <code class="code" id="z73me73_207">deploy.env</code> contenant les variables d'environnement suivantes :</p><div class="code-block" data-lang="none">
+NODE_ENV=staging
+PORT=8080
+DATABASE_URL=postgres://user:pass@db-staging:5432/myapp
+REDIS_URL=redis://redis-staging:6379
+LOG_LEVEL=info
+</div><p id="z73me73_201"><span class="control" id="z73me73_208">T&acirc;che 2</span>: Cr&eacute;ez un fichier <code class="code" id="z73me73_209">README-staging.md</code> qui documente le serveur : nom du serveur, environnement, ports utilis&eacute;s, et une note indiquant que ce fichier a &eacute;t&eacute; cr&eacute;&eacute; manuellement.</p><p id="z73me73_202"><span class="control" id="z73me73_210">T&acirc;che 3</span>: Modifiez le fichier <code class="code" id="z73me73_211">deploy.env</code> pour remplacer <code class="code" id="z73me73_212">staging</code> par <code class="code" id="z73me73_213">preprod</code> partout (dans les valeurs des variables), sans toucher aux noms des variables.</p><p id="z73me73_203"><span class="control" id="z73me73_214">T&acirc;che 4</span>: V&eacute;rifiez le contenu final des deux fichiers avec <code class="code" id="z73me73_215">cat</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="z73me73_216"><span class="control" id="z73me73_234">T&acirc;che 1 &mdash; Cr&eacute;er deploy.env</span></p><div class="code-block" data-lang="bash">
+nano deploy.env
+</div><p id="z73me73_218">Contenu :</p><div class="code-block" data-lang="bash">
+NODE_ENV=staging
+PORT=8080
+DATABASE_URL=postgres://user:pass@db-staging:5432/myapp
+REDIS_URL=redis://redis-staging:6379
+LOG_LEVEL=info
+</div><p id="z73me73_220"><code class="code" id="z73me73_235">Ctrl+O</code>, <code class="code" id="z73me73_236">Entr&eacute;e</code>, <code class="code" id="z73me73_237">Ctrl+X</code>.</p><p id="z73me73_221"><span class="control" id="z73me73_238">T&acirc;che 2 &mdash; Cr&eacute;er README-staging.md</span></p><div class="code-block" data-lang="bash">
+nano README-staging.md
+</div><p id="z73me73_223">Contenu :</p><div class="code-block" data-lang="markdown">
+# Serveur Staging
+
+## Informations générales
+
+- Environnement : staging
+- Serveur : db-staging / redis-staging
+- Port applicatif : 8080
+
+## Note
+
+Ce fichier a été créé manuellement lors de la configuration
+initiale du serveur, sans interface graphique.
+</div><p id="z73me73_225"><code class="code" id="z73me73_239">Ctrl+O</code>, <code class="code" id="z73me73_240">Entr&eacute;e</code>, <code class="code" id="z73me73_241">Ctrl+X</code>.</p><p id="z73me73_226"><span class="control" id="z73me73_242">T&acirc;che 3 &mdash; Remplacer staging par preprod</span></p><div class="code-block" data-lang="bash">
+nano deploy.env
+</div><ul class="list _bullet" id="z73me73_228"><li class="list__item" id="z73me73_243"><p id="z73me73_247"><code class="code" id="z73me73_248">Ctrl+\</code></p></li><li class="list__item" id="z73me73_244"><p id="z73me73_249">Chercher : <code class="code" id="z73me73_250">staging</code> &rarr; <code class="code" id="z73me73_251">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_245"><p id="z73me73_252">Remplacer par : <code class="code" id="z73me73_253">preprod</code> &rarr; <code class="code" id="z73me73_254">Entr&eacute;e</code></p></li><li class="list__item" id="z73me73_246"><p id="z73me73_255">Taper <code class="code" id="z73me73_256">A</code> pour tout remplacer</p></li></ul><p id="z73me73_229">R&eacute;sultat :</p><div class="code-block" data-lang="bash">
+NODE_ENV=preprod
+PORT=8080
+DATABASE_URL=postgres://user:pass@db-preprod:5432/myapp
+REDIS_URL=redis://redis-preprod:6379
+LOG_LEVEL=info
+</div><p id="z73me73_231"><span class="control" id="z73me73_257">T&acirc;che 4 &mdash; V&eacute;rification</span></p><div class="code-block" data-lang="bash">
+cat deploy.env
+cat README-staging.md
+</div><p id="z73me73_233"><span class="control" id="z73me73_258">Point d'attention</span>: la variable <code class="code" id="z73me73_259">NODE_ENV</code> a bien &eacute;t&eacute; modifi&eacute;e aussi. Si vous vouliez pr&eacute;server certaines occurrences, il aurait fallu utiliser <code class="code" id="z73me73_260">N</code> (non) au lieu de <code class="code" id="z73me73_261">A</code> pour remplacer au cas par cas.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="z73me73_262"><code class="code" id="z73me73_265">nano</code> est votre premier outil de confiance en ligne de commande. Simple d'acc&egrave;s, disponible sur tous les syst&egrave;mes Linux, il couvre la grande majorit&eacute; des besoins de modification rapide. Vous avez appris &agrave; l'ouvrir, naviguer, &eacute;diter, rechercher, remplacer et le configurer pour votre confort.</p><p id="z73me73_263">Retenez les cinq raccourcis fondamentaux : <code class="code" id="z73me73_266">Ctrl+O</code> pour sauvegarder, <code class="code" id="z73me73_267">Ctrl+X</code> pour quitter, <code class="code" id="z73me73_268">Ctrl+W</code> pour rechercher, <code class="code" id="z73me73_269">Ctrl+\</code> pour remplacer, et <code class="code" id="z73me73_270">Ctrl+K</code>/<code class="code" id="z73me73_271">Ctrl+U</code> pour couper et coller. Ces cinq raccourcis vous permettront de traiter 90 % des situations rencontr&eacute;es dans votre carri&egrave;re.</p><p id="z73me73_264">La partie suivante vous introduit &agrave; <code class="code" id="z73me73_272">vim</code>, un &eacute;diteur plus puissant mais &eacute;galement plus exigeant, que vous rencontrerez in&eacute;vitablement sur les serveurs o&ugrave; <code class="code" id="z73me73_273">nano</code> n'est pas disponible.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-05-00.html" class="navigation-links__prev">Module 5 &mdash; &Eacute;diteurs de texte en ligne de commande</a><a href="module-05-02.html" class="navigation-links__next">Partie 2 &mdash; vim, l'&eacute;diteur omnipr&eacute;sent</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

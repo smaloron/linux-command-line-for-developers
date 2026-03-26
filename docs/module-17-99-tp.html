@@ -1,0 +1,282 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.257961"><title>TP : Automatisation d'un serveur de production | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-pr-parer-l-environnement","level":0,"title":"Étape 1 : Préparer l\u0027environnement","anchor":"#tape-1-pr-parer-l-environnement"},{"id":"tape-2-crire-les-scripts-de-maintenance","level":0,"title":"Étape 2 : Écrire les scripts de maintenance","anchor":"#tape-2-crire-les-scripts-de-maintenance"},{"id":"tape-3-configurer-la-crontab","level":0,"title":"Étape 3 : Configurer la crontab","anchor":"#tape-3-configurer-la-crontab"},{"id":"tape-4-configurer-un-timer-systemd","level":0,"title":"Étape 4 : Configurer un timer systemd","anchor":"#tape-4-configurer-un-timer-systemd"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Automatisation d'un serveur de production | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-17-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Automatisation d'un serveur de production | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-17-99-tp.html#webpage",
+    "url": "writerside-documentation/module-17-99-tp.html",
+    "name": "TP : Automatisation d'un serveur de production | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-17-99-TP" data-main-title="TP : Automatisation d'un serveur de production" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-17-00.md|Module 17 — Tâches planifiées"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-17-99-TP" id="module-17-99-TP.md">TP : Automatisation d'un serveur de production</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-b37znk_13">Vous venez de rejoindre une startup qui d&eacute;veloppe une application web de partage de recettes de cuisine. L'application tourne sur un serveur Ubuntu 22.04 qui h&eacute;berge une API Node.js, une base de donn&eacute;es PostgreSQL et un service de stockage de photos. L'&eacute;quipe a jusqu'ici g&eacute;r&eacute; les t&acirc;ches de maintenance &agrave; la main : les sauvegardes sont lanc&eacute;es manuellement, les logs ne sont jamais nettoy&eacute;s, et une fois, le disque a failli saturer &agrave; cause des photos temporaires oubli&eacute;es.</p><p id="-b37znk_14">Votre mission est de mettre en place une infrastructure d'automatisation compl&egrave;te. L'objectif est que le serveur se g&egrave;re lui-m&ecirc;me pour les op&eacute;rations r&eacute;currentes, et qu'un nouveau d&eacute;veloppeur puisse comprendre d'un coup d'&oelig;il ce qui se passe.</p><p id="-b37znk_15">Vous avez acc&egrave;s &agrave; un r&eacute;pertoire <code class="code" id="-b37znk_16">/srv/recettes/</code> qui contient l'application, et &agrave; <code class="code" id="-b37znk_17">/srv/scripts/</code> o&ugrave; vous d&eacute;poserez vos scripts. Vous travaillez en tant qu'utilisateur <code class="code" id="-b37znk_18">recettes</code> (membre du groupe <code class="code" id="-b37znk_19">recettes</code>) pour les op&eacute;rations applicatives, et vous avez acc&egrave;s &agrave; <code class="code" id="-b37znk_20">sudo</code> pour les op&eacute;rations syst&egrave;me.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="-b37znk_21"><li class="list__item" id="-b37znk_22"><p id="-b37znk_27">Cr&eacute;er des scripts Bash robustes avec gestion d'erreurs</p></li><li class="list__item" id="-b37znk_23"><p id="-b37znk_28">Configurer une crontab compl&egrave;te pour plusieurs t&acirc;ches p&eacute;riodiques</p></li><li class="list__item" id="-b37znk_24"><p id="-b37znk_29">Mettre en place un timer systemd pour une t&acirc;che critique</p></li><li class="list__item" id="-b37znk_25"><p id="-b37znk_30">Impl&eacute;menter une rotation de sauvegardes (conserver les N derni&egrave;res)</p></li><li class="list__item" id="-b37znk_26"><p id="-b37znk_31">Diagnostiquer et corriger une t&acirc;che planifi&eacute;e d&eacute;faillante</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-b37znk_32">2 heures 30 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-b37znk_33"><li class="list__item" id="-b37znk_35"><p id="-b37znk_39">Ubuntu 22.04 ou &eacute;quivalent (peut &ecirc;tre simul&eacute; avec une VM ou WSL2)</p></li><li class="list__item" id="-b37znk_36"><p id="-b37znk_40">Acc&egrave;s sudo</p></li><li class="list__item" id="-b37znk_37"><p id="-b37znk_41">Connaissances en scripting Bash (module 14)</p></li><li class="list__item" id="-b37znk_38"><p id="-b37znk_42">Connaissances en gestion des services systemd (module 15)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-pr-parer-l-environnement" data-toc="tape-1-pr-parer-l-environnement">&Eacute;tape 1 : Pr&eacute;parer l'environnement</h2><section class="chapter"><h3 id="1-1-cr-er-la-structure-des-r-pertoires" data-toc="1-1-cr-er-la-structure-des-r-pertoires">1.1 Cr&eacute;er la structure des r&eacute;pertoires</h3><p id="-b37znk_45">Commencez par cr&eacute;er l'arborescence qui accueillera scripts, logs et sauvegardes :</p><div class="code-block" data-lang="bash">
+# Répertoire des scripts
+sudo mkdir -p /srv/scripts
+sudo chown recettes:recettes /srv/scripts
+
+# Répertoire des logs de tâches planifiées
+sudo mkdir -p /var/log/recettes
+sudo chown recettes:recettes /var/log/recettes
+
+# Répertoire des sauvegardes
+sudo mkdir -p /var/backups/recettes/{db,logs}
+sudo chown -R recettes:recettes /var/backups/recettes
+
+# Répertoire simulant l'application
+sudo mkdir -p /srv/recettes/{uploads/tmp,sessions}
+sudo chown -R recettes:recettes /srv/recettes
+</div><p id="-b37znk_47">V&eacute;rifiez la structure cr&eacute;&eacute;e :</p><div class="code-block" data-lang="bash">
+tree /srv/recettes /srv/scripts /var/log/recettes \
+     /var/backups/recettes 2&gt;/dev/null \
+     || find /srv/recettes /srv/scripts /var/log/recettes \
+             /var/backups/recettes -type d
+</div></section><section class="chapter"><h3 id="1-2-cr-er-des-donn-es-de-test" data-toc="1-2-cr-er-des-donn-es-de-test">1.2 Cr&eacute;er des donn&eacute;es de test</h3><p id="-b37znk_49">Pour pouvoir tester vos scripts, cr&eacute;ez quelques fichiers de test qui simulent les fichiers r&eacute;els de l'application :</p><div class="code-block" data-lang="bash">
+# Simuler des photos temporaires uploadées il y a longtemps
+touch -t 202401010000 /srv/recettes/uploads/tmp/photo1.jpg
+touch -t 202401010000 /srv/recettes/uploads/tmp/photo2.png
+touch -t 202401010000 /srv/recettes/uploads/tmp/thumb1.jpg
+
+# Simuler des sessions expirées
+touch -t 202401010000 /srv/recettes/sessions/sess_abc123
+touch -t 202401010000 /srv/recettes/sessions/sess_def456
+# Une session récente (ne doit pas être supprimée)
+touch /srv/recettes/sessions/sess_recent789
+
+# Simuler des logs applicatifs existants
+echo &quot;Log de test&quot; &gt; /var/log/recettes/app.log
+</div></section></section><section class="chapter"><h2 id="tape-2-crire-les-scripts-de-maintenance" data-toc="tape-2-crire-les-scripts-de-maintenance">&Eacute;tape 2 : &Eacute;crire les scripts de maintenance</h2><section class="chapter"><h3 id="2-1-script-de-nettoyage-des-fichiers-temporaires" data-toc="2-1-script-de-nettoyage-des-fichiers-temporaires">2.1 Script de nettoyage des fichiers temporaires</h3><p id="-b37znk_55">Cr&eacute;ez le script <code class="code" id="-b37znk_61">/srv/scripts/clean-tmp.sh</code> qui supprime les fichiers temporaires de plus de 24h dans <code class="code" id="-b37znk_62">/srv/recettes/uploads/tmp/</code> et les sessions de plus de 30 minutes dans <code class="code" id="-b37znk_63">/srv/recettes/sessions/</code>. Le script doit :</p><ul class="list _bullet" id="-b37znk_56"><li class="list__item" id="-b37znk_64"><p id="-b37znk_68">Afficher un r&eacute;sum&eacute; du nombre de fichiers supprim&eacute;s</p></li><li class="list__item" id="-b37znk_65"><p id="-b37znk_69">Horodater chaque message</p></li><li class="list__item" id="-b37znk_66"><p id="-b37znk_70">Retourner un code d'erreur non nul si une suppression &eacute;choue</p></li><li class="list__item" id="-b37znk_67"><p id="-b37znk_71">S'ex&eacute;cuter sans erreur si les r&eacute;pertoires sont vides</p></li></ul><div class="code-block" data-lang="bash">
+nano /srv/scripts/clean-tmp.sh
+</div><p id="-b37znk_58">Une fois le script &eacute;crit, rendez-le ex&eacute;cutable et testez-le :</p><div class="code-block" data-lang="bash">
+chmod +x /srv/scripts/clean-tmp.sh
+/srv/scripts/clean-tmp.sh
+# Vérifiez que les anciens fichiers ont été supprimés
+ls /srv/recettes/uploads/tmp/ /srv/recettes/sessions/
+</div><p id="-b37znk_60"><span class="control" id="-b37znk_72">R&eacute;sultat attendu :</span> <code class="code" id="-b37znk_73">photo1.jpg</code>, <code class="code" id="-b37znk_74">photo2.png</code>, <code class="code" id="-b37znk_75">thumb1.jpg</code>, <code class="code" id="-b37znk_76">sess_abc123</code> et <code class="code" id="-b37znk_77">sess_def456</code> ont &eacute;t&eacute; supprim&eacute;s. <code class="code" id="-b37znk_78">sess_recent789</code> est toujours pr&eacute;sent.</p></section><section class="chapter"><h3 id="2-2-script-de-sauvegarde-avec-rotation" data-toc="2-2-script-de-sauvegarde-avec-rotation">2.2 Script de sauvegarde avec rotation</h3><p id="-b37znk_79">Cr&eacute;ez le script <code class="code" id="-b37znk_86">/srv/scripts/backup-db.sh</code> qui simule une sauvegarde de base de donn&eacute;es avec rotation. En production, ce script ex&eacute;cuterait <code class="code" id="-b37znk_87">pg_dump</code>, mais ici il cr&eacute;era simplement un fichier horodat&eacute; pour simuler l'archive.</p><p id="-b37znk_80">Le script doit :</p><ul class="list _bullet" id="-b37znk_81"><li class="list__item" id="-b37znk_88"><p id="-b37znk_92">Cr&eacute;er une archive avec un nom au format <code class="code" id="-b37znk_93">backup-YYYY-MM-DD.tar.gz</code> dans <code class="code" id="-b37znk_94">/var/backups/recettes/db/</code></p></li><li class="list__item" id="-b37znk_89"><p id="-b37znk_95">Supprimer les sauvegardes de plus de 7 jours</p></li><li class="list__item" id="-b37znk_90"><p id="-b37znk_96">Afficher la liste des sauvegardes conserv&eacute;es apr&egrave;s nettoyage</p></li><li class="list__item" id="-b37znk_91"><p id="-b37znk_97">Retourner 1 en cas d'&eacute;chec</p></li></ul><div class="code-block" data-lang="bash">
+nano /srv/scripts/backup-db.sh
+chmod +x /srv/scripts/backup-db.sh
+</div><p id="-b37znk_83">Testez en cr&eacute;ant plusieurs faux backups et en v&eacute;rifiant la rotation :</p><div class="code-block" data-lang="bash">
+# Simuler des backups anciens
+for d in 10 9 8 7 6 5 4 3 2 1; do
+    name=&quot;backup-$(date -d &quot;-${d} days&quot; '+%Y-%m-%d').tar.gz&quot;
+    touch -d &quot;-${d} days&quot; &quot;/var/backups/recettes/db/${name}&quot;
+done
+
+# Exécuter le script et observer la rotation
+/srv/scripts/backup-db.sh
+ls -lh /var/backups/recettes/db/
+</div><p id="-b37znk_85"><span class="control" id="-b37znk_98">R&eacute;sultat attendu :</span> Seuls les backups des 7 derniers jours plus celui du jour sont conserv&eacute;s.</p></section><section class="chapter"><h3 id="2-3-script-de-health-check" data-toc="2-3-script-de-health-check">2.3 Script de health check</h3><p id="-b37znk_99">Cr&eacute;ez le script <code class="code" id="-b37znk_104">/srv/scripts/health-check.sh</code> qui v&eacute;rifie que l'application r&eacute;pond. En l'absence d'une vraie application, le script v&eacute;rifiera la pr&eacute;sence du r&eacute;pertoire applicatif comme proxy :</p><div class="code-block" data-lang="bash">
+nano /srv/scripts/health-check.sh
+</div><p id="-b37znk_101">Le script doit :</p><ul class="list _bullet" id="-b37znk_102"><li class="list__item" id="-b37znk_105"><p id="-b37znk_108">Tester si un fichier ou service est disponible (simulez avec la pr&eacute;sence de <code class="code" id="-b37znk_109">/srv/recettes/</code>)</p></li><li class="list__item" id="-b37znk_106"><p id="-b37znk_110">Afficher <code class="code" id="-b37znk_111">OK</code> ou <code class="code" id="-b37znk_112">ERREUR</code> avec un horodatage</p></li><li class="list__item" id="-b37znk_107"><p id="-b37znk_113">Retourner 0 si OK, 1 si erreur</p></li></ul></section></section><section class="chapter"><h2 id="tape-3-configurer-la-crontab" data-toc="tape-3-configurer-la-crontab">&Eacute;tape 3 : Configurer la crontab</h2><section class="chapter"><h3 id="3-1-crire-la-crontab-compl-te" data-toc="3-1-crire-la-crontab-compl-te">3.1 &Eacute;crire la crontab compl&egrave;te</h3><p id="-b37znk_116">Configurez la crontab de l'utilisateur <code class="code" id="-b37znk_121">recettes</code> avec les t&acirc;ches suivantes :</p><div class="table-wrapper"><table class="wide" id="-b37znk_117"><thead><tr class="ijRowHead" id="-b37znk_122"><th id="-b37znk_126"><p>T&acirc;che</p></th><th id="-b37znk_127"><p>Script</p></th><th id="-b37znk_128"><p>Fr&eacute;quence</p></th><th id="-b37znk_129"><p>Log</p></th></tr></thead><tbody><tr id="-b37znk_123"><td id="-b37znk_130"><p>Nettoyage tmp</p></td><td id="-b37znk_131"><p><code class="code" id="-b37znk_134">clean-tmp.sh</code></p></td><td id="-b37znk_132"><p>Toutes les heures</p></td><td id="-b37znk_133"><p><code class="code" id="-b37znk_135">/var/log/recettes/clean-tmp.log</code></p></td></tr><tr id="-b37znk_124"><td id="-b37znk_136"><p>Backup DB</p></td><td id="-b37znk_137"><p><code class="code" id="-b37znk_140">backup-db.sh</code></p></td><td id="-b37znk_138"><p>Chaque nuit &agrave; 2h30</p></td><td id="-b37znk_139"><p><code class="code" id="-b37znk_141">/var/log/recettes/backup.log</code></p></td></tr><tr id="-b37znk_125"><td id="-b37znk_142"><p>Health check</p></td><td id="-b37znk_143"><p><code class="code" id="-b37znk_146">health-check.sh</code></p></td><td id="-b37znk_144"><p>Toutes les 5 minutes</p></td><td id="-b37znk_145"><p><code class="code" id="-b37znk_147">/var/log/recettes/health.log</code></p></td></tr></tbody></table></div><div class="code-block" data-lang="bash">
+# Passer sur l'utilisateur recettes si nécessaire
+sudo -u recettes crontab -e
+</div><p id="-b37znk_119">N'oubliez pas :</p><ul class="list _bullet" id="-b37znk_120"><li class="list__item" id="-b37znk_148"><p id="-b37znk_152">Les variables <code class="code" id="-b37znk_153">SHELL</code> et <code class="code" id="-b37znk_154">PATH</code> en d&eacute;but de crontab</p></li><li class="list__item" id="-b37znk_149"><p id="-b37znk_155"><code class="code" id="-b37znk_156">MAILTO=&quot;&quot;</code> pour d&eacute;sactiver les emails</p></li><li class="list__item" id="-b37znk_150"><p id="-b37znk_157">Des commentaires descriptifs pour chaque t&acirc;che</p></li><li class="list__item" id="-b37znk_151"><p id="-b37znk_158">Les redirections <code class="code" id="-b37znk_159">&gt;&gt; log 2&gt;&amp;1</code></p></li></ul></section><section class="chapter"><h3 id="3-2-v-rifier-la-crontab" data-toc="3-2-v-rifier-la-crontab">3.2 V&eacute;rifier la crontab</h3><p id="-b37znk_160">Apr&egrave;s configuration, v&eacute;rifiez que la crontab est bien enregistr&eacute;e :</p><div class="code-block" data-lang="bash">
+sudo -u recettes crontab -l
+</div><p id="-b37znk_162">Attendez quelques minutes et v&eacute;rifiez que le health check produit des logs :</p><div class="code-block" data-lang="bash">
+# Attendre que cron déclenche le health check (jusqu'à 5 minutes)
+watch -n 10 &quot;cat /var/log/recettes/health.log 2&gt;/dev/null \
+    || echo 'Pas encore de log...'&quot;
+</div></section></section><section class="chapter"><h2 id="tape-4-configurer-un-timer-systemd" data-toc="tape-4-configurer-un-timer-systemd">&Eacute;tape 4 : Configurer un timer systemd</h2><section class="chapter"><h3 id="4-1-cr-er-le-service-et-le-timer-pour-la-rotation-des-logs" data-toc="4-1-cr-er-le-service-et-le-timer-pour-la-rotation-des-logs">4.1 Cr&eacute;er le service et le timer pour la rotation des logs</h3><p id="-b37znk_167">Pour la t&acirc;che la plus critique &mdash; la rotation des logs applicatifs &mdash; vous allez utiliser un timer systemd plut&ocirc;t que cron, pour b&eacute;n&eacute;ficier de la journalisation int&eacute;gr&eacute;e.</p><p id="-b37znk_168">Cr&eacute;ez d'abord un script de rotation minimal :</p><div class="code-block" data-lang="bash">
+cat &lt;&lt; 'EOF' | sudo tee /srv/scripts/rotate-logs.sh
+#!/bin/bash
+# Rotation des logs applicatifs
+set -euo pipefail
+
+LOG_FILE=&quot;/var/log/recettes/app.log&quot;
+ARCHIVE_DIR=&quot;/var/backups/recettes/logs&quot;
+DATE=$(date '+%Y-%m-%d')
+
+if [ -f &quot;${LOG_FILE}&quot; ] &amp;&amp; [ -s &quot;${LOG_FILE}&quot; ]; then
+    # Compresser et archiver le log courant
+    gzip -c &quot;${LOG_FILE}&quot; &gt; &quot;${ARCHIVE_DIR}/app-${DATE}.log.gz&quot;
+    # Vider le log courant (ne pas le supprimer)
+    &gt; &quot;${LOG_FILE}&quot;
+    echo &quot;Log archivé : app-${DATE}.log.gz&quot;
+    # Supprimer les archives de plus de 30 jours
+    find &quot;${ARCHIVE_DIR}&quot; -name &quot;app-*.log.gz&quot; -mtime +30 -delete
+else
+    echo &quot;Rien à archiver.&quot;
+fi
+EOF
+sudo chmod +x /srv/scripts/rotate-logs.sh
+sudo chown recettes:recettes /srv/scripts/rotate-logs.sh
+</div><p id="-b37znk_170">Cr&eacute;ez maintenant les fichiers systemd :</p><div class="code-block" data-lang="bash">
+# Fichier service
+sudo nano /etc/systemd/system/rotate-logs-recettes.service
+
+# Fichier timer
+sudo nano /etc/systemd/system/rotate-logs-recettes.timer
+</div><p id="-b37znk_172">Le timer doit s'ex&eacute;cuter chaque nuit &agrave; 23h50, en tant qu'utilisateur <code class="code" id="-b37znk_174">recettes</code>. Activez-le et v&eacute;rifiez son &eacute;tat :</p><div class="code-block" data-lang="bash">
+sudo systemctl daemon-reload
+sudo systemctl enable --now rotate-logs-recettes.timer
+systemctl list-timers rotate-logs-recettes.timer
+</div></section><section class="chapter"><h3 id="4-2-tester-le-service-manuellement" data-toc="4-2-tester-le-service-manuellement">4.2 Tester le service manuellement</h3><p id="-b37znk_175">Ajoutez quelques lignes au log pour avoir quelque chose &agrave; archiver, puis d&eacute;clenchez manuellement le service :</p><div class="code-block" data-lang="bash">
+echo &quot;Ligne de test 1&quot; &gt;&gt; /var/log/recettes/app.log
+echo &quot;Ligne de test 2&quot; &gt;&gt; /var/log/recettes/app.log
+
+# Déclencher le service manuellement (sans attendre le timer)
+sudo systemctl start rotate-logs-recettes.service
+
+# Vérifier le résultat
+ls -lh /var/backups/recettes/logs/
+cat /var/log/recettes/app.log  # Doit être vide
+
+# Consulter les logs systemd de la tâche
+journalctl -u rotate-logs-recettes.service -n 20
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="correction-2-1-script-clean-tmp-sh" data-toc="correction-2-1-script-clean-tmp-sh">Correction 2.1 : Script clean-tmp.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# /srv/scripts/clean-tmp.sh
+# Nettoyage des fichiers temporaires et sessions expirées
+
+set -euo pipefail
+
+TIMESTAMP=&quot;[$(date '+%Y-%m-%d %H:%M:%S')]&quot;
+UPLOAD_TMP=&quot;/srv/recettes/uploads/tmp&quot;
+SESSIONS=&quot;/srv/recettes/sessions&quot;
+
+echo &quot;${TIMESTAMP} Début du nettoyage&quot;
+
+# Nettoyage des uploads temporaires (&gt;24h = &gt;1440 minutes)
+if [ -d &quot;${UPLOAD_TMP}&quot; ]; then
+    count_uploads=$(find &quot;${UPLOAD_TMP}&quot; -type f \
+        -mmin +1440 | wc -l)
+    find &quot;${UPLOAD_TMP}&quot; -type f -mmin +1440 -delete
+    echo &quot;${TIMESTAMP} ${count_uploads} fichier(s) upload supprimé(s)&quot;
+else
+    echo &quot;${TIMESTAMP} Répertoire uploads inexistant, ignoré&quot;
+fi
+
+# Nettoyage des sessions expirées (&gt;30 minutes)
+if [ -d &quot;${SESSIONS}&quot; ]; then
+    count_sessions=$(find &quot;${SESSIONS}&quot; -type f \
+        -mmin +30 | wc -l)
+    find &quot;${SESSIONS}&quot; -type f -mmin +30 -delete
+    echo &quot;${TIMESTAMP} ${count_sessions} session(s) supprimée(s)&quot;
+else
+    echo &quot;${TIMESTAMP} Répertoire sessions inexistant, ignoré&quot;
+fi
+
+echo &quot;${TIMESTAMP} Nettoyage terminé&quot;
+</div></section><section class="chapter"><h3 id="correction-2-2-script-backup-db-sh" data-toc="correction-2-2-script-backup-db-sh">Correction 2.2 : Script backup-db.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# /srv/scripts/backup-db.sh
+# Sauvegarde de la base de données avec rotation (7 jours)
+
+set -euo pipefail
+
+TIMESTAMP=&quot;[$(date '+%Y-%m-%d %H:%M:%S')]&quot;
+BACKUP_DIR=&quot;/var/backups/recettes/db&quot;
+DATE=$(date '+%Y-%m-%d')
+BACKUP_FILE=&quot;${BACKUP_DIR}/backup-${DATE}.tar.gz&quot;
+RETENTION_DAYS=7
+
+echo &quot;${TIMESTAMP} Début de la sauvegarde&quot;
+
+# Vérifier que le répertoire de destination existe
+if [ ! -d &quot;${BACKUP_DIR}&quot; ]; then
+    echo &quot;${TIMESTAMP} ERREUR : répertoire ${BACKUP_DIR} introuvable&quot;
+    exit 1
+fi
+
+# Simulation de pg_dump : en production, remplacer par :
+# pg_dump -U recettes recettes_db | gzip &gt; &quot;${BACKUP_FILE}&quot;
+echo &quot;Contenu simulé de la sauvegarde du ${DATE}&quot; \
+    | gzip &gt; &quot;${BACKUP_FILE}&quot;
+
+echo &quot;${TIMESTAMP} Sauvegarde créée : ${BACKUP_FILE}&quot;
+
+# Rotation : supprimer les sauvegardes de plus de N jours
+deleted=$(find &quot;${BACKUP_DIR}&quot; -name &quot;backup-*.tar.gz&quot; \
+    -mtime &quot;+${RETENTION_DAYS}&quot; | wc -l)
+find &quot;${BACKUP_DIR}&quot; -name &quot;backup-*.tar.gz&quot; \
+    -mtime &quot;+${RETENTION_DAYS}&quot; -delete
+echo &quot;${TIMESTAMP} ${deleted} ancienne(s) sauvegarde(s) supprimée(s)&quot;
+
+# Afficher les sauvegardes conservées
+echo &quot;${TIMESTAMP} Sauvegardes conservées :&quot;
+ls -lh &quot;${BACKUP_DIR}/backup-*.tar.gz&quot; 2&gt;/dev/null \
+    | awk '{print &quot;  &quot; $NF &quot; (&quot; $5 &quot;)&quot;}'
+
+echo &quot;${TIMESTAMP} Sauvegarde terminée avec succès&quot;
+</div></section><section class="chapter"><h3 id="correction-2-3-script-health-check-sh" data-toc="correction-2-3-script-health-check-sh">Correction 2.3 : Script health-check.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# /srv/scripts/health-check.sh
+# Vérification de la disponibilité de l'application
+
+TIMESTAMP=&quot;[$(date '+%Y-%m-%d %H:%M:%S')]&quot;
+APP_DIR=&quot;/srv/recettes&quot;
+
+# En production : curl --silent --fail http://localhost:3000/health
+if [ -d &quot;${APP_DIR}&quot; ]; then
+    echo &quot;${TIMESTAMP} OK - Application disponible&quot;
+    exit 0
+else
+    echo &quot;${TIMESTAMP} ERREUR - Application indisponible !&quot;
+    exit 1
+fi
+</div></section><section class="chapter"><h3 id="correction-3-1-crontab" data-toc="correction-3-1-crontab">Correction 3.1 : Crontab</h3><div class="code-block" data-lang="none">
+# Crontab de recettes — serveur de production
+# Application &quot;Recettes de cuisine&quot;
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=&quot;&quot;
+
+# ─────────────────────────────────────────────────
+# MONITORING
+# ─────────────────────────────────────────────────
+
+# Health check - toutes les 5 minutes
+*/5 * * * * flock -n /tmp/healthcheck.lock \
+    /srv/scripts/health-check.sh \
+    &gt;&gt; /var/log/recettes/health.log 2&gt;&amp;1
+
+# ─────────────────────────────────────────────────
+# MAINTENANCE HORAIRE
+# ─────────────────────────────────────────────────
+
+# Nettoyage des fichiers temporaires - chaque heure
+0 * * * * /srv/scripts/clean-tmp.sh \
+    &gt;&gt; /var/log/recettes/clean-tmp.log 2&gt;&amp;1
+
+# ─────────────────────────────────────────────────
+# SAUVEGARDES
+# ─────────────────────────────────────────────────
+
+# Backup de la base de données - chaque nuit à 2h30
+30 2 * * * /srv/scripts/backup-db.sh \
+    &gt;&gt; /var/log/recettes/backup.log 2&gt;&amp;1
+</div></section><section class="chapter"><h3 id="correction-4-1-timer-systemd" data-toc="correction-4-1-timer-systemd">Correction 4.1 : Timer systemd</h3><p id="-b37znk_187"><span class="control" id="-b37znk_193">Fichier service :</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/rotate-logs-recettes.service
+[Unit]
+Description=Rotation des logs applicatifs - recettes
+After=network.target
+
+[Service]
+Type=oneshot
+User=recettes
+Group=recettes
+ExecStart=/srv/scripts/rotate-logs.sh
+WorkingDirectory=/srv/scripts
+</div><p id="-b37znk_189"><span class="control" id="-b37znk_194">Fichier timer :</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/rotate-logs-recettes.timer
+[Unit]
+Description=Rotation des logs recettes - chaque nuit à 23h50
+Requires=rotate-logs-recettes.service
+
+[Timer]
+OnCalendar=*-*-* 23:50:00
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</div><p id="-b37znk_191"><span class="control" id="-b37znk_195">Commandes compl&egrave;tes :</span></p><div class="code-block" data-lang="bash">
+sudo systemctl daemon-reload
+sudo systemctl enable --now rotate-logs-recettes.timer
+systemctl status rotate-logs-recettes.timer
+systemctl list-timers rotate-logs-recettes.timer
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-17-02.html" class="navigation-links__prev">Partie 2 &mdash; Timers systemd</a><a href="module-17-conclusion.html" class="navigation-links__next">Conclusion</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

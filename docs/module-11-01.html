@@ -1,0 +1,246 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.610735"><title>Les gestionnaires de paquets | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Les gestionnaires de paquets | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-11-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Les gestionnaires de paquets | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-11-01.html#webpage",
+    "url": "writerside-documentation/module-11-01.html",
+    "name": "Les gestionnaires de paquets | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-11-01" data-main-title="Les gestionnaires de paquets" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-11-00.md|Module 11 — Gestion des paquets et des logiciels"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-11-01" id="module-11-01.md">Les gestionnaires de paquets</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-msc9mu_6">Avez-vous d&eacute;j&agrave; essay&eacute; d'installer un logiciel sur Windows et d&eacute;couvert que l'installeur en t&eacute;l&eacute;chargeait silencieusement quatre autres ? Ou bien d&eacute;sinstall&eacute; un programme pour r&eacute;aliser des semaines plus tard que des fichiers &eacute;parpill&eacute;s dans le syst&egrave;me n'avaient pas boug&eacute; ? Sous Linux, ce probl&egrave;me est r&eacute;solu depuis les ann&eacute;es 1990 par un m&eacute;canisme &eacute;l&eacute;gant : le <span class="control" id="-msc9mu_15">gestionnaire de paquets</span>.</p><p id="-msc9mu_7">Un gestionnaire de paquets est le chef d'orchestre de l'installation logicielle. Il conna&icirc;t la liste de tout ce qui est disponible, ce que chaque logiciel n&eacute;cessite pour fonctionner, ce qui est d&eacute;j&agrave; install&eacute;, et ce qui doit &ecirc;tre mis &agrave; jour. Il garantit la coh&eacute;rence de votre syst&egrave;me &agrave; chaque op&eacute;ration.</p><p id="-msc9mu_8">En entreprise, vous rencontrerez essentiellement trois familles de distributions Linux, chacune avec son gestionnaire :</p><ul class="list _bullet" id="-msc9mu_9"><li class="list__item" id="-msc9mu_16"><p id="-msc9mu_19"><span class="control" id="-msc9mu_20">Ubuntu / Debian</span>: APT &mdash; l'environnement de r&eacute;f&eacute;rence pour les serveurs web et les pipelines CI/CD</p></li><li class="list__item" id="-msc9mu_17"><p id="-msc9mu_21"><span class="control" id="-msc9mu_22">Fedora / CentOS / RHEL</span>: DNF (ou l'ancien YUM) &mdash; tr&egrave;s pr&eacute;sent dans les environnements d'entreprise et les syst&egrave;mes RHEL</p></li><li class="list__item" id="-msc9mu_18"><p id="-msc9mu_23"><span class="control" id="-msc9mu_24">Alpine Linux</span>: APK &mdash; ultra-l&eacute;ger, dominant dans les conteneurs Docker</p></li></ul><p id="-msc9mu_10">Ce module commence par APT, qui est le plus courant dans les contextes de d&eacute;veloppement et de d&eacute;ploiement web.</p><section class="chapter"><h3 id="apt-le-gestionnaire-de-paquets-debian-ubuntu" data-toc="apt-le-gestionnaire-de-paquets-debian-ubuntu">APT &mdash; Le gestionnaire de paquets Debian/Ubuntu</h3><p id="-msc9mu_25">Saviez-vous que lorsque vous tapez <code class="code" id="-msc9mu_31">apt install nginx</code>, APT effectue silencieusement une dizaine d'op&eacute;rations en votre nom ? Il interroge les d&eacute;p&ocirc;ts, calcule les d&eacute;pendances, t&eacute;l&eacute;charge les archives, v&eacute;rifie les signatures cryptographiques, puis installe tout dans le bon ordre. C'est cette sophistication invisible qui fait la force des gestionnaires de paquets modernes.</p><section class="chapter"><h4 id="comprendre-les-d-p-ts-et-les-paquets" data-toc="comprendre-les-d-p-ts-et-les-paquets">Comprendre les d&eacute;p&ocirc;ts et les paquets</h4><p id="-msc9mu_32">APT fonctionne avec un syst&egrave;me de <span class="control" id="-msc9mu_37">d&eacute;p&ocirc;ts</span> (repositories) : des serveurs qui h&eacute;bergent des milliers de paquets valid&eacute;s et sign&eacute;s cryptographiquement. La liste de ces d&eacute;p&ocirc;ts est stock&eacute;e dans <code class="code" id="-msc9mu_38">/etc/apt/sources.list</code> et dans le r&eacute;pertoire <code class="code" id="-msc9mu_39">/etc/apt/sources.list.d/</code>.</p><p id="-msc9mu_33">Un <span class="control" id="-msc9mu_40">paquet</span> est une archive (format <code class="code" id="-msc9mu_41">.deb</code>) contenant :</p><ul class="list _bullet" id="-msc9mu_34"><li class="list__item" id="-msc9mu_42"><p id="-msc9mu_45">les fichiers du logiciel &agrave; installer</p></li><li class="list__item" id="-msc9mu_43"><p id="-msc9mu_46">les m&eacute;tadonn&eacute;es (nom, version, description, d&eacute;pendances)</p></li><li class="list__item" id="-msc9mu_44"><p id="-msc9mu_47">des scripts d'installation et de d&eacute;sinstallation</p></li></ul><p id="-msc9mu_35">Le m&eacute;canisme de <span class="control" id="-msc9mu_48">d&eacute;pendances</span> est central : si vous installez <code class="code" id="-msc9mu_49">curl</code>, APT installe automatiquement les biblioth&egrave;ques dont <code class="code" id="-msc9mu_50">curl</code> a besoin. Si vous d&eacute;sinstallez un paquet, APT peut retirer les d&eacute;pendances devenues inutiles.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 276 742"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="276" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M138,62L138,66.167C138,70.333,138,78.667,138,84.917C138,91.167,138,95.333,138,98.833C138,102.333,138,105.167,138,106.583L138,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M138,190L138,194.167C138,198.333,138,206.667,138,212.917C138,219.167,138,223.333,138,226.833C138,230.333,138,233.167,138,234.583L138,236"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M138,294L138,298.167C138,302.333,138,310.667,138,316.917C138,323.167,138,327.333,138,330.833C138,334.333,138,337.167,138,338.583L138,340"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M138,422L138,426.167C138,430.333,138,438.667,138,444.917C138,451.167,138,455.333,138,458.833C138,462.333,138,465.167,138,466.583L138,468"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_4" d="M138,526L138,530.167C138,534.333,138,542.667,138,548.917C138,555.167,138,559.333,138,562.833C138,566.333,138,569.167,138,570.583L138,572"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_5" d="M138,630L138,634.167C138,638.333,138,646.667,138,652.917C138,659.167,138,663.333,138,666.833C138,670.333,138,673.167,138,674.583L138,676"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(138, 35)" id="flowchart-A-1530" class="node default"><rect height="54" width="175.78125" y="-27" x="-87.890625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-57.890625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="115.78125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>apt install nginx</p></span></div></foreignObject></g></g><g transform="translate(138, 151)" id="flowchart-B-1531" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Consulter la liste des paquets</p></span></div></foreignObject></g></g><g transform="translate(138, 267)" id="flowchart-C-1533" class="node default"><rect height="54" width="242.375" y="-27" x="-121.1875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-91.1875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="182.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Calculer les dépendances</p></span></div></foreignObject></g></g><g transform="translate(138, 383)" id="flowchart-D-1535" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Télécharger les archives .deb</p></span></div></foreignObject></g></g><g transform="translate(138, 499)" id="flowchart-E-1537" class="node default"><rect height="54" width="217.171875" y="-27" x="-108.5859375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-78.5859375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="157.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vérifier les signatures</p></span></div></foreignObject></g></g><g transform="translate(138, 603)" id="flowchart-F-1539" class="node default"><rect height="54" width="249.625" y="-27" x="-124.8125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-94.8125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="189.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Installer dans le bon ordre</p></span></div></foreignObject></g></g><g transform="translate(138, 707)" id="flowchart-G-1541" class="node default"><rect height="54" width="211.8125" y="-27" x="-105.90625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-75.90625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="151.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Logiciel opérationnel</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="les-commandes-apt-essentielles" data-toc="les-commandes-apt-essentielles">Les commandes APT essentielles</h4><p id="-msc9mu_51">La premi&egrave;re r&egrave;gle avec APT : <span class="control" id="-msc9mu_54">toujours mettre &agrave; jour la liste des paquets avant d'installer</span>. Cette liste est un cache local ; sans mise &agrave; jour, vous risquez d'installer une version obsol&egrave;te ou de ne pas trouver un paquet r&eacute;cent.</p><div class="code-block" data-lang="bash">
+# Mettre à jour la liste des paquets disponibles
+# (ne met pas à jour les logiciels installés)
+sudo apt update
+
+# Mettre à jour les paquets installés
+sudo apt upgrade
+
+# Mettre à jour et gérer les changements de dépendances
+sudo apt full-upgrade
+
+# Installer un paquet
+sudo apt install nom-du-paquet
+
+# Installer plusieurs paquets en une commande
+sudo apt install git curl wget tree
+
+# Installer sans demande de confirmation (scripts)
+sudo apt install -y nom-du-paquet
+
+# Désinstaller un paquet (conserve la configuration)
+sudo apt remove nom-du-paquet
+
+# Désinstaller et supprimer la configuration
+sudo apt purge nom-du-paquet
+
+# Supprimer les paquets devenus inutiles
+sudo apt autoremove
+
+# Rechercher un paquet
+apt search mot-cle
+
+# Afficher les informations sur un paquet
+apt show nom-du-paquet
+
+# Lister les paquets installés
+apt list --installed
+
+# Lister les paquets installables (filtrer avec grep)
+apt list --installed | grep nginx
+</div><aside class="prompt" data-type="tip" data-title="" id="-msc9mu_53"><p>La diff&eacute;rence entre `apt remove` et `apt purge` est importante en production. `remove` conserve les fichiers de configuration, ce qui peut &ecirc;tre utile pour une r&eacute;installation rapide. `purge` efface tout, y compris la configuration : pr&eacute;f&eacute;rez-le pour une d&eacute;sinstallation propre d&eacute;finitive.</p></aside></section><section class="chapter"><h4 id="ajouter-des-d-p-ts-tiers" data-toc="ajouter-des-d-p-ts-tiers">Ajouter des d&eacute;p&ocirc;ts tiers</h4><p id="-msc9mu_55">Les d&eacute;p&ocirc;ts officiels Ubuntu/Debian ne contiennent pas toujours la version la plus r&eacute;cente d'un logiciel. Pour Node.js, Docker ou certains outils de d&eacute;veloppement, il faut souvent ajouter un d&eacute;p&ocirc;t tiers fourni par l'&eacute;diteur.</p><p id="-msc9mu_56">La m&eacute;thode moderne utilise les <span class="control" id="-msc9mu_59">cl&eacute;s GPG</span> et les <span class="control" id="-msc9mu_60">sources.list.d</span>:</p><div class="code-block" data-lang="bash">
+# Exemple : ajouter le dépôt officiel Docker sur Ubuntu
+
+# 1. Installer les prérequis
+sudo apt update
+sudo apt install -y ca-certificates curl
+
+# 2. Créer le répertoire pour les clés GPG
+sudo install -m 0755 -d /etc/apt/keyrings
+
+# 3. Télécharger et ajouter la clé GPG Docker
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+    -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# 4. Ajouter le dépôt Docker
+echo \
+  &quot;deb [arch=$(dpkg --print-architecture) \
+  signed-by=/etc/apt/keyrings/docker.asc] \
+  https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; | \
+  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+# 5. Mettre à jour et installer Docker
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io
+</div><aside class="prompt" data-type="note" data-title="" id="-msc9mu_58"><p>Ajouter un d&eacute;p&ocirc;t tiers signifie faire confiance &agrave; son &eacute;diteur pour la s&eacute;curit&eacute; des paquets. Utilisez toujours les sources officielles des projets (Docker Inc., NodeSource, etc.) et v&eacute;rifiez les cl&eacute;s GPG avant de les ajouter.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-apt" data-toc="exemple-pratique-apt">Exemple pratique</h4><p id="-msc9mu_61">Vous devez pr&eacute;parer un serveur Ubuntu 22.04 pour h&eacute;berger une API Node.js. Voici la s&eacute;quence d'installation type :</p><div class="code-block" data-lang="bash">
+# Mettre le système à jour
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+# Installer les utilitaires de base
+sudo apt install -y curl wget git build-essential
+
+# Vérifier l'installation
+git --version
+curl --version
+</div><p id="-msc9mu_63">R&eacute;sultat attendu :</p><div class="code-block" data-lang="none">
+git version 2.34.1
+curl 7.81.0 (x86_64-pc-linux-gnu)
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-msc9mu_65">Vous disposez d'un serveur Ubuntu fra&icirc;chement install&eacute;. Votre &eacute;quipe a besoin que soient install&eacute;s les outils suivants : <code class="code" id="-msc9mu_67">jq</code> (pour manipuler du JSON), <code class="code" id="-msc9mu_68">tree</code> (pour visualiser les arborescences) et <code class="code" id="-msc9mu_69">htop</code> (moniteur de processus am&eacute;lior&eacute;). Apr&egrave;s installation, v&eacute;rifiez que les trois sont bien install&eacute;s, puis d&eacute;sinstallez <code class="code" id="-msc9mu_70">htop</code> en supprimant &eacute;galement sa configuration.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="-msc9mu_71">Voici la s&eacute;quence de commandes comment&eacute;e :</p><div class="code-block" data-lang="bash">
+# Étape 1 : toujours commencer par mettre à jour la liste
+sudo apt update
+
+# Étape 2 : installer les trois outils en une commande
+sudo apt install -y jq tree htop
+
+# Étape 3 : vérifier l'installation des trois outils
+jq --version
+tree --version
+htop --version
+
+# Résultat attendu (versions variables selon l'OS) :
+# jq-1.6
+# tree v2.0.2
+# htop 3.0.5
+
+# Étape 4 : désinstaller htop et supprimer sa configuration
+sudo apt purge -y htop
+
+# Étape 5 : supprimer les dépendances devenues inutiles
+sudo apt autoremove -y
+
+# Étape 6 : vérifier que htop n'est plus disponible
+htop
+# Doit retourner : htop: command not found
+
+# Vérifier que jq et tree sont toujours là
+jq --version
+tree --version
+</div><p id="-msc9mu_73">L'encha&icirc;nement <code class="code" id="-msc9mu_75">apt update</code> &rarr; <code class="code" id="-msc9mu_76">apt install</code> &rarr; <code class="code" id="-msc9mu_77">apt purge</code> &rarr; <code class="code" id="-msc9mu_78">apt autoremove</code> est la s&eacute;quence propre &agrave; retenir pour toute gestion de paquet.</p></div></div></section></section></section><section class="chapter"><h3 id="dnf-et-yum-centos-rhel-fedora" data-toc="dnf-et-yum-centos-rhel-fedora">DNF et YUM &mdash; CentOS, RHEL, Fedora</h3><p id="-msc9mu_79">Avez-vous l'habitude de travailler avec Ubuntu, puis vous vous retrouvez face &agrave; un serveur CentOS en production ? La philosophie est identique, seuls les noms changent.</p><p id="-msc9mu_80"><span class="control" id="-msc9mu_87">DNF</span> (Dandified YUM) est le successeur de <span class="control" id="-msc9mu_88">YUM</span> sur les distributions Red Hat. Vous le rencontrerez sur Fedora, CentOS Stream, AlmaLinux, Rocky Linux et RHEL (Red Hat Enterprise Linux). YUM reste pr&eacute;sent sur les anciennes versions de CentOS (7 et ant&eacute;rieures).</p><p id="-msc9mu_81">Le format de paquet n'est plus <code class="code" id="-msc9mu_89">.deb</code> mais <code class="code" id="-msc9mu_90">.rpm</code> (Red Hat Package Manager). Les d&eacute;p&ocirc;ts ne sont plus les m&ecirc;mes. Mais le comportement g&eacute;n&eacute;ral est tr&egrave;s proche d'APT.</p><div class="code-block" data-lang="bash">
+# Mettre à jour la liste ET les paquets installés
+sudo dnf update
+
+# Installer un paquet
+sudo dnf install nom-du-paquet
+
+# Installer sans confirmation
+sudo dnf install -y nom-du-paquet
+
+# Supprimer un paquet
+sudo dnf remove nom-du-paquet
+
+# Rechercher un paquet
+dnf search mot-cle
+
+# Afficher les informations sur un paquet
+dnf info nom-du-paquet
+
+# Lister les paquets installés
+dnf list installed
+
+# Nettoyer le cache
+sudo dnf clean all
+</div><aside class="prompt" data-type="note" data-title="" id="-msc9mu_83"><p>Sur les anciens serveurs CentOS 7, remplacez `dnf` par `yum` : les options sont quasi-identiques. YUM et DNF partagent la m&ecirc;me syntaxe de base, DNF &eacute;tant simplement plus rapide et plus fiable.</p></aside><p id="-msc9mu_84">La diff&eacute;rence notable avec APT : <code class="code" id="-msc9mu_91">dnf update</code> met &agrave; jour &agrave; la fois la liste des paquets ET les logiciels install&eacute;s, en une seule commande. Sous APT, ce sont deux commandes distinctes (<code class="code" id="-msc9mu_92">apt update</code> puis <code class="code" id="-msc9mu_93">apt upgrade</code>).</p><section class="chapter"><h4 id="exemple-pratique-dnf" data-toc="exemple-pratique-dnf">Exemple pratique</h4><p id="-msc9mu_94">M&ecirc;me sc&eacute;nario que pr&eacute;c&eacute;demment, mais sur un serveur CentOS Stream :</p><div class="code-block" data-lang="bash">
+# Mise à jour complète du système
+sudo dnf update -y
+
+# Installation des outils de base
+sudo dnf install -y curl wget git
+
+# Ajouter le dépôt EPEL (Extra Packages for Enterprise Linux)
+# pour accéder à des paquets supplémentaires
+sudo dnf install -y epel-release
+
+# Installer des outils disponibles via EPEL
+sudo dnf install -y htop jq tree
+</div><p id="-msc9mu_96">EPEL est l'&eacute;quivalent des PPA Ubuntu pour l'&eacute;cosyst&egrave;me Red Hat : un d&eacute;p&ocirc;t communautaire qui &eacute;tend consid&eacute;rablement la liste des paquets disponibles.</p></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-msc9mu_97">Un coll&egrave;gue vous demande la liste des commandes &eacute;quivalentes entre APT et DNF pour les op&eacute;rations suivantes : installer un paquet, supprimer un paquet, rechercher un paquet, et mettre &agrave; jour le syst&egrave;me. R&eacute;digez un tableau comparatif avec les commandes pour chaque gestionnaire.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="-msc9mu_99">Voici le tableau comparatif des commandes &eacute;quivalentes :</p><div class="table-wrapper"><table class="wide" id="-msc9mu_100"><thead><tr class="ijRowHead" id="-msc9mu_103"><th id="-msc9mu_113"><p>Action</p></th><th id="-msc9mu_114"><p>APT (Debian/Ubuntu)</p></th><th id="-msc9mu_115"><p>DNF (Fedora/RHEL)</p></th></tr></thead><tbody><tr id="-msc9mu_104"><td id="-msc9mu_116"><p>Mettre &agrave; jour la liste</p></td><td id="-msc9mu_117"><p><code class="code" id="-msc9mu_119">sudo apt update</code></p></td><td id="-msc9mu_118"><p><span class="emphasis" id="-msc9mu_120">(inclus dans upgrade)</span></p></td></tr><tr id="-msc9mu_105"><td id="-msc9mu_121"><p>Mettre &agrave; jour les paquets</p></td><td id="-msc9mu_122"><p><code class="code" id="-msc9mu_124">sudo apt upgrade</code></p></td><td id="-msc9mu_123"><p><code class="code" id="-msc9mu_125">sudo dnf update</code></p></td></tr><tr id="-msc9mu_106"><td id="-msc9mu_126"><p>Installer un paquet</p></td><td id="-msc9mu_127"><p><code class="code" id="-msc9mu_129">sudo apt install paquet</code></p></td><td id="-msc9mu_128"><p><code class="code" id="-msc9mu_130">sudo dnf install paquet</code></p></td></tr><tr id="-msc9mu_107"><td id="-msc9mu_131"><p>D&eacute;sinstaller</p></td><td id="-msc9mu_132"><p><code class="code" id="-msc9mu_134">sudo apt remove paquet</code></p></td><td id="-msc9mu_133"><p><code class="code" id="-msc9mu_135">sudo dnf remove paquet</code></p></td></tr><tr id="-msc9mu_108"><td id="-msc9mu_136"><p>D&eacute;sinstaller + config</p></td><td id="-msc9mu_137"><p><code class="code" id="-msc9mu_139">sudo apt purge paquet</code></p></td><td id="-msc9mu_138"><p><code class="code" id="-msc9mu_140">sudo dnf remove paquet</code></p></td></tr><tr id="-msc9mu_109"><td id="-msc9mu_141"><p>Rechercher</p></td><td id="-msc9mu_142"><p><code class="code" id="-msc9mu_144">apt search mot</code></p></td><td id="-msc9mu_143"><p><code class="code" id="-msc9mu_145">dnf search mot</code></p></td></tr><tr id="-msc9mu_110"><td id="-msc9mu_146"><p>Informations</p></td><td id="-msc9mu_147"><p><code class="code" id="-msc9mu_149">apt show paquet</code></p></td><td id="-msc9mu_148"><p><code class="code" id="-msc9mu_150">dnf info paquet</code></p></td></tr><tr id="-msc9mu_111"><td id="-msc9mu_151"><p>Lister les install&eacute;s</p></td><td id="-msc9mu_152"><p><code class="code" id="-msc9mu_154">apt list --installed</code></p></td><td id="-msc9mu_153"><p><code class="code" id="-msc9mu_155">dnf list installed</code></p></td></tr><tr id="-msc9mu_112"><td id="-msc9mu_156"><p>Nettoyer les orphelins</p></td><td id="-msc9mu_157"><p><code class="code" id="-msc9mu_159">sudo apt autoremove</code></p></td><td id="-msc9mu_158"><p><code class="code" id="-msc9mu_160">sudo dnf autoremove</code></p></td></tr></tbody></table></div><p id="-msc9mu_101"><span class="control" id="-msc9mu_161">Point cl&eacute;</span>: sous APT, la mise &agrave; jour de la liste et celle des paquets sont deux commandes distinctes. Sous DNF, <code class="code" id="-msc9mu_162">dnf update</code> effectue les deux en une seule op&eacute;ration.</p></div></div></section></section></section><section class="chapter"><h3 id="apk-alpine-linux-et-les-conteneurs" data-toc="apk-alpine-linux-et-les-conteneurs">APK &mdash; Alpine Linux et les conteneurs</h3><p id="-msc9mu_163">Pourquoi Alpine Linux est-elle si populaire dans les conteneurs Docker ? Parce qu'une image Alpine de base p&egrave;se environ 5 Mo contre 75 Mo pour Ubuntu. Dans un contexte o&ugrave; des centaines de conteneurs sont d&eacute;ploy&eacute;s, cette diff&eacute;rence est significative.</p><p id="-msc9mu_164"><span class="control" id="-msc9mu_169">APK</span> (Alpine Package Keeper) est le gestionnaire de paquets d'Alpine. Sa syntaxe est l&eacute;g&egrave;rement diff&eacute;rente mais la logique reste la m&ecirc;me. Vous le rencontrerez principalement dans les Dockerfiles.</p><div class="code-block" data-lang="bash">
+# Mettre à jour la liste des paquets
+apk update
+
+# Mettre à jour les paquets installés
+apk upgrade
+
+# Installer un paquet
+apk add nom-du-paquet
+
+# Installer sans mise en cache (recommandé dans les Dockerfiles)
+apk add --no-cache nom-du-paquet
+
+# Supprimer un paquet
+apk del nom-du-paquet
+
+# Rechercher un paquet
+apk search mot-cle
+
+# Informations sur un paquet
+apk info nom-du-paquet
+</div><p id="-msc9mu_166">L'option <code class="code" id="-msc9mu_170">--no-cache</code> est particuli&egrave;rement importante dans les Dockerfiles : elle &eacute;vite de stocker le cache des paquets dans l'image, ce qui r&eacute;duit sa taille finale.</p><div class="code-block" data-lang="none">
+# Exemple typique dans un Dockerfile Alpine
+FROM alpine:3.19
+
+RUN apk update &amp;&amp; apk add --no-cache \
+    curl \
+    git \
+    bash \
+    nodejs \
+    npm
+
+WORKDIR /app
+COPY . .
+RUN npm install
+</div><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-msc9mu_171">Vous &eacute;crivez un Dockerfile pour une application Python qui a besoin de <code class="code" id="-msc9mu_173">python3</code>, <code class="code" id="-msc9mu_174">pip3</code> et <code class="code" id="-msc9mu_175">curl</code>. R&eacute;digez la section d'installation des paquets avec APK en respectant les bonnes pratiques (une seule commande <code class="code" id="-msc9mu_176">RUN</code>, option <code class="code" id="-msc9mu_177">--no-cache</code>, tri alphab&eacute;tique des paquets).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="none">
+FROM alpine:3.19
+
+# Installation des dépendances système
+# Une seule instruction RUN pour minimiser les couches Docker
+# --no-cache évite de stocker le cache dans l'image
+# Les paquets sont triés alphabétiquement pour la lisibilité
+RUN apk add --no-cache \
+    curl \
+    py3-pip \
+    python3
+
+# Vérification optionnelle (utile en développement)
+RUN python3 --version &amp;&amp; pip3 --version
+</div><p id="-msc9mu_179"><span class="control" id="-msc9mu_182">Bonnes pratiques appliqu&eacute;es</span>:</p><ul class="list _bullet" id="-msc9mu_180"><li class="list__item" id="-msc9mu_183"><p id="-msc9mu_187">Une seule instruction <code class="code" id="-msc9mu_188">RUN</code>: chaque <code class="code" id="-msc9mu_189">RUN</code> cr&eacute;e une couche Docker ; les regrouper r&eacute;duit la taille de l'image</p></li><li class="list__item" id="-msc9mu_184"><p id="-msc9mu_190"><code class="code" id="-msc9mu_191">--no-cache</code>: pas de cache stock&eacute; dans l'image finale</p></li><li class="list__item" id="-msc9mu_185"><p id="-msc9mu_192">Paquets tri&eacute;s : facilite la lecture et &eacute;vite les doublons</p></li><li class="list__item" id="-msc9mu_186"><p id="-msc9mu_193">Noms de paquets Alpine : <code class="code" id="-msc9mu_194">py3-pip</code> et <code class="code" id="-msc9mu_195">python3</code> sont les noms corrects sur Alpine (diff&eacute;rents d'Ubuntu o&ugrave; ce serait <code class="code" id="-msc9mu_196">python3-pip</code>)</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-msc9mu_197">Vous rejoignez une startup qui utilise une infrastructure mixte : des serveurs Ubuntu 22.04 pour la production, des conteneurs Alpine pour les microservices, et un serveur de d&eacute;veloppement CentOS Stream pour les tests. Votre mission est de pr&eacute;parer la documentation d'installation des outils de base pour chacun de ces environnements.</p><p id="-msc9mu_198">R&eacute;digez les commandes d'installation pour les outils suivants sur chaque distribution : <code class="code" id="-msc9mu_200">git</code>, <code class="code" id="-msc9mu_201">curl</code>, <code class="code" id="-msc9mu_202">jq</code> (manipulation JSON) et <code class="code" id="-msc9mu_203">htop</code> (monitoring). Notez que <code class="code" id="-msc9mu_204">jq</code> peut n&eacute;cessiter un d&eacute;p&ocirc;t suppl&eacute;mentaire sur CentOS.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-msc9mu_205"><span class="control" id="-msc9mu_213">Ubuntu 22.04 :</span></p><div class="code-block" data-lang="bash">
+# Mise à jour de la liste des paquets
+sudo apt update
+
+# Installation des outils de base
+# jq et htop sont disponibles dans les dépôts officiels Ubuntu
+sudo apt install -y git curl jq htop
+
+# Vérification
+git --version &amp;&amp; curl --version &amp;&amp; jq --version &amp;&amp; htop --version
+</div><p id="-msc9mu_207"><span class="control" id="-msc9mu_214">CentOS Stream / AlmaLinux / Rocky Linux :</span></p><div class="code-block" data-lang="bash">
+# Mise à jour du système
+sudo dnf update -y
+
+# Installation des outils de base (git et curl disponibles nativement)
+sudo dnf install -y git curl
+
+# jq et htop nécessitent EPEL sur les distributions RHEL
+sudo dnf install -y epel-release
+sudo dnf install -y jq htop
+
+# Vérification
+git --version &amp;&amp; curl --version &amp;&amp; jq --version &amp;&amp; htop --version
+</div><p id="-msc9mu_209"><span class="control" id="-msc9mu_215">Alpine Linux (contexte Dockerfile) :</span></p><div class="code-block" data-lang="none">
+FROM alpine:3.19
+
+# git, curl, jq et htop sont tous disponibles dans les dépôts Alpine
+RUN apk add --no-cache \
+    curl \
+    git \
+    htop \
+    jq
+
+# Vérification au build (optionnel)
+RUN git --version &amp;&amp; curl --version &amp;&amp; jq --version
+</div><p id="-msc9mu_211"><span class="control" id="-msc9mu_216">Points de vigilance</span>:</p><ul class="list _bullet" id="-msc9mu_212"><li class="list__item" id="-msc9mu_217"><p id="-msc9mu_220">Sur RHEL/CentOS, <code class="code" id="-msc9mu_221">jq</code> et <code class="code" id="-msc9mu_222">htop</code> ne sont pas dans les d&eacute;p&ocirc;ts de base : EPEL est indispensable</p></li><li class="list__item" id="-msc9mu_218"><p id="-msc9mu_223">Les noms de paquets peuvent diff&eacute;rer l&eacute;g&egrave;rement entre distributions (ex: <code class="code" id="-msc9mu_224">python3-pip</code> sur Ubuntu, <code class="code" id="-msc9mu_225">py3-pip</code> sur Alpine)</p></li><li class="list__item" id="-msc9mu_219"><p id="-msc9mu_226">Dans un Dockerfile, toujours utiliser <code class="code" id="-msc9mu_227">--no-cache</code> et regrouper les <code class="code" id="-msc9mu_228">RUN</code> pour limiter la taille de l'image</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-msc9mu_229">Les gestionnaires de paquets sont le socle de toute gestion logicielle sous Linux. APT pour Debian/Ubuntu, DNF pour RHEL/CentOS, APK pour Alpine : trois syntaxes l&eacute;g&egrave;rement diff&eacute;rentes, mais un m&ecirc;me principe &mdash; des paquets valid&eacute;s, des d&eacute;pendances g&eacute;r&eacute;es automatiquement, des installations reproductibles.</p><p id="-msc9mu_230">Cette reproductibilit&eacute; est la vraie valeur ajout&eacute;e. L&agrave; o&ugrave; une installation manuelle est unique et potentiellement non document&eacute;e, une s&eacute;quence de commandes <code class="code" id="-msc9mu_231">apt install</code> est scriptable, versionnable et partageable avec toute une &eacute;quipe. C'est la fondation sur laquelle s'appuient les Dockerfiles, les scripts de provisioning et les pipelines CI/CD que vous utiliserez au quotidien.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-11-00.html" class="navigation-links__prev">Module 11 &mdash; Gestion des paquets et des logiciels</a><a href="module-11-02.html" class="navigation-links__next">Installer des logiciels hors gestionnaire de paquets</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

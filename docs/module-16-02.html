@@ -1,0 +1,433 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.173228"><title>Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-16-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-16-02.html#webpage",
+    "url": "writerside-documentation/module-16-02.html",
+    "name": "Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-16-02" data-main-title="Partie 2 — Monter et gérer les systèmes de fichiers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-16-00.md|Module 16 — Stockage et espace disque"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-16-02" id="module-16-02.md">Partie 2 — Monter et gérer les systèmes de fichiers</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-kfg9ia_6">Dans la partie pr&eacute;c&eacute;dente, vous avez appris &agrave; diagnostiquer l'espace disque existant. Mais que se passe-t-il quand l'espace vient &agrave; manquer et qu'il faut ajouter de la capacit&eacute;, ou quand vous devez acc&eacute;der &agrave; un p&eacute;riph&eacute;rique de stockage externe ? C'est l&agrave; qu'intervient la notion de montage.</p><p id="-kfg9ia_7">Sous Linux, un syst&egrave;me de fichiers ne devient accessible qu'une fois &quot;mont&eacute;&quot;, c'est-&agrave;-dire attach&eacute; &agrave; un r&eacute;pertoire de l'arborescence. Imaginez un meuble biblioth&egrave;que compos&eacute; de planches amovibles. L'arborescence Linux est la structure du meuble ; chaque syst&egrave;me de fichiers est une planche que vous venez accrocher &agrave; un emplacement pr&eacute;cis. Sans montage, la planche existe dans l'entrep&ocirc;t mais personne ne peut y acc&eacute;der.</p><p id="-kfg9ia_8">Cette m&eacute;taphore illustre bien pourquoi Linux peut g&eacute;rer des dizaines de partitions, de disques r&eacute;seau, de cl&eacute;s USB ou de volumes cloud de fa&ccedil;on transparente : tout finit par appara&icirc;tre comme un r&eacute;pertoire dans l'arborescence.</p><section class="chapter"><h3 id="comprendre-les-syst-mes-de-fichiers" data-toc="comprendre-les-syst-mes-de-fichiers">Comprendre les syst&egrave;mes de fichiers</h3><p id="-kfg9ia_15">Avant de monter quoi que ce soit, quelques concepts fondamentaux s'imposent.</p><p id="-kfg9ia_16">Un <span class="control" id="-kfg9ia_22">syst&egrave;me de fichiers</span> (filesystem) est la structure qui organise les donn&eacute;es sur un support de stockage. Il d&eacute;finit comment les fichiers sont nomm&eacute;s, stock&eacute;s et r&eacute;cup&eacute;r&eacute;s. Chaque partition peut avoir son propre syst&egrave;me de fichiers.</p><p id="-kfg9ia_17">Les principaux syst&egrave;mes de fichiers Linux :</p><div class="code-block" data-lang="none">
+ext4    — Le standard sur la plupart des distributions Linux.
+          Robuste, bien supporté, bon équilibre performance/fiabilité.
+
+xfs     — Optimisé pour les grands fichiers et les volumes importants.
+          Utilisé par défaut sur RHEL/CentOS.
+
+btrfs   — Système de fichiers moderne avec snapshots, compression,
+          RAID intégré. Utilisé par défaut sur openSUSE.
+
+tmpfs   — Système de fichiers en mémoire RAM. Rapide mais volatile
+          (contenu perdu au redémarrage). Utilisé pour /tmp, /run.
+
+vfat/ntfs — Interopérabilité avec Windows. Clés USB, partages.
+</div><p id="-kfg9ia_19">Pour conna&icirc;tre le type de syst&egrave;me de fichiers d'une partition :</p><div class="code-block" data-lang="bash">
+lsblk -f
+# ou
+sudo blkid
+# ou
+df -T
+</div></section><section class="chapter"><h3 id="la-commande-mount" data-toc="la-commande-mount">La commande <code class="code" id="-kfg9ia_30">mount</code></h3><p id="-kfg9ia_24">La commande <code class="code" id="-kfg9ia_31">mount</code> permet d'attacher un syst&egrave;me de fichiers &agrave; un point de montage (un r&eacute;pertoire). C'est l'une des commandes les plus fondamentales de l'administration Linux.</p><section class="chapter"><h4 id="syntaxe-de-base" data-toc="syntaxe-de-base">Syntaxe de base</h4><div class="code-block" data-lang="bash">
+# Syntaxe générale
+mount [options] périphérique point_de_montage
+
+# Monter une partition ext4
+sudo mount /dev/sdb1 /mnt/data
+
+# Monter avec un type de système de fichiers explicite
+sudo mount -t ext4 /dev/sdb1 /mnt/data
+
+# Monter en lecture seule
+sudo mount -o ro /dev/sdb1 /mnt/data
+
+# Monter une image ISO
+sudo mount -o loop image.iso /mnt/iso
+</div><p id="-kfg9ia_33">Le r&eacute;pertoire de point de montage doit exister avant le montage :</p><div class="code-block" data-lang="bash">
+sudo mkdir -p /mnt/data
+sudo mount /dev/sdb1 /mnt/data
+</div></section><section class="chapter"><h4 id="v-rifier-les-montages-actifs" data-toc="v-rifier-les-montages-actifs">V&eacute;rifier les montages actifs</h4><div class="code-block" data-lang="bash">
+# Afficher tous les montages actifs
+mount
+
+# Plus lisible avec grep
+mount | grep &quot;^/dev&quot;
+
+# Voir aussi dans /proc/mounts
+cat /proc/mounts
+
+# Ou avec findmnt (plus lisible)
+findmnt
+findmnt /mnt/data
+</div></section><section class="chapter"><h4 id="options-de-montage-courantes" data-toc="options-de-montage-courantes">Options de montage courantes</h4><div class="code-block" data-lang="bash">
+# Monter en lecture/écriture (par défaut)
+sudo mount -o rw /dev/sdb1 /mnt/data
+
+# Monter en lecture seule
+sudo mount -o ro /dev/sdb1 /mnt/backup
+
+# Avec compression (btrfs uniquement)
+sudo mount -o compress=zstd /dev/sdb1 /mnt/data
+
+# Montage NFS (réseau)
+sudo mount -t nfs 192.168.1.10:/exports/data /mnt/nfs
+
+# Relire la configuration fstab sans redémarrer
+sudo mount -a
+</div></section><section class="chapter"><h4 id="exemple-pratique-mount" data-toc="exemple-pratique-mount">Exemple pratique</h4><p id="-kfg9ia_37">Vous venez d'attacher un nouveau disque <code class="code" id="-kfg9ia_39">/dev/sdc</code> sur votre serveur. Voici la proc&eacute;dure compl&egrave;te pour le pr&eacute;parer et le monter :</p><div class="code-block" data-lang="bash">
+# Etape 1 : vérifier que le disque est détecté
+lsblk
+# Sortie attendue : sdc  200G  disk (sans partition ni montage)
+
+# Etape 2 : créer une partition sur le disque
+# (fdisk est interactif)
+sudo fdisk /dev/sdc
+# Dans fdisk :
+# n  -&gt; nouvelle partition
+# p  -&gt; partition primaire
+# 1  -&gt; numéro de partition
+# (Entrée) -&gt; secteur de départ par défaut
+# (Entrée) -&gt; secteur de fin par défaut (toute la place)
+# w  -&gt; écrire les changements
+
+# Etape 3 : formater la partition en ext4
+sudo mkfs.ext4 /dev/sdc1
+# Cette commande initialise le système de fichiers
+# et prend quelques secondes
+
+# Etape 4 : créer le point de montage
+sudo mkdir -p /srv/storage
+
+# Etape 5 : monter la partition
+sudo mount /dev/sdc1 /srv/storage
+
+# Etape 6 : vérifier le montage
+df -h /srv/storage
+mount | grep sdc1
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-kfg9ia_40">Vous devez cr&eacute;er un espace de travail temporaire en RAM pour acc&eacute;l&eacute;rer les traitements d'un script de compilation. Montez un syst&egrave;me de fichiers <code class="code" id="-kfg9ia_42">tmpfs</code> de 2 Go sur <code class="code" id="-kfg9ia_43">/tmp/ramdisk</code>. Quelle commande utilisez-vous ? Quel est l'avantage et la limite de cette approche ?</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer le répertoire
+sudo mkdir -p /tmp/ramdisk
+
+# Monter le tmpfs de 2 Go
+sudo mount -t tmpfs -o size=2G tmpfs /tmp/ramdisk
+
+# Vérifier
+df -h /tmp/ramdisk
+# Résultat : tmpfs 2.0G 0 2.0G 0% /tmp/ramdisk
+
+# Utiliser l'espace
+cp *.c /tmp/ramdisk/
+cd /tmp/ramdisk &amp;&amp; make -j4
+</div><p id="-kfg9ia_45"><span class="control" id="-kfg9ia_48">Avantage :</span> les acc&egrave;s disque se font en r&eacute;alit&eacute; en RAM, ce qui est des dizaines &agrave; centaines de fois plus rapide que le stockage sur disque. Id&eacute;al pour des fichiers temporaires intensivement lus et &eacute;crits (compilation, traitement de donn&eacute;es, bases de donn&eacute;es temporaires).</p><p id="-kfg9ia_46"><span class="control" id="-kfg9ia_49">Limite :</span> le contenu est <span class="control" id="-kfg9ia_50">enti&egrave;rement perdu</span> &agrave; chaque red&eacute;marrage du syst&egrave;me ou d&eacute;montage. Il ne faut jamais y stocker des donn&eacute;es importantes. De plus, la taille est limit&eacute;e par la RAM disponible : utiliser 2 Go de RAM pour un ramdisk, c'est 2 Go de moins pour vos applications.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-umount" data-toc="la-commande-umount">La commande <code class="code" id="-kfg9ia_55">umount</code></h3><p id="-kfg9ia_52">D&eacute;monter un syst&egrave;me de fichiers est aussi important que le monter. Un montage actif ne doit pas &ecirc;tre interrompu brutalement (coupure de courant mise &agrave; part), car des donn&eacute;es pourraient &ecirc;tre en cache et ne pas avoir &eacute;t&eacute; &eacute;crites sur le disque.</p><div class="code-block" data-lang="bash">
+# Démonter par point de montage
+sudo umount /mnt/data
+
+# Démonter par périphérique
+sudo umount /dev/sdb1
+
+# Forcer le démontage (à éviter — risque de perte de données)
+sudo umount -f /mnt/data
+
+# Démontage paresseux : dès que plus personne n'utilise le point
+# de montage, il sera démonté automatiquement
+sudo umount -l /mnt/data
+</div><section class="chapter"><h4 id="erreur-device-is-busy" data-toc="erreur-device-is-busy">Erreur &quot;device is busy&quot;</h4><p id="-kfg9ia_56">La cause la plus fr&eacute;quente d'&eacute;chec au d&eacute;montage : un processus utilise encore le r&eacute;pertoire.</p><div class="code-block" data-lang="bash">
+# Identifier quel processus bloque le démontage
+lsof /mnt/data
+# ou
+fuser -m /mnt/data
+
+# Tuer les processus bloquants (avec précaution)
+fuser -km /mnt/data
+
+# Solution douce : se déplacer hors du répertoire d'abord
+cd ~
+sudo umount /mnt/data
+</div><aside class="prompt" data-type="warning" data-title="" id="-kfg9ia_58"><p>Ne jamais forcer le d&eacute;montage d'un syst&egrave;me de fichiers avec `-f` si des op&eacute;rations d'&eacute;criture sont en cours. Vous risquez la corruption de donn&eacute;es. Pr&eacute;f&eacute;rez identifier et fermer proprement les processus qui utilisent le montage.</p></aside></section></section><section class="chapter"><h3 id="etc-fstab-montages-permanents" data-toc="etc-fstab-montages-permanents"><code class="code" id="-kfg9ia_68">/etc/fstab</code> &mdash; montages permanents</h3><p id="-kfg9ia_61">Les montages effectu&eacute;s avec <code class="code" id="-kfg9ia_69">mount</code> sont temporaires : ils disparaissent au red&eacute;marrage. Pour qu'un syst&egrave;me de fichiers soit mont&eacute; automatiquement &agrave; chaque d&eacute;marrage, il faut l'enregistrer dans <code class="code" id="-kfg9ia_70">/etc/fstab</code> (FileSystem TABle).</p><aside class="prompt" data-type="warning" data-title="" id="-kfg9ia_62"><p>`/etc/fstab` est un fichier critique. Une erreur de syntaxe peut rendre le syst&egrave;me impossible &agrave; d&eacute;marrer. Faites toujours une sauvegarde avant de le modifier, et testez avec `sudo mount -a` avant de red&eacute;marrer.</p></aside><section class="chapter"><h4 id="format-de-etc-fstab" data-toc="format-de-etc-fstab">Format de <code class="code" id="-kfg9ia_76">/etc/fstab</code></h4><p id="-kfg9ia_72">Chaque ligne d&eacute;crit un montage avec six champs s&eacute;par&eacute;s par des espaces ou des tabulations :</p><div class="code-block" data-lang="none">
+# &lt;périphérique&gt;  &lt;point_de_montage&gt;  &lt;type&gt;  &lt;options&gt;  &lt;dump&gt;  &lt;pass&gt;
+UUID=abc123...    /srv/storage        ext4    defaults   0       2
+</div><p id="-kfg9ia_74">D&eacute;tail des champs :</p><div class="code-block" data-lang="none">
+Champ 1 — périphérique
+    Peut être /dev/sdb1, UUID=..., LABEL=...
+    Préférer les UUID : ils sont stables même si l'ordre des
+    disques change
+
+Champ 2 — point de montage
+    Répertoire existant où sera monté le système de fichiers
+
+Champ 3 — type de système de fichiers
+    ext4, xfs, btrfs, ntfs, vfat, nfs, tmpfs...
+
+Champ 4 — options
+    defaults    : rw, suid, dev, exec, auto, nouser, async
+    noatime     : ne pas mettre à jour les dates d'accès (perf)
+    ro          : lecture seule
+    nofail      : ignorer les erreurs si le périphérique absent
+    user        : permettre à un utilisateur non-root de monter
+
+Champ 5 — dump (0 ou 1)
+    0 : ne pas inclure dans les sauvegardes dump (valeur standard)
+    1 : inclure dans les sauvegardes dump (rarement utilisé)
+
+Champ 6 — pass (0, 1 ou 2)
+    0 : ne pas vérifier avec fsck au démarrage
+    1 : vérifier en premier (réservé à la partition racine /)
+    2 : vérifier après la racine (partitions de données)
+</div></section><section class="chapter"><h4 id="exemple-de-etc-fstab-complet" data-toc="exemple-de-etc-fstab-complet">Exemple de <code class="code" id="-kfg9ia_79">/etc/fstab</code> complet</h4><div class="code-block" data-lang="none">
+# /etc/fstab — configuration des montages au démarrage
+# &lt;device&gt;                              &lt;mount&gt;    &lt;type&gt;  &lt;options&gt;         &lt;d&gt; &lt;p&gt;
+
+# Partition racine
+UUID=550e8400-e29b-41d4-a716-446655440000  /          ext4    errors=remount-ro  0  1
+
+# Partition de données
+UUID=6ba7b810-9dad-11d1-80b4-00c04fd430c8  /srv/data  ext4    defaults,noatime   0  2
+
+# Partition de backup (lecture seule)
+UUID=6ba7b811-9dad-11d1-80b4-00c04fd430c8  /backup    ext4    ro,noatime         0  2
+
+# Volume NFS distant
+192.168.1.10:/exports/shared  /mnt/shared  nfs  defaults,_netdev,nofail  0  0
+
+# Ramdisk temporaire
+tmpfs  /tmp/cache  tmpfs  size=512M,mode=1777  0  0
+
+# SWAP
+UUID=6ba7b812-9dad-11d1-80b4-00c04fd430c8  none  swap  sw  0  0
+</div></section><section class="chapter"><h4 id="proc-dure-pour-ajouter-un-montage-permanent" data-toc="proc-dure-pour-ajouter-un-montage-permanent">Proc&eacute;dure pour ajouter un montage permanent</h4><div class="code-block" data-lang="bash">
+# 1. Récupérer l'UUID du périphérique
+sudo blkid /dev/sdc1
+# Sortie : /dev/sdc1: UUID=&quot;6ba7b810-...&quot; TYPE=&quot;ext4&quot;
+
+# 2. Créer le point de montage
+sudo mkdir -p /srv/storage
+
+# 3. Éditer /etc/fstab
+sudo nano /etc/fstab
+
+# Ajouter la ligne (adapter l'UUID) :
+# UUID=6ba7b810-... /srv/storage ext4 defaults,noatime 0 2
+
+# 4. Tester sans redémarrer
+sudo mount -a
+
+# 5. Vérifier que tout est monté correctement
+df -h /srv/storage
+mount | grep storage
+</div></section><section class="chapter"><h4 id="exemple-pratique-fstab" data-toc="exemple-pratique-fstab">Exemple pratique</h4><p id="-kfg9ia_81">Vous configurez un serveur de CI/CD avec un volume d&eacute;di&eacute; aux artefacts de build. Le disque <code class="code" id="-kfg9ia_84">/dev/sdb</code> doit &ecirc;tre mont&eacute; en permanence sur <code class="code" id="-kfg9ia_85">/var/builds</code>.</p><div class="code-block" data-lang="bash">
+# 1. Formater le disque (si nouveau)
+sudo mkfs.ext4 -L builds /dev/sdb1
+
+# 2. Récupérer les informations
+sudo blkid /dev/sdb1
+# /dev/sdb1: LABEL=&quot;builds&quot; UUID=&quot;a1b2c3d4-...&quot; TYPE=&quot;ext4&quot;
+
+# 3. Créer le point de montage
+sudo mkdir -p /var/builds
+sudo chown ci-runner:ci-runner /var/builds
+
+# 4. Ajouter à fstab avec UUID (plus robuste que LABEL ou /dev/...)
+echo 'UUID=a1b2c3d4-... /var/builds ext4 defaults,noatime 0 2' \
+    | sudo tee -a /etc/fstab
+
+# 5. Tester
+sudo mount -a
+df -h /var/builds
+</div><aside class="prompt" data-type="tip" data-title="" id="-kfg9ia_83"><p>Utilisez toujours les UUID plut&ocirc;t que les noms de p&eacute;riph&eacute;riques (`/dev/sdb1`) dans `/etc/fstab`. Si vous ajoutez un disque, l'ordre peut changer et ce qui &eacute;tait `/dev/sdb1` peut devenir `/dev/sdc1`. L'UUID, lui, est unique et ne change pas.</p></aside></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-kfg9ia_86">Un coll&egrave;gue vous laisse un serveur avec ce <code class="code" id="-kfg9ia_89">/etc/fstab</code> partiel. Il part en cong&eacute; et le serveur red&eacute;marre suite &agrave; une mise &agrave; jour. Identifiez les probl&egrave;mes potentiels :</p><div class="code-block" data-lang="none">
+# /etc/fstab
+/dev/sda1          /          ext4    defaults          0  1
+/dev/sdb1          /data      ext4    defaults          0  2
+192.168.5.50:/nas  /mnt/nas   nfs     defaults          0  2
+/dev/sdc1          /archive   ext4    defaults          0  2
+</div><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="-kfg9ia_90"><span class="control" id="-kfg9ia_104">Probl&egrave;me 1 : noms de p&eacute;riph&eacute;riques instables</span></p><p id="-kfg9ia_91">Les entr&eacute;es <code class="code" id="-kfg9ia_105">/dev/sda1</code>, <code class="code" id="-kfg9ia_106">/dev/sdb1</code>, <code class="code" id="-kfg9ia_107">/dev/sdc1</code> sont probl&eacute;matiques. Si l'ordre des disques change (ajout d'un disque, remplacement), le syst&egrave;me peut tenter de monter la mauvaise partition au mauvais endroit, voire ne plus d&eacute;marrer.</p><p id="-kfg9ia_92"><span class="control" id="-kfg9ia_108">Solution :</span> utiliser des UUID :</p><div class="code-block" data-lang="bash">
+sudo blkid
+# Remplacer /dev/sdX1 par UUID=... dans fstab
+</div><p id="-kfg9ia_94"><span class="control" id="-kfg9ia_109">Probl&egrave;me 2 : montage NFS sans <code class="code" id="-kfg9ia_110">_netdev</code> et sans <code class="code" id="-kfg9ia_111">nofail</code></span></p><p id="-kfg9ia_95">Si le serveur NFS <code class="code" id="-kfg9ia_112">192.168.5.50</code> est inaccessible au d&eacute;marrage (r&eacute;seau non disponible, panne), le syst&egrave;me peut bloquer plusieurs minutes en tentant de monter le partage, voire &eacute;chouer &agrave; d&eacute;marrer compl&egrave;tement.</p><p id="-kfg9ia_96"><span class="control" id="-kfg9ia_113">Solution :</span></p><div class="code-block" data-lang="none">
+192.168.5.50:/nas  /mnt/nas  nfs  defaults,_netdev,nofail  0  0
+</div><ul class="list _bullet" id="-kfg9ia_98"><li class="list__item" id="-kfg9ia_114"><p id="-kfg9ia_116"><code class="code" id="-kfg9ia_117">_netdev</code>: indique que le montage n&eacute;cessite le r&eacute;seau (attend l'init r&eacute;seau)</p></li><li class="list__item" id="-kfg9ia_115"><p id="-kfg9ia_118"><code class="code" id="-kfg9ia_119">nofail</code>: le syst&egrave;me d&eacute;marre m&ecirc;me si ce montage &eacute;choue</p></li></ul><p id="-kfg9ia_99"><span class="control" id="-kfg9ia_120">Probl&egrave;me 3 : pass=2 pour le NFS</span></p><p id="-kfg9ia_100">Le champ <code class="code" id="-kfg9ia_121">pass=2</code> d&eacute;clenche une v&eacute;rification <code class="code" id="-kfg9ia_122">fsck</code> au d&eacute;marrage. <code class="code" id="-kfg9ia_123">fsck</code> ne fonctionne pas sur les montages NFS. Mettre <code class="code" id="-kfg9ia_124">0</code>.</p><p id="-kfg9ia_101"><span class="control" id="-kfg9ia_125">Version corrig&eacute;e :</span></p><div class="code-block" data-lang="none">
+# /etc/fstab
+UUID=aaa-111  /          ext4  errors=remount-ro         0  1
+UUID=bbb-222  /data      ext4  defaults,noatime           0  2
+192.168.5.50:/nas  /mnt/nas  nfs  defaults,_netdev,nofail  0  0
+UUID=ccc-333  /archive   ext4  defaults,noatime,nofail    0  2
+</div></div></div></section></section></section><section class="chapter"><h3 id="script-de-surveillance-de-l-espace-disque" data-toc="script-de-surveillance-de-l-espace-disque">Script de surveillance de l'espace disque</h3><p id="-kfg9ia_126">Pour clore cette partie, voici un exemple de script de monitoring utilisable en production.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# check-disk-space.sh — surveille l'espace disque et envoie
+# une alerte si un seuil est dépassé
+# Usage : ./check-disk-space.sh [seuil_en_pourcent]
+
+set -euo pipefail
+
+# Seuil d'alerte en pourcentage (défaut : 85)
+THRESHOLD=&quot;${1:-85}&quot;
+HOSTNAME=$(hostname)
+ALERT_FILE=&quot;/tmp/disk-alert-$(date +%Y%m%d).log&quot;
+
+# Vérifier chaque partition montée
+check_partitions() {
+    local alert_count=0
+
+    # df -h : affiche les partitions
+    # awk : ignore l'en-tête et les tmpfs, extrait Use% et Mounted on
+    while IFS= read -r line; do
+        local usage
+        local mount_point
+        usage=$(echo &quot;$line&quot; | awk '{gsub(/%/,&quot;&quot;); print $5}')
+        mount_point=$(echo &quot;$line&quot; | awk '{print $6}')
+
+        if [ &quot;$usage&quot; -ge &quot;$THRESHOLD&quot; ]; then
+            local message
+            message=&quot;[ALERTE] $HOSTNAME : $mount_point est a ${usage}%&quot;
+            echo &quot;$message&quot;
+            echo &quot;$(date): $message&quot; &gt;&gt; &quot;$ALERT_FILE&quot;
+            ((alert_count++))
+        fi
+    done &lt; &lt;(df -h | grep &quot;^/dev&quot; | grep -v &quot;tmpfs&quot;)
+
+    return &quot;$alert_count&quot;
+}
+
+# Afficher un résumé complet
+echo &quot;=== Surveillance espace disque — $(date) ===&quot;
+echo &quot;Seuil d'alerte : ${THRESHOLD}%&quot;
+echo &quot;&quot;
+
+df -h | grep -E &quot;^Filesystem|^/dev&quot; | grep -v tmpfs
+
+echo &quot;&quot;
+echo &quot;--- Analyse ---&quot;
+
+if check_partitions; then
+    echo &quot;Tout est normal (aucune partition &gt; ${THRESHOLD}%)&quot;
+else
+    echo &quot;&quot;
+    echo &quot;Rapport complet dans : $ALERT_FILE&quot;
+    exit 1
+fi
+</div><p id="-kfg9ia_128">Ce script peut &ecirc;tre int&eacute;gr&eacute; dans une crontab pour une surveillance automatique.</p></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-kfg9ia_130">Vous prenez en charge l'administration d'un serveur de staging dont voici l'&eacute;tat actuel (r&eacute;sultat de <code class="code" id="-kfg9ia_135">lsblk -f</code>) :</p><div class="code-block" data-lang="none">
+NAME   FSTYPE  LABEL   UUID          MOUNTPOINT
+sda
+└─sda1 ext4    root    aaaa-1111     /
+sdb
+└─sdb1 ext4    data    bbbb-2222     /var/data
+sdc                                  (non partitionné)
+</div><p id="-kfg9ia_132">Le disque <code class="code" id="-kfg9ia_136">sdc</code> de 500 Go vient d'&ecirc;tre ajout&eacute;. Votre mission :</p><ul class="list _bullet" id="-kfg9ia_133"><li class="list__item" id="-kfg9ia_137"><p id="-kfg9ia_142">Pr&eacute;parer le disque (partition, formatage)</p></li><li class="list__item" id="-kfg9ia_138"><p id="-kfg9ia_143">Le monter temporairement sur <code class="code" id="-kfg9ia_144">/srv/uploads</code></p></li><li class="list__item" id="-kfg9ia_139"><p id="-kfg9ia_145">Le configurer pour un montage permanent</p></li><li class="list__item" id="-kfg9ia_140"><p id="-kfg9ia_146">&Eacute;crire un test de validation pour confirmer que tout fonctionne</p></li><li class="list__item" id="-kfg9ia_141"><p id="-kfg9ia_147">Ajouter une entr&eacute;e cron de surveillance de l'espace disque</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# === 1. Préparer le disque ===
+
+# Créer une table de partitions GPT et une partition unique
+sudo parted /dev/sdc --script \
+    mklabel gpt \
+    mkpart primary ext4 0% 100%
+
+# Formater en ext4 avec un label descriptif
+sudo mkfs.ext4 -L uploads /dev/sdc1
+
+# Vérifier
+lsblk -f /dev/sdc
+# Attendu : sdc1 ext4 uploads &lt;uuid&gt; (sans mountpoint)
+
+
+# === 2. Montage temporaire ===
+
+sudo mkdir -p /srv/uploads
+
+# Attribuer les bonnes permissions (ex: utilisateur www-data pour nginx)
+sudo mount /dev/sdc1 /srv/uploads
+sudo chown www-data:www-data /srv/uploads
+sudo chmod 755 /srv/uploads
+
+# Vérifier
+df -h /srv/uploads
+mount | grep sdc1
+
+
+# === 3. Montage permanent dans /etc/fstab ===
+
+# Récupérer l'UUID
+DISK_UUID=$(sudo blkid -s UUID -o value /dev/sdc1)
+echo &quot;UUID trouvé : $DISK_UUID&quot;
+
+# Sauvegarder fstab avant modification
+sudo cp /etc/fstab /etc/fstab.backup.$(date +%Y%m%d)
+
+# Ajouter l'entrée
+echo &quot;UUID=$DISK_UUID  /srv/uploads  ext4  defaults,noatime  0  2&quot; \
+    | sudo tee -a /etc/fstab
+
+# Démonter puis tester le montage via fstab
+sudo umount /srv/uploads
+sudo mount -a
+
+# Vérifier que tout est remonté
+df -h /srv/uploads
+
+
+# === 4. Script de validation ===
+
+cat &lt;&lt; 'EOF' &gt; /tmp/validate-storage.sh
+#!/bin/bash
+echo &quot;=== Validation du stockage /srv/uploads ===&quot;
+
+# Test 1 : partition montée
+if mountpoint -q /srv/uploads; then
+    echo &quot;[OK] /srv/uploads est monté&quot;
+else
+    echo &quot;[ERREUR] /srv/uploads n'est pas monté&quot;
+    exit 1
+fi
+
+# Test 2 : espace disponible
+available=$(df /srv/uploads | awk 'NR==2 {print $4}')
+if [ &quot;$available&quot; -gt 1048576 ]; then  # &gt; 1 Go
+    echo &quot;[OK] Espace disponible : $(df -h /srv/uploads | awk 'NR==2 {print $4}')&quot;
+else
+    echo &quot;[ALERTE] Espace disponible insuffisant&quot;
+fi
+
+# Test 3 : écriture possible
+test_file=&quot;/srv/uploads/.write_test_$$&quot;
+if touch &quot;$test_file&quot; 2&gt;/dev/null; then
+    rm -f &quot;$test_file&quot;
+    echo &quot;[OK] Ecriture possible sur /srv/uploads&quot;
+else
+    echo &quot;[ERREUR] Impossible d'écrire sur /srv/uploads&quot;
+    exit 1
+fi
+
+echo &quot;=== Validation réussie ===&quot;
+EOF
+chmod +x /tmp/validate-storage.sh
+bash /tmp/validate-storage.sh
+
+
+# === 5. Surveillance cron ===
+
+# Créer le script de surveillance
+sudo tee /usr/local/bin/disk-monitor.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+THRESHOLD=80
+PARTITIONS=(&quot;/&quot; &quot;/var/data&quot; &quot;/srv/uploads&quot;)
+
+for mount in &quot;${PARTITIONS[@]}&quot;; do
+    usage=$(df -h &quot;$mount&quot; 2&gt;/dev/null | awk 'NR==2 {gsub(/%/,&quot;&quot;); print $5}')
+    if [ -n &quot;$usage&quot; ] &amp;&amp; [ &quot;$usage&quot; -ge &quot;$THRESHOLD&quot; ]; then
+        logger -t disk-monitor \
+            &quot;ALERTE: $mount est a ${usage}% (seuil: ${THRESHOLD}%)&quot;
+        echo &quot;ALERTE: $mount est a ${usage}%&quot; &gt;&amp;2
+    fi
+done
+SCRIPT
+sudo chmod +x /usr/local/bin/disk-monitor.sh
+
+# Ajouter à la crontab système
+echo &quot;*/30 * * * * root /usr/local/bin/disk-monitor.sh&quot; \
+    | sudo tee /etc/cron.d/disk-monitor
+
+# Vérifier
+sudo crontab -l 2&gt;/dev/null || cat /etc/cron.d/disk-monitor
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-kfg9ia_150">Vous ma&icirc;trisez maintenant le cycle complet de gestion d'un syst&egrave;me de fichiers Linux : de la d&eacute;tection du p&eacute;riph&eacute;rique avec <code class="code" id="-kfg9ia_152">lsblk</code>, en passant par sa pr&eacute;paration, son montage temporaire avec <code class="code" id="-kfg9ia_153">mount</code> et son d&eacute;montage propre avec <code class="code" id="-kfg9ia_154">umount</code>, jusqu'&agrave; la configuration permanente dans <code class="code" id="-kfg9ia_155">/etc/fstab</code>.</p><p id="-kfg9ia_151">Ces comp&eacute;tences sont directement applicables dans les situations professionnelles les plus courantes : ajout de capacit&eacute; de stockage sur un serveur, configuration de volumes pour une base de donn&eacute;es, montage de partages r&eacute;seau ou gestion des volumes Docker. Combin&eacute;es aux outils de diagnostic de la partie pr&eacute;c&eacute;dente, elles vous donnent une vision compl&egrave;te et op&eacute;rationnelle de la gestion du stockage sous Linux.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-16-01.html" class="navigation-links__prev">Partie 1 &mdash; Diagnostiquer l'espace disque</a><a href="module-16-99-tp.html" class="navigation-links__next">TP : Diagnose et remise en service d'un serveur satur&eacute;</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

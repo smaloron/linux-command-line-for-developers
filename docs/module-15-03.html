@@ -1,0 +1,282 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.244717"><title>Logs avec journalctl | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Logs avec journalctl | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-15-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Logs avec journalctl | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-15-03.html#webpage",
+    "url": "writerside-documentation/module-15-03.html",
+    "name": "Logs avec journalctl | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-15-03" data-main-title="Logs avec journalctl" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-15-00.md|Module 15 – Services et systemd"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-15-03" id="module-15-03.md">Logs avec journalctl</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-z3twqs_6">Un service qui ne fonctionne pas sans laisser de trace, c'est cauchemardesque. Heureusement, systemd int&egrave;gre un syst&egrave;me de journaux centralis&eacute; : le <span class="control" id="-z3twqs_15">journal systemd</span>, accessible via la commande <code class="code" id="-z3twqs_16">journalctl</code>. L&agrave; o&ugrave; les anciennes distributions Linux &eacute;parpillaient les logs dans de nombreux fichiers texte dans <code class="code" id="-z3twqs_17">/var/log</code>, systemd collecte tous les messages dans un format binaire structur&eacute;, avec des m&eacute;tadonn&eacute;es riches (priorit&eacute;, service source, horodatage pr&eacute;cis, PID, etc.).</p><p id="-z3twqs_7">Imaginez un journal de bord sur un navire. Chaque &eacute;v&eacute;nement est consign&eacute; avec la date, l'heure, le nom du marin responsable, et une description. <code class="code" id="-z3twqs_18">journalctl</code> est votre fa&ccedil;on de consulter ce journal, avec la possibilit&eacute; de filtrer par p&eacute;riode, par membre d'&eacute;quipage, par gravit&eacute; de l'&eacute;v&eacute;nement, ou de suivre les nouvelles entr&eacute;es en temps r&eacute;el. C'est souvent le premier endroit o&ugrave; chercher quand quelque chose ne fonctionne pas sur un serveur.</p><section class="chapter"><h3 id="consulter-les-journaux-de-base" data-toc="consulter-les-journaux-de-base">Consulter les journaux de base</h3><p id="-z3twqs_19">Sans argument, <code class="code" id="-z3twqs_22">journalctl</code> affiche l'ensemble des logs depuis le d&eacute;marrage du syst&egrave;me. C'est rarement ce dont on a besoin ; les options de filtrage sont essentielles.</p><div class="code-block" data-lang="bash">
+# Afficher tous les logs (depuis le début, démarrage actuel)
+journalctl
+
+# Navigation : comme dans &quot;less&quot;
+# j/k ou flèches : ligne par ligne
+# Ctrl+F / Ctrl+B : page par page
+# G : aller à la fin
+# g : aller au début
+# /motif : rechercher
+# q : quitter
+</div><aside class="prompt" data-type="tip" data-title="" id="-z3twqs_21"><p>Par d&eacute;faut, `journalctl` affiche les logs dans le paginateur `less`. Vous pouvez d&eacute;sactiver ce comportement avec `--no-pager` pour rediriger la sortie vers d'autres commandes : `journalctl --no-pager | grep &quot;error&quot;`.</p></aside></section><section class="chapter"><h3 id="filtrer-par-service" data-toc="filtrer-par-service">Filtrer par service</h3><p id="-z3twqs_23">C'est le filtre le plus courant en pratique. L'option <code class="code" id="-z3twqs_25">-u</code> (pour &quot;unit&quot;) permet de ne voir que les logs d'un service particulier.</p><div class="code-block" data-lang="bash">
+# Logs d'un service spécifique
+journalctl -u nginx
+
+# Logs de plusieurs services en même temps
+journalctl -u nginx -u postgresql
+
+# Logs depuis le démarrage du système actuel uniquement
+# (ignore les démarrages précédents)
+journalctl -u nginx -b
+
+# Afficher les N dernières lignes (comme tail)
+journalctl -u nginx -n 50
+
+# Suivre les logs en temps réel (comme tail -f)
+journalctl -u nginx -f
+</div></section><section class="chapter"><h3 id="filtrer-par-p-riode" data-toc="filtrer-par-p-riode">Filtrer par p&eacute;riode</h3><div class="code-block" data-lang="bash">
+# Depuis une date/heure spécifique
+journalctl --since &quot;2024-01-15 10:00:00&quot;
+
+# Jusqu'à une date/heure
+journalctl --until &quot;2024-01-15 12:00:00&quot;
+
+# Intervalle de temps
+journalctl --since &quot;2024-01-15 10:00:00&quot; \
+           --until &quot;2024-01-15 11:00:00&quot;
+
+# Syntaxe relative très pratique
+journalctl --since &quot;1 hour ago&quot;
+journalctl --since &quot;yesterday&quot;
+journalctl --since &quot;2 days ago&quot; --until &quot;1 day ago&quot;
+
+# Combiner avec un service
+journalctl -u nginx --since &quot;1 hour ago&quot;
+</div></section><section class="chapter"><h3 id="filtrer-par-priorit-niveau-de-gravit" data-toc="filtrer-par-priorit-niveau-de-gravit">Filtrer par priorit&eacute; (niveau de gravit&eacute;)</h3><p id="-z3twqs_27">Les messages de logs ont des niveaux de priorit&eacute; correspondant aux niveaux syslog standards :</p><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 12
+
+rectangle &quot;Niveaux de priorité (du plus grave au moins grave)&quot; {
+    rectangle &quot;0 emerg\nSystème inutilisable&quot; as emerg #red
+    rectangle &quot;1 alert\nAction immédiate requise&quot; as alert #orangered
+    rectangle &quot;2 crit\nErreur critique&quot; as crit #orange
+    rectangle &quot;3 err\nErreur&quot; as err #lightsalmon
+    rectangle &quot;4 warning\nAvertissement&quot; as warn #lightyellow
+    rectangle &quot;5 notice\nEvent notable&quot; as notice #lightblue
+    rectangle &quot;6 info\nInformation&quot; as info #lightgreen
+    rectangle &quot;7 debug\nDébogage&quot; as debug #lavender
+
+    emerg -down-&gt; alert
+    alert -down-&gt; crit
+    crit -down-&gt; err
+    err -down-&gt; warn
+    warn -down-&gt; notice
+    notice -down-&gt; info
+    info -down-&gt; debug
+}
+@enduml
+</div><div class="code-block" data-lang="bash">
+# Afficher uniquement les erreurs et niveaux plus graves
+journalctl -p err
+
+# Afficher les avertissements et plus graves
+journalctl -p warning
+
+# Plage de priorités (de warning à err)
+journalctl -p warning..err
+
+# Combiner avec un service
+journalctl -u nginx -p err --since &quot;today&quot;
+</div><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-z3twqs_31">Voici un pipeline complet pour diagnostiquer rapidement un serveur qui a des probl&egrave;mes :</p><div class="code-block" data-lang="bash">
+# 1. Voir toutes les erreurs du système depuis hier
+journalctl -p err --since &quot;yesterday&quot; --no-pager
+
+# 2. Voir les erreurs d'un service spécifique ce matin
+journalctl -u postgresql -p err \
+    --since &quot;today 08:00:00&quot; --no-pager
+
+# 3. Suivre en temps réel les logs d'un service
+#    pendant qu'on le redémarre pour diagnostiquer
+sudo systemctl restart nginx &amp;
+journalctl -u nginx -f
+
+# 4. Compter le nombre d'erreurs par service
+journalctl -p err --since &quot;today&quot; --no-pager \
+    | grep -oP '_SYSTEMD_UNIT=\K[^,]+' \
+    | sort | uniq -c | sort -rn
+</div></section></section><section class="chapter"><h3 id="les-d-marrages-pr-c-dents" data-toc="les-d-marrages-pr-c-dents">Les d&eacute;marrages pr&eacute;c&eacute;dents</h3><p id="-z3twqs_33">Le journal systemd conserve les logs des d&eacute;marrages pr&eacute;c&eacute;dents du syst&egrave;me, ce qui est pr&eacute;cieux pour diagnostiquer des probl&egrave;mes survenus avant un red&eacute;marrage.</p><div class="code-block" data-lang="bash">
+# Lister tous les démarrages disponibles
+journalctl --list-boots
+
+# Résultat type :
+# -2 abc123def456... Mon 2024-01-13 ...
+# -1 def456ghi789... Sun 2024-01-14 ...
+#  0 ghi789jkl012... Mon 2024-01-15 ...
+
+# Consulter les logs du démarrage précédent
+journalctl -b -1
+
+# Consulter les erreurs du démarrage d'avant-hier
+journalctl -b -2 -p err
+
+# Logs d'un service lors du démarrage précédent
+journalctl -u monapp -b -1
+</div><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-z3twqs_36">Apprenez &agrave; naviguer dans les journaux de votre syst&egrave;me :</p><ol class="list _decimal" id="-z3twqs_37" type="1"><li class="list__item" id="-z3twqs_39"><p id="-z3twqs_43">Affichez les 20 derni&egrave;res lignes de logs de Nginx avec <code class="code" id="-z3twqs_44">journalctl</code></p></li><li class="list__item" id="-z3twqs_40"><p id="-z3twqs_45">Affichez uniquement les messages de niveau <code class="code" id="-z3twqs_46">err</code> et plus graves du d&eacute;marrage actuel, toutes unit&eacute;s confondues</p></li><li class="list__item" id="-z3twqs_41"><p id="-z3twqs_47">Affichez les logs de SSH des deux derni&egrave;res heures</p></li><li class="list__item" id="-z3twqs_42"><p id="-z3twqs_48">Lancez la commande <code class="code" id="-z3twqs_49">journalctl -u nginx -f</code> et dans un autre terminal, effectuez une requ&ecirc;te avec <code class="code" id="-z3twqs_50">curl http://localhost</code>. Observez ce qui appara&icirc;t dans les logs en temps r&eacute;el.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Les 20 dernières lignes de logs de Nginx
+journalctl -u nginx -n 20
+
+# 2. Erreurs et niveaux plus graves du démarrage actuel
+journalctl -b -p err
+
+# 3. Logs SSH des deux dernières heures
+# Le nom du service SSH peut être &quot;ssh&quot; ou &quot;sshd&quot; selon la distrib
+journalctl -u ssh --since &quot;2 hours ago&quot;
+# ou
+journalctl -u sshd --since &quot;2 hours ago&quot;
+
+# 4. Suivre les logs de Nginx en temps réel
+# Terminal 1 :
+journalctl -u nginx -f
+
+# Terminal 2 (ou depuis une autre session SSH) :
+curl http://localhost
+# Dans le terminal 1, on voit apparaître la ligne d'accès :
+# nginx[1235]: 127.0.0.1 - - [15/Jan/2024:10:30:00 +0000]
+#              &quot;GET / HTTP/1.1&quot; 200 612 &quot;-&quot; &quot;curl/7.81.0&quot;
+</div></div></div></section></section></section><section class="chapter"><h3 id="formats-de-sortie-et-int-gration" data-toc="formats-de-sortie-et-int-gration">Formats de sortie et int&eacute;gration</h3><p id="-z3twqs_53"><code class="code" id="-z3twqs_57">journalctl</code> supporte plusieurs formats de sortie, particuli&egrave;rement utiles pour l'automatisation et l'analyse.</p><div class="code-block" data-lang="bash">
+# Format JSON (une entrée de log par ligne)
+journalctl -u nginx -n 5 -o json
+
+# Format JSON indenté (lisible par un humain)
+journalctl -u nginx -n 5 -o json-pretty
+
+# Format court (par défaut)
+journalctl -u nginx -n 5 -o short
+
+# Format avec horodatage précis (microsecondes)
+journalctl -u nginx -n 5 -o short-precise
+
+# Format &quot;cat&quot; : uniquement le message, sans métadonnées
+journalctl -u nginx -n 5 -o cat
+</div><p id="-z3twqs_55">Le format JSON est tr&egrave;s utile pour analyser les logs avec <code class="code" id="-z3twqs_58">jq</code>:</p><div class="code-block" data-lang="bash">
+# Extraire uniquement les messages des logs en JSON
+journalctl -u nginx -n 20 -o json \
+    | jq -r '.MESSAGE'
+
+# Extraire horodatage et message
+journalctl -u nginx -n 10 -o json \
+    | jq -r '&quot;\(.__REALTIME_TIMESTAMP) \(.MESSAGE)&quot;'
+
+# Filtrer les messages contenant &quot;error&quot; (insensible à la casse)
+journalctl -u nginx --no-pager -o json \
+    | jq -r 'select(.MESSAGE | test(&quot;error&quot;; &quot;i&quot;)) | .MESSAGE'
+</div></section><section class="chapter"><h3 id="gestion-de-l-espace-disque-des-journaux" data-toc="gestion-de-l-espace-disque-des-journaux">Gestion de l'espace disque des journaux</h3><p id="-z3twqs_59">Les journaux peuvent prendre beaucoup de place. Systemd g&egrave;re cela automatiquement, mais vous pouvez intervenir manuellement.</p><div class="code-block" data-lang="bash">
+# Voir l'espace utilisé par le journal
+journalctl --disk-usage
+
+# Supprimer les journaux de plus de 2 semaines
+sudo journalctl --vacuum-time=2weeks
+
+# Limiter la taille totale du journal à 500 Mo
+sudo journalctl --vacuum-size=500M
+
+# Supprimer les journaux sauf les 3 derniers démarrages
+sudo journalctl --vacuum-files=3
+</div><p id="-z3twqs_61">La configuration permanente se fait dans <code class="code" id="-z3twqs_64">/etc/systemd/journald.conf</code>:</p><div class="code-block" data-lang="ini">
+# /etc/systemd/journald.conf
+[Journal]
+# Taille maximale du journal sur disque
+SystemMaxUse=500M
+# Taille maximale d'un fichier journal individuel
+SystemMaxFileSize=50M
+# Durée de conservation
+MaxRetentionSec=4week
+</div><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-z3twqs_65">Effectuez une analyse des journaux de votre syst&egrave;me :</p><ol class="list _decimal" id="-z3twqs_66" type="1"><li class="list__item" id="-z3twqs_68"><p id="-z3twqs_71">Combien d'erreurs (niveau <code class="code" id="-z3twqs_72">err</code> ou plus grave) le syst&egrave;me a-t-il enregistr&eacute;es depuis le d&eacute;marrage actuel ?</p></li><li class="list__item" id="-z3twqs_69"><p id="-z3twqs_73">Quel service a g&eacute;n&eacute;r&eacute; le plus d'erreurs ? (utilisez <code class="code" id="-z3twqs_74">--no-pager</code> et les outils de traitement de texte vus dans les modules pr&eacute;c&eacute;dents)</p></li><li class="list__item" id="-z3twqs_70"><p id="-z3twqs_75">Quelle est la taille actuelle de votre journal systemd ?</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Compter les erreurs depuis le démarrage actuel
+journalctl -b -p err --no-pager | wc -l
+# Attention : la première ligne est l'en-tête &quot;-- Boot XXX --&quot;
+# On peut la soustraire ou utiliser -q pour un comptage propre
+journalctl -b -p err --no-pager -q | wc -l
+
+# 2. Service ayant généré le plus d'erreurs
+# Méthode avec grep sur le nom du service (format : &quot;nom[PID]:&quot;)
+journalctl -b -p err --no-pager -q \
+    | grep -oP '(?&lt;=\s)[a-z][a-z0-9-]*(?=\[)' \
+    | sort | uniq -c | sort -rn | head -10
+
+# Méthode alternative avec le format JSON et jq
+journalctl -b -p err --no-pager -o json \
+    | jq -r '._SYSTEMD_UNIT // &quot;inconnu&quot;' \
+    | sort | uniq -c | sort -rn | head -10
+
+# 3. Taille du journal
+journalctl --disk-usage
+# Résultat type :
+# Archived and active journals take up 48.0M in the file system.
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-z3twqs_78">Vous administrez un serveur de production qui h&eacute;berge une application Node.js et un serveur Nginx. L'&eacute;quipe de d&eacute;veloppement vous signale que l'application a plant&eacute; plusieurs fois dans la nuit et que des clients ont rapport&eacute; des erreurs 502 (Bad Gateway) sur le site.</p><p id="-z3twqs_79">Vous devez mener une investigation compl&egrave;te en utilisant <code class="code" id="-z3twqs_82">journalctl</code> et produire un r&eacute;sum&eacute; des incidents.</p><ol class="list _decimal" id="-z3twqs_80" type="1"><li class="list__item" id="-z3twqs_83"><p id="-z3twqs_88">Consultez les logs du service applicatif pour la nuit pass&eacute;e (entre 22h et 6h) en filtrant sur les erreurs</p></li><li class="list__item" id="-z3twqs_84"><p id="-z3twqs_89">Identifiez &agrave; quelle heure pr&eacute;cise l'application a plant&eacute; la premi&egrave;re fois (cherchez un message de type &quot;exited&quot; ou &quot;failed&quot; dans les logs Nginx ou applicatifs)</p></li><li class="list__item" id="-z3twqs_85"><p id="-z3twqs_90">V&eacute;rifiez dans les logs de Nginx si des erreurs 502 sont visibles pendant les p&eacute;riodes de crash</p></li><li class="list__item" id="-z3twqs_86"><p id="-z3twqs_91">Consultez les logs du d&eacute;marrage pr&eacute;c&eacute;dent s'ils existent, pour voir si le probl&egrave;me est r&eacute;current</p></li><li class="list__item" id="-z3twqs_87"><p id="-z3twqs_92">Exportez les 50 derni&egrave;res erreurs du service applicatif au format JSON dans un fichier <code class="code" id="-z3twqs_93">/tmp/rapport-incidents.json</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Logs du service applicatif la nuit passée
+# On utilise &quot;monapp&quot; comme nom de service fictif
+journalctl -u monapp \
+    --since &quot;yesterday 22:00:00&quot; \
+    --until &quot;today 06:00:00&quot; \
+    -p err \
+    --no-pager
+
+# Si la date exacte est importante, utiliser une date absolue
+journalctl -u monapp \
+    --since &quot;2024-01-14 22:00:00&quot; \
+    --until &quot;2024-01-15 06:00:00&quot; \
+    -p err \
+    --no-pager
+
+# 2. Identifier le moment exact du crash
+# Les messages de crash systemd ont une priorité err/crit
+journalctl -u monapp \
+    --since &quot;yesterday 22:00:00&quot; \
+    --until &quot;today 06:00:00&quot; \
+    --no-pager \
+    | grep -E &quot;failed|crash|exited|killed&quot;
+
+# Regarder aussi les transitions d'état dans les logs systemd eux-mêmes
+journalctl -u monapp \
+    --since &quot;yesterday 22:00:00&quot; \
+    --no-pager \
+    | grep -i &quot;start\|stop\|fail\|restart&quot;
+
+# 3. Erreurs 502 dans les logs Nginx
+journalctl -u nginx \
+    --since &quot;yesterday 22:00:00&quot; \
+    --until &quot;today 06:00:00&quot; \
+    --no-pager \
+    | grep &quot;502&quot;
+
+# 4. Logs du démarrage précédent
+journalctl --list-boots
+# Si -1 existe :
+journalctl -u monapp -b -1 -p err --no-pager
+
+# 5. Exporter en JSON
+journalctl -u monapp \
+    -p err \
+    --no-pager \
+    -o json \
+    -n 50 \
+    &gt; /tmp/rapport-incidents.json
+
+# Vérifier le fichier créé
+wc -l /tmp/rapport-incidents.json
+
+# Aperçu formaté
+head -1 /tmp/rapport-incidents.json | jq '.'
+
+# Extraire les messages pour un résumé lisible
+jq -r '&quot;[\(.SYSLOG_TIMESTAMP // &quot;??&quot;)] \(.MESSAGE)&quot;' \
+    /tmp/rapport-incidents.json
+</div><p id="-z3twqs_95"><span class="control" id="-z3twqs_99">Analyse type d'un rapport d'incident</span></p><p id="-z3twqs_96">Une bonne investigation journalctl suit cette logique :</p><ol class="list _decimal" id="-z3twqs_97" type="1"><li class="list__item" id="-z3twqs_100"><p id="-z3twqs_105">Partir du plus r&eacute;cent et remonter dans le temps (<code class="code" id="-z3twqs_106">journalctl -u service -f</code> ou <code class="code" id="-z3twqs_107">-n 100</code>)</p></li><li class="list__item" id="-z3twqs_101"><p id="-z3twqs_108">Identifier les messages d'&eacute;tat (started, stopped, failed) qui d&eacute;limitent les incidents</p></li><li class="list__item" id="-z3twqs_102"><p id="-z3twqs_109">Regarder les messages juste avant un crash : ils contiennent souvent la cause</p></li><li class="list__item" id="-z3twqs_103"><p id="-z3twqs_110">Croiser avec d'autres services (Nginx 502 = l'application derri&egrave;re est morte)</p></li><li class="list__item" id="-z3twqs_104"><p id="-z3twqs_111">V&eacute;rifier si le red&eacute;marrage automatique de systemd a &eacute;t&eacute; d&eacute;clench&eacute; (messages <code class="code" id="-z3twqs_112">Restarting</code> dans les logs systemd)</p></li></ol></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-z3twqs_113">Vous savez maintenant consulter, filtrer et analyser les journaux syst&egrave;me avec <code class="code" id="-z3twqs_115">journalctl</code>. Les options essentielles &agrave; retenir sont <code class="code" id="-z3twqs_116">-u</code> pour filtrer par service, <code class="code" id="-z3twqs_117">-f</code> pour suivre en temps r&eacute;el, <code class="code" id="-z3twqs_118">-p</code> pour filtrer par priorit&eacute;, et <code class="code" id="-z3twqs_119">--since</code>/<code class="code" id="-z3twqs_120">--until</code> pour cibler une p&eacute;riode pr&eacute;cise.</p><p id="-z3twqs_114">La combinaison de <code class="code" id="-z3twqs_121">journalctl</code> avec les outils de traitement de texte vus dans les modules pr&eacute;c&eacute;dents (<code class="code" id="-z3twqs_122">grep</code>, <code class="code" id="-z3twqs_123">awk</code>, <code class="code" id="-z3twqs_124">jq</code>) vous donne une capacit&eacute; d'analyse puissante pour diagnostiquer des incidents en production. C'est une comp&eacute;tence qui vous distinguera en tant que d&eacute;veloppeur capable de prendre en charge ses d&eacute;ploiements de bout en bout.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-15-02.html" class="navigation-links__prev">Gestion des services avec systemctl</a><a href="module-15-99-tp.html" class="navigation-links__next">TP : D&eacute;ployer et superviser une application Node.js avec systemd</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

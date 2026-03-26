@@ -1,0 +1,436 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.235692"><title>Gestion des services avec systemctl | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Gestion des services avec systemctl | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-15-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Gestion des services avec systemctl | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-15-02.html#webpage",
+    "url": "writerside-documentation/module-15-02.html",
+    "name": "Gestion des services avec systemctl | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-15-02" data-main-title="Gestion des services avec systemctl" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-15-00.md|Module 15 – Services et systemd"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-15-02" id="module-15-02.md">Gestion des services avec systemctl</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-z3ujqb_6">Vous venez de comprendre ce qu'est systemd et comment sont structur&eacute;s les fichiers d'unit&eacute;s. Il est maintenant temps de passer &agrave; l'action. La commande <code class="code" id="-z3ujqb_11">systemctl</code> est votre tableau de bord central pour tout ce qui concerne les services : d&eacute;marrer, arr&ecirc;ter, red&eacute;marrer, activer au d&eacute;marrage, ou m&ecirc;me cr&eacute;er vos propres services.</p><p id="-z3ujqb_7">Pensez &agrave; <code class="code" id="-z3ujqb_12">systemctl</code> comme &agrave; un chef d'orchestre. Il ne joue pas lui-m&ecirc;me la musique (il ne fait pas tourner les applications), mais il coordonne quand chaque musicien entre en sc&egrave;ne, peut demander &agrave; un musicien de faire une pause ou de reprendre, et s'assure que si un musicien manque &agrave; l'appel, un rempla&ccedil;ant est trouv&eacute;. Ma&icirc;triser <code class="code" id="-z3ujqb_13">systemctl</code>, c'est devenir ce chef d'orchestre sur votre serveur.</p><section class="chapter"><h3 id="les-commandes-essentielles-de-systemctl" data-toc="les-commandes-essentielles-de-systemctl">Les commandes essentielles de systemctl</h3><p id="-z3ujqb_14">La syntaxe g&eacute;n&eacute;rale de <code class="code" id="-z3ujqb_23">systemctl</code> est toujours la m&ecirc;me :</p><div class="code-block" data-lang="bash">
+systemctl [OPTIONS] COMMANDE [NOM_DU_SERVICE]
+</div><p id="-z3ujqb_16">Voici les commandes que vous utiliserez au quotidien :</p><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 12
+skinparam rectangleBorderColor #888888
+
+rectangle &quot;Cycle de vie d'un service&quot; {
+    rectangle &quot;start&quot; as start #lightblue
+    rectangle &quot;stop&quot; as stop #lightsalmon
+    rectangle &quot;restart&quot; as restart #lightyellow
+    rectangle &quot;reload&quot; as reload #lightgreen
+    rectangle &quot;status&quot; as status #lavender
+
+    start -right-&gt; stop : service actif
+    stop -right-&gt; start : service inactif
+    restart -up-&gt; stop
+    restart -down-&gt; start
+    reload --&gt; reload : config rechargée\nsans interruption
+}
+@enduml
+</div><p id="-z3ujqb_18">Regardons chaque commande en d&eacute;tail.</p><section class="chapter"><h4 id="surveiller-l-tat-d-un-service" data-toc="surveiller-l-tat-d-un-service">Surveiller l'&eacute;tat d'un service</h4><div class="code-block" data-lang="bash">
+# Afficher l'état complet d'un service
+systemctl status nginx
+
+# Résultat type :
+# ● nginx.service - A high performance web server
+#      Loaded: loaded (/lib/systemd/system/nginx.service; enabled;
+#              vendor preset: enabled)
+#      Active: active (running) since Mon 2024-01-15 10:00:00 UTC;
+#              2h 30min ago
+#        Docs: man:nginx(8)
+#     Process: 1234 ExecStartPre=... (code=exited, status=0/SUCCESS)
+#    Main PID: 1235 (nginx)
+#       Tasks: 3 (limit: 4638)
+#      Memory: 5.4M
+#         CPU: 51ms
+#      CGroup: /system.slice/nginx.service
+#              ├─1235 nginx: master process ...
+#              └─1236 nginx: worker process
+
+# Les dernières lignes de logs du service apparaissent ensuite
+</div><p id="-z3ujqb_25">La ligne <code class="code" id="-z3ujqb_26">Active:</code> est la premi&egrave;re chose &agrave; regarder. Elle vous dit imm&eacute;diatement si le service fonctionne, depuis combien de temps, ou pourquoi il a &eacute;chou&eacute;.</p></section><section class="chapter"><h4 id="d-marrer-arr-ter-red-marrer" data-toc="d-marrer-arr-ter-red-marrer">D&eacute;marrer, arr&ecirc;ter, red&eacute;marrer</h4><div class="code-block" data-lang="bash">
+# Démarrer un service (session courante uniquement)
+sudo systemctl start nginx
+
+# Arrêter un service
+sudo systemctl stop nginx
+
+# Redémarrer un service (stop puis start)
+sudo systemctl restart nginx
+
+# Recharger la configuration sans interruption
+# (uniquement si le service le supporte)
+sudo systemctl reload nginx
+
+# Recharger si possible, redémarrer sinon
+sudo systemctl reload-or-restart nginx
+</div><aside class="prompt" data-type="note" data-title="" id="-z3ujqb_28"><p>La diff&eacute;rence entre `restart` et `reload` est importante en production. Un `restart` coupe bri&egrave;vement les connexions en cours, tandis qu'un `reload` envoie un signal au processus pour qu'il relise sa configuration sans s'arr&ecirc;ter. Nginx, PostgreSQL et de nombreux autres services supportent le `reload`.</p></aside></section><section class="chapter"><h4 id="activer-et-d-sactiver-le-d-marrage-automatique" data-toc="activer-et-d-sactiver-le-d-marrage-automatique">Activer et d&eacute;sactiver le d&eacute;marrage automatique</h4><div class="code-block" data-lang="bash">
+# Activer le démarrage automatique au boot
+sudo systemctl enable nginx
+
+# Désactiver le démarrage automatique
+sudo systemctl disable nginx
+
+# Activer ET démarrer immédiatement
+sudo systemctl enable --now nginx
+
+# Désactiver ET arrêter immédiatement
+sudo systemctl disable --now nginx
+
+# Vérifier si un service est activé au démarrage
+systemctl is-enabled nginx
+# Retourne: enabled, disabled, static, masked...
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-z3ujqb_30">Installez le serveur web Nginx (<code class="code" id="-z3ujqb_33">sudo apt install nginx</code>), puis :</p><ol class="list _decimal" id="-z3ujqb_31" type="1"><li class="list__item" id="-z3ujqb_34"><p id="-z3ujqb_38">V&eacute;rifiez son &eacute;tat avec <code class="code" id="-z3ujqb_39">systemctl status</code>. Est-il d&eacute;marr&eacute; automatiquement apr&egrave;s l'installation ?</p></li><li class="list__item" id="-z3ujqb_35"><p id="-z3ujqb_40">Arr&ecirc;tez Nginx avec <code class="code" id="-z3ujqb_41">systemctl stop</code>, puis v&eacute;rifiez &agrave; nouveau l'&eacute;tat.</p></li><li class="list__item" id="-z3ujqb_36"><p id="-z3ujqb_42">Red&eacute;marrez Nginx. Confirmez qu'il r&eacute;pond en acc&eacute;dant &agrave; <code class="code" id="-z3ujqb_43">http://localhost</code> depuis le serveur (<code class="code" id="-z3ujqb_44">curl http://localhost</code>).</p></li><li class="list__item" id="-z3ujqb_37"><p id="-z3ujqb_45">V&eacute;rifiez si Nginx est configur&eacute; pour d&eacute;marrer au boot avec <code class="code" id="-z3ujqb_46">systemctl is-enabled</code>.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Installation
+sudo apt install nginx
+
+# 1. Vérifier l'état initial
+systemctl status nginx
+# Nginx démarre automatiquement après installation sur Ubuntu
+# Active: active (running)
+
+# Vérifier s'il est activé au démarrage
+systemctl is-enabled nginx
+# Résultat : enabled
+
+# 2. Arrêter le service
+sudo systemctl stop nginx
+systemctl status nginx
+# Active: inactive (dead)
+
+# 3. Redémarrer et tester
+sudo systemctl start nginx
+curl -s -o /dev/null -w &quot;%{http_code}&quot; http://localhost
+# Résultat : 200 (la page d'accueil par défaut de Nginx)
+
+# Alternative plus lisible
+curl http://localhost | head -5
+# Affiche le début de la page HTML de Nginx
+
+# 4. Statut d'activation
+systemctl is-enabled nginx
+# enabled : Nginx démarrera automatiquement au prochain boot
+</div><p id="-z3ujqb_48">Sur Ubuntu, <code class="code" id="-z3ujqb_50">apt install nginx</code> active et d&eacute;marre le service automatiquement. Ce comportement est configurable via les scripts de post-installation des paquets.</p></div></div></section></section></section><section class="chapter"><h3 id="cr-er-un-service-systemd-personnalis" data-toc="cr-er-un-service-systemd-personnalis">Cr&eacute;er un service systemd personnalis&eacute;</h3><p id="-z3ujqb_51">C'est la comp&eacute;tence la plus pr&eacute;cieuse de ce module pour un CDA. Savoir cr&eacute;er un service systemd vous permet de d&eacute;ployer n'importe quelle application comme un service professionnel, avec d&eacute;marrage automatique et supervision.</p><p id="-z3ujqb_52">Prenons l'exemple d'une application Node.js simple. Supposons que vous avez un script <code class="code" id="-z3ujqb_63">/opt/monapp/server.js</code> que vous lancez normalement avec <code class="code" id="-z3ujqb_64">node /opt/monapp/server.js</code>. Voici comment en faire un service systemd.</p><p id="-z3ujqb_53"><span class="control" id="-z3ujqb_65">&Eacute;tape 1 : Pr&eacute;parer l'application</span></p><div class="code-block" data-lang="bash">
+# Créer la structure de l'application
+sudo mkdir -p /opt/monapp
+
+# Créer un serveur HTTP minimal pour l'exemple
+sudo tee /opt/monapp/server.js &gt; /dev/null &lt;&lt; 'EOF'
+const http = require('http');
+
+const PORT = process.env.PORT || 3000;
+
+const server = http.createServer((req, res) =&gt; {
+    res.writeHead(200, {'Content-Type': 'text/plain'});
+    res.end('Application opérationnelle\n');
+});
+
+server.listen(PORT, () =&gt; {
+    console.log(`Serveur démarré sur le port ${PORT}`);
+});
+EOF
+
+# Créer un utilisateur dédié pour faire tourner l'application
+# (bonne pratique de sécurité : ne pas tourner en root)
+sudo useradd --system --no-create-home --shell /bin/false nodeapp
+sudo chown -R nodeapp:nodeapp /opt/monapp
+</div><p id="-z3ujqb_55"><span class="control" id="-z3ujqb_66">&Eacute;tape 2 : Cr&eacute;er le fichier d'unit&eacute;</span></p><div class="code-block" data-lang="bash">
+sudo nano /etc/systemd/system/monapp.service
+</div><div class="code-block" data-lang="ini">
+[Unit]
+# Description claire du service
+Description=Mon Application Node.js
+# Documenter si possible
+Documentation=https://github.com/monorg/monapp
+# Démarrer après le réseau et d'éventuelles dépendances
+After=network.target
+# Si l'application dépend de PostgreSQL, démarrer après lui
+# After=network.target postgresql.service
+
+[Service]
+# Utilisateur sous lequel tourner (jamais root en production)
+User=nodeapp
+Group=nodeapp
+# Répertoire de travail
+WorkingDirectory=/opt/monapp
+# Variables d'environnement
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Chemin absolu vers le binaire, suivi des arguments
+ExecStart=/usr/bin/node /opt/monapp/server.js
+# Redémarrer automatiquement en cas d'échec
+Restart=on-failure
+# Attendre 5 secondes avant de retenter
+RestartSec=5
+# Nombre maximal de tentatives de redémarrage en 10 secondes
+StartLimitBurst=3
+StartLimitInterval=10
+
+[Install]
+# Activer dans la cible multi-utilisateur (démarrage standard)
+WantedBy=multi-user.target
+</div><p id="-z3ujqb_58"><span class="control" id="-z3ujqb_67">&Eacute;tape 3 : Activer et d&eacute;marrer</span></p><div class="code-block" data-lang="bash">
+# Informer systemd du nouveau fichier
+sudo systemctl daemon-reload
+
+# Activer le service au démarrage
+sudo systemctl enable monapp
+
+# Démarrer le service maintenant
+sudo systemctl start monapp
+
+# Vérifier que tout se passe bien
+systemctl status monapp
+
+# Tester l'application
+curl http://localhost:3000
+</div><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 12
+
+actor Administrateur
+participant &quot;systemctl&quot; as ctl
+participant &quot;systemd&quot; as sd
+participant &quot;monapp.service&quot; as app
+
+Administrateur -&gt; ctl : daemon-reload
+ctl -&gt; sd : Relire les fichiers d'unités
+
+Administrateur -&gt; ctl : enable monapp
+ctl -&gt; sd : Créer le lien symbolique\ndans multi-user.target
+
+Administrateur -&gt; ctl : start monapp
+ctl -&gt; sd : Démarrer l'unité monapp
+sd -&gt; app : fork/exec node server.js
+app --&gt; sd : PID 4567 (running)
+sd --&gt; ctl : Démarrage réussi
+ctl --&gt; Administrateur : (retour sans erreur)
+@enduml
+</div><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="-z3ujqb_68">Un pattern tr&egrave;s courant est de charger des variables d'environnement depuis un fichier <code class="code" id="-z3ujqb_73">.env</code> plut&ocirc;t que de les mettre dans le fichier d'unit&eacute;. Voici comment proc&eacute;der :</p><div class="code-block" data-lang="bash">
+# Créer le fichier d'environnement
+sudo tee /opt/monapp/.env &gt; /dev/null &lt;&lt; 'EOF'
+NODE_ENV=production
+PORT=3000
+DATABASE_URL=postgresql://user:pass@localhost/madb
+SECRET_KEY=cle_secrete_a_changer
+EOF
+
+# Restreindre les permissions (données sensibles !)
+sudo chown nodeapp:nodeapp /opt/monapp/.env
+sudo chmod 600 /opt/monapp/.env
+</div><p id="-z3ujqb_70">Dans le fichier d'unit&eacute;, remplacez les lignes <code class="code" id="-z3ujqb_74">Environment=</code> par :</p><div class="code-block" data-lang="ini">
+[Service]
+# Charger les variables depuis un fichier (une par ligne, format KEY=VALUE)
+EnvironmentFile=/opt/monapp/.env
+</div><aside class="prompt" data-type="warning" data-title="" id="-z3ujqb_72"><p>Ne commitez jamais votre fichier `.env` contenant des secrets dans Git. Ajoutez-le &agrave; `.gitignore`. Sur le serveur, ce fichier doit appartenir &agrave; l'utilisateur du service avec des permissions `600`.</p></aside></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-z3ujqb_75">Cr&eacute;ez un service systemd pour un script Bash qui &eacute;crit la date et l'heure courante dans un fichier de log toutes les fois qu'il est lanc&eacute;.</p><ol class="list _decimal" id="-z3ujqb_76" type="1"><li class="list__item" id="-z3ujqb_78"><p id="-z3ujqb_82">Cr&eacute;ez le script <code class="code" id="-z3ujqb_83">/opt/healthcheck/run.sh</code> qui ajoute <code class="code" id="-z3ujqb_84">$(date): healthcheck OK</code> au fichier <code class="code" id="-z3ujqb_85">/var/log/healthcheck.log</code></p></li><li class="list__item" id="-z3ujqb_79"><p id="-z3ujqb_86">Cr&eacute;ez le fichier d'unit&eacute; <code class="code" id="-z3ujqb_87">/etc/systemd/system/healthcheck.service</code></p></li><li class="list__item" id="-z3ujqb_80"><p id="-z3ujqb_88">Activez et d&eacute;marrez le service</p></li><li class="list__item" id="-z3ujqb_81"><p id="-z3ujqb_89">V&eacute;rifiez que le fichier de log a bien &eacute;t&eacute; cr&eacute;&eacute;</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer le répertoire et le script
+sudo mkdir -p /opt/healthcheck
+
+sudo tee /opt/healthcheck/run.sh &gt; /dev/null &lt;&lt; 'EOF'
+#!/bin/bash
+# Script de health check minimaliste
+LOG_FILE=&quot;/var/log/healthcheck.log&quot;
+
+echo &quot;$(date '+%Y-%m-%d %H:%M:%S'): healthcheck OK&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+echo &quot;Dernier check effectué à $(date '+%H:%M:%S')&quot;
+EOF
+
+# Rendre le script exécutable
+sudo chmod +x /opt/healthcheck/run.sh
+</div><div class="code-block" data-lang="ini">
+# 2. Fichier d'unité /etc/systemd/system/healthcheck.service
+
+[Unit]
+Description=Health check de l'application
+After=network.target
+
+[Service]
+Type=oneshot
+# Type oneshot : le processus s'arrête après exécution
+# C'est le type adapté pour les scripts à exécution unique
+ExecStart=/opt/healthcheck/run.sh
+# Créer le fichier de log avec les bonnes permissions
+StandardOutput=append:/var/log/healthcheck.log
+StandardError=append:/var/log/healthcheck.log
+
+[Install]
+WantedBy=multi-user.target
+</div><div class="code-block" data-lang="bash">
+# 3. Activer et démarrer
+sudo systemctl daemon-reload
+sudo systemctl enable healthcheck
+sudo systemctl start healthcheck
+
+# 4. Vérifier le résultat
+cat /var/log/healthcheck.log
+# 2024-01-15 10:30:45: healthcheck OK
+
+# L'état sera &quot;active (exited)&quot; car c'est un service oneshot
+systemctl status healthcheck
+# Active: active (exited)
+</div></div></div></section></section></section><section class="chapter"><h3 id="g-rer-plusieurs-services-et-diagnostiquer" data-toc="g-rer-plusieurs-services-et-diagnostiquer">G&eacute;rer plusieurs services et diagnostiquer</h3><p id="-z3ujqb_94">En situation r&eacute;elle, vous aurez souvent &agrave; g&eacute;rer plusieurs services et &agrave; identifier rapidement celui qui pose probl&egrave;me.</p><div class="code-block" data-lang="bash">
+# Lister tous les services actifs
+systemctl list-units --type=service
+
+# Lister tous les services, quel que soit leur état
+systemctl list-units --type=service --all
+
+# Lister uniquement les services en échec
+systemctl list-units --type=service --state=failed
+
+# Voir quels services démarrent au boot
+systemctl list-unit-files --type=service --state=enabled
+
+# Redémarrer tous les services en échec en une commande
+systemctl list-units --type=service --state=failed \
+    --no-legend | awk '{print $1}' \
+    | xargs -r sudo systemctl restart
+</div><p id="-z3ujqb_96">Pour analyser les d&eacute;pendances entre services :</p><div class="code-block" data-lang="bash">
+# Voir les services dont dépend un service
+systemctl list-dependencies nginx
+
+# Voir les services qui dépendent d'un service
+systemctl list-dependencies --reverse nginx
+</div><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-z3ujqb_99">Diagnostiquez pourquoi un service fictif ne d&eacute;marre pas. Cr&eacute;ez volontairement un service cass&eacute;, puis identifiez et corrigez le probl&egrave;me.</p><ol class="list _decimal" id="-z3ujqb_100" type="1"><li class="list__item" id="-z3ujqb_102"><p id="-z3ujqb_107">Cr&eacute;ez <code class="code" id="-z3ujqb_108">/etc/systemd/system/broken.service</code> avec une commande <code class="code" id="-z3ujqb_109">ExecStart</code> qui pointe vers un binaire inexistant (<code class="code" id="-z3ujqb_110">ExecStart=/usr/bin/inexistant</code>)</p></li><li class="list__item" id="-z3ujqb_103"><p id="-z3ujqb_111">Rechargez systemd et tentez de d&eacute;marrer le service</p></li><li class="list__item" id="-z3ujqb_104"><p id="-z3ujqb_112">Utilisez <code class="code" id="-z3ujqb_113">systemctl status</code> pour lire le message d'erreur</p></li><li class="list__item" id="-z3ujqb_105"><p id="-z3ujqb_114">Corrigez le fichier d'unit&eacute; (remplacez par <code class="code" id="-z3ujqb_115">/bin/echo &quot;OK&quot;</code>)</p></li><li class="list__item" id="-z3ujqb_106"><p id="-z3ujqb_116">Rechargez, red&eacute;marrez, et confirmez que le service fonctionne</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer le service cassé
+sudo tee /etc/systemd/system/broken.service &gt; /dev/null &lt;&lt; 'EOF'
+[Unit]
+Description=Service de test cassé
+
+[Service]
+ExecStart=/usr/bin/inexistant
+EOF
+
+# 2. Recharger et tenter de démarrer
+sudo systemctl daemon-reload
+sudo systemctl start broken.service
+# Cette commande retourne une erreur immédiatement
+</div><div class="code-block" data-lang="bash">
+# 3. Analyser l'erreur
+systemctl status broken.service
+
+# Sortie typique :
+# × broken.service - Service de test cassé
+#      Loaded: loaded (/etc/systemd/system/broken.service; static)
+#      Active: failed (Result: exit-code)
+#     Process: 5678 ExecStart=/usr/bin/inexistant
+#              (code=exited, status=203/EXEC)
+#
+# systemd[1]: broken.service: Failed to execute ...
+# systemd[1]: broken.service: Failed with result 'exit-code'.
+
+# Le code status=203/EXEC indique que l'exécutable n'a pas pu
+# être lancé (introuvable ou permissions insuffisantes)
+</div><div class="code-block" data-lang="bash">
+# 4. Corriger le fichier d'unité
+sudo sed -i 's|ExecStart=/usr/bin/inexistant|ExecStart=/bin/echo OK|' \
+    /etc/systemd/system/broken.service
+
+# Réinitialiser l'état d'échec avant de retenter
+sudo systemctl reset-failed broken.service
+
+# 5. Recharger et redémarrer
+sudo systemctl daemon-reload
+sudo systemctl start broken.service
+systemctl status broken.service
+# Active: active (exited) : le service a tourné avec succès
+
+# Nettoyage
+sudo systemctl disable broken.service
+sudo rm /etc/systemd/system/broken.service
+sudo systemctl daemon-reload
+</div><p id="-z3ujqb_120"><span class="control" id="-z3ujqb_123">Codes d'erreur courants dans <code class="code" id="-z3ujqb_124">systemctl status</code></span></p><ul class="list _bullet" id="-z3ujqb_121"><li class="list__item" id="-z3ujqb_125"><p id="-z3ujqb_129"><code class="code" id="-z3ujqb_130">status=1/FAILURE</code>: le programme s'est termin&eacute; avec un code d'erreur non nul (erreur applicative)</p></li><li class="list__item" id="-z3ujqb_126"><p id="-z3ujqb_131"><code class="code" id="-z3ujqb_132">status=203/EXEC</code>: l'ex&eacute;cutable n'a pas pu &ecirc;tre lanc&eacute; (introuvable, permissions manquantes)</p></li><li class="list__item" id="-z3ujqb_127"><p id="-z3ujqb_133"><code class="code" id="-z3ujqb_134">status=217/USER</code>: l'utilisateur sp&eacute;cifi&eacute; dans <code class="code" id="-z3ujqb_135">User=</code> n'existe pas</p></li><li class="list__item" id="-z3ujqb_128"><p id="-z3ujqb_136"><code class="code" id="-z3ujqb_137">status=226/NAMESPACE</code>: erreur de configuration des espaces de nommage</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-z3ujqb_138">Vous devez d&eacute;ployer une API REST en Node.js sur un serveur de production. L'application se trouve dans <code class="code" id="-z3ujqb_142">/opt/api-meteo/</code> et se lance avec <code class="code" id="-z3ujqb_143">node index.js</code>. Elle n&eacute;cessite plusieurs variables d'environnement (<code class="code" id="-z3ujqb_144">API_KEY</code>, <code class="code" id="-z3ujqb_145">PORT=8080</code>, <code class="code" id="-z3ujqb_146">NODE_ENV=production</code>) et d&eacute;pend d'une connexion r&eacute;seau.</p><p id="-z3ujqb_139">Votre mission :</p><ol class="list _decimal" id="-z3ujqb_140" type="1"><li class="list__item" id="-z3ujqb_147"><p id="-z3ujqb_152">Cr&eacute;er un utilisateur syst&egrave;me d&eacute;di&eacute; <code class="code" id="-z3ujqb_153">apiuser</code> sans shell de connexion</p></li><li class="list__item" id="-z3ujqb_148"><p id="-z3ujqb_154">Cr&eacute;er le fichier d'environnement <code class="code" id="-z3ujqb_155">/opt/api-meteo/.env</code> avec les variables n&eacute;cessaires et les permissions appropri&eacute;es</p></li><li class="list__item" id="-z3ujqb_149"><p id="-z3ujqb_156">Cr&eacute;er le fichier d'unit&eacute; <code class="code" id="-z3ujqb_157">api-meteo.service</code> respectant les bonnes pratiques (utilisateur d&eacute;di&eacute;, r&eacute;pertoire de travail, red&eacute;marrage automatique, limite de tentatives)</p></li><li class="list__item" id="-z3ujqb_150"><p id="-z3ujqb_158">Activer le service et le d&eacute;marrer</p></li><li class="list__item" id="-z3ujqb_151"><p id="-z3ujqb_159">Simuler un crash en tuant le processus avec <code class="code" id="-z3ujqb_160">kill -9</code> et v&eacute;rifier que systemd le red&eacute;marre automatiquement</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer l'utilisateur système dédié
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /bin/false \
+    apiuser
+
+# Préparer le répertoire (en simulant l'application)
+sudo mkdir -p /opt/api-meteo
+sudo tee /opt/api-meteo/index.js &gt; /dev/null &lt;&lt; 'EOF'
+const http = require('http');
+const PORT = process.env.PORT || 8080;
+const server = http.createServer((req, res) =&gt; {
+    res.writeHead(200);
+    res.end(JSON.stringify({ status: 'OK', env: process.env.NODE_ENV }));
+});
+server.listen(PORT, () =&gt; console.log(`Serveur sur ${PORT}`));
+EOF
+
+sudo chown -R apiuser:apiuser /opt/api-meteo
+</div><div class="code-block" data-lang="bash">
+# 2. Créer le fichier d'environnement
+sudo tee /opt/api-meteo/.env &gt; /dev/null &lt;&lt; 'EOF'
+API_KEY=cle_api_a_remplacer
+PORT=8080
+NODE_ENV=production
+EOF
+
+# Sécuriser le fichier
+sudo chown apiuser:apiuser /opt/api-meteo/.env
+sudo chmod 600 /opt/api-meteo/.env
+</div><div class="code-block" data-lang="ini">
+# 3. Fichier d'unité /etc/systemd/system/api-meteo.service
+
+[Unit]
+Description=API Météo Node.js
+Documentation=https://github.com/monorg/api-meteo
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apiuser
+Group=apiuser
+WorkingDirectory=/opt/api-meteo
+EnvironmentFile=/opt/api-meteo/.env
+ExecStart=/usr/bin/node /opt/api-meteo/index.js
+
+# Redémarrage automatique
+Restart=on-failure
+RestartSec=5
+
+# Limite : pas plus de 3 redémarrages en 60 secondes
+StartLimitBurst=3
+StartLimitInterval=60
+
+# Sécurité renforcée
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+</div><div class="code-block" data-lang="bash">
+# 4. Activer et démarrer
+sudo systemctl daemon-reload
+sudo systemctl enable api-meteo
+sudo systemctl start api-meteo
+
+# Vérifier
+systemctl status api-meteo
+curl http://localhost:8080
+
+# 5. Simuler un crash
+# Récupérer le PID du processus
+PID=$(systemctl show api-meteo --property=MainPID --value)
+echo &quot;PID actuel : $PID&quot;
+
+# Tuer brutalement le processus
+sudo kill -9 &quot;$PID&quot;
+
+# Attendre quelques secondes et vérifier que systemd a redémarré
+sleep 6
+systemctl status api-meteo
+# Le PID devrait être différent et le service à nouveau &quot;running&quot;
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-z3ujqb_166">Vous ma&icirc;trisez maintenant l'essentiel de la gestion des services avec <code class="code" id="-z3ujqb_169">systemctl</code>. Vous savez d&eacute;marrer, arr&ecirc;ter, red&eacute;marrer et recharger des services, les activer ou d&eacute;sactiver au d&eacute;marrage, et cr&eacute;er vos propres fichiers d'unit&eacute;s pour d&eacute;ployer des applications.</p><p id="-z3ujqb_167">Les points cl&eacute;s &agrave; retenir : toujours ex&eacute;cuter <code class="code" id="-z3ujqb_170">daemon-reload</code> apr&egrave;s avoir modifi&eacute; un fichier d'unit&eacute;, distinguer <code class="code" id="-z3ujqb_171">restart</code> (interruption de service) de <code class="code" id="-z3ujqb_172">reload</code> (rechargement sans interruption), et ne jamais faire tourner un service en <code class="code" id="-z3ujqb_173">root</code> en production.</p><p id="-z3ujqb_168">Dans la partie suivante, vous apprendrez &agrave; consulter et filtrer les journaux syst&egrave;me avec <code class="code" id="-z3ujqb_174">journalctl</code>, outil indispensable pour diagnostiquer les probl&egrave;mes sur un serveur.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-15-01.html" class="navigation-links__prev">Introduction &agrave; systemd</a><a href="module-15-03.html" class="navigation-links__next">Logs avec journalctl</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

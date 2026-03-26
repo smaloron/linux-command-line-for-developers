@@ -1,0 +1,228 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.785457"><title>Multiplexeurs de terminal | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Multiplexeurs de terminal | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-19-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Multiplexeurs de terminal | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-19-02.html#webpage",
+    "url": "writerside-documentation/module-19-02.html",
+    "name": "Multiplexeurs de terminal | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-19-02" data-main-title="Multiplexeurs de terminal" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-19-00.md|Module 19 — Outils et productivité"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-19-02" id="module-19-02.md">Multiplexeurs de terminal</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="nlql5t_6">Vous &ecirc;tes connect&eacute; en SSH sur un serveur de production pour d&eacute;ployer une mise &agrave; jour. Vous lancez un build qui prend plusieurs minutes. Soudain, votre connexion internet coupe pendant trente secondes. Quand vous vous reconnectez, votre session SSH est termin&eacute;e. Le build ? Interrompu. Vous devez tout recommencer.</p><p id="nlql5t_7">Ce sc&eacute;nario, tout d&eacute;veloppeur l'a v&eacute;cu au moins une fois. Les multiplexeurs de terminal existent pr&eacute;cis&eacute;ment pour &eacute;liminer ce probl&egrave;me. Ils permettent de cr&eacute;er des sessions persistantes sur un serveur, qui continuent de fonctionner m&ecirc;me quand vous vous d&eacute;connectez. Vous pouvez vous y rattacher plus tard, exactement l&agrave; o&ugrave; vous en &eacute;tiez.</p><p id="nlql5t_8">Mais les multiplexeurs font bien plus : ils permettent de diviser un seul terminal en plusieurs panneaux, de g&eacute;rer plusieurs fen&ecirc;tres dans une m&ecirc;me session, et de passer de l'une &agrave; l'autre instantan&eacute;ment. C'est comme avoir plusieurs moniteurs dans un seul terminal.</p><p id="nlql5t_9">Pensez &agrave; un chef de projet qui jongle entre plusieurs &eacute;crans : emails, planning, document en cours, messagerie instantan&eacute;e. <code class="code" id="nlql5t_13">tmux</code> vous offre l'&eacute;quivalent dans votre terminal : une fen&ecirc;tre de logs, une de commandes, une d'&eacute;diteur, toutes visibles en m&ecirc;me temps.</p><section class="chapter"><h3 id="tmux-terminal-multiplexer" data-toc="tmux-terminal-multiplexer">tmux &mdash; terminal multiplexer</h3><p id="nlql5t_14"><code class="code" id="nlql5t_22">tmux</code> est le multiplexeur de terminal de r&eacute;f&eacute;rence. Il est pr&eacute;sent dans les d&eacute;p&ocirc;ts de toutes les distributions Linux modernes et est adopt&eacute; par la quasi-totalit&eacute; des &eacute;quipes de d&eacute;veloppement et d'administration syst&egrave;me.</p><section class="chapter"><h4 id="installation-et-premier-d-marrage" data-toc="installation-et-premier-d-marrage">Installation et premier d&eacute;marrage</h4><div class="code-block" data-lang="bash">
+# Ubuntu / Debian
+sudo apt install tmux
+
+# Vérifier la version
+tmux -V
+</div></section><section class="chapter"><h4 id="les-concepts-fondamentaux" data-toc="les-concepts-fondamentaux">Les concepts fondamentaux</h4><p id="nlql5t_24"><code class="code" id="nlql5t_27">tmux</code> s'organise en trois niveaux :</p><div class="code-block" data-lang="none">
+Session
+├── Fenêtre 0 (window)
+│   ├── Panneau gauche (pane)
+│   └── Panneau droit (pane)
+├── Fenêtre 1
+│   └── Panneau unique
+└── Fenêtre 2
+    ├── Panneau haut
+    └── Panneau bas
+</div><p id="nlql5t_26">La <span class="control" id="nlql5t_28">session</span> est le conteneur principal. Elle persiste m&ecirc;me quand vous vous d&eacute;connectez. Une session peut contenir plusieurs <span class="control" id="nlql5t_29">fen&ecirc;tres</span> (comme des onglets). Chaque fen&ecirc;tre peut &ecirc;tre divis&eacute;e en plusieurs <span class="control" id="nlql5t_30">panneaux</span>.</p></section><section class="chapter"><h4 id="la-touche-pr-fixe" data-toc="la-touche-pr-fixe">La touche pr&eacute;fixe</h4><p id="nlql5t_31">Toutes les commandes <code class="code" id="nlql5t_33">tmux</code> sont pr&eacute;c&eacute;d&eacute;es d'une <span class="control" id="nlql5t_34">touche pr&eacute;fixe</span>: par d&eacute;faut <code class="code" id="nlql5t_35">Ctrl+B</code>. Vous appuyez sur <code class="code" id="nlql5t_36">Ctrl+B</code>, vous rel&acirc;chez, puis vous appuyez sur la touche de commande.</p><div class="code-block" data-lang="none">
+Ctrl+B, puis c    =&gt; créer une nouvelle fenêtre
+Ctrl+B, puis d    =&gt; se détacher de la session
+Ctrl+B, puis %    =&gt; diviser verticalement
+</div></section><section class="chapter"><h4 id="gestion-des-sessions" data-toc="gestion-des-sessions">Gestion des sessions</h4><div class="code-block" data-lang="bash">
+# Créer une nouvelle session nommée
+tmux new -s monprojet
+
+# Lister les sessions actives
+tmux ls
+# Sortie :
+# monprojet: 1 windows (created Thu Jan 16 14:30:00 2025)
+# staging:   2 windows (created Thu Jan 16 09:00:00 2025)
+
+# Se rattacher à une session
+tmux attach -t monprojet
+# Ou raccourci :
+tmux a -t monprojet
+
+# Se rattacher à la dernière session
+tmux attach
+
+# Tuer une session
+tmux kill-session -t monprojet
+</div></section><section class="chapter"><h4 id="raccourcis-essentiels-dans-une-session" data-toc="raccourcis-essentiels-dans-une-session">Raccourcis essentiels dans une session</h4><p id="nlql5t_38"><span class="control" id="nlql5t_44">Gestion de session</span>:</p><div class="table-wrapper"><table class="wide" id="nlql5t_39"><thead><tr class="ijRowHead" id="nlql5t_45"><th id="nlql5t_49"><p>Raccourci</p></th><th id="nlql5t_50"><p>Action</p></th></tr></thead><tbody><tr id="nlql5t_46"><td id="nlql5t_51"><p><code class="code" id="nlql5t_53">Ctrl+B, d</code></p></td><td id="nlql5t_52"><p>Se d&eacute;tacher (la session continue en arri&egrave;re-plan)</p></td></tr><tr id="nlql5t_47"><td id="nlql5t_54"><p><code class="code" id="nlql5t_56">Ctrl+B, s</code></p></td><td id="nlql5t_55"><p>Lister et naviguer entre les sessions</p></td></tr><tr id="nlql5t_48"><td id="nlql5t_57"><p><code class="code" id="nlql5t_59">Ctrl+B, $</code></p></td><td id="nlql5t_58"><p>Renommer la session courante</p></td></tr></tbody></table></div><p id="nlql5t_40"><span class="control" id="nlql5t_60">Gestion des fen&ecirc;tres</span>:</p><div class="table-wrapper"><table class="wide" id="nlql5t_41"><thead><tr class="ijRowHead" id="nlql5t_61"><th id="nlql5t_69"><p>Raccourci</p></th><th id="nlql5t_70"><p>Action</p></th></tr></thead><tbody><tr id="nlql5t_62"><td id="nlql5t_71"><p><code class="code" id="nlql5t_73">Ctrl+B, c</code></p></td><td id="nlql5t_72"><p>Cr&eacute;er une nouvelle fen&ecirc;tre</p></td></tr><tr id="nlql5t_63"><td id="nlql5t_74"><p><code class="code" id="nlql5t_76">Ctrl+B, n</code></p></td><td id="nlql5t_75"><p>Fen&ecirc;tre suivante</p></td></tr><tr id="nlql5t_64"><td id="nlql5t_77"><p><code class="code" id="nlql5t_79">Ctrl+B, p</code></p></td><td id="nlql5t_78"><p>Fen&ecirc;tre pr&eacute;c&eacute;dente</p></td></tr><tr id="nlql5t_65"><td id="nlql5t_80"><p><code class="code" id="nlql5t_82">Ctrl+B, 0-9</code></p></td><td id="nlql5t_81"><p>Aller directement &agrave; la fen&ecirc;tre N</p></td></tr><tr id="nlql5t_66"><td id="nlql5t_83"><p><code class="code" id="nlql5t_85">Ctrl+B, ,</code></p></td><td id="nlql5t_84"><p>Renommer la fen&ecirc;tre courante</p></td></tr><tr id="nlql5t_67"><td id="nlql5t_86"><p><code class="code" id="nlql5t_88">Ctrl+B, w</code></p></td><td id="nlql5t_87"><p>Liste des fen&ecirc;tres (navigation interactive)</p></td></tr><tr id="nlql5t_68"><td id="nlql5t_89"><p><code class="code" id="nlql5t_91">Ctrl+B, &amp;</code></p></td><td id="nlql5t_90"><p>Fermer la fen&ecirc;tre courante</p></td></tr></tbody></table></div><p id="nlql5t_42"><span class="control" id="nlql5t_92">Gestion des panneaux</span>:</p><div class="table-wrapper"><table class="wide" id="nlql5t_43"><thead><tr class="ijRowHead" id="nlql5t_93"><th id="nlql5t_101"><p>Raccourci</p></th><th id="nlql5t_102"><p>Action</p></th></tr></thead><tbody><tr id="nlql5t_94"><td id="nlql5t_103"><p><code class="code" id="nlql5t_105">Ctrl+B, %</code></p></td><td id="nlql5t_104"><p>Diviser verticalement (deux colonnes)</p></td></tr><tr id="nlql5t_95"><td id="nlql5t_106"><p><code class="code" id="nlql5t_108">Ctrl+B, &quot;</code></p></td><td id="nlql5t_107"><p>Diviser horizontalement (deux lignes)</p></td></tr><tr id="nlql5t_96"><td id="nlql5t_109"><p><code class="code" id="nlql5t_111">Ctrl+B, fl&egrave;ches</code></p></td><td id="nlql5t_110"><p>Naviguer entre les panneaux</p></td></tr><tr id="nlql5t_97"><td id="nlql5t_112"><p><code class="code" id="nlql5t_114">Ctrl+B, z</code></p></td><td id="nlql5t_113"><p>Zoom sur le panneau courant (basculer)</p></td></tr><tr id="nlql5t_98"><td id="nlql5t_115"><p><code class="code" id="nlql5t_117">Ctrl+B, x</code></p></td><td id="nlql5t_116"><p>Fermer le panneau courant</p></td></tr><tr id="nlql5t_99"><td id="nlql5t_118"><p><code class="code" id="nlql5t_120">Ctrl+B, {</code></p></td><td id="nlql5t_119"><p>D&eacute;placer le panneau vers la gauche</p></td></tr><tr id="nlql5t_100"><td id="nlql5t_121"><p><code class="code" id="nlql5t_123">Ctrl+B, }</code></p></td><td id="nlql5t_122"><p>D&eacute;placer le panneau vers la droite</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="nlql5t_124">Sc&eacute;nario typique : d&eacute;ployer une application tout en surveillant les logs.</p><div class="code-block" data-lang="bash">
+# 1. Créer une session nommée pour le déploiement
+tmux new -s deploy
+
+# 2. Dans le panneau principal : lancer le build
+npm run build
+
+# 3. Diviser le terminal horizontalement (Ctrl+B, &quot;)
+# Dans le panneau du bas, surveiller les logs en temps réel
+tail -f /var/log/nginx/access.log
+
+# 4. Diviser le panneau du bas verticalement (Ctrl+B, %)
+# Dans le troisième panneau, surveiller les processus
+htop
+
+# 5. Naviguer entre les panneaux avec Ctrl+B + flèches
+# 6. Se détacher avec Ctrl+B, d
+# La session continue même si vous fermez le terminal
+</div><p id="nlql5t_126">Voici la disposition obtenue :</p><div class="code-block" data-lang="none">
++----------------------------------+
+|                                  |
+|     npm run build en cours       |
+|                                  |
++------------------+---------------+
+| tail -f access.. |  htop         |
++------------------+---------------+
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="nlql5t_128">Cr&eacute;ez une session <code class="code" id="nlql5t_131">tmux</code> nomm&eacute;e <code class="code" id="nlql5t_132">exercice</code> et configurez-la pour simuler un environnement de d&eacute;veloppement :</p><ol class="list _decimal" id="nlql5t_129" type="1"><li class="list__item" id="nlql5t_133"><p id="nlql5t_143">Cr&eacute;ez la session</p></li><li class="list__item" id="nlql5t_134"><p id="nlql5t_144">Renommez la premi&egrave;re fen&ecirc;tre en &quot;editeur&quot;</p></li><li class="list__item" id="nlql5t_135"><p id="nlql5t_145">Cr&eacute;ez une deuxi&egrave;me fen&ecirc;tre nomm&eacute;e &quot;serveur&quot;</p></li><li class="list__item" id="nlql5t_136"><p id="nlql5t_146">Dans la fen&ecirc;tre &quot;editeur&quot;, divisez le terminal en deux panneaux verticaux</p></li><li class="list__item" id="nlql5t_137"><p id="nlql5t_147">Dans le panneau gauche, lancez <code class="code" id="nlql5t_148">watch -n 1 date</code></p></li><li class="list__item" id="nlql5t_138"><p id="nlql5t_149">Naviguez vers le panneau droit et tapez quelques commandes</p></li><li class="list__item" id="nlql5t_139"><p id="nlql5t_150">D&eacute;tachez-vous de la session</p></li><li class="list__item" id="nlql5t_140"><p id="nlql5t_151">Listez les sessions actives</p></li><li class="list__item" id="nlql5t_141"><p id="nlql5t_152">Rattachez-vous &agrave; la session</p></li><li class="list__item" id="nlql5t_142"><p id="nlql5t_153">Tuez la session proprement</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : créer la session
+tmux new -s exercice
+
+# Étape 2 : renommer la fenêtre courante
+# Ctrl+B, , puis taper &quot;editeur&quot; et Entrée
+
+# Étape 3 : créer une nouvelle fenêtre
+# Ctrl+B, c
+# Puis la renommer : Ctrl+B, , puis &quot;serveur&quot; et Entrée
+
+# Revenir à la fenêtre editeur
+# Ctrl+B, 0
+
+# Étape 4 : diviser verticalement
+# Ctrl+B, %
+
+# Étape 5 : dans le panneau gauche
+watch -n 1 date
+
+# Étape 6 : passer au panneau droit
+# Ctrl+B, →
+# Taper des commandes : ls, pwd, etc.
+
+# Étape 7 : se détacher
+# Ctrl+B, d
+
+# Étape 8 : lister les sessions
+tmux ls
+
+# Étape 9 : se rattacher
+tmux attach -t exercice
+
+# Étape 10 : tuer la session
+tmux kill-session -t exercice
+</div></div></div></section></section></section><section class="chapter"><h3 id="configuration-de-tmux" data-toc="configuration-de-tmux">Configuration de tmux</h3><p id="nlql5t_156">Un fichier de configuration <code class="code" id="nlql5t_161">~/.tmux.conf</code> permet de personnaliser enti&egrave;rement <code class="code" id="nlql5t_162">tmux</code>. Voici une configuration minimale recommand&eacute;e pour les d&eacute;veloppeurs :</p><div class="code-block" data-lang="bash">
+# Changer la touche préfixe pour Ctrl+A (plus ergonomique)
+unbind C-b
+set-option -g prefix C-a
+bind-key C-a send-prefix
+
+# Activer la souris (scroll, sélection de panneaux)
+set -g mouse on
+
+# Numérotation des fenêtres à partir de 1 (plus intuitif)
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Barre de statut : afficher session, fenêtres, heure
+set -g status-right &quot;%H:%M %d-%b-%y&quot;
+set -g status-left &quot;[#S] &quot;
+
+# Historique étendu
+set -g history-limit 50000
+
+# Recharger la config sans redémarrer
+bind r source-file ~/.tmux.conf \; \
+    display-message &quot;Config rechargée !&quot;
+</div><p id="nlql5t_158">Appliquer la configuration sans red&eacute;marrer <code class="code" id="nlql5t_163">tmux</code>:</p><div class="code-block" data-lang="bash">
+# Depuis l'intérieur de tmux, avec la touche préfixe + :
+# Ctrl+B, :
+# Puis taper :
+source-file ~/.tmux.conf
+</div><section class="chapter"><h4 id="exercice-4" data-toc="exercice-4">Exercice 4</h4><p id="nlql5t_164">&Eacute;crivez un fichier <code class="code" id="nlql5t_167">~/.tmux.conf</code> qui :</p><ol class="list _decimal" id="nlql5t_165" type="1"><li class="list__item" id="nlql5t_168"><p id="nlql5t_173">Change la touche pr&eacute;fixe de <code class="code" id="nlql5t_174">Ctrl+B</code> &agrave; <code class="code" id="nlql5t_175">Ctrl+A</code></p></li><li class="list__item" id="nlql5t_169"><p id="nlql5t_176">Active la souris</p></li><li class="list__item" id="nlql5t_170"><p id="nlql5t_177">Num&eacute;rote les fen&ecirc;tres &agrave; partir de 1</p></li><li class="list__item" id="nlql5t_171"><p id="nlql5t_178">Affiche l'heure courante dans la barre de statut</p></li><li class="list__item" id="nlql5t_172"><p id="nlql5t_179">Ajoute un raccourci <code class="code" id="nlql5t_180">Ctrl+A, r</code> pour recharger la configuration</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# ~/.tmux.conf
+
+# Touche préfixe : Ctrl+A
+unbind C-b
+set-option -g prefix C-a
+bind-key C-a send-prefix
+
+# Activer la souris
+set -g mouse on
+
+# Numérotation à partir de 1
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Heure dans la barre de statut
+set -g status-right &quot; %H:%M &quot;
+
+# Raccourci pour recharger
+bind r source-file ~/.tmux.conf \; \
+    display-message &quot;Config rechargée !&quot;
+</div><p id="nlql5t_182"><span class="control" id="nlql5t_185">Pour appliquer</span>:</p><div class="code-block" data-lang="bash">
+# Depuis un terminal (hors tmux ou en créant une nouvelle session)
+tmux source-file ~/.tmux.conf
+
+# Ou depuis l'intérieur d'une session tmux
+# Avec le nouveau raccourci (Ctrl+A, r)
+</div></div></div></section></section></section><section class="chapter"><h3 id="screen-l-alternative-historique" data-toc="screen-l-alternative-historique">screen &mdash; l'alternative historique</h3><p id="nlql5t_186"><code class="code" id="nlql5t_190">screen</code> est l'anc&ecirc;tre de <code class="code" id="nlql5t_191">tmux</code>. Il est pr&eacute;sent sur pratiquement tous les syst&egrave;mes Unix, y compris ceux o&ugrave; <code class="code" id="nlql5t_192">tmux</code> n'est pas install&eacute;. Sa connaissance est utile quand on intervient sur des serveurs anciens ou minimalistes.</p><div class="code-block" data-lang="bash">
+# Créer une session nommée
+screen -S masession
+
+# Se détacher
+# Ctrl+A, d
+
+# Lister les sessions
+screen -ls
+
+# Se rattacher
+screen -r masession
+</div><p id="nlql5t_188">L'interface est moins ergonomique que <code class="code" id="nlql5t_193">tmux</code>, mais le principe est identique. Dans la pratique, <code class="code" id="nlql5t_194">tmux</code> est pr&eacute;f&eacute;r&eacute; pour tout nouveau projet.</p></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="nlql5t_195">Vous administrez un serveur de staging. Vous devez r&eacute;aliser plusieurs t&acirc;ches en parall&egrave;le et maintenir votre travail actif m&ecirc;me en cas de d&eacute;connexion.</p><p id="nlql5t_196"><span class="control" id="nlql5t_199">Contexte</span>: mise en place d'un environnement de travail complet avec <code class="code" id="nlql5t_200">tmux</code> pour administrer un serveur.</p><ol class="list _decimal" id="nlql5t_197" type="1"><li class="list__item" id="nlql5t_201"><p id="nlql5t_210">Cr&eacute;ez une session <code class="code" id="nlql5t_211">tmux</code> nomm&eacute;e <code class="code" id="nlql5t_212">staging</code></p></li><li class="list__item" id="nlql5t_202"><p id="nlql5t_213">Organisez-la en trois fen&ecirc;tres : &quot;monitoring&quot;, &quot;deploiement&quot;, &quot;logs&quot;</p></li><li class="list__item" id="nlql5t_203"><p id="nlql5t_214">Dans &quot;monitoring&quot; : divisez en deux panneaux, <code class="code" id="nlql5t_215">htop</code> &agrave; gauche, <code class="code" id="nlql5t_216">watch -n 5 df -h</code> &agrave; droite</p></li><li class="list__item" id="nlql5t_204"><p id="nlql5t_217">Dans &quot;deploiement&quot; : laissez un shell libre</p></li><li class="list__item" id="nlql5t_205"><p id="nlql5t_218">Dans &quot;logs&quot; : lancez <code class="code" id="nlql5t_219">tail -f /var/log/syslog</code> (ou tout autre fichier de log pr&eacute;sent sur votre syst&egrave;me)</p></li><li class="list__item" id="nlql5t_206"><p id="nlql5t_220">Naviguez librement entre les fen&ecirc;tres et panneaux</p></li><li class="list__item" id="nlql5t_207"><p id="nlql5t_221">D&eacute;tachez-vous</p></li><li class="list__item" id="nlql5t_208"><p id="nlql5t_222">Rattachez-vous et v&eacute;rifiez que tout est intact</p></li><li class="list__item" id="nlql5t_209"><p id="nlql5t_223">Cr&eacute;ez un <code class="code" id="nlql5t_224">~/.tmux.conf</code> minimal qui facilite votre travail</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : créer la session
+tmux new -s staging
+
+# Étape 2 : renommer la première fenêtre
+# Ctrl+B, , =&gt; &quot;monitoring&quot; =&gt; Entrée
+
+# Créer la deuxième fenêtre
+# Ctrl+B, c =&gt; Ctrl+B, , =&gt; &quot;deploiement&quot; =&gt; Entrée
+
+# Créer la troisième fenêtre
+# Ctrl+B, c =&gt; Ctrl+B, , =&gt; &quot;logs&quot; =&gt; Entrée
+
+# Étape 3 : revenir à monitoring
+# Ctrl+B, 1
+
+# Diviser verticalement
+# Ctrl+B, %
+
+# Dans le panneau gauche :
+htop
+
+# Passer au panneau droit (Ctrl+B, →)
+watch -n 5 df -h
+
+# Étape 5 : aller dans la fenêtre logs
+# Ctrl+B, 3
+tail -f /var/log/syslog
+
+# Étape 7 : se détacher
+# Ctrl+B, d
+
+# Étape 8 : vérifier et se rattacher
+tmux ls
+tmux attach -t staging
+</div><p id="nlql5t_226"><code class="code" id="nlql5t_228">~/.tmux.conf</code> minimal :</p><div class="code-block" data-lang="bash">
+# ~/.tmux.conf
+set -g mouse on
+set -g base-index 1
+setw -g pane-base-index 1
+set -g history-limit 50000
+set -g status-right &quot; %H:%M &quot;
+bind r source-file ~/.tmux.conf \; \
+    display-message &quot;Rechargé&quot;
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="nlql5t_229"><code class="code" id="nlql5t_232">tmux</code> est un investissement : quelques heures pour apprendre, des ann&eacute;es de b&eacute;n&eacute;fices. La persistance des sessions est sa fonctionnalit&eacute; la plus importante pour le travail sur des serveurs distants. Plus jamais un build interrompu, plus jamais un processus long perdu &agrave; cause d'une coupure r&eacute;seau.</p><p id="nlql5t_230">La division en panneaux transforme un terminal en un poste de travail complet. Avec un peu de pratique, vous naviguerez entre les fen&ecirc;tres et les panneaux aussi naturellement qu'entre les onglets d'un navigateur.</p><p id="nlql5t_231">Prenez le temps de configurer votre <code class="code" id="nlql5t_233">~/.tmux.conf</code>: c'est un fichier que vous emporterez d'un serveur &agrave; l'autre, et qui refl&egrave;tera vos habitudes de travail.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-19-01.html" class="navigation-links__prev">Historique et compl&eacute;tion</a><a href="module-19-03.html" class="navigation-links__next">Surveillance et monitoring</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

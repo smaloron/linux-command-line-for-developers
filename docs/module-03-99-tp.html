@@ -1,0 +1,385 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.629274"><title>TP : Pr&eacute;parer l'environnement d'une application en production | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-l-environnement-de-simulation","level":0,"title":"Étape 1 : Mise en place de l\u0027environnement de simulation","anchor":"#tape-1-mise-en-place-de-l-environnement-de-simulation"},{"id":"tape-2-nettoyage-de-l-ancienne-version","level":0,"title":"Étape 2 : Nettoyage de l\u0027ancienne version","anchor":"#tape-2-nettoyage-de-l-ancienne-version"},{"id":"tape-3-d-ploiement-de-la-nouvelle-version","level":0,"title":"Étape 3 : Déploiement de la nouvelle version","anchor":"#tape-3-d-ploiement-de-la-nouvelle-version"},{"id":"tape-4-correction-des-permissions","level":0,"title":"Étape 4 : Correction des permissions","anchor":"#tape-4-correction-des-permissions"},{"id":"tape-5-v-rification-et-rapport-final","level":0,"title":"Étape 5 : Vérification et rapport final","anchor":"#tape-5-v-rification-et-rapport-final"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Pr&eacute;parer l'environnement d'une application en production | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-03-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Pr&eacute;parer l'environnement d'une application en production | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-03-99-tp.html#webpage",
+    "url": "writerside-documentation/module-03-99-tp.html",
+    "name": "TP : Pr&eacute;parer l'environnement d'une application en production | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-03-99-TP" data-main-title="TP : Préparer l'environnement d'une application en production" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-03-00.md|Module 3 — Gestion des fichiers et répertoires"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-03-99-TP" id="module-03-99-TP.md">TP : Préparer l'environnement d'une application en production</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="vmms1v_14">Vous venez d'int&eacute;grer une entreprise de e-commerce comme d&eacute;veloppeur back-end. Votre premier jour, votre tech lead vous confie une mission critique : pr&eacute;parer l'environnement de d&eacute;ploiement d'une nouvelle version de l'application sur le serveur de staging.</p><p id="vmms1v_15">L'application est un service de gestion de commandes en Python/Flask. Elle n'a encore jamais &eacute;t&eacute; d&eacute;ploy&eacute;e sur ce serveur, et vous devez tout mettre en place &agrave; partir d'un d&eacute;p&ocirc;t Git r&eacute;cup&eacute;r&eacute; localement. La mission inclut la cr&eacute;ation de la structure de r&eacute;pertoires, la configuration des fichiers, le nettoyage des artefacts de l'ancienne version (qui tra&icirc;ne encore sur le serveur), la mise en place de liens symboliques pour le syst&egrave;me de versioning du d&eacute;ploiement, et la v&eacute;rification des permissions.</p><p id="vmms1v_16">Votre tech lead vous a laiss&eacute; un m&eacute;mo avec les sp&eacute;cifications. Vous travaillez en local (simul&eacute; dans <code class="code" id="vmms1v_17">/tmp/staging/</code>) pour valider vos commandes avant de les appliquer sur le vrai serveur.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="vmms1v_18"><li class="list__item" id="vmms1v_19"><p id="vmms1v_24">Cr&eacute;er des structures de r&eacute;pertoires complexes en une seule commande</p></li><li class="list__item" id="vmms1v_20"><p id="vmms1v_25">Organiser et d&eacute;placer des fichiers de configuration selon les conventions de l'&eacute;quipe</p></li><li class="list__item" id="vmms1v_21"><p id="vmms1v_26">Mettre en place un syst&egrave;me de d&eacute;ploiement versionn&eacute; avec des liens symboliques</p></li><li class="list__item" id="vmms1v_22"><p id="vmms1v_27">Nettoyer un environnement existant en ciblant pr&eacute;cis&eacute;ment les fichiers &agrave; supprimer</p></li><li class="list__item" id="vmms1v_23"><p id="vmms1v_28">Corriger les permissions de fichiers avec <code class="code" id="vmms1v_29">find</code> et le globbing</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="vmms1v_30">90 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="vmms1v_31"><li class="list__item" id="vmms1v_33"><p id="vmms1v_37">Shell bash (version 4+)</p></li><li class="list__item" id="vmms1v_34"><p id="vmms1v_38">Commandes : <code class="code" id="vmms1v_39">mkdir</code>, <code class="code" id="vmms1v_40">touch</code>, <code class="code" id="vmms1v_41">cp</code>, <code class="code" id="vmms1v_42">mv</code>, <code class="code" id="vmms1v_43">rm</code>, <code class="code" id="vmms1v_44">ln</code>, <code class="code" id="vmms1v_45">find</code>, <code class="code" id="vmms1v_46">chmod</code></p></li><li class="list__item" id="vmms1v_35"><p id="vmms1v_47">Connaissances de base du globbing</p></li><li class="list__item" id="vmms1v_36"><p id="vmms1v_48">Commandes de navigation Linux (module 2)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-l-environnement-de-simulation" data-toc="tape-1-mise-en-place-de-l-environnement-de-simulation">&Eacute;tape 1 : Mise en place de l'environnement de simulation</h2><section class="chapter"><h3 id="1-1-cr-er-la-simulation-du-serveur-existant" data-toc="1-1-cr-er-la-simulation-du-serveur-existant">1.1 Cr&eacute;er la simulation du serveur existant</h3><p id="vmms1v_51">Commencez par cr&eacute;er un environnement qui simule l'&eacute;tat actuel du serveur &mdash; c'est-&agrave;-dire un environnement sale, avec des artefacts de l'ancienne version.</p><div class="code-block" data-lang="bash">
+# Créer la racine de simulation
+mkdir -p /tmp/staging
+cd /tmp/staging
+</div><p id="vmms1v_53">Cr&eacute;ez la structure suivante qui simule l'&eacute;tat actuel du serveur :</p><div class="code-block" data-lang="none">
+/tmp/staging/
+├── releases/
+│   └── v1.0.0/
+│       ├── app/
+│       │   ├── main.py
+│       │   ├── routes.py
+│       │   ├── models.py
+│       │   └── __pycache__/
+│       │       ├── main.cpython-311.pyc
+│       │       └── routes.cpython-311.pyc
+│       ├── config/
+│       │   ├── settings.py
+│       │   └── settings.py.bak
+│       ├── logs/
+│       │   ├── app-2024-01-10.log
+│       │   ├── app-2024-01-15.log
+│       │   └── error-2024-01-15.log
+│       └── requirements.txt
+├── shared/
+│   └── uploads/
+└── current -&gt; releases/v1.0.0  (lien symbolique)
+</div><div class="code-block" data-lang="bash">
+# Créer la structure de l'ancienne version
+mkdir -p /tmp/staging/releases/v1.0.0/{app/__pycache__,config,logs}
+mkdir -p /tmp/staging/shared/uploads
+
+# Créer les fichiers de l'ancienne version
+touch /tmp/staging/releases/v1.0.0/app/main.py
+touch /tmp/staging/releases/v1.0.0/app/routes.py
+touch /tmp/staging/releases/v1.0.0/app/models.py
+touch /tmp/staging/releases/v1.0.0/app/__pycache__/main.cpython-311.pyc
+touch /tmp/staging/releases/v1.0.0/app/__pycache__/routes.cpython-311.pyc
+touch /tmp/staging/releases/v1.0.0/config/settings.py
+touch /tmp/staging/releases/v1.0.0/config/settings.py.bak
+touch /tmp/staging/releases/v1.0.0/logs/app-2024-01-10.log
+touch /tmp/staging/releases/v1.0.0/logs/app-2024-01-15.log
+touch /tmp/staging/releases/v1.0.0/logs/error-2024-01-15.log
+touch /tmp/staging/releases/v1.0.0/requirements.txt
+
+# Créer le lien symbolique &quot;current&quot; (ancienne version)
+cd /tmp/staging
+ln -s releases/v1.0.0 current
+
+# Vérifier l'état initial
+echo &quot;=== État initial du serveur ===&quot;
+ls -la /tmp/staging/
+tree /tmp/staging/ 2&gt;/dev/null || find /tmp/staging -print | head -40
+</div></section><section class="chapter"><h3 id="1-2-simuler-le-code-source-r-cup-r" data-toc="1-2-simuler-le-code-source-r-cup-r">1.2 Simuler le code source r&eacute;cup&eacute;r&eacute;</h3><p id="vmms1v_56">Cr&eacute;ez maintenant le r&eacute;pertoire qui simule le code source de la nouvelle version (<code class="code" id="vmms1v_59">v2.0.0</code>) que vous avez r&eacute;cup&eacute;r&eacute; depuis le d&eacute;p&ocirc;t Git :</p><div class="code-block" data-lang="bash">
+mkdir -p /tmp/source-v2.0.0/{app/{routes,services,models},\
+tests/{unit,integration},config,scripts}
+
+# Fichiers source Python
+touch /tmp/source-v2.0.0/app/__init__.py
+touch /tmp/source-v2.0.0/app/main.py
+touch /tmp/source-v2.0.0/app/routes/__init__.py
+touch /tmp/source-v2.0.0/app/routes/orders.py
+touch /tmp/source-v2.0.0/app/routes/products.py
+touch /tmp/source-v2.0.0/app/services/__init__.py
+touch /tmp/source-v2.0.0/app/services/order_service.py
+touch /tmp/source-v2.0.0/app/models/__init__.py
+touch /tmp/source-v2.0.0/app/models/order.py
+touch /tmp/source-v2.0.0/app/models/product.py
+
+# Fichiers de test
+touch /tmp/source-v2.0.0/tests/unit/test_order_service.py
+touch /tmp/source-v2.0.0/tests/unit/test_models.py
+touch /tmp/source-v2.0.0/tests/integration/test_orders_api.py
+
+# Fichiers de configuration et scripts
+touch /tmp/source-v2.0.0/config/settings.py
+touch /tmp/source-v2.0.0/config/settings.example.py
+touch /tmp/source-v2.0.0/scripts/deploy.sh
+touch /tmp/source-v2.0.0/scripts/db_migrate.sh
+touch /tmp/source-v2.0.0/requirements.txt
+touch /tmp/source-v2.0.0/Dockerfile
+touch /tmp/source-v2.0.0/README.md
+
+echo &quot;=== Code source v2.0.0 prêt ===&quot;
+tree /tmp/source-v2.0.0/ 2&gt;/dev/null || \
+    find /tmp/source-v2.0.0 -print
+</div></section></section><section class="chapter"><h2 id="tape-2-nettoyage-de-l-ancienne-version" data-toc="tape-2-nettoyage-de-l-ancienne-version">&Eacute;tape 2 : Nettoyage de l'ancienne version</h2><section class="chapter"><h3 id="2-1-supprimer-les-artefacts-python" data-toc="2-1-supprimer-les-artefacts-python">2.1 Supprimer les artefacts Python</h3><p id="vmms1v_63">L'ancienne version a laiss&eacute; des fichiers compil&eacute;s Python (<code class="code" id="vmms1v_66">.pyc</code>) et des r&eacute;pertoires <code class="code" id="vmms1v_67">__pycache__</code> qui ne doivent pas &ecirc;tre conserv&eacute;s.</p><p id="vmms1v_64">Utilisez <code class="code" id="vmms1v_68">find</code> pour localiser et supprimer ces fichiers :</p><div class="code-block" data-lang="bash">
+cd /tmp/staging
+
+# Lister d'abord (vérification)
+echo &quot;=== Fichiers à supprimer ===&quot;
+find releases/v1.0.0 -name &quot;*.pyc&quot; -type f
+find releases/v1.0.0 -name &quot;__pycache__&quot; -type d
+
+# Supprimer les .pyc
+find releases/v1.0.0 -name &quot;*.pyc&quot; -delete
+
+# Supprimer les répertoires __pycache__
+find releases/v1.0.0 -name &quot;__pycache__&quot; -type d -exec rm -rf {} + \
+    2&gt;/dev/null || true
+
+# Vérifier
+echo &quot;Après nettoyage :&quot;
+find releases/v1.0.0 -name &quot;*.pyc&quot; -o -name &quot;__pycache__&quot; | wc -l
+echo &quot;fichiers/répertoires Python compilés restants&quot;
+</div></section><section class="chapter"><h3 id="2-2-archiver-et-supprimer-les-fichiers-de-sauvegarde" data-toc="2-2-archiver-et-supprimer-les-fichiers-de-sauvegarde">2.2 Archiver et supprimer les fichiers de sauvegarde</h3><p id="vmms1v_69">Les fichiers <code class="code" id="vmms1v_71">.bak</code> et les sauvegardes temporaires doivent &ecirc;tre archiv&eacute;s avant suppression.</p><div class="code-block" data-lang="bash">
+# Créer un répertoire d'archives
+mkdir -p /tmp/archives
+
+# Copier les .bak dans l'archive avant suppression
+find releases/v1.0.0 -name &quot;*.bak&quot; -exec cp -v {} /tmp/archives/ \;
+
+# Supprimer les .bak
+find releases/v1.0.0 -name &quot;*.bak&quot; -delete
+
+# Vérifier l'archive
+echo &quot;Fichiers archivés :&quot;
+ls /tmp/archives/
+</div></section><section class="chapter"><h3 id="2-3-d-placer-les-anciens-logs" data-toc="2-3-d-placer-les-anciens-logs">2.3 D&eacute;placer les anciens logs</h3><p id="vmms1v_72">Les logs de l'ancienne version doivent &ecirc;tre d&eacute;plac&eacute;s dans un r&eacute;pertoire d'archives centralis&eacute; (hors de la release), organis&eacute;s par mois.</p><div class="code-block" data-lang="bash">
+mkdir -p /tmp/staging/shared/logs-archive/2024-01
+
+# Déplacer les logs de janvier 2024
+find releases/v1.0.0/logs -name &quot;*-2024-01-*.log&quot; \
+    -exec mv -v {} shared/logs-archive/2024-01/ \;
+
+# Déplacer les logs sans date dans une catégorie &quot;old&quot;
+mkdir -p shared/logs-archive/old
+find releases/v1.0.0/logs -name &quot;*.log&quot; \
+    -exec mv -v {} shared/logs-archive/old/ \;
+
+# Vérifier
+echo &quot;=== Logs archivés ===&quot;
+ls shared/logs-archive/2024-01/
+ls shared/logs-archive/old/
+</div></section></section><section class="chapter"><h2 id="tape-3-d-ploiement-de-la-nouvelle-version" data-toc="tape-3-d-ploiement-de-la-nouvelle-version">&Eacute;tape 3 : D&eacute;ploiement de la nouvelle version</h2><section class="chapter"><h3 id="3-1-cr-er-la-structure-de-la-release-v2-0-0" data-toc="3-1-cr-er-la-structure-de-la-release-v2-0-0">3.1 Cr&eacute;er la structure de la release v2.0.0</h3><p id="vmms1v_78">La convention de l'&eacute;quipe suit un pattern &quot;releases versionn&eacute;es&quot; : chaque d&eacute;ploiement cr&eacute;e un nouveau r&eacute;pertoire dans <code class="code" id="vmms1v_80">releases/</code>, et le lien <code class="code" id="vmms1v_81">current</code> est mis &agrave; jour pour pointer vers la nouvelle version.</p><div class="code-block" data-lang="bash">
+cd /tmp/staging
+
+# Créer le répertoire de la nouvelle release
+mkdir -p releases/v2.0.0/{app,config,logs,scripts}
+
+# Copier le code source vers la release
+cp -a /tmp/source-v2.0.0/app/. releases/v2.0.0/app/
+cp /tmp/source-v2.0.0/requirements.txt releases/v2.0.0/
+cp /tmp/source-v2.0.0/scripts/deploy.sh releases/v2.0.0/scripts/
+cp /tmp/source-v2.0.0/scripts/db_migrate.sh releases/v2.0.0/scripts/
+
+# Ne PAS copier les tests dans la release de production
+# Ne PAS copier la config (elle vient des variables d'environnement)
+
+echo &quot;=== Contenu de la release v2.0.0 ===&quot;
+find releases/v2.0.0 -type f | sort
+</div></section><section class="chapter"><h3 id="3-2-configurer-le-fichier-de-settings" data-toc="3-2-configurer-le-fichier-de-settings">3.2 Configurer le fichier de settings</h3><p id="vmms1v_82">La configuration contient des secrets et varie par environnement. L'&eacute;quipe utilise un fichier <code class="code" id="vmms1v_84">settings.example.py</code> comme template.</p><div class="code-block" data-lang="bash">
+# Copier le template de configuration
+cp /tmp/source-v2.0.0/config/settings.example.py \
+   releases/v2.0.0/config/settings.py
+
+# Ajouter du contenu simulant une vraie config
+cat &gt; releases/v2.0.0/config/settings.py &lt;&lt; 'EOF'
+# Configuration de staging - NE PAS COMMITER
+DEBUG = False
+DATABASE_URL = &quot;postgresql://user:pass@localhost/staging_db&quot;
+SECRET_KEY = &quot;staging-secret-key-change-in-production&quot;
+LOG_LEVEL = &quot;INFO&quot;
+UPLOADS_DIR = &quot;/tmp/staging/shared/uploads&quot;
+EOF
+
+# Créer le fichier .env pour les variables d'environnement
+cat &gt; releases/v2.0.0/.env &lt;&lt; 'EOF'
+FLASK_ENV=staging
+FLASK_APP=app.main
+DATABASE_URL=postgresql://user:pass@localhost/staging_db
+EOF
+
+echo &quot;Configuration créée.&quot;
+</div></section><section class="chapter"><h3 id="3-3-mettre-jour-le-lien-symbolique" data-toc="3-3-mettre-jour-le-lien-symbolique">3.3 Mettre &agrave; jour le lien symbolique</h3><p id="vmms1v_85">C'est l'op&eacute;ration cl&eacute; du d&eacute;ploiement : basculer <code class="code" id="vmms1v_88">current</code> de l'ancienne vers la nouvelle version en une commande atomique.</p><div class="code-block" data-lang="bash">
+cd /tmp/staging
+
+# Vérifier l'état actuel du lien
+echo &quot;Lien current avant :&quot;
+ls -la current
+
+# Mettre à jour le lien symbolique (ln -sf force le remplacement)
+ln -sf releases/v2.0.0 current
+
+# Vérifier la mise à jour
+echo &quot;Lien current après :&quot;
+ls -la current
+
+# Le lien &quot;current&quot; pointe maintenant vers v2.0.0
+# En cas de problème, le rollback est immédiat :
+# ln -sf releases/v1.0.0 current
+
+echo &quot;Déploiement de v2.0.0 effectué.&quot;
+echo &quot;Pour rollback : ln -sf releases/v1.0.0 current&quot;
+</div></section></section><section class="chapter"><h2 id="tape-4-correction-des-permissions" data-toc="tape-4-correction-des-permissions">&Eacute;tape 4 : Correction des permissions</h2><section class="chapter"><h3 id="4-1-appliquer-les-permissions-standard" data-toc="4-1-appliquer-les-permissions-standard">4.1 Appliquer les permissions standard</h3><p id="vmms1v_91">Les fichiers copi&eacute;s depuis Git peuvent avoir des permissions incorrectes. Votre convention d'&eacute;quipe :</p><ul class="list _bullet" id="vmms1v_92"><li class="list__item" id="vmms1v_94"><p id="vmms1v_98">R&eacute;pertoires : <code class="code" id="vmms1v_99">755</code></p></li><li class="list__item" id="vmms1v_95"><p id="vmms1v_100">Fichiers Python : <code class="code" id="vmms1v_101">644</code></p></li><li class="list__item" id="vmms1v_96"><p id="vmms1v_102">Scripts shell : <code class="code" id="vmms1v_103">755</code></p></li><li class="list__item" id="vmms1v_97"><p id="vmms1v_104">Fichier <code class="code" id="vmms1v_105">.env</code> et configs sensibles : <code class="code" id="vmms1v_106">600</code></p></li></ul><div class="code-block" data-lang="bash">
+cd /tmp/staging/releases/v2.0.0
+
+# Répertoires
+find . -type d -exec chmod 755 {} \;
+
+# Fichiers Python
+find . -type f -name &quot;*.py&quot; -exec chmod 644 {} \;
+
+# Scripts shell
+find . -type f -name &quot;*.sh&quot; -exec chmod 755 {} \;
+
+# Fichier .env (permissions restrictives)
+chmod 600 .env
+
+# Fichier de config sensible
+chmod 600 config/settings.py
+
+# Vérification
+echo &quot;=== Vérification des permissions ===&quot;
+echo &quot;Répertoires :&quot;
+find . -type d -exec ls -ld {} \; | head -5
+
+echo &quot;Fichiers Python :&quot;
+find . -name &quot;*.py&quot; -exec ls -l {} \; | head -5
+
+echo &quot;Scripts :&quot;
+find . -name &quot;*.sh&quot; -exec ls -l {} \;
+
+echo &quot;Fichiers sensibles :&quot;
+ls -la .env config/settings.py
+</div></section><section class="chapter"><h3 id="4-2-cr-er-des-liens-symboliques-vers-le-stockage-partag" data-toc="4-2-cr-er-des-liens-symboliques-vers-le-stockage-partag">4.2 Cr&eacute;er des liens symboliques vers le stockage partag&eacute;</h3><p id="vmms1v_107">Le r&eacute;pertoire <code class="code" id="vmms1v_110">uploads</code> est partag&eacute; entre les versions (les fichiers upload&eacute;s par les utilisateurs ne doivent pas &ecirc;tre dans la release).</p><div class="code-block" data-lang="bash">
+cd /tmp/staging/releases/v2.0.0
+
+# Créer un lien vers le répertoire uploads partagé
+ln -s /tmp/staging/shared/uploads uploads
+
+# Vérifier
+ls -la | grep uploads
+</div></section></section><section class="chapter"><h2 id="tape-5-v-rification-et-rapport-final" data-toc="tape-5-v-rification-et-rapport-final">&Eacute;tape 5 : V&eacute;rification et rapport final</h2><section class="chapter"><h3 id="5-1-v-rification-de-la-structure-compl-te" data-toc="5-1-v-rification-de-la-structure-compl-te">5.1 V&eacute;rification de la structure compl&egrave;te</h3><p id="vmms1v_113">Effectuez une v&eacute;rification compl&egrave;te pour vous assurer que tout est en ordre avant de valider le d&eacute;ploiement.</p><div class="code-block" data-lang="bash">
+cd /tmp/staging
+
+echo &quot;===========================================&quot;
+echo &quot; RAPPORT DE DÉPLOIEMENT v2.0.0 - STAGING  &quot;
+echo &quot;===========================================&quot;
+
+echo &quot;&quot;
+echo &quot;--- Structure des releases ---&quot;
+ls -la releases/
+
+echo &quot;&quot;
+echo &quot;--- Lien current ---&quot;
+ls -la current
+ls -la current/     # Contenu de la release active
+
+echo &quot;&quot;
+echo &quot;--- Fichiers Python sans permission d'exécution ---&quot;
+find current/app -name &quot;*.py&quot; -perm /111
+# Ne doit retourner aucun résultat
+
+echo &quot;&quot;
+echo &quot;--- Scripts exécutables ---&quot;
+find current/scripts -name &quot;*.sh&quot; -perm /111
+
+echo &quot;&quot;
+echo &quot;--- Fichiers .pyc restants ---&quot;
+find current -name &quot;*.pyc&quot; | wc -l
+echo &quot;fichiers .pyc (doit être 0)&quot;
+
+echo &quot;&quot;
+echo &quot;--- Permissions des fichiers sensibles ---&quot;
+ls -la current/.env current/config/settings.py
+
+echo &quot;&quot;
+echo &quot;--- Espace utilisé par chaque release ---&quot;
+du -sh releases/*/
+
+echo &quot;&quot;
+echo &quot;===========================================&quot;
+echo &quot; Déploiement validé&quot;
+echo &quot; Rollback disponible : ln -sf releases/v1.0.0 current&quot;
+echo &quot;===========================================&quot;
+</div></section><section class="chapter"><h3 id="5-2-script-de-nettoyage-des-vieilles-releases" data-toc="5-2-script-de-nettoyage-des-vieilles-releases">5.2 Script de nettoyage des vieilles releases</h3><p id="vmms1v_115">En production, on garde g&eacute;n&eacute;ralement les 3 derni&egrave;res releases pour pouvoir effectuer un rollback. Utilisez le globbing et <code class="code" id="vmms1v_118">find</code> pour &eacute;crire un script qui liste les releases &agrave; supprimer.</p><div class="code-block" data-lang="bash">
+cd /tmp/staging
+
+# Lister toutes les releases triées par date
+echo &quot;=== Releases disponibles ===&quot;
+ls -lt releases/
+
+# Compter les releases
+release_count=$(ls releases/ | wc -l)
+echo &quot;Nombre de releases : $release_count&quot;
+
+# Afficher les releases à conserver (les 3 plus récentes)
+echo &quot;&quot;
+echo &quot;=== Releases à conserver ===&quot;
+ls -t releases/ | head -3
+
+# Afficher les releases à supprimer (au-delà des 3 dernières)
+echo &quot;&quot;
+echo &quot;=== Releases à supprimer (si plus de 3) ===&quot;
+ls -t releases/ | tail -n +4
+
+echo &quot;&quot;
+echo &quot;NOTE : Dans notre cas il y a seulement 2 releases.&quot;
+echo &quot;Aucune suppression nécessaire.&quot;
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="vue-d-ensemble-de-la-solution" data-toc="vue-d-ensemble-de-la-solution">Vue d'ensemble de la solution</h3><p id="vmms1v_122">Ce TP illustre les patterns de d&eacute;ploiement professionnels utilis&eacute;s par des outils comme Capistrano, Deployer ou des scripts maison. Le principe du lien symbolique <code class="code" id="vmms1v_123">current</code> est au coeur des d&eacute;ploiements sans interruption de service (zero-downtime deployments).</p></section><section class="chapter"><h3 id="points-cl-s-retenir" data-toc="points-cl-s-retenir">Points cl&eacute;s &agrave; retenir</h3><p id="vmms1v_124"><span class="control" id="vmms1v_134">Structure versionn&eacute;e</span>: chaque release dans son propre r&eacute;pertoire horodat&eacute; ou versionn&eacute;. Le lien <code class="code" id="vmms1v_135">current</code> bascule atomiquement.</p><div class="code-block" data-lang="bash">
+# Pattern de déploiement standard
+mkdir -p releases/v2.0.0
+# ... copie du code ...
+ln -sf releases/v2.0.0 current   # atomique, instantané
+</div><p id="vmms1v_126"><span class="control" id="vmms1v_136">Rollback imm&eacute;diat</span>:</p><div class="code-block" data-lang="bash">
+ln -sf releases/v1.0.0 current
+</div><p id="vmms1v_128"><span class="control" id="vmms1v_137">Permissions en une passe</span>:</p><div class="code-block" data-lang="bash">
+# Pattern recommandé pour les permissions
+find . -type d -exec chmod 755 {} \;
+find . -type f -exec chmod 644 {} \;
+find . -name &quot;*.sh&quot; -exec chmod 755 {} \;
+find . -name &quot;.env&quot; -exec chmod 600 {} \;
+</div><p id="vmms1v_130"><span class="control" id="vmms1v_138">Nettoyage des artefacts</span>:</p><div class="code-block" data-lang="bash">
+# Supprimer les .pyc et __pycache__ en une commande
+find . -name &quot;*.pyc&quot; -delete
+find . -name &quot;__pycache__&quot; -type d -exec rm -rf {} + 2&gt;/dev/null
+
+# Equivalent avec globbing + shopt
+shopt -s globstar
+rm -rf **/__pycache__/ **/*.pyc
+</div><p id="vmms1v_132"><span class="control" id="vmms1v_139">Gestion des logs</span>:</p><div class="code-block" data-lang="bash">
+# Pattern de rotation des logs par mois
+for month in 01 02 03; do
+    mkdir -p &quot;shared/logs-archive/2024-$month&quot;
+    find releases/v1.0.0/logs -name &quot;*-2024-$month-*.log&quot; \
+        -exec mv {} &quot;shared/logs-archive/2024-$month/&quot; \;
+done
+</div></section><section class="chapter"><h3 id="script-de-d-ploiement-complet" data-toc="script-de-d-ploiement-complet">Script de d&eacute;ploiement complet</h3><p id="vmms1v_140">Voici comment ce TP se traduit en un script de d&eacute;ploiement r&eacute;utilisable :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy.sh - Script de déploiement v2.0.0
+set -euo pipefail
+
+# Configuration
+STAGING_DIR=&quot;/tmp/staging&quot;
+SOURCE_DIR=&quot;/tmp/source-v2.0.0&quot;
+VERSION=&quot;v2.0.0&quot;
+RELEASE_DIR=&quot;$STAGING_DIR/releases/$VERSION&quot;
+KEEP_RELEASES=3
+
+echo &quot;Déploiement $VERSION sur staging...&quot;
+
+# 1. Créer la structure de la release
+mkdir -p &quot;$RELEASE_DIR&quot;/{app,config,logs,scripts}
+
+# 2. Copier le code source
+cp -a &quot;$SOURCE_DIR/app/.&quot; &quot;$RELEASE_DIR/app/&quot;
+cp &quot;$SOURCE_DIR/requirements.txt&quot; &quot;$RELEASE_DIR/&quot;
+cp &quot;$SOURCE_DIR/scripts/&quot;*.sh &quot;$RELEASE_DIR/scripts/&quot;
+
+# 3. Configurer les permissions
+find &quot;$RELEASE_DIR&quot; -type d -exec chmod 755 {} \;
+find &quot;$RELEASE_DIR&quot; -name &quot;*.py&quot; -exec chmod 644 {} \;
+find &quot;$RELEASE_DIR&quot; -name &quot;*.sh&quot; -exec chmod 755 {} \;
+
+# 4. Lien vers le stockage partagé
+ln -sf &quot;$STAGING_DIR/shared/uploads&quot; &quot;$RELEASE_DIR/uploads&quot;
+
+# 5. Basculer le lien current (déploiement effectif)
+ln -sf &quot;$RELEASE_DIR&quot; &quot;$STAGING_DIR/current&quot;
+
+echo &quot;Déploiement $VERSION réussi.&quot;
+echo &quot;Rollback : ln -sf $STAGING_DIR/releases/v1.0.0 $STAGING_DIR/current&quot;
+
+# 6. Nettoyer les vieilles releases
+cd &quot;$STAGING_DIR/releases&quot;
+ls -t | tail -n &quot;+$((KEEP_RELEASES + 1))&quot; | while read -r old_release; do
+    echo &quot;Suppression de l'ancienne release : $old_release&quot;
+    rm -rf &quot;$old_release&quot;
+done
+</div></section></div></div></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-03-03.html" class="navigation-links__prev">Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern</a><a href="module-03-conclusion.html" class="navigation-links__next">Conclusion du module 3</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

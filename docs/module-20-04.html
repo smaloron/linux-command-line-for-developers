@@ -1,0 +1,271 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.242465"><title>Atelier 4 &mdash; R&eacute;seau et SSH | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-configurer-l-acc-s-ssh-par-cl-s","level":0,"title":"Étape 1 : Configurer l\u0027accès SSH par clés","anchor":"#tape-1-configurer-l-acc-s-ssh-par-cl-s"},{"id":"tape-2-cr-er-un-fichier-de-configuration-ssh","level":0,"title":"Étape 2 : Créer un fichier de configuration SSH","anchor":"#tape-2-cr-er-un-fichier-de-configuration-ssh"},{"id":"tape-3-tester-des-api-rest-avec-curl","level":0,"title":"Étape 3 : Tester des API REST avec curl","anchor":"#tape-3-tester-des-api-rest-avec-curl"},{"id":"tape-4-transf-rer-des-fichiers","level":0,"title":"Étape 4 : Transférer des fichiers","anchor":"#tape-4-transf-rer-des-fichiers"},{"id":"tape-5-diagnostiquer-un-probl-me-r-seau","level":0,"title":"Étape 5 : Diagnostiquer un problème réseau","anchor":"#tape-5-diagnostiquer-un-probl-me-r-seau"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 4 &mdash; R&eacute;seau et SSH | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 4 &mdash; R&eacute;seau et SSH | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-04.html#webpage",
+    "url": "writerside-documentation/module-20-04.html",
+    "name": "Atelier 4 &mdash; R&eacute;seau et SSH | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-04" data-main-title="Atelier 4 — Réseau et SSH" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-04" id="module-20-04.md">Atelier 4 — Réseau et SSH</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n25u3_11">Votre entreprise vient de louer un serveur VPS pour h&eacute;berger une nouvelle application. Vous &ecirc;tes charg&eacute; de la premi&egrave;re connexion, de la configuration de l'acc&egrave;s SSH s&eacute;curis&eacute;, et de valider que les services r&eacute;seau tournent correctement. Vous devrez &eacute;galement tester l'API de l'application et transf&eacute;rer les fichiers de configuration depuis votre poste de travail.</p><p id="-8n25u3_12">Dans un second temps, un coll&egrave;gue signale qu'il ne peut pas se connecter &agrave; la base de donn&eacute;es depuis son poste. Vous devrez diagnostiquer si le probl&egrave;me vient du r&eacute;seau, des ports, ou de la configuration du service.</p><p id="-8n25u3_13">Cet atelier couvre les t&acirc;ches r&eacute;seau les plus courantes dans le quotidien d'un d&eacute;veloppeur qui travaille avec des serveurs : SSH, tests d'API, et diagnostic r&eacute;seau.</p><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n25u3_17"><li class="list__item" id="-8n25u3_18"><p id="-8n25u3_23">Configurer une paire de cl&eacute;s SSH et une connexion sans mot de passe</p></li><li class="list__item" id="-8n25u3_19"><p id="-8n25u3_24">Cr&eacute;er un fichier de configuration SSH avec plusieurs h&ocirc;tes</p></li><li class="list__item" id="-8n25u3_20"><p id="-8n25u3_25">Tester des endpoints REST avec <code class="code" id="-8n25u3_26">curl</code> (GET, POST, PUT, DELETE)</p></li><li class="list__item" id="-8n25u3_21"><p id="-8n25u3_27">Diagnostiquer des probl&egrave;mes de connectivit&eacute; r&eacute;seau</p></li><li class="list__item" id="-8n25u3_22"><p id="-8n25u3_28">Transf&eacute;rer des fichiers avec <code class="code" id="-8n25u3_29">scp</code> et <code class="code" id="-8n25u3_30">rsync</code></p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n25u3_31">2 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n25u3_32"><li class="list__item" id="-8n25u3_34"><p id="-8n25u3_38">Ma&icirc;trise du module 10 (R&eacute;seau)</p></li><li class="list__item" id="-8n25u3_35"><p id="-8n25u3_39"><code class="code" id="-8n25u3_40">curl</code> install&eacute; (pr&eacute;sent par d&eacute;faut sur la plupart des distributions)</p></li><li class="list__item" id="-8n25u3_36"><p id="-8n25u3_41">Acc&egrave;s &agrave; un second serveur Linux pour les parties SSH (ou utiliser deux terminaux sur la m&ecirc;me machine avec deux comptes diff&eacute;rents)</p></li><li class="list__item" id="-8n25u3_37"><p id="-8n25u3_42">Alternative : utiliser <code class="code" id="-8n25u3_43">ssh localhost</code> si vous n'avez pas de second serveur</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-configurer-l-acc-s-ssh-par-cl-s" data-toc="tape-1-configurer-l-acc-s-ssh-par-cl-s">&Eacute;tape 1 : Configurer l'acc&egrave;s SSH par cl&eacute;s</h2><section class="chapter"><h3 id="1-1-g-n-rer-une-paire-de-cl-s-ssh" data-toc="1-1-g-n-rer-une-paire-de-cl-s-ssh">1.1 G&eacute;n&eacute;rer une paire de cl&eacute;s SSH</h3><p id="-8n25u3_47">Si vous n'avez pas encore de cl&eacute; SSH, cr&eacute;ez-en une maintenant.</p><div class="code-block" data-lang="bash">
+# Générer une paire de clés Ed25519 (algorithme recommandé)
+ssh-keygen -t ed25519 -C &quot;votre.email@exemple.fr&quot;
+
+# Suivez les invites :
+# - Chemin : appuyez Entrée pour le chemin par défaut (~/.ssh/id_ed25519)
+# - Passphrase : choisissez une passphrase robuste
+
+# Vérifier les clés créées
+ls -la ~/.ssh/
+</div><p id="-8n25u3_49">Vous devez voir deux fichiers :</p><ul class="list _bullet" id="-8n25u3_50"><li class="list__item" id="-8n25u3_52"><p id="-8n25u3_54"><code class="code" id="-8n25u3_55">id_ed25519</code>: cl&eacute; priv&eacute;e (ne jamais partager, permissions 600)</p></li><li class="list__item" id="-8n25u3_53"><p id="-8n25u3_56"><code class="code" id="-8n25u3_57">id_ed25519.pub</code>: cl&eacute; publique (&agrave; d&eacute;poser sur les serveurs)</p></li></ul><div class="code-block" data-lang="bash">
+# Vérifier les permissions de la clé privée
+ls -la ~/.ssh/id_ed25519
+# Doit afficher : -rw------- (600)
+
+# Si les permissions sont incorrectes
+chmod 600 ~/.ssh/id_ed25519
+chmod 644 ~/.ssh/id_ed25519.pub
+</div></section><section class="chapter"><h3 id="1-2-d-poser-la-cl-publique-sur-le-serveur" data-toc="1-2-d-poser-la-cl-publique-sur-le-serveur">1.2 D&eacute;poser la cl&eacute; publique sur le serveur</h3><div class="code-block" data-lang="bash">
+# Méthode recommandée avec ssh-copy-id
+ssh-copy-id -i ~/.ssh/id_ed25519.pub utilisateur@adresse-serveur
+
+# Alternative manuelle si ssh-copy-id n'est pas disponible
+cat ~/.ssh/id_ed25519.pub | ssh utilisateur@adresse-serveur \
+    &quot;mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; \
+    cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; \
+    chmod 600 ~/.ssh/authorized_keys&quot;
+</div></section><section class="chapter"><h3 id="1-3-tester-la-connexion-par-cl" data-toc="1-3-tester-la-connexion-par-cl">1.3 Tester la connexion par cl&eacute;</h3><div class="code-block" data-lang="bash">
+# Connexion sans mot de passe
+ssh utilisateur@adresse-serveur
+
+# Si cela fonctionne, vous êtes connecté grâce à votre clé.
+# Tapez 'exit' pour revenir sur votre machine locale.
+</div><aside class="prompt" data-type="warning" data-title="" id="-8n25u3_60"><p>Si la connexion &eacute;choue, activez le mode verbose pour diagnostiquer : `ssh -vvv utilisateur@adresse-serveur`. La sortie d&eacute;taill&eacute;e vous indique &agrave; quelle &eacute;tape le probl&egrave;me survient.</p></aside></section></section><section class="chapter"><h2 id="tape-2-cr-er-un-fichier-de-configuration-ssh" data-toc="tape-2-cr-er-un-fichier-de-configuration-ssh">&Eacute;tape 2 : Cr&eacute;er un fichier de configuration SSH</h2><p id="-8n25u3_62">Taper <code class="code" id="-8n25u3_65">ssh utilisateur@192.168.1.100 -p 2222</code> &agrave; chaque fois est fastidieux et source d'erreurs. Le fichier <code class="code" id="-8n25u3_66">~/.ssh/config</code> permet de d&eacute;finir des alias.</p><section class="chapter"><h3 id="2-1-cr-er-le-fichier-de-configuration" data-toc="2-1-cr-er-le-fichier-de-configuration">2.1 Cr&eacute;er le fichier de configuration</h3><div class="code-block" data-lang="bash">
+# Créer ou éditer le fichier de configuration SSH
+nano ~/.ssh/config
+</div><p id="-8n25u3_68">Ajoutez le contenu suivant (adaptez les valeurs &agrave; votre contexte) :</p><div class="code-block" data-lang="none">
+# Serveur de staging
+Host staging
+    HostName 192.168.1.100
+    User deploy
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+
+# Serveur de production (exemple)
+Host prod
+    HostName 10.0.0.50
+    User admin
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_prod
+    ServerAliveInterval 60
+
+# Configuration par défaut pour tous les hôtes
+Host *
+    AddKeysToAgent yes
+    IdentitiesOnly yes
+</div><div class="code-block" data-lang="bash">
+# Sécuriser le fichier de configuration
+chmod 600 ~/.ssh/config
+
+# Tester avec l'alias
+ssh staging
+# Équivaut à : ssh -i ~/.ssh/id_ed25519 -p 22 deploy@192.168.1.100
+</div></section><section class="chapter"><h3 id="2-2-cr-er-un-tunnel-ssh" data-toc="2-2-cr-er-un-tunnel-ssh">2.2 Cr&eacute;er un tunnel SSH</h3><p id="-8n25u3_71">Un tunnel SSH permet d'acc&eacute;der &agrave; un service distant comme s'il &eacute;tait local. Cas typique : acc&eacute;der &agrave; une base de donn&eacute;es PostgreSQL sur un serveur distant sans l'exposer sur internet.</p><div class="code-block" data-lang="bash">
+# Créer un tunnel : le port local 5433 redirige vers
+# le port 5432 du serveur distant
+ssh -L 5433:localhost:5432 staging -N &amp;
+
+# Vérifier que le tunnel est actif
+ss -tlnp | grep 5433
+
+# Depuis votre poste, connectez-vous comme si la BDD était locale :
+# psql -h localhost -p 5433 -U postgres
+# ou : psql -h 127.0.0.1 -p 5433 -U postgres
+
+# Fermer le tunnel quand vous avez terminé
+kill %1
+</div></section></section><section class="chapter"><h2 id="tape-3-tester-des-api-rest-avec-curl" data-toc="tape-3-tester-des-api-rest-avec-curl">&Eacute;tape 3 : Tester des API REST avec curl</h2><section class="chapter"><h3 id="3-1-mettre-en-place-un-serveur-de-test-local" data-toc="3-1-mettre-en-place-un-serveur-de-test-local">3.1 Mettre en place un serveur de test local</h3><p id="-8n25u3_80">Pour cet exercice, nous allons utiliser une API publique de test. Si vous n'avez pas acc&egrave;s &agrave; internet, la section 3.5 propose une alternative locale.</p><div class="code-block" data-lang="bash">
+# API publique httpbin.org : renvoie des informations sur vos requêtes
+# Requête GET simple
+curl https://httpbin.org/get
+</div></section><section class="chapter"><h3 id="3-2-requ-tes-get" data-toc="3-2-requ-tes-get">3.2 Requ&ecirc;tes GET</h3><div class="code-block" data-lang="bash">
+# GET simple avec affichage propre
+curl -s https://httpbin.org/get | jq '.'
+
+# GET avec paramètres de query string
+curl -s &quot;https://httpbin.org/get?page=1&amp;limit=10&quot; | jq '.'
+
+# GET en affichant les en-têtes de réponse
+curl -I https://httpbin.org/get
+
+# GET avec suivi des redirections
+curl -L https://httpbin.org/redirect/3
+
+# GET en sauvegardant la réponse dans un fichier
+curl -s https://httpbin.org/get -o /tmp/reponse_api.json
+</div></section><section class="chapter"><h3 id="3-3-requ-tes-post" data-toc="3-3-requ-tes-post">3.3 Requ&ecirc;tes POST</h3><div class="code-block" data-lang="bash">
+# POST avec un corps JSON
+curl -s -X POST https://httpbin.org/post \
+    -H &quot;Content-Type: application/json&quot; \
+    -d '{&quot;nom&quot;: &quot;Alice&quot;, &quot;role&quot;: &quot;dev&quot;, &quot;actif&quot;: true}' \
+    | jq '.json'
+
+# POST avec authentification par token
+curl -s -X POST https://httpbin.org/post \
+    -H &quot;Content-Type: application/json&quot; \
+    -H &quot;Authorization: Bearer mon-token-secret&quot; \
+    -d '{&quot;action&quot;: &quot;deploy&quot;, &quot;env&quot;: &quot;staging&quot;}' \
+    | jq '.'
+</div></section><section class="chapter"><h3 id="3-4-requ-tes-put-et-delete" data-toc="3-4-requ-tes-put-et-delete">3.4 Requ&ecirc;tes PUT et DELETE</h3><div class="code-block" data-lang="bash">
+# PUT pour modifier une ressource
+curl -s -X PUT https://httpbin.org/put \
+    -H &quot;Content-Type: application/json&quot; \
+    -d '{&quot;id&quot;: 42, &quot;statut&quot;: &quot;actif&quot;}' \
+    | jq '.json'
+
+# DELETE
+curl -s -X DELETE https://httpbin.org/delete \
+    -H &quot;Authorization: Bearer mon-token-secret&quot; \
+    | jq '.headers'
+</div></section><section class="chapter"><h3 id="3-5-alternative-locale-avec-un-serveur-json-simple" data-toc="3-5-alternative-locale-avec-un-serveur-json-simple">3.5 Alternative locale avec un serveur JSON simple</h3><p id="-8n25u3_85">Si vous n'avez pas acc&egrave;s &agrave; internet, vous pouvez simuler une API locale avec <code class="code" id="-8n25u3_87">nc</code> (netcat) pour les tests basiques, ou installer <code class="code" id="-8n25u3_88">json-server</code>.</p><div class="code-block" data-lang="bash">
+# Créer un fichier JSON de données
+cat &gt; /tmp/db.json &lt;&lt; 'EOF'
+{
+  &quot;users&quot;: [
+    {&quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;role&quot;: &quot;admin&quot;},
+    {&quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;role&quot;: &quot;user&quot;}
+  ]
+}
+EOF
+
+# Option : utiliser Python comme serveur HTTP simple
+# (Python 3 est présent sur la plupart des distributions)
+cd /tmp &amp;&amp; python3 -m http.server 8080 &amp;
+
+# Tester
+curl http://localhost:8080/db.json | jq '.users'
+
+# Arrêter le serveur
+kill %1
+</div></section><section class="chapter"><h3 id="3-6-construire-un-script-de-test-d-api" data-toc="3-6-construire-un-script-de-test-d-api">3.6 Construire un script de test d'API</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-04/test_api.sh &lt;&lt; 'EOF'
+#!/bin/bash
+
+BASE_URL=&quot;https://httpbin.org&quot;
+PASS=0
+FAIL=0
+
+# Fonction de test
+check() {
+    local description=&quot;$1&quot;
+    local url=&quot;$2&quot;
+    local expected_code=&quot;$3&quot;
+
+    actual_code=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; &quot;$url&quot;)
+
+    if [ &quot;$actual_code&quot; = &quot;$expected_code&quot; ]; then
+        echo &quot;[OK] $description (HTTP $actual_code)&quot;
+        ((PASS++))
+    else
+        echo &quot;[FAIL] $description&quot;
+        echo &quot;     Attendu: $expected_code, Obtenu: $actual_code&quot;
+        ((FAIL++))
+    fi
+}
+
+echo &quot;=== Tests API ===&quot;
+check &quot;GET /get&quot; &quot;$BASE_URL/get&quot; &quot;200&quot;
+check &quot;GET /status/404&quot; &quot;$BASE_URL/status/404&quot; &quot;404&quot;
+check &quot;GET /status/500&quot; &quot;$BASE_URL/status/500&quot; &quot;500&quot;
+check &quot;POST /post&quot; &quot;$BASE_URL/post&quot; &quot;200&quot;
+
+echo &quot;&quot;
+echo &quot;Résultat : $PASS réussites, $FAIL échecs&quot;
+EOF
+
+chmod +x ~/atelier-04/test_api.sh
+mkdir -p ~/atelier-04
+chmod +x ~/atelier-04/test_api.sh 2&gt;/dev/null || true
+bash ~/atelier-04/test_api.sh
+</div></section></section><section class="chapter"><h2 id="tape-4-transf-rer-des-fichiers" data-toc="tape-4-transf-rer-des-fichiers">&Eacute;tape 4 : Transf&eacute;rer des fichiers</h2><section class="chapter"><h3 id="4-1-transfert-avec-scp" data-toc="4-1-transfert-avec-scp">4.1 Transfert avec scp</h3><div class="code-block" data-lang="bash">
+# Créer des fichiers de test locaux
+mkdir -p ~/atelier-04/configs
+echo &quot;server_port=8080&quot; &gt; ~/atelier-04/configs/app.conf
+echo &quot;db_host=localhost&quot; &gt;&gt; ~/atelier-04/configs/app.conf
+
+# Copier un fichier vers le serveur distant
+scp ~/atelier-04/configs/app.conf staging:/tmp/
+
+# Copier un répertoire entier
+scp -r ~/atelier-04/configs/ staging:/tmp/configs-backup/
+
+# Copier depuis le serveur vers votre machine
+scp staging:/var/log/syslog /tmp/syslog-distant.log
+</div></section><section class="chapter"><h3 id="4-2-synchronisation-avec-rsync" data-toc="4-2-synchronisation-avec-rsync">4.2 Synchronisation avec rsync</h3><p id="-8n25u3_94"><code class="code" id="-8n25u3_97">rsync</code> est pr&eacute;f&eacute;rable &agrave; <code class="code" id="-8n25u3_98">scp</code> pour les transferts r&eacute;p&eacute;t&eacute;s car il ne copie que les diff&eacute;rences.</p><div class="code-block" data-lang="bash">
+# Synchroniser un répertoire local vers le serveur
+rsync -avz ~/atelier-04/configs/ staging:/srv/app/config/
+
+# Options utilisées :
+# -a : archive (préserve permissions, dates, liens symboliques)
+# -v : verbose
+# -z : compression pendant le transfert
+
+# Synchronisation avec suppression des fichiers absents côté source
+rsync -avz --delete ~/atelier-04/configs/ staging:/srv/app/config/
+
+# Dry run : voir ce qui serait transféré sans le faire
+rsync -avz --dry-run ~/atelier-04/configs/ staging:/srv/app/config/
+
+# Exclure certains fichiers
+rsync -avz \
+    --exclude=&quot;*.log&quot; \
+    --exclude=&quot;node_modules/&quot; \
+    ~/mon-projet/ staging:/srv/app/
+</div></section></section><section class="chapter"><h2 id="tape-5-diagnostiquer-un-probl-me-r-seau" data-toc="tape-5-diagnostiquer-un-probl-me-r-seau">&Eacute;tape 5 : Diagnostiquer un probl&egrave;me r&eacute;seau</h2><section class="chapter"><h3 id="5-1-v-rifier-la-connectivit-de-base" data-toc="5-1-v-rifier-la-connectivit-de-base">5.1 V&eacute;rifier la connectivit&eacute; de base</h3><p id="-8n25u3_103">Suivez cette d&eacute;marche en couches quand une connexion &eacute;choue :</p><div class="code-block" data-lang="bash">
+# Couche 1 : Est-ce que la machine est joignable ?
+ping -c 4 192.168.1.100
+
+# Couche 2 : Le port est-il ouvert ?
+nc -zv 192.168.1.100 5432
+# -z : scan sans envoyer de données
+# -v : verbose
+
+# Couche 3 : Quel processus écoute sur ce port ?
+sudo ss -tlnp | grep 5432
+
+# Couche 4 : Y a-t-il un pare-feu qui bloque ?
+sudo ufw status  # Ubuntu
+# ou : sudo iptables -L -n
+</div></section><section class="chapter"><h3 id="5-2-identifier-un-processus-qui-occupe-un-port" data-toc="5-2-identifier-un-processus-qui-occupe-un-port">5.2 Identifier un processus qui occupe un port</h3><div class="code-block" data-lang="bash">
+# Quel processus utilise le port 3000 ?
+sudo lsof -i :3000
+
+# Ou avec ss
+sudo ss -tlnp | grep :3000
+</div></section><section class="chapter"><h3 id="5-3-tester-une-connexion-tcp-sans-curl" data-toc="5-3-tester-une-connexion-tcp-sans-curl">5.3 Tester une connexion TCP sans curl</h3><div class="code-block" data-lang="bash">
+# Tester si un service web répond (sans curl)
+nc -zv localhost 80
+
+# Envoyer une requête HTTP brute avec nc
+echo -e &quot;GET / HTTP/1.0\r\nHost: localhost\r\n\r\n&quot; \
+    | nc localhost 80
+
+# Tester un port SMTP
+nc -zv smtp.exemple.fr 587
+</div></section><section class="chapter"><h3 id="5-4-v-rifier-la-r-solution-dns" data-toc="5-4-v-rifier-la-r-solution-dns">5.4 V&eacute;rifier la r&eacute;solution DNS</h3><div class="code-block" data-lang="bash">
+# Résoudre un nom de domaine
+dig api.exemple.fr
+
+# Résolution simple
+host api.exemple.fr
+
+# Vérifier quel serveur DNS est utilisé
+cat /etc/resolv.conf
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="points-de-vigilance" data-toc="points-de-vigilance">Points de vigilance</h3><p id="-8n25u3_109"><span class="control" id="-8n25u3_112">Cl&eacute;s SSH et permissions</span>: le r&eacute;pertoire <code class="code" id="-8n25u3_113">~/.ssh</code> doit avoir les permissions <code class="code" id="-8n25u3_114">700</code>, les fichiers de cl&eacute;s priv&eacute;es <code class="code" id="-8n25u3_115">600</code>, les cl&eacute;s publiques <code class="code" id="-8n25u3_116">644</code>, et le fichier <code class="code" id="-8n25u3_117">authorized_keys</code> <code class="code" id="-8n25u3_118">600</code>. Des permissions trop ouvertes font que SSH refuse silencieusement de les utiliser.</p><p id="-8n25u3_110"><span class="control" id="-8n25u3_119">curl et codes de retour</span>: <code class="code" id="-8n25u3_120">curl</code> retourne le code 0 m&ecirc;me si le serveur r&eacute;pond avec un HTTP 404 ou 500. Utilisez <code class="code" id="-8n25u3_121">-f</code> (<code class="code" id="-8n25u3_122">--fail</code>) pour que <code class="code" id="-8n25u3_123">curl</code> retourne un code d'erreur non nul en cas de r&eacute;ponse HTTP erreur, ce qui est essentiel dans les scripts.</p><p id="-8n25u3_111"><span class="control" id="-8n25u3_124">rsync et le slash final</span>: <code class="code" id="-8n25u3_125">rsync -av src/ dest/</code> copie le contenu de <code class="code" id="-8n25u3_126">src</code> dans <code class="code" id="-8n25u3_127">dest</code>. Sans le slash final sur la source (<code class="code" id="-8n25u3_128">rsync -av src dest/</code>), rsync cr&eacute;e un sous-r&eacute;pertoire <code class="code" id="-8n25u3_129">src</code> &agrave; l'int&eacute;rieur de <code class="code" id="-8n25u3_130">dest</code>. Ce comportement est source d'erreurs fr&eacute;quentes.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n25u3_131">Savoir se d&eacute;placer entre machines via SSH, tester rapidement une API avec <code class="code" id="-8n25u3_132">curl</code>, et diagnostiquer m&eacute;thodiquement un probl&egrave;me de connectivit&eacute; sont des comp&eacute;tences quotidiennes. Un d&eacute;veloppeur qui ma&icirc;trise ces outils peut travailler sur n'importe quel serveur distant aussi efficacement que sur sa machine locale.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-03.html" class="navigation-links__prev">Atelier 3 &mdash; Permissions et utilisateurs</a><a href="module-20-05.html" class="navigation-links__next">Atelier 5 &mdash; &Eacute;crire des scripts Bash</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

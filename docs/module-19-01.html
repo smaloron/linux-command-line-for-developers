@@ -1,0 +1,177 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.777059"><title>Historique et compl&eacute;tion | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Historique et compl&eacute;tion | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-19-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Historique et compl&eacute;tion | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-19-01.html#webpage",
+    "url": "writerside-documentation/module-19-01.html",
+    "name": "Historique et compl&eacute;tion | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-19-01" data-main-title="Historique et complétion" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-19-00.md|Module 19 — Outils et productivité"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-19-01" id="module-19-01.md">Historique et complétion</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="nlpy6a_6">Imaginez un pianiste qui, &agrave; chaque r&eacute;p&eacute;tition, recommencerait ses gammes depuis le d&eacute;but, sans jamais tirer parti de ce qu'il a d&eacute;j&agrave; jou&eacute;. Personne ne travaillerait ainsi. Et pourtant, beaucoup de d&eacute;veloppeurs retapent int&eacute;gralement des commandes qu'ils ont d&eacute;j&agrave; saisies des dizaines de fois.</p><p id="nlpy6a_7">Le shell conserve un historique de toutes vos commandes. Il propose une compl&eacute;tion automatique pour les commandes, les fichiers et les options. Ce sont des fonctionnalit&eacute;s fondamentales que la majorit&eacute; des utilisateurs sous-exploitent. Cette partie vous montre comment en tirer le meilleur parti pour transformer votre fa&ccedil;on de travailler au terminal.</p><p id="nlpy6a_8">L'objectif n'est pas de m&eacute;moriser de nouveaux raccourcis, mais de comprendre la logique derri&egrave;re ces m&eacute;canismes pour les adopter naturellement, comme un pianiste finit par ne plus penser aux notes qu'il joue.</p><section class="chapter"><h3 id="l-historique-des-commandes" data-toc="l-historique-des-commandes">L'historique des commandes</h3><p id="nlpy6a_13">Avez-vous d&eacute;j&agrave; cherch&eacute; une commande que vous aviez tap&eacute;e il y a quelques jours ? Vous souvenez-vous vaguement qu'elle commen&ccedil;ait par <code class="code" id="nlpy6a_19">docker</code> et impliquait un nom de r&eacute;seau, mais les d&eacute;tails vous &eacute;chappent. Plut&ocirc;t que de chercher dans vos notes ou de tout reconstituer, le shell garde une trace de tout ce que vous avez saisi.</p><p id="nlpy6a_14">Bash stocke l'historique de vos commandes dans le fichier <code class="code" id="nlpy6a_20">~/.bash_history</code>. Il est charg&eacute; en m&eacute;moire &agrave; l'ouverture d'un terminal, et les nouvelles commandes y sont ajout&eacute;es &agrave; la fermeture de la session.</p><section class="chapter"><h4 id="consulter-et-rechercher-dans-l-historique" data-toc="consulter-et-rechercher-dans-l-historique">Consulter et rechercher dans l'historique</h4><p id="nlpy6a_21">La commande <code class="code" id="nlpy6a_30">history</code> affiche la liste num&eacute;rot&eacute;e de toutes vos commandes pass&eacute;es :</p><div class="code-block" data-lang="bash">
+history
+</div><div class="code-block" data-lang="none">
+  485  git status
+  486  git add .
+  487  git commit -m &quot;fix: correction de l'authentification&quot;
+  488  git push origin main
+  489  docker compose up -d
+  490  docker compose logs -f api
+</div><p id="nlpy6a_24">Chaque commande est pr&eacute;c&eacute;d&eacute;e de son num&eacute;ro. Vous pouvez relancer directement une commande par son num&eacute;ro :</p><div class="code-block" data-lang="bash">
+# Relancer la commande numéro 489
+!489
+</div><p id="nlpy6a_26">Mais la vraie puissance vient de la recherche. La notation <code class="code" id="nlpy6a_31">!</code> permet de retrouver et relancer des commandes par leur d&eacute;but :</p><div class="code-block" data-lang="bash">
+# Relancer la dernière commande commençant par &quot;docker&quot;
+!docker
+
+# Relancer la dernière commande commençant par &quot;git commit&quot;
+!git commit
+</div><p id="nlpy6a_28">Pour filtrer l'historique, combinez <code class="code" id="nlpy6a_32">history</code> avec <code class="code" id="nlpy6a_33">grep</code>:</p><div class="code-block" data-lang="bash">
+# Retrouver toutes les commandes liées à docker
+history | grep docker
+
+# Retrouver toutes les commandes liées à un port
+history | grep &quot;3000&quot;
+</div></section><section class="chapter"><h4 id="la-recherche-invers-e-ctrl-r" data-toc="la-recherche-invers-e-ctrl-r">La recherche invers&eacute;e : Ctrl+R</h4><p id="nlpy6a_34">C'est l'outil le plus puissant et le plus sous-utilis&eacute; du terminal. <code class="code" id="nlpy6a_38">Ctrl+R</code> ouvre une recherche interactive dans l'historique. &Agrave; mesure que vous tapez, le shell affiche la commande la plus r&eacute;cente correspondant &agrave; votre saisie.</p><div class="code-block" data-lang="bash">
+# Appuyez sur Ctrl+R
+# Le prompt change :
+(reverse-i-search)`':
+# Tapez &quot;docker run&quot;
+(reverse-i-search)`docker run': docker run -d -p 8080:80 --name nginx nginx
+</div><p id="nlpy6a_36">Naviguer dans les r&eacute;sultats :</p><ul class="list _bullet" id="nlpy6a_37"><li class="list__item" id="nlpy6a_39"><p id="nlpy6a_44">Appuyez &agrave; nouveau sur <code class="code" id="nlpy6a_45">Ctrl+R</code> pour remonter aux occurrences plus anciennes</p></li><li class="list__item" id="nlpy6a_40"><p id="nlpy6a_46"><code class="code" id="nlpy6a_47">Ctrl+S</code> pour redescendre (si votre terminal le supporte)</p></li><li class="list__item" id="nlpy6a_41"><p id="nlpy6a_48"><code class="code" id="nlpy6a_49">Entr&eacute;e</code> pour ex&eacute;cuter la commande trouv&eacute;e</p></li><li class="list__item" id="nlpy6a_42"><p id="nlpy6a_50"><code class="code" id="nlpy6a_51">Ctrl+G</code> ou <code class="code" id="nlpy6a_52">Echap</code> pour annuler la recherche</p></li><li class="list__item" id="nlpy6a_43"><p id="nlpy6a_53">Fl&egrave;ches gauche/droite pour &eacute;diter la commande avant de l'ex&eacute;cuter</p></li></ul></section><section class="chapter"><h4 id="exemple-pratique-1" data-toc="exemple-pratique-1">Exemple pratique</h4><p id="nlpy6a_54">Sc&eacute;nario : vous avez d&eacute;ploy&eacute; une stack Docker il y a deux jours avec une commande complexe. Vous devez la relancer.</p><div class="code-block" data-lang="bash">
+# Appuyez sur Ctrl+R et tapez les premiers mots dont vous vous souvenez
+# Exemple de frappe : &quot;compose up&quot;
+(reverse-i-search)`compose up': docker compose -f docker-compose.prod.yml \
+    up -d --build --remove-orphans
+</div><p id="nlpy6a_56">En deux frappes, vous retrouvez la commande exacte, pr&ecirc;te &agrave; &ecirc;tre ex&eacute;cut&eacute;e ou modifi&eacute;e.</p></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="nlpy6a_57">Ouvrez un terminal et tapez une dizaine de commandes vari&eacute;es (<code class="code" id="nlpy6a_60">ls</code>, <code class="code" id="nlpy6a_61">pwd</code>, <code class="code" id="nlpy6a_62">echo &quot;bonjour&quot;</code>, <code class="code" id="nlpy6a_63">date</code>, <code class="code" id="nlpy6a_64">whoami</code>, etc.). Ensuite :</p><ol class="list _decimal" id="nlpy6a_58" type="1"><li class="list__item" id="nlpy6a_65"><p id="nlpy6a_69">Affichez les 5 derni&egrave;res commandes de votre historique</p></li><li class="list__item" id="nlpy6a_66"><p id="nlpy6a_70">Retrouvez la commande <code class="code" id="nlpy6a_71">echo</code> avec <code class="code" id="nlpy6a_72">Ctrl+R</code></p></li><li class="list__item" id="nlpy6a_67"><p id="nlpy6a_73">Retrouvez toutes les commandes contenant &quot;date&quot; avec <code class="code" id="nlpy6a_74">history | grep</code></p></li><li class="list__item" id="nlpy6a_68"><p id="nlpy6a_75">Relancez la commande <code class="code" id="nlpy6a_76">echo</code> par son num&eacute;ro dans l'historique</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Afficher les 5 dernières commandes
+history 5
+
+# Retrouver echo avec Ctrl+R
+# Appuyer sur Ctrl+R, puis taper &quot;echo&quot;
+
+# Filtrer l'historique
+history | grep &quot;date&quot;
+
+# Relancer par numéro (exemple avec le numéro 42)
+!42
+</div><p id="nlpy6a_78"><span class="control" id="nlpy6a_81">Points importants</span>:</p><ul class="list _bullet" id="nlpy6a_79"><li class="list__item" id="nlpy6a_82"><p id="nlpy6a_86"><code class="code" id="nlpy6a_87">history N</code> affiche les N derni&egrave;res commandes (et non les N premi&egrave;res)</p></li><li class="list__item" id="nlpy6a_83"><p id="nlpy6a_88">La recherche <code class="code" id="nlpy6a_89">Ctrl+R</code> est interactive : chaque lettre affine le r&eacute;sultat</p></li><li class="list__item" id="nlpy6a_84"><p id="nlpy6a_90"><code class="code" id="nlpy6a_91">!42</code> ex&eacute;cute imm&eacute;diatement, sans confirmation : v&eacute;rifiez le num&eacute;ro avant</p></li><li class="list__item" id="nlpy6a_85"><p id="nlpy6a_92"><code class="code" id="nlpy6a_93">!42:p</code> affiche la commande sans l'ex&eacute;cuter (pratique pour v&eacute;rifier)</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="raccourcis-clavier-essentiels" data-toc="raccourcis-clavier-essentiels">Raccourcis clavier essentiels</h3><p id="nlpy6a_94">Le terminal propose des raccourcis qui permettent d'&eacute;diter une commande sans retaper depuis le d&eacute;but. Ces raccourcis sont inspir&eacute;s de l'&eacute;diteur Emacs et fonctionnent dans la grande majorit&eacute; des terminaux.</p><section class="chapter"><h4 id="d-placement-dans-la-ligne" data-toc="d-placement-dans-la-ligne">D&eacute;placement dans la ligne</h4><div class="table-wrapper"><table class="wide" id="nlpy6a_100"><thead><tr class="ijRowHead" id="nlpy6a_101"><th id="nlpy6a_107"><p>Raccourci</p></th><th id="nlpy6a_108"><p>Action</p></th></tr></thead><tbody><tr id="nlpy6a_102"><td id="nlpy6a_109"><p><code class="code" id="nlpy6a_111">Ctrl+A</code></p></td><td id="nlpy6a_110"><p>Aller au d&eacute;but de la ligne</p></td></tr><tr id="nlpy6a_103"><td id="nlpy6a_112"><p><code class="code" id="nlpy6a_114">Ctrl+E</code></p></td><td id="nlpy6a_113"><p>Aller &agrave; la fin de la ligne</p></td></tr><tr id="nlpy6a_104"><td id="nlpy6a_115"><p><code class="code" id="nlpy6a_117">Alt+B</code></p></td><td id="nlpy6a_116"><p>Reculer d'un mot</p></td></tr><tr id="nlpy6a_105"><td id="nlpy6a_118"><p><code class="code" id="nlpy6a_120">Alt+F</code></p></td><td id="nlpy6a_119"><p>Avancer d'un mot</p></td></tr><tr id="nlpy6a_106"><td id="nlpy6a_121"><p><code class="code" id="nlpy6a_123">Ctrl+&larr; / &rarr;</code></p></td><td id="nlpy6a_122"><p>D&eacute;placement mot par mot (selon le terminal)</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="dition-de-la-ligne" data-toc="dition-de-la-ligne">&Eacute;dition de la ligne</h4><div class="table-wrapper"><table class="wide" id="nlpy6a_124"><thead><tr class="ijRowHead" id="nlpy6a_125"><th id="nlpy6a_132"><p>Raccourci</p></th><th id="nlpy6a_133"><p>Action</p></th></tr></thead><tbody><tr id="nlpy6a_126"><td id="nlpy6a_134"><p><code class="code" id="nlpy6a_136">Ctrl+U</code></p></td><td id="nlpy6a_135"><p>Supprimer du curseur jusqu'au d&eacute;but de ligne</p></td></tr><tr id="nlpy6a_127"><td id="nlpy6a_137"><p><code class="code" id="nlpy6a_139">Ctrl+K</code></p></td><td id="nlpy6a_138"><p>Supprimer du curseur jusqu'&agrave; la fin de ligne</p></td></tr><tr id="nlpy6a_128"><td id="nlpy6a_140"><p><code class="code" id="nlpy6a_142">Ctrl+W</code></p></td><td id="nlpy6a_141"><p>Supprimer le mot &agrave; gauche du curseur</p></td></tr><tr id="nlpy6a_129"><td id="nlpy6a_143"><p><code class="code" id="nlpy6a_145">Alt+D</code></p></td><td id="nlpy6a_144"><p>Supprimer le mot &agrave; droite du curseur</p></td></tr><tr id="nlpy6a_130"><td id="nlpy6a_146"><p><code class="code" id="nlpy6a_148">Ctrl+Y</code></p></td><td id="nlpy6a_147"><p>Coller le texte pr&eacute;c&eacute;demment supprim&eacute;</p></td></tr><tr id="nlpy6a_131"><td id="nlpy6a_149"><p><code class="code" id="nlpy6a_151">Ctrl+_</code></p></td><td id="nlpy6a_150"><p>Annuler la derni&egrave;re modification</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="arguments-de-la-commande-pr-c-dente" data-toc="arguments-de-la-commande-pr-c-dente">Arguments de la commande pr&eacute;c&eacute;dente</h4><div class="code-block" data-lang="bash">
+# Créer un répertoire
+mkdir -p /var/log/monapp/debug
+
+# Aller dans le répertoire qu'on vient de créer
+# Alt+. insère le dernier argument de la commande précédente
+cd     # puis Alt+. =&gt; cd /var/log/monapp/debug
+
+# Equivalent avec $!
+cd &quot;$!&quot;
+</div><div class="code-block" data-lang="bash">
+# Exemple : créer un fichier puis l'éditer
+touch /etc/nginx/conf.d/monapp.conf
+nano !$    # !$ = dernier argument =&gt; nano /etc/nginx/conf.d/monapp.conf
+</div></section><section class="chapter"><h4 id="relancer-avec-sudo" data-toc="relancer-avec-sudo">Relancer avec sudo</h4><p id="nlpy6a_154">Un grand classique : vous ex&eacute;cutez une commande et obtenez <code class="code" id="nlpy6a_156">Permission denied</code>. Plut&ocirc;t que de retaper toute la commande :</p><div class="code-block" data-lang="bash">
+# Commande initiale (oubli du sudo)
+apt install nginx
+# Permission denied
+
+# Relancer avec sudo grâce à !!
+sudo !!
+# Équivalent à : sudo apt install nginx
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="nlpy6a_157">Tapez la commande suivante et entra&icirc;nez-vous &agrave; la modifier avec les raccourcis uniquement (sans les fl&egrave;ches) :</p><div class="code-block" data-lang="bash">
+echo &quot;Bonjour le monde depuis le terminal Linux&quot;
+</div><ol class="list _decimal" id="nlpy6a_159" type="1"><li class="list__item" id="nlpy6a_161"><p id="nlpy6a_165">Allez au d&eacute;but de la ligne (<code class="code" id="nlpy6a_166">Ctrl+A</code>)</p></li><li class="list__item" id="nlpy6a_162"><p id="nlpy6a_167">Revenez &agrave; la fin (<code class="code" id="nlpy6a_168">Ctrl+E</code>)</p></li><li class="list__item" id="nlpy6a_163"><p id="nlpy6a_169">Supprimez le dernier mot (<code class="code" id="nlpy6a_170">Ctrl+W</code>)</p></li><li class="list__item" id="nlpy6a_164"><p id="nlpy6a_171">Supprimez tout depuis le curseur jusqu'au d&eacute;but (<code class="code" id="nlpy6a_172">Ctrl+U</code>)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="nlpy6a_173">Il n'y a pas de code &agrave; produire pour cet exercice &mdash; c'est de la pratique gestuelle. Voici les &eacute;tapes comment&eacute;es :</p><ul class="list _bullet" id="nlpy6a_174"><li class="list__item" id="nlpy6a_177"><p id="nlpy6a_181"><code class="code" id="nlpy6a_182">Ctrl+A</code>: le curseur saute au <code class="code" id="nlpy6a_183">e</code> de <code class="code" id="nlpy6a_184">echo</code></p></li><li class="list__item" id="nlpy6a_178"><p id="nlpy6a_185"><code class="code" id="nlpy6a_186">Ctrl+E</code>: le curseur revient apr&egrave;s le guillemet fermant</p></li><li class="list__item" id="nlpy6a_179"><p id="nlpy6a_187"><code class="code" id="nlpy6a_188">Ctrl+W</code>: supprime <code class="code" id="nlpy6a_189">Linux&quot;</code> (le dernier &quot;mot&quot;, s&eacute;parateur = espace)</p></li><li class="list__item" id="nlpy6a_180"><p id="nlpy6a_190"><code class="code" id="nlpy6a_191">Ctrl+U</code>: efface tout ce qui pr&eacute;c&egrave;de le curseur</p></li></ul><p id="nlpy6a_175"><span class="control" id="nlpy6a_192">Astuce</span>: ces raccourcis fonctionnent aussi dans de nombreux champs texte des navigateurs et dans la plupart des outils de terminal. Les apprendre une fois vous servira partout.</p></div></div></section></section></section><section class="chapter"><h3 id="la-compl-tion-automatique-tab" data-toc="la-compl-tion-automatique-tab">La compl&eacute;tion automatique (Tab)</h3><p id="nlpy6a_193">La touche Tab d&eacute;clenche la compl&eacute;tion automatique. C'est l'une des fonctionnalit&eacute;s les plus efficaces du shell pour &eacute;viter les fautes de frappe et acc&eacute;l&eacute;rer la saisie.</p><section class="chapter"><h4 id="compl-tion-de-base" data-toc="compl-tion-de-base">Compl&eacute;tion de base</h4><div class="code-block" data-lang="bash">
+# Compléter un nom de commande
+sys    # Tab =&gt; systemctl
+
+# Compléter un chemin
+ls /etc/ngi    # Tab =&gt; ls /etc/nginx/
+
+# Si plusieurs possibilités, Tab Tab les affiche toutes
+ls /etc/n      # Tab Tab =&gt;
+# nginx/
+# nftables.conf
+# nsswitch.conf
+# ntp.conf
+</div></section><section class="chapter"><h4 id="compl-tion-contextuelle" data-toc="compl-tion-contextuelle">Compl&eacute;tion contextuelle</h4><p id="nlpy6a_198">Avec le paquet <code class="code" id="nlpy6a_202">bash-completion</code>, la compl&eacute;tion devient intelligente : elle conna&icirc;t les options et arguments valides de chaque commande.</p><div class="code-block" data-lang="bash">
+# Installer bash-completion (Ubuntu/Debian)
+sudo apt install bash-completion
+
+# Activer dans ~/.bashrc si pas déjà fait
+source /etc/bash_completion
+</div><p id="nlpy6a_200">Une fois install&eacute; :</p><div class="code-block" data-lang="bash">
+# Complétion des branches Git
+git checkout f    # Tab =&gt; affiche les branches commençant par &quot;f&quot;
+
+# Complétion des images Docker
+docker run ngi    # Tab =&gt; nginx, nginx:alpine, etc.
+
+# Complétion des services systemctl
+systemctl start ngi    # Tab =&gt; nginx.service
+
+# Complétion des options
+git commit --    # Tab Tab =&gt; liste toutes les options disponibles
+</div></section><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="nlpy6a_203">Utilisation de la compl&eacute;tion dans un flux de travail r&eacute;el :</p><div class="code-block" data-lang="bash">
+# Naviguer rapidement dans une arborescence profonde
+cd /va    # Tab
+cd /var/
+cd /var/lo    # Tab
+cd /var/log/
+cd /var/log/ngi    # Tab
+cd /var/log/nginx/
+
+# Résultat : navigation en 6 frappes supplémentaires (a, Tab, lo, Tab,
+# ngi, Tab) au lieu de 13 caractères complets
+</div></section></section><section class="chapter"><h3 id="configurer-l-historique" data-toc="configurer-l-historique">Configurer l'historique</h3><p id="nlpy6a_206">Par d&eacute;faut, Bash conserve 500 commandes en m&eacute;moire et 500 dans le fichier. Pour un usage professionnel, ces valeurs sont trop faibles. Voici une configuration recommand&eacute;e &agrave; ajouter dans <code class="code" id="nlpy6a_212">~/.bashrc</code>:</p><div class="code-block" data-lang="bash">
+# Taille de l'historique en mémoire
+export HISTSIZE=10000
+
+# Taille du fichier d'historique
+export HISTFILESIZE=20000
+
+# Ignorer les doublons et les commandes commençant par un espace
+export HISTCONTROL=ignoreboth
+
+# Ajouter à l'historique au lieu d'écraser
+shopt -s histappend
+
+# Format de date dans l'historique (optionnel, utile pour le debug)
+export HISTTIMEFORMAT=&quot;%Y-%m-%d %H:%M:%S &quot;
+</div><p id="nlpy6a_208">Avec <code class="code" id="nlpy6a_213">HISTCONTROL=ignoreboth</code>:</p><ul class="list _bullet" id="nlpy6a_209"><li class="list__item" id="nlpy6a_214"><p id="nlpy6a_216"><code class="code" id="nlpy6a_217">ignoredups</code>: ne pas enregistrer les doublons cons&eacute;cutifs</p></li><li class="list__item" id="nlpy6a_215"><p id="nlpy6a_218"><code class="code" id="nlpy6a_219">ignorespace</code>: ne pas enregistrer les commandes commen&ccedil;ant par un espace (pratique pour les commandes sensibles)</p></li></ul><div class="code-block" data-lang="bash">
+#  Ma commande sensible n'ira pas dans l'historique
+ export TOKEN=&quot;ma-cle-secrete&quot;
+</div></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="nlpy6a_220">Vous travaillez sur un projet Node.js d&eacute;ploy&eacute; sur un serveur. Vous devez r&eacute;aliser une s&eacute;rie d'op&eacute;rations courantes de mani&egrave;re productive.</p><p id="nlpy6a_221"><span class="control" id="nlpy6a_225">Contexte</span>: vous avez acc&egrave;s &agrave; un terminal et vous devez d&eacute;montrer votre ma&icirc;trise de l'historique et de la compl&eacute;tion.</p><p id="nlpy6a_222">R&eacute;alisez les op&eacute;rations suivantes en utilisant au maximum les raccourcis et l'historique, en &eacute;vitant de retaper int&eacute;gralement les commandes :</p><ol class="list _decimal" id="nlpy6a_223" type="1"><li class="list__item" id="nlpy6a_226"><p id="nlpy6a_232">Tapez la commande <code class="code" id="nlpy6a_233">mkdir -p ~/projets/demo/src &amp;&amp; cd ~/projets/demo</code></p></li><li class="list__item" id="nlpy6a_227"><p id="nlpy6a_234">Cr&eacute;ez un fichier <code class="code" id="nlpy6a_235">index.js</code> avec <code class="code" id="nlpy6a_236">touch</code></p></li><li class="list__item" id="nlpy6a_228"><p id="nlpy6a_237">Retournez dans votre r&eacute;pertoire home avec <code class="code" id="nlpy6a_238">cd ~</code></p></li><li class="list__item" id="nlpy6a_229"><p id="nlpy6a_239">Retournez dans <code class="code" id="nlpy6a_240">~/projets/demo</code> en utilisant <code class="code" id="nlpy6a_241">cd -</code></p></li><li class="list__item" id="nlpy6a_230"><p id="nlpy6a_242">Retrouvez la commande <code class="code" id="nlpy6a_243">mkdir</code> de l'&eacute;tape 1 avec <code class="code" id="nlpy6a_244">Ctrl+R</code> et changez <code class="code" id="nlpy6a_245">demo</code> en <code class="code" id="nlpy6a_246">demo2</code> avec les raccourcis clavier uniquement</p></li><li class="list__item" id="nlpy6a_231"><p id="nlpy6a_247">Configurez votre historique pour conserver 10 000 commandes et ignorer les doublons (dans <code class="code" id="nlpy6a_248">~/.bashrc</code>)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1
+mkdir -p ~/projets/demo/src &amp;&amp; cd ~/projets/demo
+
+# Étape 2
+touch index.js
+
+# Étape 3
+cd ~
+
+# Étape 4
+cd -
+
+# Étape 5 :
+# Ctrl+R, taper &quot;mkdir&quot;
+# Quand la commande apparaît, appuyer sur la flèche gauche
+# Utiliser Alt+B pour reculer mot par mot jusqu'à &quot;demo&quot;
+# Ctrl+W pour supprimer &quot;demo&quot;
+# Taper &quot;demo2&quot;
+# Entrée
+
+# Étape 6 : ajouter dans ~/.bashrc
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth
+shopt -s histappend
+EOF
+
+source ~/.bashrc
+</div><p id="nlpy6a_250"><span class="control" id="nlpy6a_252">Ce qu'il faut retenir</span>:</p><ul class="list _bullet" id="nlpy6a_251"><li class="list__item" id="nlpy6a_253"><p id="nlpy6a_256"><code class="code" id="nlpy6a_257">cd -</code> est le retour arri&egrave;re de la navigation (indispensable)</p></li><li class="list__item" id="nlpy6a_254"><p id="nlpy6a_258"><code class="code" id="nlpy6a_259">Ctrl+R</code> + &eacute;dition est souvent plus rapide que de retaper</p></li><li class="list__item" id="nlpy6a_255"><p id="nlpy6a_260">La configuration de l'historique se fait une fois et profite toujours</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="nlpy6a_261">L'historique et la compl&eacute;tion sont les fondations de la productivit&eacute; au terminal. Ces fonctionnalit&eacute;s existent depuis les origines de Bash et restent parmi les plus efficaces, &agrave; condition d'&ecirc;tre utilis&eacute;es consciemment.</p><p id="nlpy6a_262"><code class="code" id="nlpy6a_264">Ctrl+R</code> m&eacute;rite d'&ecirc;tre r&eacute;flexe : d&egrave;s que vous cherchez une commande pass&eacute;e, c'est le premier geste &agrave; faire. Les raccourcis d'&eacute;dition (<code class="code" id="nlpy6a_265">Ctrl+A</code>, <code class="code" id="nlpy6a_266">Ctrl+E</code>, <code class="code" id="nlpy6a_267">Ctrl+W</code>, <code class="code" id="nlpy6a_268">Ctrl+U</code>) permettent de modifier une commande sans jamais quitter le clavier pour la souris.</p><p id="nlpy6a_263">La compl&eacute;tion automatique, enrichie par <code class="code" id="nlpy6a_269">bash-completion</code>, transforme la saisie des commandes complexes en une exp&eacute;rience fluide. Enfin, une bonne configuration de l'historique garantit que rien n'est perdu et que les commandes sensibles restent hors de port&eacute;e des regards indiscrets.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-19-00.html" class="navigation-links__prev">Module 19 &mdash; Outils et productivit&eacute;</a><a href="module-19-02.html" class="navigation-links__next">Multiplexeurs de terminal</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

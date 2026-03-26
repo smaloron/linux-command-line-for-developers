@@ -1,0 +1,319 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.210562"><title>Partie 2 &mdash; Liens symboliques et recherche de fichiers | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Liens symboliques et recherche de fichiers | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-03-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Liens symboliques et recherche de fichiers | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-03-02.html#webpage",
+    "url": "writerside-documentation/module-03-02.html",
+    "name": "Partie 2 &mdash; Liens symboliques et recherche de fichiers | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-03-02" data-main-title="Partie 2 — Liens symboliques et recherche de fichiers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-03-00.md|Module 3 — Gestion des fichiers et répertoires"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-03-02" id="module-03-02.md">Partie 2 — Liens symboliques et recherche de fichiers</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-m95j9g_6">Vous g&eacute;rez plusieurs projets qui partagent le m&ecirc;me fichier de configuration. Une modification dans ce fichier doit se r&eacute;percuter partout instantan&eacute;ment. Vous pourriez copier le fichier dans chaque projet, mais alors chaque modification exige de mettre &agrave; jour toutes les copies manuellement &mdash; une source d'erreurs garantie. C'est l&agrave; qu'interviennent les liens : une fa&ccedil;on de faire r&eacute;f&eacute;rencer plusieurs chemins vers un seul et m&ecirc;me contenu.</p><p id="-m95j9g_7">Autre situation : un serveur de production accumule des gigaoctets de logs depuis des mois. Votre script de d&eacute;ploiement g&eacute;n&egrave;re des fichiers temporaires dont vous avez perdu la trace. Un coll&egrave;gue vous demande de trouver tous les fichiers de configuration modifi&eacute;s depuis la derni&egrave;re mise &agrave; jour. Comment retrouver pr&eacute;cis&eacute;ment ces fichiers dans une arborescence de milliers d'entr&eacute;es ?</p><p id="-m95j9g_8">La r&eacute;ponse &agrave; ces deux probl&egrave;mes occupe cette partie : les liens d'un c&ocirc;t&eacute;, la commande <code class="code" id="-m95j9g_11">find</code> de l'autre. Deux outils indispensables dans la bo&icirc;te &agrave; outils de tout d&eacute;veloppeur sous Linux.</p><section class="chapter"><h3 id="les-liens-symboliques-et-physiques" data-toc="les-liens-symboliques-et-physiques">Les liens : symboliques et physiques</h3><p id="-m95j9g_12">Imaginez un m&ecirc;me livre disponible dans plusieurs rayons d'une biblioth&egrave;que. En r&eacute;alit&eacute;, il n'y a qu'un seul exemplaire physique, mais plusieurs fiches de catalogue pointent vers lui. Si vous modifiez le livre, la modification est visible depuis toutes les fiches. C'est l'id&eacute;e des liens sous Linux.</p><section class="chapter"><h4 id="le-syst-me-de-fichiers-et-les-inodes" data-toc="le-syst-me-de-fichiers-et-les-inodes">Le syst&egrave;me de fichiers et les inodes</h4><p id="-m95j9g_19">Pour comprendre les liens, il faut comprendre bri&egrave;vement comment Linux stocke les fichiers. Chaque fichier a un inode : une structure de donn&eacute;es qui contient les m&eacute;tadonn&eacute;es du fichier (taille, permissions, dates, localisation des blocs de donn&eacute;es sur le disque). Le nom du fichier, lui, est stock&eacute; dans le r&eacute;pertoire, et il pointe vers un inode.</p><div class="code-block" data-lang="none">
+Répertoire          Inodes              Données
+-----------         ------              -------
+rapport.txt  -----&gt; inode 1234  ------&gt; [contenu du fichier]
+</div><p id="-m95j9g_21">Cette architecture permet d'avoir plusieurs noms qui pointent vers le m&ecirc;me inode &mdash; c'est un lien physique (hard link). Ou d'avoir un fichier sp&eacute;cial dont le contenu est un chemin vers un autre fichier &mdash; c'est un lien symbolique (symlink).</p></section><section class="chapter"><h4 id="les-liens-symboliques-symlinks" data-toc="les-liens-symboliques-symlinks">Les liens symboliques (symlinks)</h4><p id="-m95j9g_22">Un lien symbolique est un fichier dont le contenu est le chemin vers un autre fichier ou r&eacute;pertoire. C'est un raccourci, comme les raccourcis sur un bureau Windows, mais int&eacute;gr&eacute; au syst&egrave;me de fichiers.</p><div class="code-block" data-lang="bash">
+# Créer un lien symbolique
+# ln -s &lt;cible&gt; &lt;nom-du-lien&gt;
+ln -s /chemin/vers/cible nom-du-lien
+
+# Exemple concret : relier une version spécifique
+ln -s /opt/node-v20.0.0/bin/node /usr/local/bin/node
+
+# Lien vers un répertoire
+ln -s /var/www/html/projet-actuel /var/www/courant
+
+# Vérifier les liens avec ls -l
+ls -l nom-du-lien
+# lrwxrwxrwx 1 user group 25 jan  1 10:00 nom-du-lien -&gt; /chemin/vers/cible
+</div><p id="-m95j9g_24">La lettre <code class="code" id="-m95j9g_27">l</code> au d&eacute;but des permissions indique un lien symbolique. La fl&egrave;che <code class="code" id="-m95j9g_28">-&gt;</code> montre la cible.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 841.015625 94"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="841.015625" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M164.078,47L178.928,47C193.779,47,223.479,47,245.755,47C268.03,47,282.88,47,297.064,47C311.247,47,324.764,47,331.523,47L338.281,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M577.922,47L582.089,47C586.255,47,594.589,47,600.839,47C607.089,47,611.255,47,614.755,47C618.255,47,621.089,47,622.505,47L623.922,47"></path></g><g class="edgeLabels"><g transform="translate(253.1796875, 47)" class="edgeLabel"><g transform="translate(-64.1015625, -12)" class="label"><foreignObject height="24" width="128.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>contenu = chemin</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(86.0390625, 47)" id="flowchart-A-1219" class="node default"><rect height="78" width="156.078125" y="-39" x="-78.0390625" data-et="node" data-id="abc" style="fill:#ffe0b2 !important" class="basic label-container"></rect><g transform="translate(-48.0390625, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="96.078125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>lien-symb.txt<br>(inode 5678)</p></span></div></foreignObject></g></g><g transform="translate(460.1015625, 47)" id="flowchart-B-1220" class="node default"><rect height="78" width="235.640625" y="-39" x="-117.8203125" data-et="node" data-id="abc" style="fill:#c8e6c9 !important" class="basic label-container"></rect><g transform="translate(-87.8203125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="175.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>/home/user/original.txt<br>(inode 1234)</p></span></div></foreignObject></g></g><g transform="translate(730.46875, 47)" id="flowchart-C-1222" class="node default"><rect height="54" width="205.09375" y="-27" x="-102.546875" data-et="node" data-id="abc" style="fill:#e3f2fd !important" class="basic label-container"></rect><g transform="translate(-72.546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="145.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>[données du fichier]</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h5 id="comportement-et-cas-d-usage-des-symlinks" data-toc="comportement-et-cas-d-usage-des-symlinks">Comportement et cas d'usage des symlinks</h5><p id="-m95j9g_29">Les liens symboliques se comportent de fa&ccedil;on transparente : quand vous lisez ou &eacute;crivez via un symlink, vous acc&eacute;dez en r&eacute;alit&eacute; au fichier cible. Si la cible est supprim&eacute;e ou d&eacute;plac&eacute;e, le lien devient &quot;cass&eacute;&quot; (dangling symlink).</p><div class="code-block" data-lang="bash">
+# Cas d'usage 1 : gestion de versions
+# Plusieurs versions d'un outil installées, on pointe vers la courante
+ln -s /opt/jdk-21/ /opt/java-current
+
+# Cas d'usage 2 : fichier de config partagé
+# Un seul fichier source, accessible depuis plusieurs projets
+ln -s ~/dotfiles/.bashrc ~/.bashrc
+ln -s ~/dotfiles/.vimrc ~/.vimrc
+
+# Cas d'usage 3 : répertoire web courant
+ln -s /var/www/html/releases/v2.3.1 /var/www/html/current
+
+# Cas d'usage 4 : compatibilité d'anciens chemins
+# Un outil cherche le fichier à l'ancien emplacement
+ln -s /nouveau/chemin/outil.conf /ancien/chemin/outil.conf
+</div><aside class="prompt" data-type="warning" data-title="" id="-m95j9g_31"><p>Les chemins relatifs dans les symlinks sont relatifs &agrave; l'emplacement du lien, pas &agrave; votre r&eacute;pertoire courant au moment de la cr&eacute;ation. En cas de doute, utilisez des chemins absolus. </p><div class="code-block" data-lang="bash">
+# RISQUE : le chemin relatif peut ne pas fonctionner
+cd /usr/local/bin
+ln -s ../../opt/mon-outil/bin/outil outil   # relatif à /usr/local/bin
+
+# PLUS SUR : chemin absolu
+ln -s /opt/mon-outil/bin/outil /usr/local/bin/outil
+</div></aside></section></section><section class="chapter"><h4 id="les-liens-physiques-hard-links" data-toc="les-liens-physiques-hard-links">Les liens physiques (hard links)</h4><p id="-m95j9g_33">Un lien physique cr&eacute;e un deuxi&egrave;me nom qui pointe vers le m&ecirc;me inode. Il n'y a pas de notion de &quot;original&quot; et de &quot;copie&quot; : les deux noms sont absolument &eacute;quivalents. Le fichier n'est supprim&eacute; du disque que quand le compteur de liens tombe &agrave; z&eacute;ro (quand tous les noms sont supprim&eacute;s).</p><div class="code-block" data-lang="bash">
+# Créer un lien physique (sans -s)
+ln original.txt lien-physique.txt
+
+# Vérifier avec ls -l : le nombre après les permissions est le compteur de liens
+ls -l original.txt lien-physique.txt
+# -rw-r--r-- 2 user group 1234 jan  1 10:00 original.txt
+# -rw-r--r-- 2 user group 1234 jan  1 10:00 lien-physique.txt
+# Le &quot;2&quot; indique que deux noms pointent vers le même inode
+
+# Vérifier avec stat que c'est le même inode
+stat original.txt lien-physique.txt
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 651.78125 174"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="651.78125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_0" d="M169.648,35L177.306,35C184.964,35,200.279,35,210.02,36.094C219.76,37.188,223.927,39.375,227.503,41.253C231.08,43.13,234.066,44.698,235.559,45.482L237.052,46.266"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M190.594,139L194.76,139C198.927,139,207.26,139,213.51,137.906C219.76,136.812,223.927,134.625,227.503,132.747C231.08,130.87,234.066,129.302,235.559,128.518L237.052,127.734"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M388.688,87L392.854,87C397.021,87,405.354,87,411.604,87C417.854,87,422.021,87,425.521,87C429.021,87,431.854,87,433.271,87L434.688,87"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(99.296875, 35)" id="flowchart-A-1329" class="node default"><rect height="54" width="140.703125" y="-27" x="-70.3515625" data-et="node" data-id="abc" style="fill:#c8e6c9 !important" class="basic label-container"></rect><g transform="translate(-40.3515625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="80.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>original.txt</p></span></div></foreignObject></g></g><g transform="translate(314.640625, 87)" id="flowchart-C-1330" class="node default"><rect height="78" width="148.09375" y="-39" x="-74.046875" data-et="node" data-id="abc" style="fill:#fff9c4 !important" class="basic label-container"></rect><g transform="translate(-44.046875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="88.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>inode 1234<br>compteur: 2</p></span></div></foreignObject></g></g><g transform="translate(99.296875, 139)" id="flowchart-B-1331" class="node default"><rect height="54" width="182.59375" y="-27" x="-91.296875" data-et="node" data-id="abc" style="fill:#c8e6c9 !important" class="basic label-container"></rect><g transform="translate(-61.296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="122.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>lien-physique.txt</p></span></div></foreignObject></g></g><g transform="translate(541.234375, 87)" id="flowchart-D-1334" class="node default"><rect height="54" width="205.09375" y="-27" x="-102.546875" data-et="node" data-id="abc" style="fill:#e3f2fd !important" class="basic label-container"></rect><g transform="translate(-72.546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="145.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>[données du fichier]</p></span></div></foreignObject></g></g></g></g></g></svg><p id="-m95j9g_36">Les liens physiques ont des limitations importantes : ils ne peuvent pas pointer vers des r&eacute;pertoires (pour &eacute;viter des boucles dans le syst&egrave;me de fichiers), et ils ne peuvent pas traverser des syst&egrave;mes de fichiers diff&eacute;rents (partitions diff&eacute;rentes).</p></section><section class="chapter"><h4 id="comparaison-symlinks-vs-hard-links" data-toc="comparaison-symlinks-vs-hard-links">Comparaison symlinks vs hard links</h4><div class="table-wrapper"><table class="wide" id="-m95j9g_37"><thead><tr class="ijRowHead" id="-m95j9g_39"><th id="-m95j9g_45"><p>Caract&eacute;ristique</p></th><th id="-m95j9g_46"><p>Lien symbolique</p></th><th id="-m95j9g_47"><p>Lien physique</p></th></tr></thead><tbody><tr id="-m95j9g_40"><td id="-m95j9g_48"><p>Peut pointer vers un r&eacute;pertoire</p></td><td id="-m95j9g_49"><p>Oui</p></td><td id="-m95j9g_50"><p>Non</p></td></tr><tr id="-m95j9g_41"><td id="-m95j9g_51"><p>Peut traverser des partitions</p></td><td id="-m95j9g_52"><p>Oui</p></td><td id="-m95j9g_53"><p>Non</p></td></tr><tr id="-m95j9g_42"><td id="-m95j9g_54"><p>Survit &agrave; la suppression de la cible</p></td><td id="-m95j9g_55"><p>Non (lien cass&eacute;)</p></td><td id="-m95j9g_56"><p>Oui</p></td></tr><tr id="-m95j9g_43"><td id="-m95j9g_57"><p>Visible comme lien dans <code class="code" id="-m95j9g_60">ls -l</code></p></td><td id="-m95j9g_58"><p>Oui (<code class="code" id="-m95j9g_61">l</code> + <code class="code" id="-m95j9g_62">-&gt;</code>)</p></td><td id="-m95j9g_59"><p>Non</p></td></tr><tr id="-m95j9g_44"><td id="-m95j9g_63"><p>Usage courant</p></td><td id="-m95j9g_64"><p>Tr&egrave;s courant</p></td><td id="-m95j9g_65"><p>Rare</p></td></tr></tbody></table></div><p id="-m95j9g_38">En pratique, utilisez presque toujours des liens symboliques. Les liens physiques sont utiles dans des cas sp&eacute;cifiques comme les sauvegardes incr&eacute;mentales (technique utilis&eacute;e par <code class="code" id="-m95j9g_66">rsync</code> et Time Machine).</p></section><section class="chapter"><h4 id="exemple-pratique-liens" data-toc="exemple-pratique-liens">Exemple pratique</h4><p id="-m95j9g_67">Mise en place d'un syst&egrave;me de gestion de configurations pour plusieurs environnements :</p><div class="code-block" data-lang="bash">
+# Structure : un seul répertoire de configs, des liens par environnement
+mkdir -p configs/{base,dev,prod} app
+
+# Créer la config de base
+cat &gt; configs/base/database.conf &lt;&lt; 'EOF'
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=myapp
+EOF
+
+# Créer les surcharges par environnement
+cat &gt; configs/dev/database.conf &lt;&lt; 'EOF'
+DB_HOST=localhost
+DB_USER=dev_user
+DB_PASS=dev_password
+EOF
+
+# L'application attend sa config dans app/config/
+mkdir -p app/config
+
+# Lier la config dev pour l'environnement de développement
+ln -s &quot;$(pwd)/configs/dev&quot; app/config/env
+
+# Vérifier
+ls -la app/config/
+# lrwxrwxrwx 1 user group XX jan  1 10:00 env -&gt; /home/user/configs/dev
+
+# Pour passer en production : remplacer le lien
+rm app/config/env
+ln -s &quot;$(pwd)/configs/prod&quot; app/config/env
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-m95j9g_69">Vous installez deux versions de Python sur votre syst&egrave;me : <code class="code" id="-m95j9g_71">python3.11</code> et <code class="code" id="-m95j9g_72">python3.12</code>, toutes deux disponibles dans <code class="code" id="-m95j9g_73">/usr/bin/</code>. Cr&eacute;ez un lien symbolique <code class="code" id="-m95j9g_74">python3</code> dans <code class="code" id="-m95j9g_75">/tmp/bin/</code> (pour simuler <code class="code" id="-m95j9g_76">/usr/local/bin/</code>) qui pointe vers <code class="code" id="-m95j9g_77">python3.11</code>. V&eacute;rifiez le lien avec <code class="code" id="-m95j9g_78">ls -la</code>, puis mettez-le &agrave; jour pour pointer vers <code class="code" id="-m95j9g_79">python3.12</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer le répertoire de simulation
+mkdir -p /tmp/bin
+
+# Simuler les exécutables
+touch /tmp/bin/python3.11 /tmp/bin/python3.12
+chmod +x /tmp/bin/python3.11 /tmp/bin/python3.12
+
+# Créer le lien symbolique vers python3.11
+ln -s /tmp/bin/python3.11 /tmp/bin/python3
+
+# Vérifier
+ls -la /tmp/bin/
+# lrwxrwxrwx ... python3 -&gt; /tmp/bin/python3.11
+
+# Mettre à jour le lien vers python3.12
+# Option 1 : supprimer et recréer
+rm /tmp/bin/python3
+ln -s /tmp/bin/python3.12 /tmp/bin/python3
+
+# Option 2 : ln -sf (force, remplace le lien existant)
+ln -sf /tmp/bin/python3.12 /tmp/bin/python3
+
+# Vérifier la mise à jour
+ls -la /tmp/bin/python3
+# lrwxrwxrwx ... python3 -&gt; /tmp/bin/python3.12
+</div><p id="-m95j9g_81">L'option <code class="code" id="-m95j9g_83">-f</code> de <code class="code" id="-m95j9g_84">ln</code> (force) supprime automatiquement le lien existant avant d'en cr&eacute;er un nouveau. C'est la m&eacute;thode &agrave; privil&eacute;gier dans les scripts pour &eacute;viter l'erreur &quot;File exists&quot;.</p></div></div></section></section></section><section class="chapter"><h3 id="rechercher-des-fichiers-avec-find" data-toc="rechercher-des-fichiers-avec-find">Rechercher des fichiers avec <code class="code" id="-m95j9g_98">find</code></h3><p id="-m95j9g_86">Vous travaillez sur un serveur qui tourne depuis deux ans. Il contient des dizaines de milliers de fichiers. Comment retrouver tous les fichiers <code class="code" id="-m95j9g_99">.env</code> qui pourraient contenir des secrets ? Tous les fichiers de plus de 100 Mo qui remplissent le disque ? Tous les fichiers modifi&eacute;s depuis minuit pour voir ce qui a chang&eacute; ? Comment ensuite agir sur chacun de ces fichiers trouv&eacute;s ?</p><p id="-m95j9g_87">La commande <code class="code" id="-m95j9g_100">find</code> est l'outil de recherche de fichiers par excellence sous Linux. Elle est puissante, rapide, et permet d'agir directement sur les fichiers trouv&eacute;s.</p><section class="chapter"><h4 id="syntaxe-g-n-rale-de-find" data-toc="syntaxe-g-n-rale-de-find">Syntaxe g&eacute;n&eacute;rale de <code class="code" id="-m95j9g_104">find</code></h4><div class="code-block" data-lang="bash">
+find &lt;chemin&gt; &lt;critères&gt; [action]
+</div><p id="-m95j9g_103">Le chemin indique o&ugrave; chercher. Les crit&egrave;res filtrent les r&eacute;sultats. L'action (optionnelle) fait quelque chose avec chaque fichier trouv&eacute;.</p></section><section class="chapter"><h4 id="rechercher-par-nom" data-toc="rechercher-par-nom">Rechercher par nom</h4><div class="code-block" data-lang="bash">
+# Trouver tous les fichiers nommés exactement &quot;config.json&quot;
+find . -name &quot;config.json&quot;
+
+# Sensibilité à la casse : -iname pour ignorer
+find . -iname &quot;readme.md&quot;   # trouve README.md, readme.md, Readme.md
+
+# Utiliser des wildcards (entre guillemets !)
+find . -name &quot;*.log&quot;
+find . -name &quot;test_*.py&quot;
+find /etc -name &quot;*.conf&quot;
+
+# Chercher dans plusieurs répertoires
+find /etc /var/log -name &quot;*.conf&quot;
+</div><aside class="prompt" data-type="warning" data-title="" id="-m95j9g_106"><p>Le pattern de recherche doit &ecirc;tre entre guillemets. Sans guillemets, le shell interpr&egrave;te `*.log` avant de passer l'argument &agrave; `find`, ce qui donne des r&eacute;sultats inattendus. </p><div class="code-block" data-lang="bash">
+# MAUVAIS : le shell développe *.log dans le répertoire courant
+find . -name *.log
+
+# BON : les guillemets transmettent le pattern à find
+find . -name &quot;*.log&quot;
+</div></aside></section><section class="chapter"><h4 id="rechercher-par-type" data-toc="rechercher-par-type">Rechercher par type</h4><div class="code-block" data-lang="bash">
+# Fichiers réguliers uniquement (-type f)
+find . -type f -name &quot;*.js&quot;
+
+# Répertoires uniquement (-type d)
+find . -type d -name &quot;node_modules&quot;
+
+# Liens symboliques uniquement (-type l)
+find /usr/bin -type l
+
+# Trouver les liens symboliques cassés
+find . -type l ! -e
+</div></section><section class="chapter"><h4 id="rechercher-par-taille" data-toc="rechercher-par-taille">Rechercher par taille</h4><div class="code-block" data-lang="bash">
+# Fichiers de plus de 10 Mo
+find /var/log -type f -size +10M
+
+# Fichiers de moins de 1 Ko
+find . -type f -size -1k
+
+# Fichiers d'exactement 0 octet (fichiers vides)
+find . -type f -size 0
+
+# Unités : c (octets), k (kilo), M (méga), G (giga)
+find / -type f -size +1G    # fichiers de plus de 1 Go
+</div></section><section class="chapter"><h4 id="rechercher-par-date" data-toc="rechercher-par-date">Rechercher par date</h4><div class="code-block" data-lang="bash">
+# Modifiés dans les 7 derniers jours (-mtime en jours)
+find . -type f -mtime -7
+
+# Modifiés il y a plus de 30 jours
+find /var/log -type f -mtime +30
+
+# Modifiés dans la dernière heure (-mmin en minutes)
+find /tmp -type f -mmin -60
+
+# Accédés (consultes) dans les 24 dernières heures
+find . -type f -atime -1
+</div></section><section class="chapter"><h4 id="rechercher-par-permissions" data-toc="rechercher-par-permissions">Rechercher par permissions</h4><div class="code-block" data-lang="bash">
+# Fichiers exécutables
+find . -type f -perm /111
+
+# Fichiers avec les permissions exactes 644
+find . -type f -perm 644
+
+# Fichiers world-writable (dangereux en sécurité)
+find / -type f -perm -o+w
+
+# Fichiers appartenant à un utilisateur
+find /var/www -user www-data
+</div></section><section class="chapter"><h4 id="combiner-les-crit-res" data-toc="combiner-les-crit-res">Combiner les crit&egrave;res</h4><div class="code-block" data-lang="bash">
+# ET implicite : les deux critères doivent être vrais
+find . -type f -name &quot;*.log&quot; -size +1M
+
+# ET explicite avec -a
+find . -type f -name &quot;*.log&quot; -a -size +1M
+
+# OU avec -o (parenthèses pour la priorité)
+find . \( -name &quot;*.log&quot; -o -name &quot;*.tmp&quot; \)
+
+# NON avec ! ou -not
+find . -type f -not -name &quot;*.git&quot;
+find . -type f ! -name &quot;*.min.js&quot;
+</div></section><section class="chapter"><h4 id="agir-sur-les-fichiers-trouv-s" data-toc="agir-sur-les-fichiers-trouv-s">Agir sur les fichiers trouv&eacute;s</h4><p id="-m95j9g_113">C'est l&agrave; que <code class="code" id="-m95j9g_117">find</code> devient vraiment puissant. Plut&ocirc;t que de simplement lister des fichiers, vous pouvez ex&eacute;cuter une commande sur chacun.</p><div class="code-block" data-lang="bash">
+# Supprimer les fichiers trouvés
+find . -name &quot;*.tmp&quot; -delete
+find . -type f -name &quot;*.log&quot; -mtime +30 -delete
+
+# Exécuter une commande sur chaque fichier trouvé avec -exec
+# Le {} est remplacé par le chemin du fichier
+# Le \; termine la commande (ou + pour exécuter en lot)
+find . -name &quot;*.sh&quot; -exec chmod +x {} \;
+
+# Avec + : regroupe les résultats en un seul appel (plus efficace)
+find . -name &quot;*.py&quot; -exec grep -l &quot;TODO&quot; {} +
+
+# Afficher des informations détaillées
+find /var/log -name &quot;*.log&quot; -exec ls -lh {} \;
+
+# Compresser les vieux logs
+find /var/log -name &quot;*.log&quot; -mtime +7 -exec gzip {} \;
+</div><aside class="prompt" data-type="note" data-title="" id="-m95j9g_115"><p>La diff&eacute;rence entre `\;` et `+` dans `-exec` : - `\;` : lance une commande par fichier trouv&eacute; - `+` : regroupe tous les fichiers et les passe &agrave; une seule commande </p><p id="-m95j9g_118">Pour des raisons de performance, pr&eacute;f&eacute;rez <code class="code" id="-m95j9g_119">+</code> quand la commande accepte plusieurs arguments (comme <code class="code" id="-m95j9g_120">chmod</code>, <code class="code" id="-m95j9g_121">grep</code>, <code class="code" id="-m95j9g_122">rm</code>).</p></aside><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 323.04296875 998.84375" height="998.84375" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="323.04296875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M168.137,86L168.137,90.167C168.137,94.333,168.137,102.667,168.137,108.917C168.137,115.167,168.137,119.333,168.137,122.833C168.137,126.333,168.137,129.167,168.137,130.583L168.137,132"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M136.376,190L129.122,196.167C121.868,202.333,107.36,214.667,100.635,224.879C93.911,235.092,94.97,243.184,95.942,250.615C96.915,258.046,97.801,264.816,98.244,268.201L98.687,271.585"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_B_2" d="M140.392,294.634L145.016,283.362C149.64,272.089,158.888,249.545,163.513,235.189C168.137,220.833,168.137,214.667,168.137,209.167C168.137,203.667,168.137,198.833,168.137,196.417L168.137,194"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_3" d="M110.258,468.016L110.174,474.099C110.091,480.182,109.924,492.349,113.254,504.46C116.584,516.57,123.41,528.625,129.908,540.1C136.405,551.574,142.574,562.469,145.659,567.916L148.744,573.363"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_B_4" d="M220.371,576.844L227.031,564.789C233.69,552.735,247.009,528.625,253.669,493.444C260.328,458.263,260.328,412.01,260.328,365.758C260.328,319.505,260.328,273.253,255.887,247.043C251.445,220.833,242.562,214.667,234.227,208.88C225.891,203.094,218.104,197.687,214.21,194.984L210.316,192.281"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_5" d="M185.543,735.344L185.46,741.427C185.376,747.51,185.21,759.677,185.126,768.844C185.043,778.01,185.043,784.177,185.043,789.677C185.043,795.177,185.043,800.01,185.043,802.427L185.043,804.844"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_6" d="M185.043,862.844L185.043,867.01C185.043,871.177,185.043,879.51,185.043,885.76C185.043,892.01,185.043,896.177,185.043,899.677C185.043,903.177,185.043,906.01,185.043,907.427L185.043,908.844"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(168.13671875, 227)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g transform="translate(109.7578125, 504.515625)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g transform="translate(260.328125, 365.7578125)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g transform="translate(185.04296875, 771.84375)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(168.13671875, 47)" id="flowchart-A-1447" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#e3f2fd !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>find . -name '*.log' -mtime +30 -exec gzip {} +</p></span></div></foreignObject></g></g><g transform="translate(168.13671875, 163)" id="flowchart-B-1448" class="node default"><rect height="54" width="180.765625" y="-27" x="-90.3828125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.3828125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="120.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Parcours récursif</p></span></div></foreignObject></g></g><g transform="translate(109.7578125, 365.7578125)" id="flowchart-C-1450" class="node default"><polygon transform="translate(-101.7578125,101.7578125)" class="label-container" points="101.7578125,0 203.515625,-101.7578125 101.7578125,-203.515625 0,-101.7578125"></polygon><g transform="translate(-74.7578125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="149.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Correspond au nom ?</p></span></div></foreignObject></g></g><g transform="translate(185.04296875, 638.1796875)" id="flowchart-D-1454" class="node default"><polygon transform="translate(-96.6640625,96.6640625)" class="label-container" points="96.6640625,0 193.328125,-96.6640625 96.6640625,-193.328125 0,-96.6640625"></polygon><g transform="translate(-69.6640625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="139.328125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Modifié &gt; 30 jours ?</p></span></div></foreignObject></g></g><g transform="translate(185.04296875, 835.84375)" id="flowchart-E-1458" class="node default"><rect height="54" width="181.1875" y="-27" x="-90.59375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.59375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="121.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ajouter à la liste</p></span></div></foreignObject></g></g><g transform="translate(185.04296875, 951.84375)" id="flowchart-F-1460" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#c8e6c9 !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>gzip fichier1.log fichier2.log ...</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="exemple-pratique-find" data-toc="exemple-pratique-find">Exemples pratiques de <code class="code" id="-m95j9g_125">find</code> en contexte CDA</h4><div class="code-block" data-lang="bash">
+# Trouver tous les fichiers de config pouvant contenir des secrets
+find . -name &quot;.env&quot; -o -name &quot;*.env&quot; -o -name &quot;secrets.json&quot;
+
+# Trouver les node_modules pour connaître leur taille totale
+find . -name &quot;node_modules&quot; -type d -exec du -sh {} \;
+
+# Trouver les fichiers Python contenant &quot;TODO&quot; ou &quot;FIXME&quot;
+find . -name &quot;*.py&quot; -exec grep -l &quot;TODO\|FIXME&quot; {} +
+
+# Nettoyer les fichiers de bytecode Python
+find . -name &quot;*.pyc&quot; -delete
+find . -type d -name &quot;__pycache__&quot; -exec rm -rf {} +
+
+# Trouver les fichiers modifiés récemment (depuis le dernier commit)
+find . -newer .git/HEAD -type f \
+       -not -path &quot;./.git/*&quot; \
+       -not -path &quot;./node_modules/*&quot;
+
+# Trouver les gros fichiers dans les logs
+find /var/log -type f -size +50M -exec ls -lh {} \;
+
+# Corriger les permissions sur un répertoire web
+find /var/www/html -type d -exec chmod 755 {} \;
+find /var/www/html -type f -exec chmod 644 {} \;
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-m95j9g_126">Un d&eacute;veloppeur vous signale que le disque du serveur de d&eacute;veloppement est presque plein. Vous devez investiguer. &Eacute;crivez les commandes <code class="code" id="-m95j9g_129">find</code> qui permettent de :</p><ol class="list _decimal" id="-m95j9g_127" type="1"><li class="list__item" id="-m95j9g_130"><p id="-m95j9g_134">Trouver tous les fichiers de plus de 50 Mo dans <code class="code" id="-m95j9g_135">/var/log</code> et <code class="code" id="-m95j9g_136">/tmp</code></p></li><li class="list__item" id="-m95j9g_131"><p id="-m95j9g_137">Trouver tous les fichiers <code class="code" id="-m95j9g_138">.log</code> modifi&eacute;s il y a plus de 14 jours dans le r&eacute;pertoire courant</p></li><li class="list__item" id="-m95j9g_132"><p id="-m95j9g_139">Trouver et supprimer tous les fichiers <code class="code" id="-m95j9g_140">.tmp</code> dans <code class="code" id="-m95j9g_141">/tmp/</code> en affichant chaque suppression (verbose)</p></li><li class="list__item" id="-m95j9g_133"><p id="-m95j9g_142">Trouver les r&eacute;pertoires <code class="code" id="-m95j9g_143">node_modules</code> et afficher leur taille</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Fichiers de plus de 50 Mo dans /var/log et /tmp
+find /var/log /tmp -type f -size +50M -exec ls -lh {} \;
+
+# Variante : avec un affichage plus lisible
+find /var/log /tmp -type f -size +50M \
+    -printf &quot;%s\t%p\n&quot; 2&gt;/dev/null | \
+    sort -rn | \
+    awk '{printf &quot;%.1fMB\t%s\n&quot;, $1/1048576, $2}'
+
+# 2. Fichiers .log modifiés il y a plus de 14 jours
+find . -type f -name &quot;*.log&quot; -mtime +14
+
+# 3. Supprimer les .tmp avec affichage (verbose)
+find /tmp -type f -name &quot;*.tmp&quot; -exec rm -v {} \;
+
+# Alternativement avec -delete et printf
+find /tmp -type f -name &quot;*.tmp&quot; -printf &quot;Suppression : %p\n&quot; -delete
+
+# 4. Trouver les node_modules et afficher leur taille
+find . -name &quot;node_modules&quot; -type d -exec du -sh {} \;
+
+# Version plus propre qui ignore les node_modules imbriqués
+find . -name &quot;node_modules&quot; -type d -prune -exec du -sh {} \;
+</div><p id="-m95j9g_145">Pour la question 4, l'option <code class="code" id="-m95j9g_147">-prune</code> est un outil avanc&eacute; : elle dit &agrave; <code class="code" id="-m95j9g_148">find</code> de ne pas descendre dans les r&eacute;pertoires trouv&eacute;s, ce qui &eacute;vite de compter des <code class="code" id="-m95j9g_149">node_modules</code> imbriqu&eacute;s &agrave; l'int&eacute;rieur d'autres <code class="code" id="-m95j9g_150">node_modules</code>.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-m95j9g_151">Vous h&eacute;ritez d'un projet mal entretenu sur un serveur de d&eacute;veloppement. Vous devez effectuer un audit et une s&eacute;rie de corrections.</p><p id="-m95j9g_152"><span class="control" id="-m95j9g_156">Contexte</span>: le projet est dans <code class="code" id="-m95j9g_157">/srv/legacy-project/</code>. Vous devez :</p><ol class="list _decimal" id="-m95j9g_153" type="1"><li class="list__item" id="-m95j9g_158"><p id="-m95j9g_163">Cr&eacute;er un lien symbolique <code class="code" id="-m95j9g_164">/srv/current</code> qui pointe vers <code class="code" id="-m95j9g_165">/srv/legacy-project/</code> pour permettre l'acc&egrave;s via un chemin stable</p></li><li class="list__item" id="-m95j9g_159"><p id="-m95j9g_166">Trouver tous les fichiers de plus de 1 Mo dans le projet et lister leur taille (pour d&eacute;cider quoi archiver)</p></li><li class="list__item" id="-m95j9g_160"><p id="-m95j9g_167">Trouver tous les fichiers <code class="code" id="-m95j9g_168">.log</code> dans le projet et les d&eacute;placer dans un r&eacute;pertoire <code class="code" id="-m95j9g_169">/srv/legacy-project/logs-archive/</code></p></li><li class="list__item" id="-m95j9g_161"><p id="-m95j9g_170">Trouver tous les scripts <code class="code" id="-m95j9g_171">.sh</code> et leur ajouter les permissions d'ex&eacute;cution</p></li><li class="list__item" id="-m95j9g_162"><p id="-m95j9g_172">Trouver les fichiers <code class="code" id="-m95j9g_173">.env</code> pour v&eacute;rifier qu'ils ne sont pas versionn&eacute;s (les lister, puis afficher un avertissement)</p></li></ol><p id="-m95j9g_154">Simulez d'abord l'environnement, puis &eacute;crivez les commandes d'audit.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# === SIMULATION DE L'ENVIRONNEMENT ===
+mkdir -p /tmp/srv/legacy-project/{src,config,logs,scripts}
+
+# Créer des fichiers de différentes tailles
+dd if=/dev/urandom of=/tmp/srv/legacy-project/dump.sql \
+   bs=1M count=5 2&gt;/dev/null
+dd if=/dev/urandom of=/tmp/srv/legacy-project/logs/app.log \
+   bs=1M count=2 2&gt;/dev/null
+touch /tmp/srv/legacy-project/src/app.py
+touch /tmp/srv/legacy-project/config/.env
+touch /tmp/srv/legacy-project/scripts/deploy.sh
+touch /tmp/srv/legacy-project/scripts/backup.sh
+touch /tmp/srv/legacy-project/logs/error.log
+
+# === AUDIT ET CORRECTIONS ===
+PROJECT=&quot;/tmp/srv/legacy-project&quot;
+
+# 1. Lien symbolique vers le projet
+ln -s &quot;$PROJECT&quot; /tmp/srv/current
+ls -la /tmp/srv/current
+
+# 2. Fichiers de plus de 1 Mo
+echo &quot;=== Fichiers &gt; 1 Mo ===&quot;
+find &quot;$PROJECT&quot; -type f -size +1M -exec ls -lh {} \;
+
+# 3. Déplacer les .log dans logs-archive/
+mkdir -p &quot;$PROJECT/logs-archive&quot;
+find &quot;$PROJECT&quot; -type f -name &quot;*.log&quot; \
+    -not -path &quot;$PROJECT/logs-archive/*&quot; \
+    -exec mv -v {} &quot;$PROJECT/logs-archive/&quot; \;
+
+# 4. Rendre les scripts exécutables
+echo &quot;=== Scripts rendus exécutables ===&quot;
+find &quot;$PROJECT&quot; -type f -name &quot;*.sh&quot; -exec chmod +x {} \;
+find &quot;$PROJECT&quot; -type f -name &quot;*.sh&quot; -exec ls -lh {} \;
+
+# 5. Détecter les fichiers .env
+echo &quot;&quot;
+echo &quot;=== AVERTISSEMENT : fichiers .env détectés ===&quot;
+find &quot;$PROJECT&quot; -name &quot;.env&quot; -type f
+echo &quot;Vérifiez que ces fichiers ne sont pas dans .gitignore !&quot;
+echo &quot;Commande : grep -r '\.env' .gitignore&quot;
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-m95j9g_175">Les liens symboliques et la commande <code class="code" id="-m95j9g_177">find</code> sont deux outils que vous utiliserez r&eacute;guli&egrave;rement dans votre carri&egrave;re de d&eacute;veloppeur. Les symlinks vous permettent de cr&eacute;er des r&eacute;f&eacute;rences partag&eacute;es sans dupliquer les fichiers &mdash; une technique fondamentale pour g&eacute;rer les configurations multi-environnements et les d&eacute;ploiements blue/green. La commande <code class="code" id="-m95j9g_178">find</code> est votre loupe pour naviguer dans des arborescences complexes, que ce soit pour auditer un serveur, nettoyer des fichiers temporaires, corriger des permissions ou pr&eacute;parer un d&eacute;ploiement.</p><p id="-m95j9g_176">Dans la partie suivante, vous d&eacute;couvrirez le globbing : la fa&ccedil;on dont le shell lui-m&ecirc;me interpr&egrave;te des patterns comme <code class="code" id="-m95j9g_179">*.js</code> ou <code class="code" id="-m95j9g_180">{src,tests}/</code> pour vous permettre de travailler sur des ensembles de fichiers avec une syntaxe concise et puissante.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-03-01.html" class="navigation-links__prev">Partie 1 &mdash; Cr&eacute;er, copier, d&eacute;placer et supprimer</a><a href="module-03-03.html" class="navigation-links__next">Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

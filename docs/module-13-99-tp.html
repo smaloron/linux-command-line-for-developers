@@ -1,0 +1,491 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.666031"><title>TP : Syst&egrave;me de sauvegarde et d&eacute;ploiement automatis&eacute; | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-l-environnement","level":0,"title":"Étape 1 : Mise en place de l\u0027environnement","anchor":"#tape-1-mise-en-place-de-l-environnement"},{"id":"tape-2-cr-ation-et-v-rification-des-archives","level":0,"title":"Étape 2 : Création et vérification des archives","anchor":"#tape-2-cr-ation-et-v-rification-des-archives"},{"id":"tape-3-script-de-sauvegarde-avec-rotation","level":0,"title":"Étape 3 : Script de sauvegarde avec rotation","anchor":"#tape-3-script-de-sauvegarde-avec-rotation"},{"id":"tape-4-script-de-d-ploiement-avec-rsync","level":0,"title":"Étape 4 : Script de déploiement avec rsync","anchor":"#tape-4-script-de-d-ploiement-avec-rsync"},{"id":"tape-5-t-l-chargement-et-traitement-avec-curl","level":0,"title":"Étape 5 : Téléchargement et traitement avec curl","anchor":"#tape-5-t-l-chargement-et-traitement-avec-curl"},{"id":"tape-6-bilan-et-r-capitulatif","level":0,"title":"Étape 6 : Bilan et récapitulatif","anchor":"#tape-6-bilan-et-r-capitulatif"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Syst&egrave;me de sauvegarde et d&eacute;ploiement automatis&eacute; | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-13-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Syst&egrave;me de sauvegarde et d&eacute;ploiement automatis&eacute; | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-13-99-tp.html#webpage",
+    "url": "writerside-documentation/module-13-99-tp.html",
+    "name": "TP : Syst&egrave;me de sauvegarde et d&eacute;ploiement automatis&eacute; | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-13-99-TP" data-main-title="TP : Système de sauvegarde et déploiement automatisé" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-13-00.md|Module 13 — Archivage, compression et transfert de fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-13-99-TP" id="module-13-99-TP.md">TP : Système de sauvegarde et déploiement automatisé</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="z1wrvic_16">Vous venez d'&ecirc;tre recrut&eacute; comme d&eacute;veloppeur dans une PME qui h&eacute;berge une application web interne pour la gestion des ressources humaines. Le responsable technique vous confie votre premi&egrave;re mission : mettre en place un syst&egrave;me de sauvegarde fiable et un script de d&eacute;ploiement r&eacute;utilisable.</p><p id="z1wrvic_17">Jusqu'&agrave; pr&eacute;sent, les sauvegardes &eacute;taient faites manuellement, de mani&egrave;re irr&eacute;guli&egrave;re, et les d&eacute;ploiements se faisaient &agrave; la main sans proc&eacute;dure document&eacute;e. Une restauration d'urgence r&eacute;cente a pris quatre heures parce que personne ne savait exactement o&ugrave; &eacute;taient les sauvegardes ni comment les utiliser.</p><p id="z1wrvic_18">Votre mission : automatiser tout cela proprement, avec des scripts robustes, document&eacute;s et testables.</p><p id="z1wrvic_19">L'application est une application Node.js. Sur votre machine locale, elle est dans <code class="code" id="z1wrvic_20">~/tp-module13/app/</code>. Vous simulerez le serveur distant en utilisant un second r&eacute;pertoire local, <code class="code" id="z1wrvic_21">~/tp-module13/remote/</code>, qui jouera le r&ocirc;le du serveur de production.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="z1wrvic_22"><li class="list__item" id="z1wrvic_23"><p id="z1wrvic_28">Cr&eacute;er et v&eacute;rifier des archives tar.gz excluant les fichiers non pertinents</p></li><li class="list__item" id="z1wrvic_24"><p id="z1wrvic_29">Mettre en place un syst&egrave;me de sauvegarde avec rotation</p></li><li class="list__item" id="z1wrvic_25"><p id="z1wrvic_30">&Eacute;crire un script de d&eacute;ploiement complet avec <code class="code" id="z1wrvic_31">rsync</code></p></li><li class="list__item" id="z1wrvic_26"><p id="z1wrvic_32">Valider un d&eacute;ploiement avec <code class="code" id="z1wrvic_33">curl</code></p></li><li class="list__item" id="z1wrvic_27"><p id="z1wrvic_34">Comparer les formats de compression et choisir le bon selon le contexte</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="z1wrvic_35">2h30 &agrave; 3h</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="z1wrvic_36"><li class="list__item" id="z1wrvic_38"><p id="z1wrvic_42">Linux ou WSL2 avec Bash</p></li><li class="list__item" id="z1wrvic_39"><p id="z1wrvic_43"><code class="code" id="z1wrvic_44">tar</code>, <code class="code" id="z1wrvic_45">gzip</code>, <code class="code" id="z1wrvic_46">zip</code>, <code class="code" id="z1wrvic_47">rsync</code>, <code class="code" id="z1wrvic_48">curl</code>, <code class="code" id="z1wrvic_49">jq</code> install&eacute;s</p></li><li class="list__item" id="z1wrvic_40"><p id="z1wrvic_50">Notions de base de scripting bash (Module 14 ou &eacute;quivalent)</p></li><li class="list__item" id="z1wrvic_41"><p id="z1wrvic_51">SSH configur&eacute; pour la connexion &agrave; votre serveur (pour l'&eacute;tape optionnelle)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-l-environnement" data-toc="tape-1-mise-en-place-de-l-environnement">&Eacute;tape 1 : Mise en place de l'environnement</h2><section class="chapter"><h3 id="1-1-cr-er-la-structure-de-l-application-simul-e" data-toc="1-1-cr-er-la-structure-de-l-application-simul-e">1.1 Cr&eacute;er la structure de l'application simul&eacute;e</h3><p id="z1wrvic_54">Commencez par cr&eacute;er une arborescence qui simule une vraie application Node.js.</p><div class="code-block" data-lang="bash">
+# Créer les répertoires de travail
+mkdir -p ~/tp-module13/{app,remote,backups,scripts}
+
+# Créer la structure de l'application
+mkdir -p ~/tp-module13/app/{src,config,public,logs,node_modules,.git}
+
+# Créer les fichiers de l'application
+cat &gt; ~/tp-module13/app/src/index.js &lt;&lt; 'EOF'
+// Point d'entrée de l'application
+const express = require('express');
+const app = express();
+app.get('/health', (req, res) =&gt; {
+    res.json({ status: 'ok', version: '1.0.0' });
+});
+app.listen(3000);
+EOF
+
+cat &gt; ~/tp-module13/app/config/app.conf &lt;&lt; 'EOF'
+PORT=3000
+NODE_ENV=production
+LOG_LEVEL=info
+EOF
+
+cat &gt; ~/tp-module13/app/.env &lt;&lt; 'EOF'
+DB_PASSWORD=secret123
+API_KEY=mysecretapikey
+EOF
+
+echo &quot;Fichier HTML principal&quot; &gt; ~/tp-module13/app/public/index.html
+echo &quot;body { margin: 0; }&quot; &gt; ~/tp-module13/app/public/style.css
+
+# Simuler un répertoire node_modules volumineux
+mkdir -p ~/tp-module13/app/node_modules/express/lib
+echo &quot;// module express simulé&quot; &gt; \
+    ~/tp-module13/app/node_modules/express/index.js
+
+# Simuler des logs
+echo &quot;2024-01-15 10:00:01 INFO Server started&quot; &gt; \
+    ~/tp-module13/app/logs/app.log
+echo &quot;2024-01-15 10:05:22 ERROR Database connection failed&quot; &gt;&gt; \
+    ~/tp-module13/app/logs/app.log
+
+cat &gt; ~/tp-module13/app/package.json &lt;&lt; 'EOF'
+{
+    &quot;name&quot;: &quot;rh-app&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;description&quot;: &quot;Application RH interne&quot;
+}
+EOF
+
+echo &quot;# Application RH&quot; &gt; ~/tp-module13/app/README.md
+
+echo &quot;Structure créée :&quot;
+find ~/tp-module13/app -type f | sort
+</div></section><section class="chapter"><h3 id="1-2-v-rifier-la-structure" data-toc="1-2-v-rifier-la-structure">1.2 V&eacute;rifier la structure</h3><div class="code-block" data-lang="bash">
+# Lister l'arborescence complète
+ls -la ~/tp-module13/app/
+echo &quot;&quot;
+echo &quot;Taille totale de l'application :&quot;
+du -sh ~/tp-module13/app/
+</div></section></section><section class="chapter"><h2 id="tape-2-cr-ation-et-v-rification-des-archives" data-toc="tape-2-cr-ation-et-v-rification-des-archives">&Eacute;tape 2 : Cr&eacute;ation et v&eacute;rification des archives</h2><section class="chapter"><h3 id="2-1-cr-er-votre-premi-re-archive" data-toc="2-1-cr-er-votre-premi-re-archive">2.1 Cr&eacute;er votre premi&egrave;re archive</h3><p id="z1wrvic_60">Cr&eacute;ez une archive compress&eacute;e de l'application en excluant les &eacute;l&eacute;ments qui ne doivent pas &ecirc;tre archiv&eacute;s.</p><p id="z1wrvic_61"><span class="control" id="z1wrvic_63">&Agrave; exclure :</span> <code class="code" id="z1wrvic_64">node_modules/</code>, <code class="code" id="z1wrvic_65">.git/</code>, <code class="code" id="z1wrvic_66">.env</code>, <code class="code" id="z1wrvic_67">logs/</code></p><div class="code-block" data-lang="bash">
+cd ~/tp-module13/
+
+# Créer l'archive
+tar -czvf backups/app-test.tar.gz app/ \
+    --exclude=&quot;app/node_modules&quot; \
+    --exclude=&quot;app/.git&quot; \
+    --exclude=&quot;app/.env&quot; \
+    --exclude=&quot;app/logs&quot;
+
+# Vérifier le contenu de l'archive
+echo &quot;=== Contenu de l'archive ===&quot;
+tar -tvf backups/app-test.tar.gz
+
+# Vérifier que .env et node_modules sont bien absents
+echo &quot;&quot;
+echo &quot;=== Vérification : .env présent ? ===&quot;
+tar -tvf backups/app-test.tar.gz | grep &quot;.env&quot; \
+    &amp;&amp; echo &quot;PROBLEME : .env trouvé !&quot; \
+    || echo &quot;OK : .env absent de l'archive&quot;
+
+echo &quot;=== Vérification : node_modules présent ? ===&quot;
+tar -tvf backups/app-test.tar.gz | grep &quot;node_modules&quot; \
+    &amp;&amp; echo &quot;PROBLEME : node_modules trouvé !&quot; \
+    || echo &quot;OK : node_modules absent de l'archive&quot;
+</div></section><section class="chapter"><h3 id="2-2-comparer-les-formats-de-compression" data-toc="2-2-comparer-les-formats-de-compression">2.2 Comparer les formats de compression</h3><p id="z1wrvic_68">Comparez l'efficacit&eacute; de gzip, bzip2 et zip sur votre archive.</p><div class="code-block" data-lang="bash">
+cd ~/tp-module13/
+
+# gzip
+tar -czf backups/app-compare.tar.gz app/ \
+    --exclude=&quot;app/node_modules&quot; \
+    --exclude=&quot;app/.git&quot; \
+    --exclude=&quot;app/.env&quot; \
+    --exclude=&quot;app/logs&quot;
+
+# bzip2
+tar -cjf backups/app-compare.tar.bz2 app/ \
+    --exclude=&quot;app/node_modules&quot; \
+    --exclude=&quot;app/.git&quot; \
+    --exclude=&quot;app/.env&quot; \
+    --exclude=&quot;app/logs&quot;
+
+# zip
+zip -r backups/app-compare.zip app/ \
+    --exclude &quot;app/node_modules/*&quot; \
+    --exclude &quot;app/.git/*&quot; \
+    --exclude &quot;app/.env&quot; \
+    --exclude &quot;app/logs/*&quot;
+
+# Comparer les tailles
+echo &quot;=== Comparaison des tailles ===&quot;
+echo &quot;Répertoire source :&quot;
+du -sh app/
+echo &quot;&quot;
+echo &quot;Archives :&quot;
+ls -lh backups/app-compare.*
+du -sh backups/app-compare.*
+</div><p id="z1wrvic_70"><span class="control" id="z1wrvic_72">Question de r&eacute;flexion :</span> Quel format choisiriez-vous pour une sauvegarde nocturne automatis&eacute;e ? Pourquoi ?</p></section></section><section class="chapter"><h2 id="tape-3-script-de-sauvegarde-avec-rotation" data-toc="tape-3-script-de-sauvegarde-avec-rotation">&Eacute;tape 3 : Script de sauvegarde avec rotation</h2><section class="chapter"><h3 id="3-1-crire-le-script-de-sauvegarde" data-toc="3-1-crire-le-script-de-sauvegarde">3.1 &Eacute;crire le script de sauvegarde</h3><p id="z1wrvic_75">Cr&eacute;ez un script <code class="code" id="z1wrvic_77">backup.sh</code> qui automatise la sauvegarde et conserve uniquement les N derni&egrave;res sauvegardes.</p><div class="code-block" data-lang="bash">
+cat &gt; ~/tp-module13/scripts/backup.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# Script de sauvegarde avec rotation
+# Usage : ./backup.sh [nombre_de_sauvegardes_a_conserver]
+set -euo pipefail
+
+# --- Configuration ---
+APP_DIR=&quot;${HOME}/tp-module13/app&quot;
+BACKUP_DIR=&quot;${HOME}/tp-module13/backups&quot;
+# Nombre de sauvegardes à conserver (défaut : 5)
+MAX_BACKUPS=&quot;${1:-5}&quot;
+APP_NAME=&quot;rh-app&quot;
+
+# --- Fonctions ---
+log() {
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] $*&quot;
+}
+
+# --- Vérifications préliminaires ---
+if [ ! -d &quot;${APP_DIR}&quot; ]; then
+    log &quot;ERREUR : Le répertoire source n'existe pas : ${APP_DIR}&quot;
+    exit 1
+fi
+
+mkdir -p &quot;${BACKUP_DIR}&quot;
+
+# --- Création de la sauvegarde ---
+DATE=$(date +%Y%m%d-%H%M%S)
+ARCHIVE=&quot;${BACKUP_DIR}/${APP_NAME}-${DATE}.tar.gz&quot;
+
+log &quot;Début de la sauvegarde vers ${ARCHIVE}&quot;
+
+tar -czf &quot;${ARCHIVE}&quot; -C &quot;$(dirname &quot;${APP_DIR}&quot;)&quot; \
+    &quot;$(basename &quot;${APP_DIR}&quot;)/&quot; \
+    --exclude=&quot;$(basename &quot;${APP_DIR}&quot;)/node_modules&quot; \
+    --exclude=&quot;$(basename &quot;${APP_DIR}&quot;)/.git&quot; \
+    --exclude=&quot;$(basename &quot;${APP_DIR}&quot;)/.env&quot; \
+    --exclude=&quot;$(basename &quot;${APP_DIR}&quot;)/logs&quot;
+
+# Vérifier l'intégrité de l'archive
+if tar -tzf &quot;${ARCHIVE}&quot; &gt; /dev/null 2&gt;&amp;1; then
+    log &quot;Archive valide : ${ARCHIVE}&quot;
+    log &quot;Taille : $(du -sh &quot;${ARCHIVE}&quot; | cut -f1)&quot;
+else
+    log &quot;ERREUR : L'archive est corrompue !&quot;
+    rm -f &quot;${ARCHIVE}&quot;
+    exit 1
+fi
+
+# --- Rotation : supprimer les anciennes sauvegardes ---
+BACKUP_COUNT=$(ls &quot;${BACKUP_DIR}/${APP_NAME}-&quot;*.tar.gz 2&gt;/dev/null \
+    | wc -l)
+log &quot;Nombre de sauvegardes existantes : ${BACKUP_COUNT}&quot;
+
+if [ &quot;${BACKUP_COUNT}&quot; -gt &quot;${MAX_BACKUPS}&quot; ]; then
+    EXCESS=$((BACKUP_COUNT - MAX_BACKUPS))
+    log &quot;Suppression des ${EXCESS} sauvegardes les plus anciennes...&quot;
+    ls -t &quot;${BACKUP_DIR}/${APP_NAME}-&quot;*.tar.gz \
+        | tail -n &quot;${EXCESS}&quot; \
+        | xargs rm -f
+    log &quot;Rotation terminée&quot;
+fi
+
+# --- Résumé ---
+log &quot;=== Sauvegarde terminée ===&quot;
+log &quot;Sauvegardes conservées :&quot;
+ls -lht &quot;${BACKUP_DIR}/${APP_NAME}-&quot;*.tar.gz 2&gt;/dev/null \
+    || log &quot;Aucune sauvegarde trouvée&quot;
+SCRIPT
+
+chmod +x ~/tp-module13/scripts/backup.sh
+</div></section><section class="chapter"><h3 id="3-2-tester-le-script-de-sauvegarde" data-toc="3-2-tester-le-script-de-sauvegarde">3.2 Tester le script de sauvegarde</h3><div class="code-block" data-lang="bash">
+cd ~/tp-module13/
+
+# Premier lancement
+./scripts/backup.sh
+
+# Attendre 2 secondes et relancer (pour avoir des dates différentes)
+sleep 2
+./scripts/backup.sh
+
+sleep 2
+./scripts/backup.sh
+
+sleep 2
+./scripts/backup.sh
+
+# Lancer avec rotation à 3 sauvegardes maximum
+./scripts/backup.sh 3
+
+# Vérifier que la rotation fonctionne
+echo &quot;&quot;
+echo &quot;=== Sauvegardes présentes ===&quot;
+ls -lht ~/tp-module13/backups/*.tar.gz
+echo &quot;Nombre : $(ls ~/tp-module13/backups/*.tar.gz | wc -l)&quot;
+echo &quot;Attendu : 3 maximum&quot;
+</div></section></section><section class="chapter"><h2 id="tape-4-script-de-d-ploiement-avec-rsync" data-toc="tape-4-script-de-d-ploiement-avec-rsync">&Eacute;tape 4 : Script de d&eacute;ploiement avec <code class="code" id="z1wrvic_84">rsync</code></h2><section class="chapter"><h3 id="4-1-simuler-un-d-ploiement-local" data-toc="4-1-simuler-un-d-ploiement-local">4.1 Simuler un d&eacute;ploiement local</h3><p id="z1wrvic_85">Puisque nous n'avons pas acc&egrave;s &agrave; un serveur distant dans ce TP, nous allons simuler le serveur avec un r&eacute;pertoire local. <code class="code" id="z1wrvic_87">rsync</code> fonctionne de la m&ecirc;me mani&egrave;re en local et en distant.</p><div class="code-block" data-lang="bash">
+# Créer la &quot;destination distante&quot; simulée
+mkdir -p ~/tp-module13/remote/www/rh-app
+
+# Premier déploiement
+echo &quot;=== Premier déploiement ===&quot;
+rsync -avz --progress \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;node_modules/&quot; \
+    --exclude=&quot;.env&quot; \
+    --exclude=&quot;logs/&quot; \
+    ~/tp-module13/app/ \
+    ~/tp-module13/remote/www/rh-app/
+
+echo &quot;&quot;
+echo &quot;=== Contenu déployé ===&quot;
+find ~/tp-module13/remote/www/rh-app -type f | sort
+
+# Modifier un fichier dans l'application
+echo &quot;// Version 1.0.1&quot; &gt;&gt; ~/tp-module13/app/src/index.js
+
+# Ajouter un nouveau fichier
+echo &quot;SELECT 1;&quot; &gt; ~/tp-module13/app/src/db.js
+
+# Deuxième déploiement : seulement les changements
+echo &quot;&quot;
+echo &quot;=== Deuxième déploiement (incrémental) ===&quot;
+rsync -avz --progress \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;node_modules/&quot; \
+    --exclude=&quot;.env&quot; \
+    --exclude=&quot;logs/&quot; \
+    ~/tp-module13/app/ \
+    ~/tp-module13/remote/www/rh-app/
+</div></section><section class="chapter"><h3 id="4-2-crire-le-script-de-d-ploiement-complet" data-toc="4-2-crire-le-script-de-d-ploiement-complet">4.2 &Eacute;crire le script de d&eacute;ploiement complet</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/tp-module13/scripts/deploy.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# Script de déploiement de l'application RH
+# Usage : ./deploy.sh [local|prod]
+set -euo pipefail
+
+# --- Configuration ---
+ENVIRONMENT=&quot;${1:-local}&quot;
+LOCAL_SRC=&quot;${HOME}/tp-module13/app/&quot;
+
+# Destinations selon l'environnement
+case &quot;${ENVIRONMENT}&quot; in
+    local)
+        DEST=&quot;${HOME}/tp-module13/remote/www/rh-app/&quot;
+        HEALTH_URL=&quot;&quot;  # Pas de health check en local
+        ;;
+    prod)
+        DEST=&quot;deploy@prod.example.com:/var/www/rh-app/&quot;
+        HEALTH_URL=&quot;https://prod.example.com/health&quot;
+        SSH_KEY=&quot;${HOME}/.ssh/id_prod&quot;
+        ;;
+    *)
+        echo &quot;Usage : $0 [local|prod]&quot; &gt;&amp;2
+        exit 1
+        ;;
+esac
+
+# --- Fonctions ---
+log() {
+    echo &quot;[$(date '+%H:%M:%S')] [$ENVIRONMENT] $*&quot;
+}
+
+check_health() {
+    local url=&quot;$1&quot;
+    local max_attempts=5
+    local attempt=1
+
+    while [ $attempt -le $max_attempts ]; do
+        log &quot;Health check (tentative ${attempt}/${max_attempts})...&quot;
+        STATUS=$(curl -sf --max-time 5 &quot;${url}&quot; \
+            | jq -r '.status' 2&gt;/dev/null || echo &quot;error&quot;)
+
+        if [ &quot;${STATUS}&quot; = &quot;ok&quot; ]; then
+            log &quot;Application opérationnelle&quot;
+            return 0
+        fi
+
+        log &quot;Pas encore prête, nouvelle tentative dans 3s...&quot;
+        sleep 3
+        attempt=$((attempt + 1))
+    done
+
+    log &quot;ERREUR : L'application ne répond pas après ${max_attempts} tentatives&quot;
+    return 1
+}
+
+build_rsync_cmd() {
+    local cmd=&quot;rsync -avz --progress --delete&quot;
+    cmd=&quot;${cmd} --exclude='.git/'&quot;
+    cmd=&quot;${cmd} --exclude='node_modules/'&quot;
+    cmd=&quot;${cmd} --exclude='.env'&quot;
+    cmd=&quot;${cmd} --exclude='logs/'&quot;
+
+    if [ &quot;${ENVIRONMENT}&quot; = &quot;prod&quot; ] &amp;&amp; [ -f &quot;${SSH_KEY}&quot; ]; then
+        cmd=&quot;${cmd} -e 'ssh -i ${SSH_KEY}'&quot;
+    fi
+
+    echo &quot;${cmd}&quot;
+}
+
+# --- Étape 1 : Dry-run ---
+log &quot;=== Simulation du déploiement ===&quot;
+RSYNC_CMD=$(build_rsync_cmd)
+eval &quot;${RSYNC_CMD} --dry-run '${LOCAL_SRC}' '${DEST}'&quot;
+
+echo &quot;&quot;
+read -rp &quot;Confirmer le déploiement ? [o/N] &quot; CONFIRM
+if [ &quot;${CONFIRM,,}&quot; != &quot;o&quot; ]; then
+    log &quot;Déploiement annulé par l'utilisateur&quot;
+    exit 0
+fi
+
+# --- Étape 2 : Sauvegarde préalable ---
+log &quot;=== Sauvegarde avant déploiement ===&quot;
+&quot;$(dirname &quot;$0&quot;)/backup.sh&quot; 5
+
+# --- Étape 3 : Déploiement ---
+log &quot;=== Déploiement en cours ===&quot;
+eval &quot;${RSYNC_CMD} '${LOCAL_SRC}' '${DEST}'&quot;
+log &quot;Fichiers synchronisés avec succès&quot;
+
+# --- Étape 4 : Health check (si URL définie) ---
+if [ -n &quot;${HEALTH_URL}&quot; ]; then
+    log &quot;=== Vérification de l'application ===&quot;
+    sleep 5
+    check_health &quot;${HEALTH_URL}&quot;
+fi
+
+log &quot;=== Déploiement ${ENVIRONMENT} terminé avec succès ===&quot;
+SCRIPT
+
+chmod +x ~/tp-module13/scripts/deploy.sh
+</div></section><section class="chapter"><h3 id="4-3-tester-le-script-de-d-ploiement" data-toc="4-3-tester-le-script-de-d-ploiement">4.3 Tester le script de d&eacute;ploiement</h3><div class="code-block" data-lang="bash">
+# Tester le déploiement local
+cd ~/tp-module13/
+./scripts/deploy.sh local
+
+# Vérifier que le déploiement est correct
+echo &quot;&quot;
+echo &quot;=== Vérification du déploiement ===&quot;
+echo &quot;Fichiers déployés :&quot;
+find ~/tp-module13/remote/www/rh-app -type f | sort
+
+echo &quot;&quot;
+echo &quot;=== .env absent du déploiement ? ===&quot;
+find ~/tp-module13/remote/www/rh-app -name &quot;.env&quot; \
+    &amp;&amp; echo &quot;PROBLEME : .env déployé !&quot; \
+    || echo &quot;OK : .env non déployé&quot;
+
+echo &quot;&quot;
+echo &quot;=== Sauvegardes créées par le déploiement ===&quot;
+ls -lht ~/tp-module13/backups/*.tar.gz 2&gt;/dev/null || true
+</div></section></section><section class="chapter"><h2 id="tape-5-t-l-chargement-et-traitement-avec-curl" data-toc="tape-5-t-l-chargement-et-traitement-avec-curl">&Eacute;tape 5 : T&eacute;l&eacute;chargement et traitement avec <code class="code" id="z1wrvic_94">curl</code></h2><section class="chapter"><h3 id="5-1-consommer-une-api-publique" data-toc="5-1-consommer-une-api-publique">5.1 Consommer une API publique</h3><p id="z1wrvic_95">Utilisez <code class="code" id="z1wrvic_97">curl</code> et <code class="code" id="z1wrvic_98">jq</code> pour r&eacute;cup&eacute;rer des donn&eacute;es depuis une API publique et les traiter.</p><div class="code-block" data-lang="bash">
+# API publique : JSONPlaceholder (données de test)
+
+echo &quot;=== Récupérer les utilisateurs ===&quot;
+curl -s https://jsonplaceholder.typicode.com/users \
+    | jq '.[0:3] | .[] | {id, name, email}'
+
+echo &quot;&quot;
+echo &quot;=== Compter les posts par utilisateur ===&quot;
+curl -s https://jsonplaceholder.typicode.com/posts \
+    | jq 'group_by(.userId) | .[] | {
+        userId: .[0].userId,
+        nb_posts: length
+    }'
+
+echo &quot;&quot;
+echo &quot;=== Sauvegarder les données en local ===&quot;
+curl -s https://jsonplaceholder.typicode.com/users \
+    &gt; ~/tp-module13/backups/users-backup.json
+
+echo &quot;Fichier créé :&quot;
+ls -lh ~/tp-module13/backups/users-backup.json
+echo &quot;Préview :&quot;
+jq '.[0] | {id, name, email}' \
+    ~/tp-module13/backups/users-backup.json
+</div></section><section class="chapter"><h3 id="5-2-simuler-le-t-l-chargement-d-un-artifact" data-toc="5-2-simuler-le-t-l-chargement-d-un-artifact">5.2 Simuler le t&eacute;l&eacute;chargement d'un artifact</h3><p id="z1wrvic_99">Dans les pipelines CI/CD, on t&eacute;l&eacute;charge souvent des artifacts depuis un serveur. Simulons ce cas avec <code class="code" id="z1wrvic_102">wget</code>.</p><div class="code-block" data-lang="bash">
+# Télécharger un fichier de référence (exemple avec un petit fichier)
+echo &quot;=== Téléchargement avec wget ===&quot;
+wget -q --show-progress \
+    -O ~/tp-module13/backups/jq-linux.tar.gz \
+    &quot;https://github.com/nicowillis/public-test-files/raw/main/sample.tar.gz&quot; \
+    2&gt;/dev/null \
+    || echo &quot;(URL de test - à adapter avec un vrai artifact)&quot;
+
+# Alternative : créer un artifact local à distribuer
+echo &quot;=== Création d'un artifact de release ===&quot;
+cd ~/tp-module13
+tar -czvf backups/rh-app-v1.0.0-release.tar.gz app/ \
+    --exclude=&quot;app/node_modules&quot; \
+    --exclude=&quot;app/.git&quot; \
+    --exclude=&quot;app/.env&quot; \
+    --exclude=&quot;app/logs&quot;
+
+# Créer un checksum SHA256 pour vérifier l'intégrité
+sha256sum backups/rh-app-v1.0.0-release.tar.gz \
+    &gt; backups/rh-app-v1.0.0-release.tar.gz.sha256
+
+echo &quot;&quot;
+echo &quot;=== Artifact et checksum créés ===&quot;
+ls -lh backups/rh-app-v1.0.0-release.tar.gz*
+cat backups/rh-app-v1.0.0-release.tar.gz.sha256
+
+# Vérifier le checksum
+echo &quot;&quot;
+echo &quot;=== Vérification du checksum ===&quot;
+cd backups &amp;&amp; sha256sum -c rh-app-v1.0.0-release.tar.gz.sha256
+</div></section></section><section class="chapter"><h2 id="tape-6-bilan-et-r-capitulatif" data-toc="tape-6-bilan-et-r-capitulatif">&Eacute;tape 6 : Bilan et r&eacute;capitulatif</h2><section class="chapter"><h3 id="6-1-v-rifier-l-ensemble-du-travail" data-toc="6-1-v-rifier-l-ensemble-du-travail">6.1 V&eacute;rifier l'ensemble du travail</h3><div class="code-block" data-lang="bash">
+echo &quot;=== Bilan du TP Module 13 ===&quot;
+echo &quot;&quot;
+echo &quot;Structure créée :&quot;
+find ~/tp-module13 -not -path &quot;*/node_modules/*&quot; \
+    -not -path &quot;*/.git/*&quot; | sort
+
+echo &quot;&quot;
+echo &quot;Scripts créés :&quot;
+ls -lh ~/tp-module13/scripts/
+
+echo &quot;&quot;
+echo &quot;Sauvegardes créées :&quot;
+ls -lh ~/tp-module13/backups/
+
+echo &quot;&quot;
+echo &quot;Espace total utilisé :&quot;
+du -sh ~/tp-module13/
+</div></section><section class="chapter"><h3 id="6-2-nettoyage-optionnel" data-toc="6-2-nettoyage-optionnel">6.2 Nettoyage (optionnel)</h3><div class="code-block" data-lang="bash">
+# Supprimer tout l'environnement de TP
+# ATTENTION : cette commande est irréversible
+read -rp &quot;Supprimer l'environnement de TP ? [o/N] &quot; CONFIRM
+if [ &quot;${CONFIRM,,}&quot; = &quot;o&quot; ]; then
+    rm -rf ~/tp-module13/
+    echo &quot;Environnement supprimé&quot;
+fi
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="tape-1-structure" data-toc="tape-1-structure">&Eacute;tape 1 &mdash; Structure</h3><p id="z1wrvic_113">La structure doit ressembler &agrave; ceci apr&egrave;s l'&eacute;tape 1 :</p><div class="code-block" data-lang="none">
+tp-module13/
+├── app/
+│   ├── .env
+│   ├── .git/
+│   ├── config/
+│   │   └── app.conf
+│   ├── logs/
+│   │   └── app.log
+│   ├── node_modules/
+│   │   └── express/
+│   ├── package.json
+│   ├── public/
+│   │   ├── index.html
+│   │   └── style.css
+│   ├── README.md
+│   └── src/
+│       └── index.js
+├── backups/
+├── remote/
+└── scripts/
+</div></section><section class="chapter"><h3 id="tape-2-formats-de-compression" data-toc="tape-2-formats-de-compression">&Eacute;tape 2 &mdash; Formats de compression</h3><p id="z1wrvic_115">Pour des fichiers de code source (texte), les r&eacute;sultats typiques sont :</p><ul class="list _bullet" id="z1wrvic_116"><li class="list__item" id="z1wrvic_118"><p id="z1wrvic_121"><code class="code" id="z1wrvic_122">gzip</code>: ratio ~60-70%, vitesse &eacute;lev&eacute;e</p></li><li class="list__item" id="z1wrvic_119"><p id="z1wrvic_123"><code class="code" id="z1wrvic_124">bzip2</code>: ratio ~65-75%, vitesse mod&eacute;r&eacute;e</p></li><li class="list__item" id="z1wrvic_120"><p id="z1wrvic_125"><code class="code" id="z1wrvic_126">zip</code>: ratio ~60-70%, vitesse &eacute;lev&eacute;e, compatible multi-OS</p></li></ul><p id="z1wrvic_117"><span class="control" id="z1wrvic_127">Pour une sauvegarde automatis&eacute;e nocturne</span>: <code class="code" id="z1wrvic_128">gzip</code> est le meilleur choix car il offre un bon ratio de compression avec une vitesse suffisante pour ne pas bloquer d'autres processus. <code class="code" id="z1wrvic_129">bzip2</code> et <code class="code" id="z1wrvic_130">xz</code> sont int&eacute;ressants pour des archives de distribution qui seront t&eacute;l&eacute;charg&eacute;es de nombreuses fois.</p></section><section class="chapter"><h3 id="tape-3-points-critiques-du-script-backup-sh" data-toc="tape-3-points-critiques-du-script-backup-sh">&Eacute;tape 3 &mdash; Points critiques du script backup.sh</h3><p id="z1wrvic_131">Les &eacute;l&eacute;ments cl&eacute;s du script :</p><ol class="list _decimal" id="z1wrvic_132" type="1"><li class="list__item" id="z1wrvic_133"><p id="z1wrvic_137"><code class="code" id="z1wrvic_138">set -euo pipefail</code>: robustesse essentielle</p></li><li class="list__item" id="z1wrvic_134"><p id="z1wrvic_139">La v&eacute;rification d'int&eacute;grit&eacute; avec <code class="code" id="z1wrvic_140">tar -tzf</code> avant de consid&eacute;rer la sauvegarde comme valide</p></li><li class="list__item" id="z1wrvic_135"><p id="z1wrvic_141">La rotation avec <code class="code" id="z1wrvic_142">ls -t ... | tail -n N | xargs rm -f</code>: trier par date de modification (<code class="code" id="z1wrvic_143">-t</code>), prendre les N derniers (<code class="code" id="z1wrvic_144">tail</code>), supprimer</p></li><li class="list__item" id="z1wrvic_136"><p id="z1wrvic_145">Les v&eacute;rifications pr&eacute;liminaires (existence du r&eacute;pertoire source)</p></li></ol></section><section class="chapter"><h3 id="tape-4-d-ploiement-rsync" data-toc="tape-4-d-ploiement-rsync">&Eacute;tape 4 &mdash; D&eacute;ploiement rsync</h3><p id="z1wrvic_146">Le point le plus important est l'exclusion de <code class="code" id="z1wrvic_148">.env</code> et <code class="code" id="z1wrvic_149">logs/</code>: ces fichiers ne doivent jamais &ecirc;tre d&eacute;ploy&eacute;s ou &eacute;cras&eacute;s sur le serveur. En production, <code class="code" id="z1wrvic_150">.env</code> est g&eacute;r&eacute; s&eacute;par&eacute;ment (secrets manager ou configuration manuelle initiale).</p><p id="z1wrvic_147">Le <code class="code" id="z1wrvic_151">--delete</code> de rsync est puissant mais dangereux : toujours faire un <code class="code" id="z1wrvic_152">--dry-run</code> d'abord.</p></section><section class="chapter"><h3 id="tape-5-checksum" data-toc="tape-5-checksum">&Eacute;tape 5 &mdash; Checksum</h3><p id="z1wrvic_153">Le fichier <code class="code" id="z1wrvic_154">.sha256</code> est une bonne pratique pour distribuer des artifacts : il permet aux destinataires de v&eacute;rifier que le fichier n'a pas &eacute;t&eacute; corrompu ou alt&eacute;r&eacute; lors du transfert. Sur GitHub, toutes les releases incluent des checksums pour cette raison.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-13-02.html" class="navigation-links__prev">Partie 2 &mdash; Transfert de fichiers</a><a href="module-13-conclusion.html" class="navigation-links__next">Conclusion du Module 13</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

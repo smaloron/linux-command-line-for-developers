@@ -1,0 +1,445 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.552376"><title>Partie 2 &mdash; Fichiers de configuration et personnalisation du shell | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Fichiers de configuration et personnalisation du shell | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-12-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Fichiers de configuration et personnalisation du shell | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-12-02.html#webpage",
+    "url": "writerside-documentation/module-12-02.html",
+    "name": "Partie 2 &mdash; Fichiers de configuration et personnalisation du shell | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-12-02" data-main-title="Partie 2 — Fichiers de configuration et personnalisation du shell" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-12-00.md|Module 12 — Variables d'environnement et configuration du shell"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-12-02" id="module-12-02.md">Partie 2 — Fichiers de configuration et personnalisation du shell</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-83xcfa_6">Avez-vous d&eacute;j&agrave; remarqu&eacute; que votre bureau d'ordinateur retrouve exactement votre arrangement d'ic&ocirc;nes &agrave; chaque connexion ? Que vos favoris de navigateur sont toujours l&agrave; ? Ces pr&eacute;f&eacute;rences sont sauvegard&eacute;es dans des fichiers de configuration sur votre disque. Le shell Linux fonctionne de la m&ecirc;me fa&ccedil;on : &agrave; chaque ouverture de terminal, il lit des fichiers de configuration qui d&eacute;finissent votre environnement personnel, vos raccourcis et vos outils sur mesure.</p><p id="-83xcfa_7">Dans la partie pr&eacute;c&eacute;dente, vous avez vu comment d&eacute;finir des variables d'environnement et modifier le PATH. Mais ces changements disparaissaient &agrave; la fermeture du terminal. Dans cette partie, vous allez apprendre &agrave; les rendre permanents en comprenant les fichiers de configuration du shell. Vous cr&eacute;erez &eacute;galement vos propres alias et fonctions pour automatiser les t&acirc;ches r&eacute;p&eacute;titives de votre quotidien de d&eacute;veloppeur.</p><section class="chapter"><h3 id="fichiers-de-configuration-du-shell" data-toc="fichiers-de-configuration-du-shell">Fichiers de configuration du shell</h3><p id="-83xcfa_11">Chaque fois que vous ouvrez un terminal, bash ne part pas de z&eacute;ro. Il lit une s&eacute;rie de fichiers de configuration dans un ordre pr&eacute;cis, comme un chef cuisinier qui consulte ses fiches recettes avant de commencer &agrave; travailler. Comprendre quels fichiers sont lus, et quand, vous permettra de savoir exactement o&ugrave; placer vos configurations.</p><section class="chapter"><h4 id="les-diff-rents-types-de-shells" data-toc="les-diff-rents-types-de-shells">Les diff&eacute;rents types de shells</h4><p id="-83xcfa_19">Avant d'aller plus loin, il faut distinguer deux types de shells :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 874.0078125 398"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="874.0078125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_OpenTerm_LoginShell_0" d="M321.438,55.217L290.865,60.515C260.292,65.812,199.146,76.406,168.573,84.786C138,93.167,138,99.333,138,104.833C138,110.333,138,115.167,138,117.583L138,120"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_OpenTerm_InteractiveShell_1" d="M438.125,62L438.125,66.167C438.125,70.333,438.125,78.667,438.125,84.917C438.125,91.167,438.125,95.333,438.125,98.833C438.125,102.333,438.125,105.167,438.125,106.583L438.125,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_OpenTerm_ScriptShell_2" d="M554.813,55.37L585.012,60.641C615.211,65.913,675.609,76.457,705.809,84.812C736.008,93.167,736.008,99.333,736.008,104.833C736.008,110.333,736.008,115.167,736.008,117.583L736.008,120"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_LoginShell_ProfileFiles_3" d="M138,202L138,210.167C138,218.333,138,234.667,138,245.917C138,257.167,138,263.333,138,268.833C138,274.333,138,279.167,138,281.583L138,284"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_InteractiveShell_BashrcFile_4" d="M438.125,214L438.125,220.167C438.125,226.333,438.125,238.667,438.125,249.917C438.125,261.167,438.125,271.333,438.125,280.833C438.125,290.333,438.125,299.167,438.125,303.583L438.125,308"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_ScriptShell_Rien_5" d="M736.008,202L736.008,210.167C736.008,218.333,736.008,234.667,736.008,245.917C736.008,257.167,736.008,263.333,736.008,268.833C736.008,274.333,736.008,279.167,736.008,281.583L736.008,284"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(138, 251)" class="edgeLabel"><g transform="translate(-9.546875, -12)" class="label"><foreignObject height="24" width="19.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Lit</p></span></div></foreignObject></g></g><g transform="translate(438.125, 251)" class="edgeLabel"><g transform="translate(-9.546875, -12)" class="label"><foreignObject height="24" width="19.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Lit</p></span></div></foreignObject></g></g><g transform="translate(736.0078125, 251)" class="edgeLabel"><g transform="translate(-9.546875, -12)" class="label"><foreignObject height="24" width="19.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Lit</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(438.125, 35)" id="flowchart-OpenTerm-1494" class="node default"><rect height="54" width="233.375" y="-27" x="-116.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-86.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="173.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vous ouvrez un terminal</p></span></div></foreignObject></g></g><g transform="translate(138, 163)" id="flowchart-LoginShell-1495" class="node default"><rect height="78" width="240.25" y="-39" x="-120.125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-90.125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="180.25"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell de login<br>Connexion SSH, su -, TTY</p></span></div></foreignObject></g></g><g transform="translate(438.125, 163)" id="flowchart-InteractiveShell-1496" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell interactif non-login<br>Terminal graphique, nouveau bash</p></span></div></foreignObject></g></g><g transform="translate(736.0078125, 163)" id="flowchart-ScriptShell-1497" class="node default"><rect height="78" width="235.765625" y="-39" x="-117.8828125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-87.8828125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="175.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell non-interactif<br>Exécution d'un script .sh</p></span></div></foreignObject></g></g><g transform="translate(138, 339)" id="flowchart-ProfileFiles-1505" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>/etc/profile<br>Unsupported markdown: del/.profile</p></span></div></foreignObject></g></g><g transform="translate(438.125, 339)" id="flowchart-BashrcFile-1507" class="node default"><rect height="54" width="129.5625" y="-27" x="-64.78125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-34.78125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="69.5625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>~/.bashrc</p></span></div></foreignObject></g></g><g transform="translate(736.0078125, 339)" id="flowchart-Rien-1509" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Aucun fichier<br>(hérite de l'environnement parent)</p></span></div></foreignObject></g></g></g></g></g></svg><p id="-83xcfa_21">En pratique, pour un d&eacute;veloppeur, la r&egrave;gle &agrave; retenir est simple :</p><ul class="list _bullet" id="-83xcfa_22"><li class="list__item" id="-83xcfa_23"><p id="-83xcfa_25">Vous vous connectez en SSH ou utilisez <code class="code" id="-83xcfa_26">su -</code> &rarr; shell de <span class="control" id="-83xcfa_27">login</span></p></li><li class="list__item" id="-83xcfa_24"><p id="-83xcfa_28">Vous ouvrez un terminal dans votre interface graphique &rarr; shell <span class="control" id="-83xcfa_29">interactif non-login</span></p></li></ul></section><section class="chapter"><h4 id="les-fichiers-principaux" data-toc="les-fichiers-principaux">Les fichiers principaux</h4><div class="code-block" data-lang="bash">
+# Fichiers de configuration globaux (pour tous les utilisateurs)
+/etc/profile           # Chargé par les shells de login
+/etc/bash.bashrc       # Chargé par les shells interactifs (Debian/Ubuntu)
+/etc/environment       # Variables d'environnement système (pas de scripts)
+
+# Fichiers personnels (dans votre répertoire home)
+~/.bashrc              # Shell interactif non-login : le plus utilisé
+~/.bash_profile        # Shell de login (surpasse .profile si présent)
+~/.profile             # Shell de login (compatible POSIX, tous shells)
+~/.bash_logout         # Exécuté à la déconnexion d'un shell de login
+</div></section><section class="chapter"><h4 id="quel-fichier-modifier" data-toc="quel-fichier-modifier">Quel fichier modifier ?</h4><p id="-83xcfa_31">La question que se pose tout d&eacute;veloppeur : &quot;o&ugrave; dois-je mettre ma configuration ?&quot;</p><p id="-83xcfa_32">La r&eacute;ponse dans 95 % des cas : <span class="control" id="-83xcfa_36"><code class="code" id="-83xcfa_37">~/.bashrc</code></span>.</p><p id="-83xcfa_33">Voici pourquoi : sur Ubuntu et la plupart des distributions modernes, <code class="code" id="-83xcfa_38">~/.bash_profile</code> (ou <code class="code" id="-83xcfa_39">~/.profile</code>) appelle automatiquement <code class="code" id="-83xcfa_40">~/.bashrc</code> si ce fichier existe. Ainsi, toute configuration dans <code class="code" id="-83xcfa_41">~/.bashrc</code> est charg&eacute;e quel que soit le type de shell.</p><div class="code-block" data-lang="bash">
+# Contenu typique de ~/.bash_profile sur Ubuntu :
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc   # Charge .bashrc dans tous les cas
+fi
+</div><aside class="prompt" data-type="tip" data-title="" id="-83xcfa_35"><p>R&egrave;gle mn&eacute;motechnique : **mettez tout dans `~/.bashrc`** et vous n'aurez jamais de mauvaise surprise. Les d&eacute;veloppeurs exp&eacute;riment&eacute;s n'utilisent les autres fichiers que dans des cas tr&egrave;s sp&eacute;cifiques (variables qui ne doivent exister que dans les shells de login, etc.).</p></aside></section><section class="chapter"><h4 id="lire-et-modifier-bashrc" data-toc="lire-et-modifier-bashrc">Lire et modifier ~/.bashrc</h4><div class="code-block" data-lang="bash">
+# Voir le contenu actuel de votre .bashrc
+cat ~/.bashrc
+less ~/.bashrc
+
+# L'éditer
+nano ~/.bashrc
+# ou
+vim ~/.bashrc
+# ou depuis un IDE
+code ~/.bashrc
+</div><p id="-83xcfa_43">Un <code class="code" id="-83xcfa_45">.bashrc</code> typique ressemble &agrave; ceci :</p><div class="code-block" data-lang="bash">
+# ~/.bashrc : exécuté par bash pour les shells interactifs non-login
+
+# Si le shell n'est pas interactif, ne rien faire
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# Historique
+HISTCONTROL=ignoreboth
+HISTSIZE=1000
+HISTFILESIZE=2000
+
+# Activer la complétion avancée
+if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+fi
+
+# Ajouter ses propres configurations en bas du fichier
+export PATH=&quot;$HOME/bin:$PATH&quot;
+export EDITOR=&quot;vim&quot;
+alias ll='ls -lah'
+</div></section><section class="chapter"><h4 id="recharger-la-configuration" data-toc="recharger-la-configuration">Recharger la configuration</h4><p id="-83xcfa_46">Apr&egrave;s avoir modifi&eacute; <code class="code" id="-83xcfa_48">~/.bashrc</code>, les changements ne s'appliquent pas imm&eacute;diatement au terminal ouvert. Deux options :</p><div class="code-block" data-lang="bash">
+# Option 1 : recharger le fichier dans le shell courant
+source ~/.bashrc
+
+# Option 2 : notation abrégée (équivalente)
+. ~/.bashrc
+
+# Option 3 : ouvrir un nouveau terminal (le plus propre)
+# (nouvelle instance de bash qui relit tout depuis zéro)
+</div></section><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-83xcfa_49">Voici comment ajouter de fa&ccedil;on permanente la configuration de l'exercice final de la partie pr&eacute;c&eacute;dente :</p><div class="code-block" data-lang="bash">
+# Ouvrir ~/.bashrc pour l'éditer
+nano ~/.bashrc
+
+# Ajouter à la fin du fichier :
+
+# ── Configuration personnelle ──────────────────────────────────
+
+# PATH : outils de développement
+export PATH=&quot;$HOME/scripts/bin:$PATH&quot;
+export PATH=&quot;$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# Éditeur par défaut
+export EDITOR=&quot;nano&quot;
+
+# Langue et encodage
+export LANG=&quot;fr_FR.UTF-8&quot;
+
+# Sauvegarder (Ctrl+O puis Ctrl+X avec nano)
+# Recharger
+source ~/.bashrc
+
+# Vérifier que tout fonctionne
+echo $EDITOR
+which node
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-83xcfa_51">Votre &eacute;quipe utilise Go comme langage backend. Le SDK Go a &eacute;t&eacute; install&eacute; dans <code class="code" id="-83xcfa_54">/usr/local/go</code>. Par convention, les projets Go placent leurs binaires compil&eacute;s dans <code class="code" id="-83xcfa_55">$HOME/go/bin</code>.</p><ol class="list _decimal" id="-83xcfa_52" type="1"><li class="list__item" id="-83xcfa_56"><p id="-83xcfa_59">Ouvrez <code class="code" id="-83xcfa_60">~/.bashrc</code> et ajoutez les deux lignes n&eacute;cessaires pour que <code class="code" id="-83xcfa_61">go</code>, et les binaires compil&eacute;s, soient accessibles en permanence</p></li><li class="list__item" id="-83xcfa_57"><p id="-83xcfa_62">Rechargez la configuration sans fermer le terminal</p></li><li class="list__item" id="-83xcfa_58"><p id="-83xcfa_63">V&eacute;rifiez que <code class="code" id="-83xcfa_64">go version</code> fonctionne</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : éditer ~/.bashrc
+nano ~/.bashrc
+
+# Ajouter à la fin :
+
+# ── Go SDK ────────────────────────────────────────────────────
+export GOPATH=&quot;$HOME/go&quot;
+export PATH=&quot;$PATH:/usr/local/go/bin&quot;
+export PATH=&quot;$PATH:$GOPATH/bin&quot;
+
+# Étape 2 : recharger
+source ~/.bashrc
+
+# Étape 3 : vérifier
+go version
+# go version go1.21.0 linux/amd64
+which go
+# /usr/local/go/bin/go
+
+# Vérifier que les deux chemins sont bien dans PATH
+echo $PATH | tr ':' '\n' | grep go
+# /usr/local/go/bin
+# /home/alice/go/bin
+</div><p id="-83xcfa_66"><span class="control" id="-83xcfa_68">Explication</span>: <code class="code" id="-83xcfa_69">GOPATH</code> est une variable conventionnelle que l'&eacute;cosyst&egrave;me Go utilise pour savoir o&ugrave; placer les packages et les binaires. L'exporter rend cette convention disponible pour tous les outils de l'&eacute;cosyst&egrave;me.</p></div></div></section></section></section><section class="chapter"><h3 id="alias-et-fonctions-shell" data-toc="alias-et-fonctions-shell">Alias et fonctions shell</h3><p id="-83xcfa_70">Avez-vous compt&eacute; combien de fois par jour vous tapez <code class="code" id="-83xcfa_77">git status</code>, <code class="code" id="-83xcfa_78">docker ps</code>, ou <code class="code" id="-83xcfa_79">ls -lah</code>? Ces commandes r&eacute;p&eacute;titives sont des candidates parfaites pour &ecirc;tre transform&eacute;es en raccourcis. C'est le r&ocirc;le des alias et des fonctions shell.</p><p id="-83xcfa_71">Un <span class="control" id="-83xcfa_80">alias</span> est un raccourci simple : un mot court qui remplace une commande plus longue. Une <span class="control" id="-83xcfa_81">fonction</span> est un alias capable d'accepter des arguments et de contenir de la logique.</p><section class="chapter"><h4 id="cr-er-des-alias" data-toc="cr-er-des-alias">Cr&eacute;er des alias</h4><div class="code-block" data-lang="bash">
+# Syntaxe de base
+alias nom='commande'
+
+# Exemples pratiques pour un développeur
+alias ll='ls -lah'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Git
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+alias gd='git diff'
+
+# Docker
+alias dc='docker compose'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dps='docker ps'
+alias dlog='docker logs -f'
+
+# Sécurité : demander confirmation avant suppression
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# Grep avec couleurs et numéros de ligne
+alias grep='grep --color=auto -n'
+</div><p id="-83xcfa_83">V&eacute;rifier et g&eacute;rer les alias existants :</p><div class="code-block" data-lang="bash">
+# Voir tous les alias définis
+alias
+
+# Voir la définition d'un alias précis
+alias ll
+
+# Supprimer un alias (pour la session courante)
+unalias ll
+
+# Désactiver temporairement un alias (utiliser le chemin complet)
+\rm fichier    # Utilise /bin/rm, pas l'alias rm -i
+command rm fichier  # Même effet
+</div></section><section class="chapter"><h4 id="cr-er-des-fonctions" data-toc="cr-er-des-fonctions">Cr&eacute;er des fonctions</h4><p id="-83xcfa_85">Les alias sont limit&eacute;s : ils ne peuvent pas prendre d'arguments ni contenir de logique conditionnelle. Pour cela, on utilise les fonctions.</p><div class="code-block" data-lang="bash">
+# Syntaxe d'une fonction shell
+nom_fonction() {
+    # Corps de la fonction
+    # $1, $2... : arguments passés à la fonction
+}
+
+# Ou syntaxe alternative (avec le mot-clé function)
+function nom_fonction() {
+    # Corps de la fonction
+}
+</div><p id="-83xcfa_87">Voici des fonctions utiles pour un d&eacute;veloppeur :</p><div class="code-block" data-lang="bash">
+# Créer un répertoire et y entrer directement
+mkcd() {
+    mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;
+}
+# Utilisation : mkcd mon-nouveau-projet
+
+# Extraire n'importe quelle archive selon son extension
+extract() {
+    if [ -f &quot;$1&quot; ]; then
+        case &quot;$1&quot; in
+            *.tar.gz)  tar -xzf &quot;$1&quot;  ;;
+            *.tar.bz2) tar -xjf &quot;$1&quot;  ;;
+            *.tar.xz)  tar -xJf &quot;$1&quot;  ;;
+            *.zip)     unzip &quot;$1&quot;     ;;
+            *.gz)      gunzip &quot;$1&quot;    ;;
+            *.bz2)     bunzip2 &quot;$1&quot;   ;;
+            *)
+                echo &quot;Format non reconnu : $1&quot;
+                return 1
+                ;;
+        esac
+    else
+        echo &quot;Fichier introuvable : $1&quot;
+        return 1
+    fi
+}
+# Utilisation : extract archive.tar.gz
+
+# Trouver un processus et afficher son PID
+findpid() {
+    ps aux | grep &quot;$1&quot; | grep -v grep
+}
+# Utilisation : findpid node
+
+# Créer un backup rapide d'un fichier
+bak() {
+    cp &quot;$1&quot; &quot;$1.bak.$(date +%Y%m%d_%H%M%S)&quot;
+    echo &quot;Sauvegarde : $1.bak.$(date +%Y%m%d_%H%M%S)&quot;
+}
+# Utilisation : bak config.yml
+
+# Afficher les ports en écoute
+ports() {
+    ss -tlnp | grep LISTEN
+}
+</div></section><section class="chapter"><h4 id="persister-alias-et-fonctions" data-toc="persister-alias-et-fonctions">Persister alias et fonctions</h4><p id="-83xcfa_89">Tout comme les variables d'environnement, les alias et fonctions d&eacute;finis dans un terminal disparaissent &agrave; sa fermeture. Pour les rendre permanents, ajoutez-les dans <code class="code" id="-83xcfa_93">~/.bashrc</code>:</p><div class="code-block" data-lang="bash">
+# Éditer ~/.bashrc
+nano ~/.bashrc
+
+# Ajouter à la fin :
+
+# ── Alias ─────────────────────────────────────────────────────
+
+# Navigation
+alias ll='ls -lah'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Git
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate --all'
+
+# Docker
+alias dc='docker compose'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dps='docker ps --format &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+
+# Sécurité
+alias rm='rm -i'
+
+# ── Fonctions ─────────────────────────────────────────────────
+
+# Créer un répertoire et y entrer
+mkcd() {
+    mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;
+}
+
+# Afficher les ports en écoute
+ports() {
+    ss -tlnp | grep LISTEN
+}
+</div><p id="-83xcfa_91">Pour les projets avec beaucoup de personnalisation, une bonne pratique est de s&eacute;parer les alias dans un fichier d&eacute;di&eacute; :</p><div class="code-block" data-lang="bash">
+# Dans ~/.bashrc, charger un fichier séparé si il existe
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
+# Puis créer ~/.bash_aliases avec tous vos alias
+# Cette approche garde ~/.bashrc propre et lisible
+</div></section><section class="chapter"><h4 id="exemple-pratique-4" data-toc="exemple-pratique-4">Exemple pratique</h4><p id="-83xcfa_94">Voici une configuration compl&egrave;te et coh&eacute;rente pour un d&eacute;veloppeur Node.js/Docker :</p><div class="code-block" data-lang="bash">
+# Contenu à ajouter dans ~/.bashrc
+
+# ── Variables d'environnement ──────────────────────────────────
+export EDITOR=&quot;nano&quot;
+export NODE_ENV=&quot;development&quot;
+export PATH=&quot;$HOME/bin:$PATH&quot;
+export PATH=&quot;$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# ── Alias système ─────────────────────────────────────────────
+alias ll='ls -lah --color=auto'
+alias la='ls -A'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias grep='grep --color=auto'
+alias rm='rm -i'
+
+# ── Alias Git ─────────────────────────────────────────────────
+alias gs='git status'
+alias ga='git add -p'  # Mode interactif (meilleure pratique)
+alias gc='git commit'
+alias gp='git push'
+alias gpl='git pull --rebase'
+alias gl='git log --oneline --graph --decorate --all'
+alias gb='git branch -a'
+alias gco='git checkout'
+
+# ── Alias Docker ──────────────────────────────────────────────
+alias dc='docker compose'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dcr='docker compose restart'
+alias dps='docker ps --format &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+
+# ── Alias Node/NPM ────────────────────────────────────────────
+alias ni='npm install'
+alias nr='npm run'
+alias ns='npm start'
+alias nt='npm test'
+
+# ── Fonctions ─────────────────────────────────────────────────
+
+# Créer un répertoire et y entrer
+mkcd() {
+    mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;
+}
+
+# Initialiser un nouveau projet Node.js
+initnode() {
+    mkcd &quot;$1&quot;
+    npm init -y
+    git init
+    echo &quot;node_modules/&quot; &gt; .gitignore
+    echo &quot;*.env&quot; &gt;&gt; .gitignore
+    echo &quot;# $1&quot; &gt; README.md
+    echo &quot;Projet $1 initialisé !&quot;
+}
+# Utilisation : initnode mon-api
+</div></section><section class="chapter"><h4 id="exercice-4" data-toc="exercice-4">Exercice 4</h4><p id="-83xcfa_96">Vous &ecirc;tes d&eacute;veloppeur sur plusieurs projets Docker en m&ecirc;me temps. Cr&eacute;ez les alias et fonctions suivants et ajoutez-les de fa&ccedil;on permanente dans votre <code class="code" id="-83xcfa_99">~/.bashrc</code>:</p><ol class="list _decimal" id="-83xcfa_97" type="1"><li class="list__item" id="-83xcfa_100"><p id="-83xcfa_104">Un alias <code class="code" id="-83xcfa_105">dlog</code> qui affiche les logs du premier argument en mode &quot;follow&quot; (<code class="code" id="-83xcfa_106">docker logs -f &lt;nom-du-conteneur&gt;</code>)</p></li><li class="list__item" id="-83xcfa_101"><p id="-83xcfa_107">Un alias <code class="code" id="-83xcfa_108">dsh</code> qui ouvre un shell bash dans le conteneur pass&eacute; en argument (<code class="code" id="-83xcfa_109">docker exec -it &lt;conteneur&gt; bash</code>)</p></li><li class="list__item" id="-83xcfa_102"><p id="-83xcfa_110">Une fonction <code class="code" id="-83xcfa_111">dclean</code> qui supprime tous les conteneurs arr&ecirc;t&eacute;s et les images non utilis&eacute;es (en une seule commande)</p></li><li class="list__item" id="-83xcfa_103"><p id="-83xcfa_112">Un alias <code class="code" id="-83xcfa_113">gitundo</code> qui annule le dernier commit sans perdre les modifications locales</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Éditer ~/.bashrc
+nano ~/.bashrc
+
+# Ajouter à la fin :
+
+# Logs d'un conteneur Docker en mode suivi
+alias dlog='docker logs -f'
+# Utilisation : dlog mon-conteneur
+
+# Ouvrir un shell dans un conteneur
+alias dsh='docker exec -it'
+# Utilisation : dsh mon-conteneur bash
+
+# Annuler le dernier commit sans perdre les modifs
+alias gitundo='git reset --soft HEAD~1'
+# Note : HEAD~1 recule d'un commit, --soft garde les fichiers modifiés
+
+# Nettoyage Docker complet
+dclean() {
+    echo &quot;Suppression des conteneurs arrêtés...&quot;
+    docker container prune -f
+    echo &quot;Suppression des images non utilisées...&quot;
+    docker image prune -f
+    echo &quot;Nettoyage terminé.&quot;
+}
+
+# Recharger
+source ~/.bashrc
+
+# Tester
+alias | grep &quot;dlog\|dsh\|gitundo&quot;
+type dclean
+</div><p id="-83xcfa_115"><span class="control" id="-83xcfa_118">Explication des choix</span>:</p><ul class="list _bullet" id="-83xcfa_116"><li class="list__item" id="-83xcfa_119"><p id="-83xcfa_122"><code class="code" id="-83xcfa_123">dlog</code> et <code class="code" id="-83xcfa_124">dsh</code> sont des alias car ils ne font que transmettre leurs arguments &agrave; une commande (c'est le comportement naturel des alias)</p></li><li class="list__item" id="-83xcfa_120"><p id="-83xcfa_125"><code class="code" id="-83xcfa_126">dclean</code> est une fonction car elle encha&icirc;ne plusieurs commandes et affiche des messages interm&eacute;diaires</p></li><li class="list__item" id="-83xcfa_121"><p id="-83xcfa_127"><code class="code" id="-83xcfa_128">gitundo</code> utilise <code class="code" id="-83xcfa_129">--soft</code> pour pr&eacute;server le travail, ce qui est plus s&ucirc;r que <code class="code" id="-83xcfa_130">--hard</code> qui efface les modifications</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-83xcfa_131">Vous venez d'int&eacute;grer une startup en tant que d&eacute;veloppeur full-stack. Votre poste de travail est un Ubuntu 22.04 fra&icirc;chement install&eacute;. Vous devez configurer votre environnement de d&eacute;veloppement pour travailler efficacement sur les projets de l'entreprise.</p><p id="-83xcfa_132">L'entreprise utilise les technologies suivantes :</p><ul class="list _bullet" id="-83xcfa_133"><li class="list__item" id="-83xcfa_137"><p id="-83xcfa_141">Node.js 20 install&eacute; via nvm dans <code class="code" id="-83xcfa_142">~/.nvm/versions/node/v20/bin</code></p></li><li class="list__item" id="-83xcfa_138"><p id="-83xcfa_143">Python 3 avec pyenv dans <code class="code" id="-83xcfa_144">~/.pyenv/bin</code></p></li><li class="list__item" id="-83xcfa_139"><p id="-83xcfa_145">Docker et Docker Compose</p></li><li class="list__item" id="-83xcfa_140"><p id="-83xcfa_146">Git avec une convention de branches stricte</p></li></ul><p id="-83xcfa_134"><span class="control" id="-83xcfa_147">Travail demand&eacute;</span>: cr&eacute;ez un <code class="code" id="-83xcfa_148">~/.bashrc</code> complet incluant :</p><ol class="list _decimal" id="-83xcfa_135" type="1"><li class="list__item" id="-83xcfa_149"><p id="-83xcfa_153">Les variables d'environnement : <code class="code" id="-83xcfa_154">EDITOR=nano</code>, <code class="code" id="-83xcfa_155">NODE_ENV=development</code>, les deux PATH n&eacute;cessaires (nvm et pyenv)</p></li><li class="list__item" id="-83xcfa_150"><p id="-83xcfa_156">Au moins 6 alias utiles pour votre travail quotidien (git, docker, navigation)</p></li><li class="list__item" id="-83xcfa_151"><p id="-83xcfa_157">Une fonction <code class="code" id="-83xcfa_158">newfeature</code> qui prend un nom de branche en argument, ex&eacute;cute <code class="code" id="-83xcfa_159">git checkout -b feature/&lt;nom&gt;</code> et affiche un message de confirmation</p></li><li class="list__item" id="-83xcfa_152"><p id="-83xcfa_160">Une fonction <code class="code" id="-83xcfa_161">deploy_check</code> qui v&eacute;rifie que les variables <code class="code" id="-83xcfa_162">NODE_ENV</code>, <code class="code" id="-83xcfa_163">DATABASE_URL</code> et <code class="code" id="-83xcfa_164">PORT</code> sont toutes d&eacute;finies avant de lancer le d&eacute;ploiement (affiche un message d'erreur pour chaque variable manquante)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Contenu complet du ~/.bashrc à créer/compléter
+
+# ── Variables d'environnement ──────────────────────────────────
+export EDITOR=&quot;nano&quot;
+export NODE_ENV=&quot;development&quot;
+
+# NVM / Node.js
+export PATH=&quot;$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# Pyenv / Python
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+
+# ── Alias système ─────────────────────────────────────────────
+alias ll='ls -lah --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias rm='rm -i'
+alias grep='grep --color=auto'
+
+# ── Alias Git ─────────────────────────────────────────────────
+alias gs='git status'
+alias ga='git add -p'
+alias gc='git commit'
+alias gp='git push'
+alias gpl='git pull --rebase'
+alias gl='git log --oneline --graph --decorate --all'
+
+# ── Alias Docker ──────────────────────────────────────────────
+alias dc='docker compose'
+alias dcu='docker compose up -d'
+alias dcd='docker compose down'
+alias dps='docker ps --format &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+alias dlog='docker logs -f'
+
+# ── Fonctions ─────────────────────────────────────────────────
+
+# Créer une branche de fonctionnalité selon la convention
+newfeature() {
+    if [ -z &quot;$1&quot; ]; then
+        echo &quot;Erreur : précisez le nom de la fonctionnalité&quot;
+        echo &quot;Utilisation : newfeature &lt;nom&gt;&quot;
+        return 1
+    fi
+    local branch_name=&quot;feature/$1&quot;
+    git checkout -b &quot;$branch_name&quot;
+    echo &quot;Branche créée et activée : $branch_name&quot;
+}
+# Utilisation : newfeature ajout-authentification
+
+# Vérifier l'environnement avant déploiement
+deploy_check() {
+    local ok=true
+
+    # Vérifier chaque variable requise
+    for var in NODE_ENV DATABASE_URL PORT; do
+        if [ -z &quot;${!var}&quot; ]; then
+            echo &quot;Erreur : la variable $var n'est pas définie&quot;
+            ok=false
+        else
+            echo &quot;OK : $var=${!var}&quot;
+        fi
+    done
+
+    if [ &quot;$ok&quot; = true ]; then
+        echo &quot;&quot;
+        echo &quot;Toutes les variables sont présentes.&quot;
+        echo &quot;Le déploiement peut commencer.&quot;
+        return 0
+    else
+        echo &quot;&quot;
+        echo &quot;Déploiement annulé : variables manquantes.&quot;
+        return 1
+    fi
+}
+</div><p id="-83xcfa_166"><span class="control" id="-83xcfa_169">Points cl&eacute;s &agrave; retenir :</span></p><ul class="list _bullet" id="-83xcfa_167"><li class="list__item" id="-83xcfa_170"><p id="-83xcfa_174"><code class="code" id="-83xcfa_175">${!var}</code> permet l'indirection : lire la variable dont le nom est contenu dans <code class="code" id="-83xcfa_176">$var</code></p></li><li class="list__item" id="-83xcfa_171"><p id="-83xcfa_177"><code class="code" id="-83xcfa_178">-z</code> teste si une cha&icirc;ne est vide</p></li><li class="list__item" id="-83xcfa_172"><p id="-83xcfa_179"><code class="code" id="-83xcfa_180">return 0</code> signale le succ&egrave;s, <code class="code" id="-83xcfa_181">return 1</code> l'&eacute;chec (utilis&eacute; par <code class="code" id="-83xcfa_182">&amp;&amp;</code> et <code class="code" id="-83xcfa_183">||</code> pour encha&icirc;ner les commandes)</p></li><li class="list__item" id="-83xcfa_173"><p id="-83xcfa_184">La v&eacute;rification des arguments (<code class="code" id="-83xcfa_185">[ -z &quot;$1&quot; ]</code>) rend les fonctions robustes et r&eacute;utilisables</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-83xcfa_186">Dans cette partie, vous avez appris &agrave; rendre vos configurations permanentes en les pla&ccedil;ant dans <code class="code" id="-83xcfa_189">~/.bashrc</code>, le fichier de configuration lu &agrave; chaque ouverture d'un terminal interactif. Vous savez maintenant cr&eacute;er des alias pour raccourcir les commandes fr&eacute;quentes et des fonctions pour automatiser des s&eacute;quences d'actions plus complexes.</p><p id="-83xcfa_187">La ma&icirc;trise de ces outils est ce qui distingue un d&eacute;veloppeur productif d'un d&eacute;veloppeur qui tape les m&ecirc;mes commandes longues des dizaines de fois par jour. Un bon <code class="code" id="-83xcfa_190">~/.bashrc</code> est un outil vivant qui s'enrichit au fil de votre exp&eacute;rience.</p><p id="-83xcfa_188">Dans la partie suivante, vous allez aborder un sujet critique pour tout projet professionnel : la gestion des fichiers <code class="code" id="-83xcfa_191">.env</code> et des secrets, une comp&eacute;tence directement li&eacute;e &agrave; la s&eacute;curit&eacute; des applications.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-12-01.html" class="navigation-links__prev">Partie 1 &mdash; Variables d'environnement et la variable PATH</a><a href="module-12-03.html" class="navigation-links__next">Partie 3 &mdash; Fichiers .env et gestion des secrets</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

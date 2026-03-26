@@ -1,0 +1,495 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.123072"><title>TP : Construire un syst&egrave;me d'automatisation pour une application web | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-cr-er-la-structure-du-projet","level":0,"title":"Étape 1 : Créer la structure du projet","anchor":"#tape-1-cr-er-la-structure-du-projet"},{"id":"tape-2-script-de-d-ploiement","level":0,"title":"Étape 2 : Script de déploiement","anchor":"#tape-2-script-de-d-ploiement"},{"id":"tape-3-script-de-sauvegarde-avec-rotation","level":0,"title":"Étape 3 : Script de sauvegarde avec rotation","anchor":"#tape-3-script-de-sauvegarde-avec-rotation"},{"id":"tape-4-script-de-monitoring","level":0,"title":"Étape 4 : Script de monitoring","anchor":"#tape-4-script-de-monitoring"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Construire un syst&egrave;me d'automatisation pour une application web | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-14-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Construire un syst&egrave;me d'automatisation pour une application web | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-14-99-tp.html#webpage",
+    "url": "writerside-documentation/module-14-99-tp.html",
+    "name": "TP : Construire un syst&egrave;me d'automatisation pour une application web | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-14-99-TP" data-main-title="TP : Construire un système d'automatisation pour une application web" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-14-00.md|Module 14 — Scripting Bash"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-14-99-TP" id="module-14-99-TP.md">TP : Construire un système d'automatisation pour une application web</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-1c83a5_13">Vous venez d'int&eacute;grer l'&eacute;quipe backend d'une startup qui d&eacute;veloppe une API REST en Node.js. L'&eacute;quipe est petite (trois d&eacute;veloppeurs) et jusqu'&agrave; pr&eacute;sent, les d&eacute;ploiements se faisaient manuellement : connexion SSH au serveur, <code class="code" id="-1c83a5_18">git pull</code>, <code class="code" id="-1c83a5_19">npm install</code>, red&eacute;marrage du service &agrave; la main. Trois fois par semaine, parfois tard le soir.</p><p id="-1c83a5_14">Le probl&egrave;me : deux semaines ont pass&eacute;, et d&eacute;j&agrave; trois incidents se sont produits. Une fois, un d&eacute;veloppeur a oubli&eacute; de relancer le service apr&egrave;s le pull. Une autre fois, le <code class="code" id="-1c83a5_20">npm install</code> a &eacute;chou&eacute; silencieusement &agrave; cause d'un probl&egrave;me r&eacute;seau &mdash; personne ne s'en est aper&ccedil;u pendant deux heures. Et la semaine derni&egrave;re, un disque presque plein a provoqu&eacute; un crash silencieux du serveur.</p><p id="-1c83a5_15">Le tech lead vous a confi&eacute; une mission claire : automatiser tout &ccedil;a. Vous allez construire un syst&egrave;me de trois scripts qui couvrent les besoins de l'&eacute;quipe :</p><ul class="list _bullet" id="-1c83a5_16"><li class="list__item" id="-1c83a5_21"><p id="-1c83a5_24">Un script de <span class="control" id="-1c83a5_25">d&eacute;ploiement</span> fiable, avec v&eacute;rifications et rollback</p></li><li class="list__item" id="-1c83a5_22"><p id="-1c83a5_26">Un script de <span class="control" id="-1c83a5_27">sauvegarde</span> de la base de donn&eacute;es avec rotation</p></li><li class="list__item" id="-1c83a5_23"><p id="-1c83a5_28">Un script de <span class="control" id="-1c83a5_29">monitoring</span> &agrave; planifier par cron</p></li></ul><p id="-1c83a5_17">Ces trois scripts doivent &ecirc;tre professionnels : comment&eacute;s, robustes, avec une gestion des erreurs s&eacute;rieuse, et installables en quelques commandes sur n'importe quel serveur Ubuntu.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="-1c83a5_30"><li class="list__item" id="-1c83a5_31"><p id="-1c83a5_36">&Eacute;crire un script de d&eacute;ploiement complet utilisant fonctions, conditions, boucles et gestion des erreurs</p></li><li class="list__item" id="-1c83a5_32"><p id="-1c83a5_37">Impl&eacute;menter une rotation de sauvegardes avec logique de r&eacute;tention</p></li><li class="list__item" id="-1c83a5_33"><p id="-1c83a5_38">Cr&eacute;er un script de monitoring avec alertes et codes de retour</p></li><li class="list__item" id="-1c83a5_34"><p id="-1c83a5_39">Organiser des scripts en librairie r&eacute;utilisable</p></li><li class="list__item" id="-1c83a5_35"><p id="-1c83a5_40">Installer et tester des scripts via cron</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-1c83a5_41">3 heures &agrave; 3 h 30</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-1c83a5_42"><li class="list__item" id="-1c83a5_44"><p id="-1c83a5_48">Bash version 4+ (<code class="code" id="-1c83a5_49">bash --version</code>)</p></li><li class="list__item" id="-1c83a5_45"><p id="-1c83a5_50">Commandes disponibles : <code class="code" id="-1c83a5_51">git</code>, <code class="code" id="-1c83a5_52">curl</code>, <code class="code" id="-1c83a5_53">nc</code>, <code class="code" id="-1c83a5_54">tar</code>, <code class="code" id="-1c83a5_55">find</code>, <code class="code" id="-1c83a5_56">awk</code>, <code class="code" id="-1c83a5_57">sed</code>, <code class="code" id="-1c83a5_58">tee</code>, <code class="code" id="-1c83a5_59">crontab</code></p></li><li class="list__item" id="-1c83a5_46"><p id="-1c83a5_60">Droits suffisants pour cr&eacute;er des r&eacute;pertoires dans <code class="code" id="-1c83a5_61">/opt/</code> et <code class="code" id="-1c83a5_62">/var/log/</code></p></li><li class="list__item" id="-1c83a5_47"><p id="-1c83a5_63">Optionnel : <code class="code" id="-1c83a5_64">jq</code> pour le traitement JSON dans l'&eacute;tape bonus</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-cr-er-la-structure-du-projet" data-toc="tape-1-cr-er-la-structure-du-projet">&Eacute;tape 1 : Cr&eacute;er la structure du projet</h2><section class="chapter"><h3 id="1-1-initialiser-les-r-pertoires" data-toc="1-1-initialiser-les-r-pertoires">1.1 Initialiser les r&eacute;pertoires</h3><p id="-1c83a5_67">Cr&eacute;ez l'arborescence suivante pour votre projet d'automatisation :</p><div class="code-block" data-lang="none">
+~/scripts-automation/
+├── lib/
+│   └── common.sh       # Fonctions communes
+├── bin/
+│   ├── deploy.sh       # Script de déploiement
+│   ├── backup.sh       # Script de sauvegarde
+│   └── monitor.sh      # Script de monitoring
+├── config/
+│   └── settings.env    # Variables de configuration
+└── logs/               # Répertoire des logs
+</div><p id="-1c83a5_69">Cr&eacute;ez cette structure avec une seule commande <code class="code" id="-1c83a5_72">mkdir -p</code>.</p><p id="-1c83a5_70">Puis cr&eacute;ez le fichier <code class="code" id="-1c83a5_73">config/settings.env</code> avec le contenu suivant (adaptez les valeurs &agrave; votre environnement local) :</p><div class="code-block" data-lang="bash">
+# config/settings.env
+# Variables de configuration de l'automatisation
+
+APP_NAME=&quot;mon-api&quot;
+APP_PORT=&quot;3000&quot;
+DEPLOY_DIR=&quot;/opt/mon-api&quot;
+REPO_URL=&quot;https://github.com/votre-org/mon-api.git&quot;
+LOG_DIR=&quot;${HOME}/scripts-automation/logs&quot;
+BACKUP_DIR=&quot;${HOME}/scripts-automation/backups&quot;
+MAX_BACKUPS=5
+DISK_THRESHOLD=85
+</div></section><section class="chapter"><h3 id="1-2-cr-er-la-librairie-commune" data-toc="1-2-cr-er-la-librairie-commune">1.2 Cr&eacute;er la librairie commune</h3><p id="-1c83a5_74">Cr&eacute;ez <code class="code" id="-1c83a5_79">lib/common.sh</code> avec les fonctions suivantes :</p><ul class="list _bullet" id="-1c83a5_75"><li class="list__item" id="-1c83a5_80"><p id="-1c83a5_85"><code class="code" id="-1c83a5_86">log_info</code>, <code class="code" id="-1c83a5_87">log_warning</code>, <code class="code" id="-1c83a5_88">log_error</code>, <code class="code" id="-1c83a5_89">log_step</code>: fonctions de logging coloris&eacute;es (si terminal) avec horodatage</p></li><li class="list__item" id="-1c83a5_81"><p id="-1c83a5_90"><code class="code" id="-1c83a5_91">check_command(cmd)</code>: v&eacute;rifie qu'une commande est disponible, retourne 0 ou 1</p></li><li class="list__item" id="-1c83a5_82"><p id="-1c83a5_92"><code class="code" id="-1c83a5_93">ensure_dir(chemin)</code>: cr&eacute;e un r&eacute;pertoire si absent, retourne 0 ou 1</p></li><li class="list__item" id="-1c83a5_83"><p id="-1c83a5_94"><code class="code" id="-1c83a5_95">send_alert(message)</code>: &eacute;crit dans un fichier d'alerte</p></li><li class="list__item" id="-1c83a5_84"><p id="-1c83a5_96">La librairie NE doit PAS contenir de logique m&eacute;tier, uniquement des utilitaires g&eacute;n&eacute;riques</p></li></ul><p id="-1c83a5_76">V&eacute;rifiez votre librairie en la sourcant dans un script de test :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+source ~/scripts-automation/lib/common.sh
+log_info &quot;Test de la librairie&quot;
+log_warning &quot;Un avertissement de test&quot;
+log_error &quot;Une erreur de test&quot;
+check_command &quot;git&quot; &amp;&amp; log_info &quot;git est disponible&quot;
+check_command &quot;commande_inexistante&quot; \
+    || log_warning &quot;commande_inexistante non trouvée&quot;
+</div></section></section><section class="chapter"><h2 id="tape-2-script-de-d-ploiement" data-toc="tape-2-script-de-d-ploiement">&Eacute;tape 2 : Script de d&eacute;ploiement</h2><section class="chapter"><h3 id="2-1-structure-du-script" data-toc="2-1-structure-du-script">2.1 Structure du script</h3><p id="-1c83a5_99">Cr&eacute;ez <code class="code" id="-1c83a5_108">bin/deploy.sh</code>. Le script doit :</p><p id="-1c83a5_100"><span class="control" id="-1c83a5_109">V&eacute;rifications pr&eacute;alables (fonction <code class="code" id="-1c83a5_110">preflight_checks</code>)</span>:</p><ul class="list _bullet" id="-1c83a5_101"><li class="list__item" id="-1c83a5_111"><p id="-1c83a5_115">Sourcer <code class="code" id="-1c83a5_116">lib/common.sh</code> et <code class="code" id="-1c83a5_117">config/settings.env</code></p></li><li class="list__item" id="-1c83a5_112"><p id="-1c83a5_118">V&eacute;rifier les d&eacute;pendances : <code class="code" id="-1c83a5_119">git</code>, <code class="code" id="-1c83a5_120">node</code>, <code class="code" id="-1c83a5_121">npm</code></p></li><li class="list__item" id="-1c83a5_113"><p id="-1c83a5_122">V&eacute;rifier que <code class="code" id="-1c83a5_123">DEPLOY_DIR</code> et <code class="code" id="-1c83a5_124">LOG_DIR</code> existent (ou les cr&eacute;er)</p></li><li class="list__item" id="-1c83a5_114"><p id="-1c83a5_125">V&eacute;rifier l'espace disque disponible (utiliser <code class="code" id="-1c83a5_126">DISK_THRESHOLD</code>)</p></li></ul><p id="-1c83a5_102"><span class="control" id="-1c83a5_127">D&eacute;ploiement (fonction <code class="code" id="-1c83a5_128">deploy</code>)</span>:</p><ul class="list _bullet" id="-1c83a5_103"><li class="list__item" id="-1c83a5_129"><p id="-1c83a5_134">Cloner le repo si <code class="code" id="-1c83a5_135">DEPLOY_DIR</code> n'est pas un d&eacute;p&ocirc;t git, sinon faire <code class="code" id="-1c83a5_136">git pull</code></p></li><li class="list__item" id="-1c83a5_130"><p id="-1c83a5_137">Capturer la version d&eacute;ploy&eacute;e (hash git court) pour le rapport</p></li><li class="list__item" id="-1c83a5_131"><p id="-1c83a5_138">Copier les sources dans un r&eacute;pertoire de travail temporaire</p></li><li class="list__item" id="-1c83a5_132"><p id="-1c83a5_139">Installer les d&eacute;pendances (<code class="code" id="-1c83a5_140">npm install</code>)</p></li><li class="list__item" id="-1c83a5_133"><p id="-1c83a5_141">Lancer les tests (<code class="code" id="-1c83a5_142">npm test</code>) si un script <code class="code" id="-1c83a5_143">test</code> existe dans <code class="code" id="-1c83a5_144">package.json</code></p></li></ul><p id="-1c83a5_104"><span class="control" id="-1c83a5_145">Rollback (fonction <code class="code" id="-1c83a5_146">rollback</code>)</span>:</p><ul class="list _bullet" id="-1c83a5_105"><li class="list__item" id="-1c83a5_147"><p id="-1c83a5_149">Cette fonction est appel&eacute;e par le <code class="code" id="-1c83a5_150">trap ERR</code></p></li><li class="list__item" id="-1c83a5_148"><p id="-1c83a5_151">Elle doit afficher clairement que le d&eacute;ploiement a &eacute;chou&eacute; et quelle action manuelle est requise</p></li></ul><p id="-1c83a5_106"><span class="control" id="-1c83a5_152">Rapport (fonction <code class="code" id="-1c83a5_153">deploy_report</code>)</span>:</p><ul class="list _bullet" id="-1c83a5_107"><li class="list__item" id="-1c83a5_154"><p id="-1c83a5_155">Afficher un r&eacute;sum&eacute; : version d&eacute;ploy&eacute;e, heure, dur&eacute;e totale</p></li></ul></section><section class="chapter"><h3 id="2-2-tester-le-script" data-toc="2-2-tester-le-script">2.2 Tester le script</h3><p id="-1c83a5_156">Testez votre script avec une URL de d&eacute;p&ocirc;t Git accessible (vous pouvez utiliser un d&eacute;p&ocirc;t public Node.js minimal sur GitHub). Observez les logs produits dans <code class="code" id="-1c83a5_159">~/scripts-automation/logs/</code>.</p><p id="-1c83a5_157">Testez &eacute;galement le comportement en cas d'erreur : que se passe-t-il si vous mettez une URL de d&eacute;p&ocirc;t invalide ?</p></section></section><section class="chapter"><h2 id="tape-3-script-de-sauvegarde-avec-rotation" data-toc="tape-3-script-de-sauvegarde-avec-rotation">&Eacute;tape 3 : Script de sauvegarde avec rotation</h2><section class="chapter"><h3 id="3-1-cr-er-bin-backup-sh" data-toc="3-1-cr-er-bin-backup-sh">3.1 Cr&eacute;er <code class="code" id="-1c83a5_171">bin/backup.sh</code></h3><p id="-1c83a5_163">Ce script simule la sauvegarde d'une base de donn&eacute;es PostgreSQL (ou cr&eacute;e une archive d'un r&eacute;pertoire si PostgreSQL n'est pas disponible) et applique une politique de r&eacute;tention.</p><p id="-1c83a5_164">Le script doit :</p><p id="-1c83a5_165"><span class="control" id="-1c83a5_172">Fonction <code class="code" id="-1c83a5_173">create_backup()</code></span>:</p><ul class="list _bullet" id="-1c83a5_166"><li class="list__item" id="-1c83a5_174"><p id="-1c83a5_179">Cr&eacute;er le r&eacute;pertoire <code class="code" id="-1c83a5_180">BACKUP_DIR</code> si absent</p></li><li class="list__item" id="-1c83a5_175"><p id="-1c83a5_181">G&eacute;n&eacute;rer un nom de fichier horodat&eacute; : <code class="code" id="-1c83a5_182">${APP_NAME}_backup_YYYYMMDD_HHMMSS.tar.gz</code></p></li><li class="list__item" id="-1c83a5_176"><p id="-1c83a5_183">Archiver le r&eacute;pertoire cible (ou cr&eacute;er un fichier factice avec des m&eacute;tadonn&eacute;es si le r&eacute;pertoire source n'existe pas)</p></li><li class="list__item" id="-1c83a5_177"><p id="-1c83a5_184">V&eacute;rifier l'int&eacute;grit&eacute; de l'archive avec <code class="code" id="-1c83a5_185">tar -tzf</code></p></li><li class="list__item" id="-1c83a5_178"><p id="-1c83a5_186">Retourner le chemin de l'archive cr&eacute;&eacute;e</p></li></ul><p id="-1c83a5_167"><span class="control" id="-1c83a5_187">Fonction <code class="code" id="-1c83a5_188">rotate_backups()</code></span>:</p><ul class="list _bullet" id="-1c83a5_168"><li class="list__item" id="-1c83a5_189"><p id="-1c83a5_192">Lister les archives existantes tri&eacute;es par date (du plus ancien)</p></li><li class="list__item" id="-1c83a5_190"><p id="-1c83a5_193">Supprimer les plus anciennes si le total d&eacute;passe <code class="code" id="-1c83a5_194">MAX_BACKUPS</code></p></li><li class="list__item" id="-1c83a5_191"><p id="-1c83a5_195">Afficher un rapport : conserv&eacute;s, supprim&eacute;s</p></li></ul><p id="-1c83a5_169"><span class="control" id="-1c83a5_196">Rapport final</span>:</p><ul class="list _bullet" id="-1c83a5_170"><li class="list__item" id="-1c83a5_197"><p id="-1c83a5_200">Nom et taille de la nouvelle archive</p></li><li class="list__item" id="-1c83a5_198"><p id="-1c83a5_201">Nombre total d'archives apr&egrave;s rotation</p></li><li class="list__item" id="-1c83a5_199"><p id="-1c83a5_202">Chemin du r&eacute;pertoire de sauvegarde</p></li></ul></section><section class="chapter"><h3 id="3-2-simuler-des-sauvegardes" data-toc="3-2-simuler-des-sauvegardes">3.2 Simuler des sauvegardes</h3><p id="-1c83a5_203">Ex&eacute;cutez le script cinq &agrave; six fois de suite (en modifiant bri&egrave;vement le timestamp si n&eacute;cessaire pour cr&eacute;er plusieurs fichiers distincts). V&eacute;rifiez que la rotation fonctionne correctement en n'en conservant que <code class="code" id="-1c83a5_205">MAX_BACKUPS</code>.</p></section></section><section class="chapter"><h2 id="tape-4-script-de-monitoring" data-toc="tape-4-script-de-monitoring">&Eacute;tape 4 : Script de monitoring</h2><section class="chapter"><h3 id="4-1-cr-er-bin-monitor-sh" data-toc="4-1-cr-er-bin-monitor-sh">4.1 Cr&eacute;er <code class="code" id="-1c83a5_222">bin/monitor.sh</code></h3><p id="-1c83a5_209">Ce script est con&ccedil;u pour &ecirc;tre lanc&eacute; par cron toutes les 5 minutes.</p><p id="-1c83a5_210"><span class="control" id="-1c83a5_223">Important</span>: ce script ne doit PAS utiliser <code class="code" id="-1c83a5_224">set -e</code>, car il doit continuer &agrave; v&eacute;rifier tous les services m&ecirc;me si l'un d'eux &eacute;choue. En revanche, utilisez <code class="code" id="-1c83a5_225">set -uo pipefail</code>.</p><p id="-1c83a5_211">Le script doit effectuer les v&eacute;rifications suivantes :</p><p id="-1c83a5_212"><span class="control" id="-1c83a5_226">Fonction <code class="code" id="-1c83a5_227">check_service_port(host, port, nom)</code></span>:</p><ul class="list _bullet" id="-1c83a5_213"><li class="list__item" id="-1c83a5_228"><p id="-1c83a5_231">Utilise <code class="code" id="-1c83a5_232">nc -z -w 3</code> pour tester le port</p></li><li class="list__item" id="-1c83a5_229"><p id="-1c83a5_233">Retourne 0 si OK, 1 si KO</p></li><li class="list__item" id="-1c83a5_230"><p id="-1c83a5_234">Appelle <code class="code" id="-1c83a5_235">send_alert</code> en cas d'&eacute;chec</p></li></ul><p id="-1c83a5_214"><span class="control" id="-1c83a5_236">Fonction <code class="code" id="-1c83a5_237">check_http_endpoint(url, nom)</code></span>:</p><ul class="list _bullet" id="-1c83a5_215"><li class="list__item" id="-1c83a5_238"><p id="-1c83a5_241">Utilise <code class="code" id="-1c83a5_242">curl</code> avec un timeout de 5 secondes</p></li><li class="list__item" id="-1c83a5_239"><p id="-1c83a5_243">V&eacute;rifie que le code HTTP est 200</p></li><li class="list__item" id="-1c83a5_240"><p id="-1c83a5_244">Retourne 0 ou 1</p></li></ul><p id="-1c83a5_216"><span class="control" id="-1c83a5_245">Fonction <code class="code" id="-1c83a5_246">check_disk_space()</code></span>:</p><ul class="list _bullet" id="-1c83a5_217"><li class="list__item" id="-1c83a5_247"><p id="-1c83a5_249">V&eacute;rifie l'utilisation de <code class="code" id="-1c83a5_250">/</code></p></li><li class="list__item" id="-1c83a5_248"><p id="-1c83a5_251">Retourne 0, 1 (avertissement) ou 2 (critique)</p></li></ul><p id="-1c83a5_218"><span class="control" id="-1c83a5_252">Fonction <code class="code" id="-1c83a5_253">check_process(nom_processus)</code></span>:</p><ul class="list _bullet" id="-1c83a5_219"><li class="list__item" id="-1c83a5_254"><p id="-1c83a5_256">V&eacute;rifie qu'un processus tourne avec <code class="code" id="-1c83a5_257">pgrep</code></p></li><li class="list__item" id="-1c83a5_255"><p id="-1c83a5_258">Retourne 0 ou 1</p></li></ul><p id="-1c83a5_220"><span class="control" id="-1c83a5_259">Rapport final</span>:</p><ul class="list _bullet" id="-1c83a5_221"><li class="list__item" id="-1c83a5_260"><p id="-1c83a5_263">Nombre de checks OK / en &eacute;chec</p></li><li class="list__item" id="-1c83a5_261"><p id="-1c83a5_264">Heure du dernier check (&eacute;crire dans un fichier <code class="code" id="-1c83a5_265">logs/last_check.txt</code>)</p></li><li class="list__item" id="-1c83a5_262"><p id="-1c83a5_266">Code de retour global : 0 si tous OK, 1 sinon</p></li></ul></section><section class="chapter"><h3 id="4-2-planifier-via-cron" data-toc="4-2-planifier-via-cron">4.2 Planifier via cron</h3><p id="-1c83a5_267">Ajoutez les entr&eacute;es cron suivantes pour automatiser vos scripts :</p><div class="code-block" data-lang="bash">
+crontab -e
+</div><p id="-1c83a5_269">Contenu &agrave; ajouter :</p><div class="code-block" data-lang="none">
+# Monitoring toutes les 5 minutes
+*/5 * * * * /home/user/scripts-automation/bin/monitor.sh \
+    &gt;&gt; /home/user/scripts-automation/logs/monitor.log 2&gt;&amp;1
+
+# Sauvegarde chaque nuit à 2h00
+0 2 * * * /home/user/scripts-automation/bin/backup.sh \
+    &gt;&gt; /home/user/scripts-automation/logs/backup.log 2&gt;&amp;1
+</div><p id="-1c83a5_271">V&eacute;rifiez vos entr&eacute;es cron avec <code class="code" id="-1c83a5_273">crontab -l</code>.</p></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="correction-tape-1-1-structure" data-toc="correction-tape-1-1-structure">Correction &eacute;tape 1.1 &mdash; Structure</h3><div class="code-block" data-lang="bash">
+mkdir -p ~/scripts-automation/{lib,bin,config,logs,backups}
+</div></section><section class="chapter"><h3 id="correction-tape-1-2-lib-common-sh" data-toc="correction-tape-1-2-lib-common-sh">Correction &eacute;tape 1.2 &mdash; lib/common.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# lib/common.sh
+# Librairie de fonctions utilitaires communes
+
+# =============================================================
+# Couleurs (désactivées si pas de terminal)
+# =============================================================
+if [ -t 1 ]; then
+    RED='\033[0;31m'
+    YELLOW='\033[0;33m'
+    GREEN='\033[0;32m'
+    BLUE='\033[0;34m'
+    CYAN='\033[0;36m'
+    NC='\033[0m'
+else
+    RED='' YELLOW='' GREEN='' BLUE='' CYAN='' NC=''
+fi
+
+# =============================================================
+# Logging
+# =============================================================
+_log() {
+    local color=&quot;$1&quot;
+    local level=&quot;$2&quot;
+    shift 2
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    echo -e &quot;${color}[${timestamp}] [${level}]${NC} $*&quot;
+}
+
+log_info()    { _log &quot;$GREEN&quot;  &quot;INFO   &quot; &quot;$@&quot;; }
+log_warning() { _log &quot;$YELLOW&quot; &quot;WARNING&quot; &quot;$@&quot; &gt;&amp;2; }
+log_error()   { _log &quot;$RED&quot;    &quot;ERROR  &quot; &quot;$@&quot; &gt;&amp;2; }
+log_step()    { echo -e &quot;\n${CYAN}==&gt; $*${NC}&quot;; }
+log_debug() {
+    [ &quot;${DEBUG:-0}&quot; = &quot;1&quot; ] \
+        &amp;&amp; _log &quot;$BLUE&quot; &quot;DEBUG  &quot; &quot;$@&quot; &gt;&amp;2 || true
+}
+
+# =============================================================
+# Utilitaires
+# =============================================================
+check_command() {
+    local cmd=&quot;$1&quot;
+    if command -v &quot;$cmd&quot; &amp;&gt;/dev/null; then
+        return 0
+    else
+        log_warning &quot;Commande introuvable : $cmd&quot;
+        return 1
+    fi
+}
+
+ensure_dir() {
+    local dir=&quot;$1&quot;
+    if [ -d &quot;$dir&quot; ]; then
+        return 0
+    fi
+    if mkdir -p &quot;$dir&quot;; then
+        log_info &quot;Répertoire créé : $dir&quot;
+        return 0
+    else
+        log_error &quot;Impossible de créer : $dir&quot;
+        return 1
+    fi
+}
+
+send_alert() {
+    local message=&quot;$1&quot;
+    local alert_log=&quot;${ALERT_LOG:-/tmp/alerts.log}&quot;
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    local host
+    host=$(hostname)
+
+    ensure_dir &quot;$(dirname &quot;$alert_log&quot;)&quot; 2&gt;/dev/null || true
+    echo &quot;[$timestamp] [ALERTE] [$host] $message&quot; &gt;&gt; &quot;$alert_log&quot;
+    log_error &quot;ALERTE : $message&quot;
+}
+
+elapsed_time() {
+    local start=&quot;$1&quot;
+    local end
+    end=$(date +%s)
+    local seconds=$((end - start))
+    printf '%dm%ds' $((seconds / 60)) $((seconds % 60))
+}
+</div></section><section class="chapter"><h3 id="correction-tape-2-bin-deploy-sh" data-toc="correction-tape-2-bin-deploy-sh">Correction &eacute;tape 2 &mdash; bin/deploy.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# bin/deploy.sh
+# Déploiement automatisé avec rollback
+set -euo pipefail
+
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)/..&quot; &amp;&amp; pwd)&quot;
+source &quot;${SCRIPT_DIR}/lib/common.sh&quot;
+source &quot;${SCRIPT_DIR}/config/settings.env&quot;
+
+ALERT_LOG=&quot;${LOG_DIR}/alerts.log&quot;
+DEPLOY_LOG=&quot;${LOG_DIR}/deploy.log&quot;
+TEMP_DIR=$(mktemp -d)
+START_TIME=$(date +%s)
+DEPLOYED_VERSION=&quot;&quot;
+
+# =============================================================
+# Gestion des erreurs
+# =============================================================
+rollback() {
+    local line=$1
+    log_error &quot;Déploiement interrompu à la ligne $line&quot;
+    log_error &quot;Le service n'a pas été modifié.&quot;
+    send_alert &quot;ÉCHEC déploiement $APP_NAME (ligne $line)&quot;
+    log_step &quot;Action manuelle requise : vérifiez les logs dans $DEPLOY_LOG&quot;
+}
+
+cleanup() {
+    rm -rf &quot;$TEMP_DIR&quot;
+    log_info &quot;Fichiers temporaires supprimés&quot;
+}
+
+trap 'rollback $LINENO' ERR
+trap cleanup EXIT
+
+# =============================================================
+# Vérifications préalables
+# =============================================================
+preflight_checks() {
+    log_step &quot;Vérifications préalables&quot;
+
+    # Dépendances
+    local deps=(&quot;git&quot; &quot;node&quot; &quot;npm&quot;)
+    local missing=()
+    for dep in &quot;${deps[@]}&quot;; do
+        check_command &quot;$dep&quot; || missing+=(&quot;$dep&quot;)
+    done
+
+    if [ ${#missing[@]} -gt 0 ]; then
+        log_error &quot;Dépendances manquantes : ${missing[*]}&quot;
+        return 1
+    fi
+
+    # Répertoires
+    ensure_dir &quot;$DEPLOY_DIR&quot;
+    ensure_dir &quot;$LOG_DIR&quot;
+
+    # Espace disque
+    local usage
+    usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+    if [ &quot;$usage&quot; -ge &quot;$DISK_THRESHOLD&quot; ]; then
+        log_error &quot;Espace disque insuffisant : ${usage}%&quot;
+        return 1
+    fi
+
+    log_info &quot;Toutes les vérifications sont OK&quot;
+}
+
+# =============================================================
+# Déploiement
+# =============================================================
+deploy() {
+    log_step &quot;Récupération du code source&quot;
+
+    if [ -d &quot;${DEPLOY_DIR}/.git&quot; ]; then
+        git -C &quot;$DEPLOY_DIR&quot; pull origin main \
+            2&gt;&amp;1 | tee -a &quot;$DEPLOY_LOG&quot;
+    else
+        git clone &quot;$REPO_URL&quot; &quot;$DEPLOY_DIR&quot; \
+            2&gt;&amp;1 | tee -a &quot;$DEPLOY_LOG&quot;
+    fi
+
+    DEPLOYED_VERSION=$(git -C &quot;$DEPLOY_DIR&quot; \
+        rev-parse --short HEAD 2&gt;/dev/null || echo &quot;inconnue&quot;)
+    log_info &quot;Version : $DEPLOYED_VERSION&quot;
+
+    log_step &quot;Installation des dépendances&quot;
+    cd &quot;$DEPLOY_DIR&quot;
+    npm install 2&gt;&amp;1 | tee -a &quot;$DEPLOY_LOG&quot;
+
+    # Tests si disponibles
+    if npm run | grep -q &quot;^  test$&quot; 2&gt;/dev/null; then
+        log_step &quot;Exécution des tests&quot;
+        npm test 2&gt;&amp;1 | tee -a &quot;$DEPLOY_LOG&quot;
+    else
+        log_info &quot;Pas de script de test configuré, étape ignorée&quot;
+    fi
+}
+
+# =============================================================
+# Rapport
+# =============================================================
+deploy_report() {
+    local duration
+    duration=$(elapsed_time &quot;$START_TIME&quot;)
+
+    log_step &quot;Rapport de déploiement&quot;
+    log_info &quot;Application  : $APP_NAME&quot;
+    log_info &quot;Version      : $DEPLOYED_VERSION&quot;
+    log_info &quot;Répertoire   : $DEPLOY_DIR&quot;
+    log_info &quot;Durée totale : $duration&quot;
+    log_info &quot;Logs         : $DEPLOY_LOG&quot;
+}
+
+# =============================================================
+# Point d'entrée
+# =============================================================
+main() {
+    log_step &quot;Déploiement de $APP_NAME&quot;
+    preflight_checks
+    deploy
+    deploy_report
+    log_info &quot;Déploiement terminé avec succès&quot;
+}
+
+main &quot;$@&quot; 2&gt;&amp;1 | tee -a &quot;$DEPLOY_LOG&quot;
+</div></section><section class="chapter"><h3 id="correction-tape-3-bin-backup-sh" data-toc="correction-tape-3-bin-backup-sh">Correction &eacute;tape 3 &mdash; bin/backup.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# bin/backup.sh
+# Sauvegarde avec rotation automatique
+set -euo pipefail
+
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)/..&quot; &amp;&amp; pwd)&quot;
+source &quot;${SCRIPT_DIR}/lib/common.sh&quot;
+source &quot;${SCRIPT_DIR}/config/settings.env&quot;
+
+ALERT_LOG=&quot;${LOG_DIR}/alerts.log&quot;
+TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
+ARCHIVE_NAME=&quot;${APP_NAME}_backup_${TIMESTAMP}.tar.gz&quot;
+ARCHIVE_PATH=&quot;${BACKUP_DIR}/${ARCHIVE_NAME}&quot;
+
+# =============================================================
+create_backup() {
+    log_step &quot;Création de la sauvegarde&quot;
+    ensure_dir &quot;$BACKUP_DIR&quot;
+
+    local source=&quot;${DEPLOY_DIR}&quot;
+
+    if [ ! -d &quot;$source&quot; ]; then
+        log_warning &quot;Source introuvable ($source), archive de test&quot;
+        mkdir -p &quot;${TEMP_DIR}/fake_source&quot;
+        echo &quot;APP_NAME=${APP_NAME}&quot; &gt; &quot;${TEMP_DIR}/fake_source/meta.txt&quot;
+        echo &quot;TIMESTAMP=${TIMESTAMP}&quot; &gt;&gt; &quot;${TEMP_DIR}/fake_source/meta.txt&quot;
+        source=&quot;${TEMP_DIR}/fake_source&quot;
+    fi
+
+    if tar -czf &quot;$ARCHIVE_PATH&quot; -C &quot;$(dirname &quot;$source&quot;)&quot; \
+            &quot;$(basename &quot;$source&quot;)&quot; 2&gt;/dev/null; then
+        log_info &quot;Archive créée : $ARCHIVE_NAME&quot;
+    else
+        log_error &quot;Échec de la création de l'archive&quot;
+        return 1
+    fi
+
+    log_step &quot;Vérification de l'intégrité&quot;
+    if tar -tzf &quot;$ARCHIVE_PATH&quot; &gt; /dev/null 2&gt;&amp;1; then
+        local count
+        count=$(tar -tzf &quot;$ARCHIVE_PATH&quot; | wc -l)
+        log_info &quot;Archive valide ($count entrées)&quot;
+    else
+        log_error &quot;Archive corrompue&quot;
+        rm -f &quot;$ARCHIVE_PATH&quot;
+        return 1
+    fi
+}
+
+rotate_backups() {
+    log_step &quot;Rotation des sauvegardes (max : $MAX_BACKUPS)&quot;
+
+    mapfile -t archives &lt; &lt;(
+        ls -t &quot;${BACKUP_DIR}/${APP_NAME}_backup_&quot;*.tar.gz \
+            2&gt;/dev/null || true
+    )
+
+    local total=${#archives[@]}
+    log_info &quot;Archives existantes : $total&quot;
+
+    if [ &quot;$total&quot; -le &quot;$MAX_BACKUPS&quot; ]; then
+        log_info &quot;Aucune rotation nécessaire&quot;
+        return 0
+    fi
+
+    local a_supprimer=$((total - MAX_BACKUPS))
+    local supprimes=0
+
+    # Les archives sont triées du plus récent au plus ancien
+    # On supprime les dernières (les plus anciennes)
+    for ((i = MAX_BACKUPS; i &lt; total; i++)); do
+        rm -f &quot;${archives[$i]}&quot;
+        log_info &quot;Supprimée : $(basename &quot;${archives[$i]}&quot;)&quot;
+        ((supprimes++))
+    done
+
+    log_info &quot;Supprimées : $supprimes | Conservées : $MAX_BACKUPS&quot;
+}
+
+TEMP_DIR=$(mktemp -d)
+cleanup() { rm -rf &quot;$TEMP_DIR&quot;; }
+trap cleanup EXIT
+
+main() {
+    log_step &quot;Sauvegarde de $APP_NAME&quot;
+
+    create_backup
+    rotate_backups
+
+    local taille
+    taille=$(du -sh &quot;$ARCHIVE_PATH&quot; | cut -f1)
+
+    log_step &quot;Résumé&quot;
+    log_info &quot;Archive : $ARCHIVE_NAME ($taille)&quot;
+    log_info &quot;Dossier : $BACKUP_DIR&quot;
+
+    mapfile -t restantes &lt; &lt;(
+        ls &quot;${BACKUP_DIR}/${APP_NAME}_backup_&quot;*.tar.gz 2&gt;/dev/null \
+        || true
+    )
+    log_info &quot;Archives conservées : ${#restantes[@]}&quot;
+}
+
+main &quot;$@&quot;
+</div></section><section class="chapter"><h3 id="correction-tape-4-bin-monitor-sh" data-toc="correction-tape-4-bin-monitor-sh">Correction &eacute;tape 4 &mdash; bin/monitor.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# bin/monitor.sh
+# Surveillance des services critiques
+set -uo pipefail
+
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)/..&quot; &amp;&amp; pwd)&quot;
+source &quot;${SCRIPT_DIR}/lib/common.sh&quot;
+source &quot;${SCRIPT_DIR}/config/settings.env&quot;
+
+ALERT_LOG=&quot;${LOG_DIR}/alerts.log&quot;
+LAST_CHECK_FILE=&quot;${LOG_DIR}/last_check.txt&quot;
+checks_ok=0
+checks_failed=0
+
+record_result() {
+    local status=&quot;$1&quot;
+    local nom=&quot;$2&quot;
+    if [ &quot;$status&quot; -eq 0 ]; then
+        log_info &quot;OK      - $nom&quot;
+        ((checks_ok++)) || true
+    else
+        log_warning &quot;ECHEC   - $nom&quot;
+        ((checks_failed++)) || true
+    fi
+}
+
+check_service_port() {
+    local host=&quot;$1&quot;
+    local port=&quot;$2&quot;
+    local nom=&quot;${3:-$host:$port}&quot;
+
+    if nc -z -w 3 &quot;$host&quot; &quot;$port&quot; 2&gt;/dev/null; then
+        record_result 0 &quot;$nom&quot;
+        return 0
+    else
+        send_alert &quot;$nom inaccessible (port $port)&quot;
+        record_result 1 &quot;$nom&quot;
+        return 1
+    fi
+}
+
+check_http_endpoint() {
+    local url=&quot;$1&quot;
+    local nom=&quot;${2:-$url}&quot;
+    local code
+
+    code=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; \
+        --connect-timeout 5 --max-time 10 &quot;$url&quot; 2&gt;/dev/null \
+        || echo &quot;000&quot;)
+
+    if [ &quot;$code&quot; = &quot;200&quot; ]; then
+        record_result 0 &quot;$nom (HTTP $code)&quot;
+        return 0
+    else
+        send_alert &quot;$nom : HTTP $code&quot;
+        record_result 1 &quot;$nom (HTTP $code)&quot;
+        return 1
+    fi
+}
+
+check_disk_space() {
+    local seuil=&quot;${1:-$DISK_THRESHOLD}&quot;
+    local usage
+
+    usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+
+    if [ &quot;$usage&quot; -ge 90 ]; then
+        send_alert &quot;Disque CRITIQUE : ${usage}%&quot;
+        record_result 1 &quot;Disque (${usage}%)&quot;
+        return 2
+    elif [ &quot;$usage&quot; -ge &quot;$seuil&quot; ]; then
+        send_alert &quot;Disque à ${usage}%&quot;
+        record_result 1 &quot;Disque (${usage}% &gt;= ${seuil}%)&quot;
+        return 1
+    else
+        record_result 0 &quot;Disque (${usage}%)&quot;
+        return 0
+    fi
+}
+
+check_process() {
+    local process_name=&quot;$1&quot;
+
+    if pgrep -x &quot;$process_name&quot; &gt; /dev/null 2&gt;&amp;1; then
+        record_result 0 &quot;Processus $process_name&quot;
+        return 0
+    else
+        send_alert &quot;Processus $process_name non trouvé&quot;
+        record_result 1 &quot;Processus $process_name&quot;
+        return 1
+    fi
+}
+
+main() {
+    ensure_dir &quot;$LOG_DIR&quot; 2&gt;/dev/null || true
+
+    log_step &quot;Monitoring de $APP_NAME — $(hostname)&quot;
+
+    # Vérifications (|| true pour continuer en cas d'échec)
+    check_service_port &quot;localhost&quot; &quot;80&quot; &quot;Frontend HTTP&quot; || true
+    check_service_port &quot;localhost&quot; &quot;$APP_PORT&quot; &quot;API $APP_NAME&quot; || true
+    check_service_port &quot;localhost&quot; &quot;5432&quot; &quot;PostgreSQL&quot; || true
+    check_disk_space || true
+
+    # Rapport
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+
+    log_step &quot;Résultats : ${checks_ok} OK | ${checks_failed} ÉCHEC(S)&quot;
+    echo &quot;$timestamp — OK:${checks_ok} FAIL:${checks_failed}&quot; \
+        &gt; &quot;$LAST_CHECK_FILE&quot;
+
+    [ $checks_failed -eq 0 ]
+}
+
+main &quot;$@&quot;
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-14-03.html" class="navigation-links__prev">Partie 3 &mdash; Fonctions et gestion des erreurs</a><a href="module-14-conclusion.html" class="navigation-links__next">Conclusion du module 14 &mdash; Scripting Bash</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

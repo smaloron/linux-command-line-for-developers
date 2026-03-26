@@ -1,0 +1,440 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.695116"><title>Installer des logiciels hors gestionnaire de paquets | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Installer des logiciels hors gestionnaire de paquets | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-11-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Installer des logiciels hors gestionnaire de paquets | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-11-02.html#webpage",
+    "url": "writerside-documentation/module-11-02.html",
+    "name": "Installer des logiciels hors gestionnaire de paquets | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-11-02" data-main-title="Installer des logiciels hors gestionnaire de paquets" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-11-00.md|Module 11 — Gestion des paquets et des logiciels"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-11-02" id="module-11-02.md">Installer des logiciels hors gestionnaire de paquets</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-msbmnb_6">Les gestionnaires de paquets officiels sont excellents, mais ils ont une limite : ils privil&eacute;gient la stabilit&eacute; sur la nouveaut&eacute;. Un paquet dans les d&eacute;p&ocirc;ts Ubuntu LTS peut avoir plusieurs mois, voire un an de retard sur la version officielle. Pour un syst&egrave;me d'exploitation, c'est une sage d&eacute;cision. Pour un d&eacute;veloppeur qui a besoin de la derni&egrave;re version de Node.js ou de Go, c'est parfois probl&eacute;matique.</p><p id="-msbmnb_7">C'est pourquoi il existe plusieurs m&eacute;thodes compl&eacute;mentaires pour installer des logiciels sous Linux : les gestionnaires de versions sp&eacute;cialis&eacute;s (nvm, pyenv, sdkman), les paquets <code class="code" id="-msbmnb_14">.deb</code> t&eacute;l&eacute;charg&eacute;s directement, les binaires pr&eacute;compil&eacute;s, et dans de rares cas, la compilation depuis les sources. Chaque m&eacute;thode a ses cas d'usage, ses avantages et ses pi&egrave;ges.</p><p id="-msbmnb_8">Savoir choisir la bonne m&eacute;thode d'installation est une comp&eacute;tence professionnelle. Un logiciel mal install&eacute; peut causer des conflits de d&eacute;pendances, des probl&egrave;mes de mises &agrave; jour, ou des diff&eacute;rences de comportement entre les environnements de d&eacute;veloppement et de production.</p><section class="chapter"><h3 id="installer-un-paquet-deb-manuellement-avec-dpkg" data-toc="installer-un-paquet-deb-manuellement-avec-dpkg">Installer un paquet <code class="code" id="-msbmnb_24">.deb</code> manuellement avec dpkg</h3><p id="-msbmnb_16">Avez-vous d&eacute;j&agrave; voulu installer un logiciel qui distribue son propre fichier <code class="code" id="-msbmnb_25">.deb</code> sans passer par un d&eacute;p&ocirc;t APT ? C'est le cas de Visual Studio Code, Google Chrome, ou de nombreux outils propri&eacute;taires.</p><p id="-msbmnb_17"><code class="code" id="-msbmnb_26">dpkg</code> est l'outil bas niveau qui g&egrave;re les paquets <code class="code" id="-msbmnb_27">.deb</code> directement. APT l'utilise en coulisses, mais vous pouvez aussi l'invoquer manuellement pour installer une archive t&eacute;l&eacute;charg&eacute;e.</p><div class="code-block" data-lang="bash">
+# Télécharger un paquet .deb (exemple : VS Code)
+wget -O /tmp/vscode.deb \
+    &quot;https://code.visualstudio.com/sha/download?build=stable&amp;os=linux-deb-x64&quot;
+
+# Installer le paquet .deb
+sudo dpkg -i /tmp/vscode.deb
+
+# En cas de dépendances manquantes, les résoudre avec APT
+sudo apt install -f
+
+# Vérifier l'installation
+dpkg -l | grep code
+
+# Lister les fichiers installés par un paquet
+dpkg -L nom-du-paquet
+
+# Désinstaller un paquet installé via dpkg
+sudo dpkg -r nom-du-paquet
+</div><aside class="prompt" data-type="note" data-title="" id="-msbmnb_19"><p>L'option `-f` de `apt install` signifie &quot;fix broken&quot; : elle r&eacute;sout les d&eacute;pendances manquantes apr&egrave;s une installation `dpkg` incompl&egrave;te. C'est le combo classique pour les paquets `.deb` t&eacute;l&eacute;charg&eacute;s manuellement.</p></aside><p id="-msbmnb_20">La principale diff&eacute;rence entre <code class="code" id="-msbmnb_28">dpkg -i</code> et <code class="code" id="-msbmnb_29">apt install</code>: <code class="code" id="-msbmnb_30">dpkg</code> ne g&egrave;re pas les d&eacute;pendances automatiquement. Si le paquet n&eacute;cessite des biblioth&egrave;ques absentes, <code class="code" id="-msbmnb_31">dpkg</code> les signalera en erreur ; c'est alors <code class="code" id="-msbmnb_32">apt install -f</code> qui les r&eacute;soudra.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1244.328125 294.71875" height="294.71875" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1244.328125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M191.375,147.359L195.542,147.359C199.708,147.359,208.042,147.359,214.292,147.359C220.542,147.359,224.708,147.359,228.208,147.359C231.708,147.359,234.542,147.359,235.958,147.359L237.375,147.359"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M438.297,147.359L442.464,147.359C446.63,147.359,454.964,147.359,461.255,147.401C467.547,147.443,471.797,147.526,475.38,147.596C478.964,147.667,481.881,147.724,483.339,147.752L484.798,147.781"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M743.358,172.017L753.482,174.074C763.606,176.131,783.854,180.245,797.068,182.302C810.283,184.359,816.464,184.359,821.978,184.359C827.492,184.359,832.34,184.359,834.764,184.359L837.188,184.359"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_3" d="M743.358,123.702L753.482,121.478C763.606,119.254,783.854,114.807,812.609,112.583C841.365,110.359,878.628,110.359,913.876,110.359C949.125,110.359,982.359,110.359,1001.744,111.193C1021.128,112.026,1026.663,113.693,1031.559,115.167C1036.455,116.642,1040.713,117.924,1042.842,118.565L1044.971,119.206"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_4" d="M990.594,184.359L994.76,184.359C998.927,184.359,1007.26,184.359,1014.194,183.526C1021.128,182.693,1026.663,181.026,1031.559,179.552C1036.455,178.077,1040.713,176.795,1042.842,176.154L1044.971,175.513"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(804.1015625, 184.359375)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g transform="translate(915.890625, 110.359375)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(99.6875, 147.359375)" id="flowchart-A-1608" class="node default"><rect height="54" width="183.375" y="-27" x="-91.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-61.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="123.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Télécharger .deb</p></span></div></foreignObject></g></g><g transform="translate(339.8359375, 147.359375)" id="flowchart-B-1609" class="node default"><rect height="54" width="196.921875" y="-27" x="-98.4609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-68.4609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="136.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>dpkg -i paquet.deb</p></span></div></foreignObject></g></g><g transform="translate(627.65625, 147.359375)" id="flowchart-C-1611" class="node default"><polygon transform="translate(-139.359375,139.359375)" class="label-container" points="139.359375,0 278.71875,-139.359375 139.359375,-278.71875 0,-139.359375"></polygon><g transform="translate(-100.359375, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200.71875"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Dépendances\nmanquantes ?</p></span></div></foreignObject></g></g><g transform="translate(915.890625, 184.359375)" id="flowchart-D-1613" class="node default"><rect height="54" width="149.40625" y="-27" x="-74.703125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-44.703125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="89.40625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>apt install -f</p></span></div></foreignObject></g></g><g transform="translate(1138.4609375, 147.359375)" id="flowchart-E-1615" class="node default"><rect height="54" width="195.734375" y="-27" x="-97.8671875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-67.8671875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="135.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Installation réussie</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="exemple-pratique-dpkg" data-toc="exemple-pratique-dpkg">Exemple pratique</h4><p id="-msbmnb_33">Installation de GitHub CLI (outil en ligne de commande pour GitHub) via son paquet <code class="code" id="-msbmnb_35">.deb</code> officiel :</p><div class="code-block" data-lang="bash">
+# Télécharger la dernière version de GitHub CLI
+# (adapter l'URL selon la version souhaitée)
+wget -O /tmp/gh.deb \
+    https://github.com/cli/cli/releases/download/v2.40.0/gh_2.40.0_linux_amd64.deb
+
+# Installer
+sudo dpkg -i /tmp/gh.deb
+
+# Résoudre les éventuelles dépendances
+sudo apt install -f
+
+# Vérifier
+gh --version
+# gh version 2.40.0 (2023-11-13)
+
+# Nettoyer
+rm /tmp/gh.deb
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-msbmnb_36">Vous devez &eacute;crire un script qui t&eacute;l&eacute;charge et installe un paquet <code class="code" id="-msbmnb_38">.deb</code> de fa&ccedil;on robuste. Le script doit : d&eacute;finir l'URL du paquet en variable, t&eacute;l&eacute;charger dans <code class="code" id="-msbmnb_39">/tmp</code>, installer avec <code class="code" id="-msbmnb_40">dpkg</code>, r&eacute;soudre les d&eacute;pendances avec <code class="code" id="-msbmnb_41">apt install -f</code>, v&eacute;rifier que la commande est disponible, et nettoyer le fichier t&eacute;l&eacute;charg&eacute;. Utilisez une gestion d'erreurs de base.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+set -euo pipefail
+
+# Variables de configuration
+PACKAGE_URL=&quot;https://example.com/paquet.deb&quot;
+PACKAGE_NAME=&quot;mon-logiciel&quot;
+TMP_FILE=&quot;/tmp/${PACKAGE_NAME}.deb&quot;
+
+echo &quot;Installation de ${PACKAGE_NAME}...&quot;
+
+# Téléchargement
+echo &quot;Téléchargement depuis ${PACKAGE_URL}...&quot;
+wget -q -O &quot;${TMP_FILE}&quot; &quot;${PACKAGE_URL}&quot;
+
+# Installation
+echo &quot;Installation du paquet...&quot;
+sudo dpkg -i &quot;${TMP_FILE}&quot; || true
+
+# Résolution des dépendances (le || true évite l'échec si dpkg
+# retourne une erreur de dépendances, que apt -f va corriger)
+echo &quot;Résolution des dépendances...&quot;
+sudo apt install -f -y
+
+# Vérification
+if command -v &quot;${PACKAGE_NAME}&quot; &amp;&gt;/dev/null; then
+    echo &quot;Installation réussie : $(${PACKAGE_NAME} --version)&quot;
+else
+    echo &quot;Erreur : ${PACKAGE_NAME} n'est pas disponible&quot;
+    exit 1
+fi
+
+# Nettoyage
+rm -f &quot;${TMP_FILE}&quot;
+echo &quot;Terminé.&quot;
+</div><p id="-msbmnb_43"><span class="control" id="-msbmnb_46">Points cl&eacute;s</span>:</p><ul class="list _bullet" id="-msbmnb_44"><li class="list__item" id="-msbmnb_47"><p id="-msbmnb_51"><code class="code" id="-msbmnb_52">set -euo pipefail</code>: arr&ecirc;t imm&eacute;diat en cas d'erreur</p></li><li class="list__item" id="-msbmnb_48"><p id="-msbmnb_53"><code class="code" id="-msbmnb_54">|| true</code> apr&egrave;s <code class="code" id="-msbmnb_55">dpkg -i</code>: permet de continuer m&ecirc;me si des d&eacute;pendances manquent (elles seront r&eacute;solues juste apr&egrave;s)</p></li><li class="list__item" id="-msbmnb_49"><p id="-msbmnb_56"><code class="code" id="-msbmnb_57">command -v</code>: v&eacute;rifie si une commande est disponible sans lancer le logiciel (plus fiable que <code class="code" id="-msbmnb_58">which</code>)</p></li><li class="list__item" id="-msbmnb_50"><p id="-msbmnb_59">Nettoyage syst&eacute;matique du fichier temporaire</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="installer-un-binaire-pr-compil" data-toc="installer-un-binaire-pr-compil">Installer un binaire pr&eacute;compil&eacute;</h3><p id="-msbmnb_60">Certains outils &mdash; particuli&egrave;rement dans l'&eacute;cosyst&egrave;me Go ou Rust &mdash; se distribuent sous forme de <span class="control" id="-msbmnb_68">binaires statiques pr&eacute;compil&eacute;s</span>. C'est le cas de <code class="code" id="-msbmnb_69">kubectl</code>, <code class="code" id="-msbmnb_70">helm</code>, <code class="code" id="-msbmnb_71">terraform</code>, <code class="code" id="-msbmnb_72">rclone</code>, ou encore <code class="code" id="-msbmnb_73">fzf</code>. Un seul fichier ex&eacute;cutable, aucune d&eacute;pendance : le r&ecirc;ve du d&eacute;ploiement.</p><p id="-msbmnb_61">L'installation suit toujours le m&ecirc;me sch&eacute;ma :</p><div class="code-block" data-lang="none">
+1. Télécharger le binaire
+2. Vérifier l'intégrité (checksum)
+3. Rendre exécutable (chmod +x)
+4. Déplacer dans un répertoire du PATH
+</div><div class="code-block" data-lang="bash">
+# Exemple : installer kubectl (CLI Kubernetes)
+
+# 1. Définir la version
+KUBECTL_VERSION=&quot;v1.29.0&quot;
+
+# 2. Télécharger le binaire
+curl -LO \
+    &quot;https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl&quot;
+
+# 3. Vérifier le checksum (bonne pratique de sécurité)
+curl -LO \
+    &quot;https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256&quot;
+echo &quot;$(cat kubectl.sha256) kubectl&quot; | sha256sum --check
+
+# 4. Rendre exécutable et déplacer
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/kubectl
+
+# 5. Vérifier
+kubectl version --client
+</div><p id="-msbmnb_64">Le r&eacute;pertoire <code class="code" id="-msbmnb_74">/usr/local/bin/</code> est la convention Linux pour les binaires install&eacute;s manuellement (hors gestionnaire de paquets). Il est inclus dans le <code class="code" id="-msbmnb_75">PATH</code> par d&eacute;faut sur toutes les distributions.</p><aside class="prompt" data-type="warning" data-title="" id="-msbmnb_65"><p>V&eacute;rifiez toujours le checksum d'un binaire t&eacute;l&eacute;charg&eacute; avant de l'installer. Un binaire corrompu ou alt&eacute;r&eacute; peut compromettre votre syst&egrave;me. Les projets s&eacute;rieux publient leurs checksums sur leur site officiel.</p></aside><section class="chapter"><h4 id="d-sarchiver-et-installer-depuis-une-archive" data-toc="d-sarchiver-et-installer-depuis-une-archive">D&eacute;sarchiver et installer depuis une archive</h4><p id="-msbmnb_76">De nombreux logiciels sont distribu&eacute;s sous forme d'archive <code class="code" id="-msbmnb_79">.tar.gz</code> ou <code class="code" id="-msbmnb_80">.tar.xz</code> contenant un binaire et parfois une documentation. Le processus est similaire :</p><div class="code-block" data-lang="bash">
+# Exemple : installer Terraform
+
+# 1. Télécharger l'archive
+wget https://releases.hashicorp.com/terraform/1.6.6/terraform_1.6.6_linux_amd64.zip
+
+# 2. Décompresser
+unzip terraform_1.6.6_linux_amd64.zip
+
+# 3. Installer
+sudo mv terraform /usr/local/bin/
+sudo chmod +x /usr/local/bin/terraform
+
+# 4. Vérifier
+terraform --version
+
+# Nettoyage
+rm terraform_1.6.6_linux_amd64.zip
+</div><div class="code-block" data-lang="bash">
+# Exemple avec archive .tar.gz : installer Go (langage)
+
+# 1. Télécharger
+wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
+
+# 2. Supprimer une éventuelle installation précédente
+sudo rm -rf /usr/local/go
+
+# 3. Extraire vers /usr/local (convention Go)
+sudo tar -C /usr/local -xzf go1.21.6.linux-amd64.tar.gz
+
+# 4. Ajouter au PATH (à mettre dans ~/.bashrc pour persister)
+export PATH=$PATH:/usr/local/go/bin
+
+# 5. Vérifier
+go version
+
+# Nettoyage
+rm go1.21.6.linux-amd64.tar.gz
+</div></section><section class="chapter"><h4 id="exemple-pratique-binaire" data-toc="exemple-pratique-binaire">Exemple pratique</h4><p id="-msbmnb_81">Installation de <code class="code" id="-msbmnb_84">fzf</code> (recherche floue interactive) depuis GitHub :</p><div class="code-block" data-lang="bash">
+# Méthode 1 : script d'installation officiel
+git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
+~/.fzf/install --all
+
+# Méthode 2 : binaire précompilé
+FZF_VERSION=&quot;0.46.1&quot;
+wget -O /tmp/fzf.tar.gz \
+    &quot;https://github.com/junegunn/fzf/releases/download/${FZF_VERSION}/fzf-${FZF_VERSION}-linux_amd64.tar.gz&quot;
+tar -xzf /tmp/fzf.tar.gz -C /tmp/
+sudo mv /tmp/fzf /usr/local/bin/
+rm /tmp/fzf.tar.gz
+
+fzf --version
+</div></section></section><section class="chapter"><h3 id="gestionnaires-de-versions-sp-cialis-s" data-toc="gestionnaires-de-versions-sp-cialis-s">Gestionnaires de versions sp&eacute;cialis&eacute;s</h3><p id="-msbmnb_85">Voici le sc&eacute;nario classique qui illustre pourquoi ces outils existent : un projet A n&eacute;cessite Node.js 16, un projet B n&eacute;cessite Node.js 20. Comment les faire coexister sur la m&ecirc;me machine ? La r&eacute;ponse est un <span class="control" id="-msbmnb_92">gestionnaire de versions</span>.</p><p id="-msbmnb_86">Ces outils permettent d'installer plusieurs versions d'un langage ou runtime en parall&egrave;le, et de basculer de l'une &agrave; l'autre selon le projet. C'est une approche professionnelle indispensable pour travailler sur plusieurs projets simultan&eacute;ment.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 742.921875 326"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="742.921875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M112.234,62L112.234,66.167C112.234,70.333,112.234,78.667,130.047,86.413C147.859,94.16,183.484,101.321,218.456,108.349C253.427,115.378,287.745,122.276,304.904,125.725L322.063,129.174"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_B_1" d="M370.953,62L370.953,66.167C370.953,70.333,370.953,78.667,370.953,84.917C370.953,91.167,370.953,95.333,370.953,98.833C370.953,102.333,370.953,105.167,370.953,106.583L370.953,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_B_2" d="M630.18,62L630.18,66.167C630.18,70.333,630.18,78.667,612.325,86.415C594.47,94.163,558.76,101.326,523.704,108.359C488.648,115.391,454.246,122.292,437.045,125.742L419.844,129.193"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_E_3" d="M370.953,166L370.953,170.167C370.953,174.333,370.953,182.667,370.953,188.917C370.953,195.167,370.953,199.333,370.953,202.833C370.953,206.333,370.953,209.167,370.953,210.583L370.953,212"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(112.234375, 35)" id="flowchart-A-1650" class="node default"><rect height="54" width="208.46875" y="-27" x="-104.234375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-74.234375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="148.46875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Projet A\nNode.js 16</p></span></div></foreignObject></g></g><g transform="translate(370.953125, 139)" id="flowchart-B-1651" class="node default"><rect height="54" width="89.9375" y="-27" x="-44.96875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-14.96875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="29.9375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nvm</p></span></div></foreignObject></g></g><g transform="translate(370.953125, 35)" id="flowchart-C-1652" class="node default"><rect height="54" width="208.96875" y="-27" x="-104.484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-74.484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="148.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Projet B\nNode.js 20</p></span></div></foreignObject></g></g><g transform="translate(630.1796875, 35)" id="flowchart-D-1654" class="node default"><rect height="54" width="209.484375" y="-27" x="-104.7421875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-74.7421875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="149.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Projet C\nNode.js 18</p></span></div></foreignObject></g></g><g transform="translate(370.953125, 267)" id="flowchart-E-1657" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Sélection automatique\nselon le répertoire</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="nvm-node-version-manager" data-toc="nvm-node-version-manager">nvm &mdash; Node Version Manager</h4><div class="code-block" data-lang="bash">
+# Installation de nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+    | bash
+
+# Recharger le shell (ou ouvrir un nouveau terminal)
+source ~/.bashrc
+
+# Installer une version de Node.js
+nvm install 20
+nvm install 18
+nvm install --lts  # Installe la dernière version LTS
+
+# Lister les versions installées
+nvm list
+
+# Utiliser une version spécifique
+nvm use 20
+
+# Définir la version par défaut
+nvm alias default 20
+
+# Vérifier la version active
+node --version
+npm --version
+</div><p id="-msbmnb_94">Le point fort de nvm : un fichier <code class="code" id="-msbmnb_96">.nvmrc</code> &agrave; la racine du projet peut d&eacute;finir automatiquement la version &agrave; utiliser :</p><div class="code-block" data-lang="bash">
+# Créer un fichier .nvmrc dans le projet
+echo &quot;20&quot; &gt; .nvmrc
+
+# Dans ce répertoire, utiliser automatiquement la version définie
+nvm use
+# Found '/home/user/projet/.nvmrc' with version &lt;20&gt;
+# Now using node v20.11.0
+</div></section><section class="chapter"><h4 id="pyenv-python-version-manager" data-toc="pyenv-python-version-manager">pyenv &mdash; Python Version Manager</h4><div class="code-block" data-lang="bash">
+# Installation de pyenv (via le script officiel)
+curl https://pyenv.run | bash
+
+# Ajouter dans ~/.bashrc (affiché par le script d'installation)
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+
+# Recharger
+source ~/.bashrc
+
+# Installer des versions Python
+pyenv install 3.12.0
+pyenv install 3.9.18
+
+# Définir la version globale
+pyenv global 3.12.0
+
+# Définir la version locale (pour un projet)
+pyenv local 3.9.18
+# Crée un fichier .python-version dans le répertoire courant
+
+# Vérifier
+python --version
+</div></section><section class="chapter"><h4 id="sdkman-gestionnaire-pour-l-cosyst-me-jvm" data-toc="sdkman-gestionnaire-pour-l-cosyst-me-jvm">SDKMAN &mdash; Gestionnaire pour l'&eacute;cosyst&egrave;me JVM</h4><p id="-msbmnb_98">SDKMAN g&egrave;re Java, Kotlin, Scala, Gradle, Maven, Spring Boot et de nombreux autres outils de l'&eacute;cosyst&egrave;me JVM.</p><div class="code-block" data-lang="bash">
+# Installation de SDKMAN
+curl -s &quot;https://get.sdkman.io&quot; | bash
+source &quot;$HOME/.sdkman/bin/sdkman-init.sh&quot;
+
+# Lister les JDK disponibles
+sdk list java
+
+# Installer un JDK spécifique (OpenJDK 21)
+sdk install java 21.0.2-open
+
+# Installer une autre version
+sdk install java 17.0.9-open
+
+# Basculer entre les versions
+sdk use java 21.0.2-open
+
+# Définir la version par défaut
+sdk default java 21.0.2-open
+
+# Installer Maven
+sdk install maven
+
+# Installer Gradle
+sdk install gradle
+
+# Vérifier
+java --version
+mvn --version
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-msbmnb_100">Vous travaillez sur deux projets JavaScript en parall&egrave;le. Le premier (<code class="code" id="-msbmnb_102">legacy-app</code>) utilise Node.js 16, le second (<code class="code" id="-msbmnb_103">modern-app</code>) utilise Node.js 20. &Eacute;crivez les commandes pour configurer nvm de fa&ccedil;on &agrave; ce que la bonne version soit utilis&eacute;e automatiquement dans chaque r&eacute;pertoire de projet.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Prérequis : nvm installé et configuré
+
+# 1. Installer les deux versions de Node.js
+nvm install 16
+nvm install 20
+
+# 2. Vérifier qu'elles sont bien installées
+nvm list
+# -&gt;      v16.20.2
+# -&gt;      v20.11.0
+
+# 3. Configurer le projet legacy-app
+mkdir -p ~/projets/legacy-app
+cd ~/projets/legacy-app
+
+# Créer le fichier .nvmrc avec la version requise
+echo &quot;16&quot; &gt; .nvmrc
+
+# Vérifier
+cat .nvmrc
+# 16
+
+# 4. Configurer le projet modern-app
+mkdir -p ~/projets/modern-app
+cd ~/projets/modern-app
+echo &quot;20&quot; &gt; .nvmrc
+
+# 5. Test de fonctionnement
+cd ~/projets/legacy-app
+nvm use
+# Found '/home/user/projets/legacy-app/.nvmrc' with version &lt;16&gt;
+# Now using node v16.20.2
+
+node --version
+# v16.20.2
+
+cd ~/projets/modern-app
+nvm use
+# Found '/home/user/projets/modern-app/.nvmrc' with version &lt;20&gt;
+# Now using node v20.11.0
+
+node --version
+# v20.11.0
+</div><p id="-msbmnb_105"><span class="control" id="-msbmnb_108">Aller plus loin</span>: pour que le changement de version soit automatique sans taper <code class="code" id="-msbmnb_109">nvm use</code>, ajoutez dans <code class="code" id="-msbmnb_110">~/.bashrc</code> la fonction fournie dans la documentation nvm :</p><div class="code-block" data-lang="bash">
+# Auto-switch nvm quand on entre dans un répertoire
+# Coller dans ~/.bashrc
+cdnvm() {
+    command cd &quot;$@&quot; || return $?
+    if [[ -f .nvmrc &amp;&amp; -r .nvmrc ]]; then
+        nvm use
+    fi
+}
+alias cd=cdnvm
+</div></div></div></section></section></section><section class="chapter"><h3 id="compiler-depuis-les-sources" data-toc="compiler-depuis-les-sources">Compiler depuis les sources</h3><p id="-msbmnb_111">La compilation depuis les sources est rare en pratique &mdash; r&eacute;serv&eacute;e aux cas o&ugrave; aucune autre m&eacute;thode n'est disponible, ou pour des paquets tr&egrave;s sp&eacute;cifiques avec des options de compilation particuli&egrave;res. La s&eacute;quence classique :</p><div class="code-block" data-lang="bash">
+# Prérequis : outils de compilation
+sudo apt install -y build-essential
+
+# Télécharger les sources
+wget https://example.com/logiciel-1.0.tar.gz
+tar -xzf logiciel-1.0.tar.gz
+cd logiciel-1.0/
+
+# Configurer la compilation (vérifie les dépendances)
+./configure --prefix=/usr/local
+
+# Compiler (utiliser tous les cœurs disponibles)
+make -j$(nproc)
+
+# Installer
+sudo make install
+</div><aside class="prompt" data-type="warning" data-title="" id="-msbmnb_113"><p>La compilation depuis les sources contourne la gestion de paquets. Les mises &agrave; jour sont manuelles, les d&eacute;sinstallations laborieuses, et les conflits possibles. Pr&eacute;f&eacute;rez syst&eacute;matiquement une autre m&eacute;thode quand elle existe.</p></aside></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-msbmnb_115">Vous devez mettre en place votre environnement de d&eacute;veloppement sur un nouveau poste Ubuntu 22.04. Votre stack de d&eacute;veloppement comprend : Node.js (en utilisant nvm, version LTS), Python 3.11 (via pyenv), et l'outil de ligne de commande <code class="code" id="-msbmnb_118">gh</code> (GitHub CLI) que vous installerez via son d&eacute;p&ocirc;t APT officiel.</p><p id="-msbmnb_116">Pour chaque outil, r&eacute;digez les commandes d'installation compl&egrave;tes, en ajoutant les configurations n&eacute;cessaires dans <code class="code" id="-msbmnb_119">~/.bashrc</code>. Terminez par un script de v&eacute;rification qui affiche les versions de chaque outil install&eacute;.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+# Script de mise en place de l'environnement de développement
+set -euo pipefail
+
+echo &quot;=== Installation de l'environnement de développement ===&quot;
+
+# --------------------------------------------------------
+# 1. GitHub CLI via le dépôt APT officiel
+# --------------------------------------------------------
+echo &quot;&quot;
+echo &quot;--- Installation de GitHub CLI ---&quot;
+
+sudo apt update
+
+# Ajouter la clé GPG et le dépôt officiel GitHub CLI
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+    | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+
+sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+
+echo &quot;deb [arch=$(dpkg --print-architecture) \
+signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] \
+https://cli.github.com/packages stable main&quot; \
+    | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
+
+sudo apt update
+sudo apt install -y gh
+
+# --------------------------------------------------------
+# 2. nvm et Node.js LTS
+# --------------------------------------------------------
+echo &quot;&quot;
+echo &quot;--- Installation de nvm et Node.js ---&quot;
+
+# Installer nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+    | bash
+
+# Charger nvm pour la suite du script
+export NVM_DIR=&quot;$HOME/.nvm&quot;
+# shellcheck source=/dev/null
+[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+# Installer la version LTS de Node.js
+nvm install --lts
+nvm alias default lts/*
+
+# --------------------------------------------------------
+# 3. pyenv et Python 3.11
+# --------------------------------------------------------
+echo &quot;&quot;
+echo &quot;--- Installation de pyenv et Python 3.11 ---&quot;
+
+# Dépendances nécessaires à la compilation Python
+sudo apt install -y \
+    build-essential \
+    curl \
+    libbz2-dev \
+    libffi-dev \
+    liblzma-dev \
+    libncursesw5-dev \
+    libreadline-dev \
+    libsqlite3-dev \
+    libssl-dev \
+    libxml2-dev \
+    libxmlsec1-dev \
+    tk-dev \
+    xz-utils \
+    zlib1g-dev
+
+# Installer pyenv
+curl https://pyenv.run | bash
+
+# Configurer pyenv dans le script courant
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+
+# Installer Python 3.11
+pyenv install 3.11.8
+pyenv global 3.11.8
+
+# --------------------------------------------------------
+# 4. Configuration ~/.bashrc persistante
+# --------------------------------------------------------
+echo &quot;&quot;
+echo &quot;--- Configuration de ~/.bashrc ---&quot;
+
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# nvm
+export NVM_DIR=&quot;$HOME/.nvm&quot;
+[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+[ -s &quot;$NVM_DIR/bash_completion&quot; ] &amp;&amp; \. &quot;$NVM_DIR/bash_completion&quot;
+
+# pyenv
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+EOF
+
+# --------------------------------------------------------
+# 5. Vérification
+# --------------------------------------------------------
+echo &quot;&quot;
+echo &quot;=== Vérification des installations ===&quot;
+echo &quot;GitHub CLI : $(gh --version | head -1)&quot;
+echo &quot;Node.js    : $(node --version)&quot;
+echo &quot;npm        : $(npm --version)&quot;
+echo &quot;Python     : $(python --version)&quot;
+echo &quot;&quot;
+echo &quot;Environnement prêt. Rechargez votre terminal ou tapez :&quot;
+echo &quot;  source ~/.bashrc&quot;
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-msbmnb_121">Les gestionnaires de paquets syst&egrave;me ne sont qu'un premier niveau. Pour un d&eacute;veloppeur professionnel, la palette compl&egrave;te inclut les paquets <code class="code" id="-msbmnb_123">.deb</code> manuels pour les logiciels qui ne sont pas dans les d&eacute;p&ocirc;ts, les binaires pr&eacute;compil&eacute;s pour les outils modernes comme <code class="code" id="-msbmnb_124">kubectl</code> ou <code class="code" id="-msbmnb_125">terraform</code>, et les gestionnaires de versions sp&eacute;cialis&eacute;s (nvm, pyenv, sdkman) pour g&eacute;rer plusieurs versions d'un m&ecirc;me runtime en parall&egrave;le.</p><p id="-msbmnb_122">Chaque m&eacute;thode a son contexte : il s'agit de choisir la plus simple et la plus maintenable selon la situation. Un d&eacute;veloppeur exp&eacute;riment&eacute; ne cherche pas &agrave; tout compiler depuis les sources par principe ; il choisit la m&eacute;thode la plus reproductible, la mieux document&eacute;e et la plus facile &agrave; mettre &agrave; jour.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-11-01.html" class="navigation-links__prev">Les gestionnaires de paquets</a><a href="module-11-03.html" class="navigation-links__next">&Eacute;quiper un environnement de d&eacute;veloppement</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

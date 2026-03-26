@@ -1,0 +1,200 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.234642"><title>Atelier 3 &mdash; Permissions et utilisateurs | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-cr-er-les-utilisateurs-et-les-groupes","level":0,"title":"Étape 1 : Créer les utilisateurs et les groupes","anchor":"#tape-1-cr-er-les-utilisateurs-et-les-groupes"},{"id":"tape-2-configurer-un-r-pertoire-de-projet-partag","level":0,"title":"Étape 2 : Configurer un répertoire de projet partagé","anchor":"#tape-2-configurer-un-r-pertoire-de-projet-partag"},{"id":"tape-3-diagnostiquer-un-probl-me-de-permissions","level":0,"title":"Étape 3 : Diagnostiquer un problème de permissions","anchor":"#tape-3-diagnostiquer-un-probl-me-de-permissions"},{"id":"tape-4-appliquer-le-sticky-bit","level":0,"title":"Étape 4 : Appliquer le sticky bit","anchor":"#tape-4-appliquer-le-sticky-bit"},{"id":"tape-5-r-capitulatif-des-permissions-finales","level":0,"title":"Étape 5 : Récapitulatif des permissions finales","anchor":"#tape-5-r-capitulatif-des-permissions-finales"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 3 &mdash; Permissions et utilisateurs | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 3 &mdash; Permissions et utilisateurs | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-03.html#webpage",
+    "url": "writerside-documentation/module-20-03.html",
+    "name": "Atelier 3 &mdash; Permissions et utilisateurs | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-03" data-main-title="Atelier 3 — Permissions et utilisateurs" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-03" id="module-20-03.md">Atelier 3 — Permissions et utilisateurs</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n2stm_11">Votre &eacute;quipe de d&eacute;veloppement grandit. On vous demande de configurer le serveur de d&eacute;veloppement partag&eacute; pour accueillir deux nouvelles personnes : une d&eacute;veloppeuse front-end et un stagiaire back-end. Ils doivent pouvoir travailler sur le m&ecirc;me projet, mais avec des niveaux d'acc&egrave;s diff&eacute;rents. Le stagiaire ne doit pas pouvoir modifier les scripts de d&eacute;ploiement.</p><p id="-8n2stm_12">Apr&egrave;s leur cr&eacute;ation de comptes, vous constatez que l'application de staging ne fonctionne plus : les fichiers upload&eacute;s par l'application ne s'&eacute;crivent pas dans le bon r&eacute;pertoire. C'est un probl&egrave;me de permissions classique.</p><p id="-8n2stm_13">Cet atelier vous guide &agrave; travers ces deux situations : la gestion des utilisateurs et des groupes, puis le diagnostic et la correction d'un probl&egrave;me de permissions.</p><aside class="prompt" data-type="warning" data-title="" id="-8n2stm_14"><p>Cet atelier n&eacute;cessite les droits `sudo`. Si vous travaillez sur une machine partag&eacute;e ou de production, r&eacute;alisez-le dans une machine virtuelle ou un conteneur Docker d&eacute;di&eacute;.</p></aside><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n2stm_18"><li class="list__item" id="-8n2stm_19"><p id="-8n2stm_23">Cr&eacute;er des utilisateurs et des groupes Linux</p></li><li class="list__item" id="-8n2stm_20"><p id="-8n2stm_24">Configurer les permissions d'un r&eacute;pertoire de projet partag&eacute;</p></li><li class="list__item" id="-8n2stm_21"><p id="-8n2stm_25">Diagnostiquer et corriger un probl&egrave;me de permissions applicatives</p></li><li class="list__item" id="-8n2stm_22"><p id="-8n2stm_26">Comprendre et appliquer les permissions sp&eacute;ciales (setgid, sticky bit)</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n2stm_27">90 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n2stm_28"><li class="list__item" id="-8n2stm_30"><p id="-8n2stm_33">Droits <code class="code" id="-8n2stm_34">sudo</code> sur la machine</p></li><li class="list__item" id="-8n2stm_31"><p id="-8n2stm_35">Ma&icirc;trise du module 7 (Permissions) et du module 9 (Utilisateurs)</p></li><li class="list__item" id="-8n2stm_32"><p id="-8n2stm_36">Machine virtuelle ou conteneur recommand&eacute;</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-cr-er-les-utilisateurs-et-les-groupes" data-toc="tape-1-cr-er-les-utilisateurs-et-les-groupes">&Eacute;tape 1 : Cr&eacute;er les utilisateurs et les groupes</h2><section class="chapter"><h3 id="1-1-cr-er-les-groupes-de-travail" data-toc="1-1-cr-er-les-groupes-de-travail">1.1 Cr&eacute;er les groupes de travail</h3><p id="-8n2stm_41">L'entreprise utilise deux groupes : <code class="code" id="-8n2stm_43">dev</code> pour les d&eacute;veloppeurs actifs, et <code class="code" id="-8n2stm_44">stagiaires</code> pour les personnes en stage avec droits restreints.</p><div class="code-block" data-lang="bash">
+# Créer les groupes
+sudo groupadd dev
+sudo groupadd stagiaires
+
+# Vérifier la création
+grep -E 'dev|stagiaires' /etc/group
+</div></section><section class="chapter"><h3 id="1-2-cr-er-les-nouveaux-utilisateurs" data-toc="1-2-cr-er-les-nouveaux-utilisateurs">1.2 Cr&eacute;er les nouveaux utilisateurs</h3><div class="code-block" data-lang="bash">
+# Créer la développeuse front-end
+sudo useradd -m -s /bin/bash -G dev alice_front
+
+# Créer le stagiaire back-end
+sudo useradd -m -s /bin/bash -G stagiaires bob_stage
+
+# Définir des mots de passe (pour les tests)
+sudo passwd alice_front
+# Saisissez un mot de passe
+sudo passwd bob_stage
+# Saisissez un mot de passe
+</div></section><section class="chapter"><h3 id="1-3-v-rifier-les-comptes-cr-s" data-toc="1-3-v-rifier-les-comptes-cr-s">1.3 V&eacute;rifier les comptes cr&eacute;&eacute;s</h3><div class="code-block" data-lang="bash">
+# Voir les infos d'alice
+id alice_front
+
+# Voir les infos de bob
+id bob_stage
+
+# Vérifier que les répertoires home ont été créés
+ls -la /home/
+</div></section><section class="chapter"><h3 id="1-4-ajouter-un-utilisateur-existant-au-groupe-dev" data-toc="1-4-ajouter-un-utilisateur-existant-au-groupe-dev">1.4 Ajouter un utilisateur existant au groupe dev</h3><p id="-8n2stm_47">Votre propre compte (l'administrateur syst&egrave;me) doit aussi faire partie du groupe <code class="code" id="-8n2stm_51">dev</code> pour travailler sur le projet partag&eacute;.</p><div class="code-block" data-lang="bash">
+# Remplacez &quot;votre_login&quot; par votre nom d'utilisateur réel
+sudo usermod -aG dev votre_login
+
+# Activer le nouveau groupe dans la session courante
+newgrp dev
+
+# Vérifier
+groups
+</div><aside class="prompt" data-type="note" data-title="" id="-8n2stm_49"><p>La commande `usermod -aG` ajoute un groupe sans retirer les groupes existants. L'option `-a` (append) est cruciale : sans elle, vous remplacerez tous les groupes de l'utilisateur par le seul groupe sp&eacute;cifi&eacute;.</p></aside></section></section><section class="chapter"><h2 id="tape-2-configurer-un-r-pertoire-de-projet-partag" data-toc="tape-2-configurer-un-r-pertoire-de-projet-partag">&Eacute;tape 2 : Configurer un r&eacute;pertoire de projet partag&eacute;</h2><section class="chapter"><h3 id="2-1-cr-er-la-structure-du-projet-partag" data-toc="2-1-cr-er-la-structure-du-projet-partag">2.1 Cr&eacute;er la structure du projet partag&eacute;</h3><div class="code-block" data-lang="bash">
+# Créer le répertoire de projet partagé
+sudo mkdir -p /srv/projet-web/{src,deploy,uploads,config}
+
+# Vérifier les permissions par défaut
+ls -la /srv/projet-web/
+</div><p id="-8n2stm_57">Par d&eacute;faut, le propri&eacute;taire est <code class="code" id="-8n2stm_58">root</code> et le groupe est <code class="code" id="-8n2stm_59">root</code>. Personne d'autre ne peut &eacute;crire. C'est &agrave; vous de corriger cela.</p></section><section class="chapter"><h3 id="2-2-attribuer-le-groupe-dev-au-projet" data-toc="2-2-attribuer-le-groupe-dev-au-projet">2.2 Attribuer le groupe dev au projet</h3><div class="code-block" data-lang="bash">
+# Changer le groupe du répertoire
+sudo chown -R root:dev /srv/projet-web
+
+# Donner au groupe les droits de lecture/écriture/exécution
+sudo chmod -R 775 /srv/projet-web
+
+# Vérifier
+ls -la /srv/projet-web/
+</div></section><section class="chapter"><h3 id="2-3-appliquer-le-setgid-pour-h-ritage-automatique" data-toc="2-3-appliquer-le-setgid-pour-h-ritage-automatique">2.3 Appliquer le setgid pour h&eacute;ritage automatique</h3><p id="-8n2stm_61">Sans setgid, les fichiers cr&eacute;&eacute;s par Alice auront son groupe personnel (<code class="code" id="-8n2stm_65">alice_front</code>) et Bob ne pourra pas les lire. Le setgid force les nouveaux fichiers et r&eacute;pertoires &agrave; h&eacute;riter du groupe du r&eacute;pertoire parent.</p><div class="code-block" data-lang="bash">
+# Appliquer le bit setgid sur le répertoire projet
+sudo chmod g+s /srv/projet-web
+sudo chmod g+s /srv/projet-web/src
+
+# Vérifier : un 's' doit apparaître à la place du 'x' du groupe
+ls -la /srv/projet-web/
+# drwxrwsr-x 4 root dev ... projet-web
+</div><p id="-8n2stm_63"><span class="control" id="-8n2stm_66">Tester le comportement</span>:</p><div class="code-block" data-lang="bash">
+# Se connecter en tant qu'alice et créer un fichier
+sudo -u alice_front touch /srv/projet-web/src/test_alice.js
+
+# Vérifier le groupe du fichier créé
+ls -la /srv/projet-web/src/
+# Le fichier doit appartenir au groupe 'dev', pas à 'alice_front'
+</div></section><section class="chapter"><h3 id="2-4-prot-ger-le-r-pertoire-de-d-ploiement" data-toc="2-4-prot-ger-le-r-pertoire-de-d-ploiement">2.4 Prot&eacute;ger le r&eacute;pertoire de d&eacute;ploiement</h3><p id="-8n2stm_67">Les scripts de d&eacute;ploiement dans <code class="code" id="-8n2stm_72">/srv/projet-web/deploy/</code> ne doivent &ecirc;tre modifiables que par les membres du groupe <code class="code" id="-8n2stm_73">dev</code>, pas par les stagiaires. Le stagiaire peut lire, mais pas &eacute;crire.</p><div class="code-block" data-lang="bash">
+# Créer un script de déploiement factice
+sudo bash -c 'echo &quot;#!/bin/bash
+echo Deploiement en cours...&quot; \
+    &gt; /srv/projet-web/deploy/deploy.sh'
+sudo chmod +x /srv/projet-web/deploy/deploy.sh
+sudo chown root:dev /srv/projet-web/deploy/deploy.sh
+
+# Permissions 750 : dev peut lire/exécuter, les autres non
+sudo chmod 750 /srv/projet-web/deploy/deploy.sh
+
+# Vérifier
+ls -la /srv/projet-web/deploy/
+</div><p id="-8n2stm_69"><span class="control" id="-8n2stm_74">Tester avec le stagiaire</span>:</p><div class="code-block" data-lang="bash">
+# Bob (stagiaire) peut-il lire le script ?
+sudo -u bob_stage cat /srv/projet-web/deploy/deploy.sh
+# Résultat attendu : Permission denied
+
+# Alice (dev) peut-elle le lire ?
+sudo -u alice_front cat /srv/projet-web/deploy/deploy.sh
+# Résultat attendu : le contenu s'affiche
+</div></section></section><section class="chapter"><h2 id="tape-3-diagnostiquer-un-probl-me-de-permissions" data-toc="tape-3-diagnostiquer-un-probl-me-de-permissions">&Eacute;tape 3 : Diagnostiquer un probl&egrave;me de permissions</h2><section class="chapter"><h3 id="3-1-simuler-le-probl-me" data-toc="3-1-simuler-le-probl-me">3.1 Simuler le probl&egrave;me</h3><p id="-8n2stm_78">L'application web tourne avec un utilisateur d&eacute;di&eacute; <code class="code" id="-8n2stm_80">www-data</code>. Elle doit pouvoir &eacute;crire dans le r&eacute;pertoire <code class="code" id="-8n2stm_81">uploads/</code>.</p><div class="code-block" data-lang="bash">
+# Créer l'utilisateur applicatif (s'il n'existe pas déjà)
+id www-data 2&gt;/dev/null || sudo useradd -r -s /sbin/nologin www-data
+
+# Simuler l'état problématique :
+# uploads/ appartient à root et n'est accessible qu'à root
+sudo chown root:root /srv/projet-web/uploads
+sudo chmod 700 /srv/projet-web/uploads
+
+# Tenter d'écrire en tant que www-data
+sudo -u www-data touch /srv/projet-web/uploads/test_upload.jpg
+# Résultat attendu : Permission denied
+</div></section><section class="chapter"><h3 id="3-2-diagnostiquer-le-probl-me" data-toc="3-2-diagnostiquer-le-probl-me">3.2 Diagnostiquer le probl&egrave;me</h3><p id="-8n2stm_82">Face &agrave; une erreur de permissions, suivez cette d&eacute;marche syst&eacute;matique :</p><div class="code-block" data-lang="bash">
+# Étape 1 : Quel utilisateur exécute l'application ?
+# (Dans un vrai cas, regarder la config du service ou ps aux)
+ps aux | grep nginx  # ou apache, node, etc.
+
+# Étape 2 : Quelles sont les permissions du répertoire cible ?
+ls -la /srv/projet-web/
+ls -la /srv/projet-web/uploads/
+
+# Étape 3 : À quels groupes appartient www-data ?
+id www-data
+
+# Étape 4 : Peut-il lire le répertoire parent ?
+sudo -u www-data ls /srv/projet-web/
+</div><p id="-8n2stm_84">Le diagnostic r&eacute;v&egrave;le :</p><ul class="list _bullet" id="-8n2stm_85"><li class="list__item" id="-8n2stm_86"><p id="-8n2stm_89"><code class="code" id="-8n2stm_90">uploads/</code> appartient &agrave; <code class="code" id="-8n2stm_91">root:root</code></p></li><li class="list__item" id="-8n2stm_87"><p id="-8n2stm_92">Les permissions <code class="code" id="-8n2stm_93">700</code> n'accordent rien &agrave; <code class="code" id="-8n2stm_94">www-data</code></p></li><li class="list__item" id="-8n2stm_88"><p id="-8n2stm_95"><code class="code" id="-8n2stm_96">www-data</code> n'est pas dans le groupe <code class="code" id="-8n2stm_97">dev</code></p></li></ul></section><section class="chapter"><h3 id="3-3-appliquer-la-correction" data-toc="3-3-appliquer-la-correction">3.3 Appliquer la correction</h3><p id="-8n2stm_98">Deux approches sont possibles. Choisissez la plus appropri&eacute;e selon le contexte :</p><p id="-8n2stm_99"><span class="control" id="-8n2stm_105">Approche 1 : Changer le propri&eacute;taire du r&eacute;pertoire</span></p><div class="code-block" data-lang="bash">
+# www-data devient propriétaire du répertoire uploads
+sudo chown www-data:www-data /srv/projet-web/uploads
+sudo chmod 755 /srv/projet-web/uploads
+
+# Test
+sudo -u www-data touch /srv/projet-web/uploads/test_upload.jpg
+ls -la /srv/projet-web/uploads/
+</div><p id="-8n2stm_101"><span class="control" id="-8n2stm_106">Approche 2 : Ajouter www-data au groupe dev</span></p><div class="code-block" data-lang="bash">
+# Remettre les permissions d'origine
+sudo chown root:root /srv/projet-web/uploads
+sudo chmod 700 /srv/projet-web/uploads
+
+# Ajouter www-data au groupe dev
+sudo usermod -aG dev www-data
+
+# Donner les droits d'écriture au groupe
+sudo chmod 770 /srv/projet-web/uploads
+sudo chown root:dev /srv/projet-web/uploads
+
+# Tester (note: nécessite une nouvelle session pour www-data)
+# Dans un contexte réel, redémarrez le service applicatif
+sudo -u www-data /bin/bash -c \
+    'touch /srv/projet-web/uploads/test_upload.jpg'
+</div><aside class="prompt" data-type="note" data-title="" id="-8n2stm_103"><p>L'approche 1 est plus simple et souvent pr&eacute;f&eacute;rable pour un r&eacute;pertoire d'upload d&eacute;di&eacute;. L'approche 2 est utile quand l'application a besoin d'acc&eacute;der &agrave; plusieurs r&eacute;pertoires du projet avec des droits coh&eacute;rents.</p></aside></section></section><section class="chapter"><h2 id="tape-4-appliquer-le-sticky-bit" data-toc="tape-4-appliquer-le-sticky-bit">&Eacute;tape 4 : Appliquer le sticky bit</h2><section class="chapter"><h3 id="4-1-probl-me-sans-sticky-bit" data-toc="4-1-probl-me-sans-sticky-bit">4.1 Probl&egrave;me sans sticky bit</h3><p id="-8n2stm_109">Dans un r&eacute;pertoire partag&eacute; en &eacute;criture, un utilisateur peut supprimer les fichiers d'un autre. D&eacute;monstration :</p><div class="code-block" data-lang="bash">
+# S'assurer qu'alice et bob peuvent écrire dans uploads
+sudo chmod 777 /srv/projet-web/uploads
+
+# Alice crée un fichier
+sudo -u alice_front touch /srv/projet-web/uploads/rapport_alice.pdf
+
+# Bob supprime le fichier d'Alice !
+sudo -u bob_stage rm /srv/projet-web/uploads/rapport_alice.pdf
+# Cela fonctionne, c'est le problème.
+</div></section><section class="chapter"><h3 id="4-2-solution-le-sticky-bit" data-toc="4-2-solution-le-sticky-bit">4.2 Solution : le sticky bit</h3><div class="code-block" data-lang="bash">
+# Appliquer le sticky bit
+sudo chmod +t /srv/projet-web/uploads
+
+# Vérifier : un 't' doit apparaître à la fin des permissions
+ls -la /srv/projet-web/
+# drwxrwxrwt 2 root root ... uploads
+
+# Tester à nouveau
+sudo -u alice_front touch /srv/projet-web/uploads/rapport_alice.pdf
+sudo -u bob_stage rm /srv/projet-web/uploads/rapport_alice.pdf
+# Résultat attendu : Operation not permitted
+</div></section></section><section class="chapter"><h2 id="tape-5-r-capitulatif-des-permissions-finales" data-toc="tape-5-r-capitulatif-des-permissions-finales">&Eacute;tape 5 : R&eacute;capitulatif des permissions finales</h2><p id="-8n2stm_113">V&eacute;rifiez que votre configuration finale correspond bien aux exigences :</p><div class="code-block" data-lang="bash">
+# Vue d'ensemble des permissions du projet
+ls -laR /srv/projet-web/
+</div><p id="-8n2stm_115">Tableau attendu :</p><div class="table-wrapper"><table class="wide" id="-8n2stm_116"><thead><tr class="ijRowHead" id="-8n2stm_117"><th id="-8n2stm_123"><p>R&eacute;pertoire/Fichier</p></th><th id="-8n2stm_124"><p>Propri&eacute;taire</p></th><th id="-8n2stm_125"><p>Groupe</p></th><th id="-8n2stm_126"><p>Permissions</p></th><th id="-8n2stm_127"><p>Effet</p></th></tr></thead><tbody><tr id="-8n2stm_118"><td id="-8n2stm_128"><p><code class="code" id="-8n2stm_133">/srv/projet-web/</code></p></td><td id="-8n2stm_129"><p>root</p></td><td id="-8n2stm_130"><p>dev</p></td><td id="-8n2stm_131"><p><code class="code" id="-8n2stm_134">rwxrwsr-x</code></p></td><td id="-8n2stm_132"><p>dev peut &eacute;crire, setgid actif</p></td></tr><tr id="-8n2stm_119"><td id="-8n2stm_135"><p><code class="code" id="-8n2stm_140">src/</code></p></td><td id="-8n2stm_136"><p>root</p></td><td id="-8n2stm_137"><p>dev</p></td><td id="-8n2stm_138"><p><code class="code" id="-8n2stm_141">rwxrwsr-x</code></p></td><td id="-8n2stm_139"><p>h&eacute;ritage de groupe</p></td></tr><tr id="-8n2stm_120"><td id="-8n2stm_142"><p><code class="code" id="-8n2stm_147">deploy/deploy.sh</code></p></td><td id="-8n2stm_143"><p>root</p></td><td id="-8n2stm_144"><p>dev</p></td><td id="-8n2stm_145"><p><code class="code" id="-8n2stm_148">rwxr-x---</code></p></td><td id="-8n2stm_146"><p>stagiaires exclus</p></td></tr><tr id="-8n2stm_121"><td id="-8n2stm_149"><p><code class="code" id="-8n2stm_154">uploads/</code></p></td><td id="-8n2stm_150"><p>root</p></td><td id="-8n2stm_151"><p>root</p></td><td id="-8n2stm_152"><p><code class="code" id="-8n2stm_155">rwxrwxrwt</code></p></td><td id="-8n2stm_153"><p>sticky bit</p></td></tr><tr id="-8n2stm_122"><td id="-8n2stm_156"><p><code class="code" id="-8n2stm_161">config/</code></p></td><td id="-8n2stm_157"><p>root</p></td><td id="-8n2stm_158"><p>dev</p></td><td id="-8n2stm_159"><p><code class="code" id="-8n2stm_162">rwxrwxr-x</code></p></td><td id="-8n2stm_160"><p>lecture pour tous</p></td></tr></tbody></table></div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-capitulatif-des-commandes-cl-s" data-toc="r-capitulatif-des-commandes-cl-s">R&eacute;capitulatif des commandes cl&eacute;s</h3><div class="code-block" data-lang="bash">
+# Créer un groupe
+sudo groupadd nom_groupe
+
+# Créer un utilisateur avec home et shell
+sudo useradd -m -s /bin/bash -G groupe1,groupe2 login
+
+# Ajouter un utilisateur à un groupe existant (sans retirer les autres)
+sudo usermod -aG groupe login
+
+# Changer propriétaire et groupe récursivement
+sudo chown -R user:groupe /chemin
+
+# Permissions 775 : user=rwx, group=rwx, others=r-x
+sudo chmod 775 /chemin
+
+# Activer setgid sur un répertoire
+sudo chmod g+s /chemin
+
+# Activer sticky bit sur un répertoire
+sudo chmod +t /chemin
+</div></section><section class="chapter"><h3 id="pourquoi-ces-commandes-ne-suffisent-elles-pas-toujours" data-toc="pourquoi-ces-commandes-ne-suffisent-elles-pas-toujours">Pourquoi ces commandes ne suffisent-elles pas toujours ?</h3><p id="-8n2stm_166">Un probl&egrave;me fr&eacute;quent en pratique : m&ecirc;me apr&egrave;s <code class="code" id="-8n2stm_167">usermod -aG</code>, l'utilisateur garde ses anciens groupes <span class="control" id="-8n2stm_168">dans sa session courante</span>. Il faut se d&eacute;connecter et se reconnecter (ou lancer <code class="code" id="-8n2stm_169">newgrp</code>) pour que les nouveaux groupes prennent effet. En contexte de service (Nginx, Node...), le red&eacute;marrage du service applique les changements.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n2stm_170">La gestion des permissions est l'une des comp&eacute;tences les plus pratiques d'un d&eacute;veloppeur qui touche aux serveurs. Les bugs de permissions sont extr&ecirc;mement courants lors des d&eacute;ploiements. Avec une m&eacute;thode claire &mdash; identifier l'utilisateur qui tourne, v&eacute;rifier les permissions du chemin complet, corriger le niveau minimal n&eacute;cessaire &mdash; vous r&eacute;soudrez ces probl&egrave;mes rapidement et de fa&ccedil;on s&eacute;curis&eacute;e.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-02.html" class="navigation-links__prev">Atelier 2 &mdash; Pipes, redirections et traitement de texte</a><a href="module-20-04.html" class="navigation-links__next">Atelier 4 &mdash; R&eacute;seau et SSH</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.176557"><title>Partie 1 &mdash; Cr&eacute;er, copier, d&eacute;placer et supprimer | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 1 &mdash; Cr&eacute;er, copier, d&eacute;placer et supprimer | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-03-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 1 &mdash; Cr&eacute;er, copier, d&eacute;placer et supprimer | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-03-01.html#webpage",
+    "url": "writerside-documentation/module-03-01.html",
+    "name": "Partie 1 &mdash; Cr&eacute;er, copier, d&eacute;placer et supprimer | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-03-01" data-main-title="Partie 1 — Créer, copier, déplacer et supprimer" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-03-00.md|Module 3 — Gestion des fichiers et répertoires"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-03-01" id="module-03-01.md">Partie 1 — Créer, copier, déplacer et supprimer</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-m9668z_6">Vous disposez d'un bureau. Pour travailler efficacement, vous avez besoin de cr&eacute;er des dossiers pour ranger vos projets, de prendre des photocopies de documents importants, de d&eacute;placer des dossiers d'une armoire &agrave; une autre, et parfois de jeter ce qui ne sert plus &agrave; la d&eacute;chiqueteuse. Ces quatre op&eacute;rations fondamentales &mdash; cr&eacute;er, copier, d&eacute;placer, supprimer &mdash; sont le quotidien de la gestion de fichiers sous Linux.</p><p id="-m9668z_7">Ce qui change par rapport au bureau physique, c'est la puissance des outils &agrave; votre disposition. Cr&eacute;er cinquante sous-r&eacute;pertoires organis&eacute;s hi&eacute;rarchiquement prend deux secondes. Copier dix mille fichiers en conservant leurs m&eacute;tadonn&eacute;es, c'est une option de commande. Et la grande particularit&eacute; du terminal : la suppression est d&eacute;finitive. Pas de corbeille. Pas de &quot;annuler&quot;. C'est pourquoi vous apprendrez ici non seulement comment faire ces op&eacute;rations, mais comment les faire en s&eacute;curit&eacute;.</p><section class="chapter"><h3 id="cr-er-des-fichiers-et-des-r-pertoires" data-toc="cr-er-des-fichiers-et-des-r-pertoires">Cr&eacute;er des fichiers et des r&eacute;pertoires</h3><p id="-m9668z_12">Avez-vous d&eacute;j&agrave; d&ucirc; cr&eacute;er manuellement une dizaine de r&eacute;pertoires pour structurer un nouveau projet ? <code class="code" id="-m9668z_18">src</code>, <code class="code" id="-m9668z_19">tests</code>, <code class="code" id="-m9668z_20">docs</code>, <code class="code" id="-m9668z_21">config</code>, <code class="code" id="-m9668z_22">scripts</code>, <code class="code" id="-m9668z_23">assets</code>... Et pour chacun, vous ouvrez le gestionnaire de fichiers, vous faites clic droit, nouveau dossier, vous tapez le nom. Six fois. Puis vous recommencez pour les sous-r&eacute;pertoires.</p><p id="-m9668z_13">Avec le terminal, c'est une seule commande.</p><section class="chapter"><h4 id="la-commande-mkdir" data-toc="la-commande-mkdir">La commande <code class="code" id="-m9668z_32">mkdir</code></h4><p id="-m9668z_25"><code class="code" id="-m9668z_33">mkdir</code> (make directory) cr&eacute;e un ou plusieurs r&eacute;pertoires. Dans sa forme la plus simple, elle prend un nom de r&eacute;pertoire en argument.</p><div class="code-block" data-lang="bash">
+# Créer un répertoire simple
+mkdir mon-projet
+
+# Créer plusieurs répertoires en une seule commande
+mkdir src tests docs config
+
+# Créer une hiérarchie complète avec -p (parents)
+# Sans -p, si src/ n'existe pas, la commande échoue
+mkdir -p src/components tests/unit docs/api
+</div><p id="-m9668z_27">L'option <code class="code" id="-m9668z_34">-p</code> est particuli&egrave;rement utile : elle cr&eacute;e tous les r&eacute;pertoires interm&eacute;diaires manquants sans produire d'erreur si le r&eacute;pertoire existe d&eacute;j&agrave;. C'est l'option que vous utiliserez presque toujours dans vos scripts.</p><p id="-m9668z_28">L'expansion des accolades (que vous d&eacute;couvrirez en d&eacute;tail dans la partie 3) se combine magnifiquement avec <code class="code" id="-m9668z_35">mkdir</code> pour cr&eacute;er des structures complexes en une seule commande :</p><div class="code-block" data-lang="bash">
+# Créer toute la structure d'un projet en une ligne
+mkdir -p projet/{src/{components,services,utils},\
+tests/{unit,integration},docs,config,.github/workflows}
+</div><p id="-m9668z_30">Cette commande cr&eacute;e instantan&eacute;ment l'arborescence suivante :</p><div class="code-block" data-lang="none">
+projet/
+├── src/
+│   ├── components/
+│   ├── services/
+│   └── utils/
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── docs/
+├── config/
+└── .github/
+    └── workflows/
+</div></section><section class="chapter"><h4 id="la-commande-touch" data-toc="la-commande-touch">La commande <code class="code" id="-m9668z_40">touch</code></h4><p id="-m9668z_37"><code class="code" id="-m9668z_41">touch</code> a un usage primaire surprenant : elle est con&ccedil;ue pour mettre &agrave; jour les dates d'acc&egrave;s et de modification d'un fichier. Mais sa cons&eacute;quence secondaire la rend indispensable : si le fichier n'existe pas, elle le cr&eacute;e vide.</p><div class="code-block" data-lang="bash">
+# Créer un fichier vide
+touch README.md
+
+# Créer plusieurs fichiers en une fois
+touch .gitignore .env.example Makefile
+
+# Mettre à jour la date de modification (fichier existant)
+touch fichier-existant.txt
+</div><aside class="prompt" data-type="note" data-title="" id="-m9668z_39"><p>En d&eacute;veloppement, `touch` sert principalement &agrave; cr&eacute;er des fichiers vides &mdash; des placeholders, des fichiers de configuration vides &agrave; remplir plus tard, ou des fichiers que des outils s'attendent &agrave; trouver.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-creer" data-toc="exemple-pratique-creer">Exemple pratique</h4><p id="-m9668z_42">Initialisons la structure compl&egrave;te d'un projet Node.js :</p><div class="code-block" data-lang="bash">
+# Créer le répertoire du projet et s'y placer
+mkdir my-api &amp;&amp; cd my-api
+
+# Créer toute la structure
+mkdir -p src/{routes,controllers,models,middleware,utils} \
+         tests/{unit,integration,fixtures}               \
+         config                                          \
+         docs
+
+# Créer les fichiers de base
+touch src/index.js                    \
+      src/routes/index.js             \
+      config/default.json             \
+      .gitignore                      \
+      .env.example                    \
+      README.md                       \
+      package.json
+
+# Vérifier la structure créée
+tree -L 3
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-m9668z_44">Vous d&eacute;marrez un projet Python pour une API REST. Cr&eacute;ez en une seule s&eacute;quence de commandes la structure suivante :</p><div class="code-block" data-lang="none">
+todo-api/
+├── app/
+│   ├── routes/
+│   ├── models/
+│   └── services/
+├── tests/
+├── migrations/
+├── requirements.txt
+└── README.md
+</div><p id="-m9668z_46">V&eacute;rifiez ensuite votre r&eacute;sultat avec <code class="code" id="-m9668z_48">tree</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer la structure de répertoires avec -p pour les imbriqués
+mkdir -p todo-api/app/{routes,models,services} \
+         todo-api/tests                         \
+         todo-api/migrations
+
+# Créer les fichiers à la racine du projet
+touch todo-api/requirements.txt todo-api/README.md
+
+# Vérifier
+tree todo-api
+</div><p id="-m9668z_50">Vous auriez aussi pu vous d&eacute;placer dans le r&eacute;pertoire d'abord :</p><div class="code-block" data-lang="bash">
+mkdir todo-api
+cd todo-api
+mkdir -p app/{routes,models,services} tests migrations
+touch requirements.txt README.md
+tree
+</div><p id="-m9668z_52">Les deux approches sont correctes. En pratique, la seconde est plus lisible quand la structure est complexe.</p></div></div></section></section></section><section class="chapter"><h3 id="copier-des-fichiers-et-des-r-pertoires" data-toc="copier-des-fichiers-et-des-r-pertoires">Copier des fichiers et des r&eacute;pertoires</h3><p id="-m9668z_54">Vous avez une configuration Nginx qui fonctionne en d&eacute;veloppement et vous voulez en cr&eacute;er une variante pour la production, en gardant l'originale intacte. Vous avez un fichier <code class="code" id="-m9668z_59">.env.example</code> que vous voulez copier en <code class="code" id="-m9668z_60">.env</code> pour commencer &agrave; le remplir. Vous voulez sauvegarder un r&eacute;pertoire entier avant d'y faire des modifications risqu&eacute;es.</p><p id="-m9668z_55">Dans tous ces cas, la commande <code class="code" id="-m9668z_61">cp</code> (copy) est votre alli&eacute;e.</p><section class="chapter"><h4 id="la-commande-cp" data-toc="la-commande-cp">La commande <code class="code" id="-m9668z_68">cp</code></h4><div class="code-block" data-lang="bash">
+# Copier un fichier
+cp source.txt destination.txt
+
+# Copier un fichier dans un répertoire (garde le même nom)
+cp config.json backup/
+
+# Copier en renommant
+cp .env.example .env
+
+# Copier un répertoire entier (-r pour récursif)
+cp -r src/ src-backup/
+
+# Options utiles
+cp -i source.txt dest.txt   # -i : demande confirmation si dest existe
+cp -v source.txt dest.txt   # -v : verbose, affiche ce qui est copié
+cp -p source.txt dest.txt   # -p : préserve permissions et dates
+cp -a source/ dest/         # -a : archive (équivalent -rp + liens)
+</div><p id="-m9668z_64">L'option <code class="code" id="-m9668z_69">-r</code> (ou <code class="code" id="-m9668z_70">--recursive</code>) est obligatoire pour copier des r&eacute;pertoires. Sans elle, <code class="code" id="-m9668z_71">cp</code> refusera de copier un r&eacute;pertoire.</p><p id="-m9668z_65">L'option <code class="code" id="-m9668z_72">-a</code> est la plus compl&egrave;te : elle copie r&eacute;cursivement, pr&eacute;serve tous les attributs (permissions, propri&eacute;taire, dates) et conserve les liens symboliques. C'est celle &agrave; utiliser pour les sauvegardes.</p><div class="code-block" data-lang="bash">
+# Sauvegarde complète d'un répertoire de config avant modification
+cp -a /etc/nginx/ /etc/nginx.backup/
+
+# Copier plusieurs fichiers dans un répertoire
+cp *.js dist/
+cp config.dev.json config.prod.json config/
+</div><aside class="prompt" data-type="warning" data-title="" id="-m9668z_67"><p>Si le fichier de destination existe d&eacute;j&agrave;, `cp` l'&eacute;crase sans pr&eacute;venir par d&eacute;faut. Utilisez `-i` (interactive) pour qu'il demande une confirmation. C'est une bonne habitude &agrave; prendre quand vous n'&ecirc;tes pas s&ucirc;r de l'&eacute;tat de la destination.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-copier" data-toc="exemple-pratique-copier">Exemple pratique</h4><p id="-m9668z_73">Sc&eacute;nario r&eacute;aliste : vous pr&eacute;parez un d&eacute;ploiement et devez copier les artefacts de build vers un r&eacute;pertoire de distribution.</p><div class="code-block" data-lang="bash">
+# Créer un répertoire de release avec horodatage
+RELEASE_DIR=&quot;releases/$(date +%Y%m%d-%H%M%S)&quot;
+mkdir -p &quot;$RELEASE_DIR&quot;
+
+# Copier les fichiers de build en préservant les attributs
+cp -av dist/ &quot;$RELEASE_DIR/&quot;
+
+# Copier les fichiers de configuration
+cp -i config/production.json &quot;$RELEASE_DIR/config.json&quot;
+
+echo &quot;Release copiée dans $RELEASE_DIR&quot;
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-m9668z_75">Vous avez un r&eacute;pertoire <code class="code" id="-m9668z_78">templates/</code> contenant des fichiers de configuration : <code class="code" id="-m9668z_79">nginx.conf</code>, <code class="code" id="-m9668z_80">supervisor.conf</code> et <code class="code" id="-m9668z_81">cron.template</code>. Vous devez :</p><ol class="list _decimal" id="-m9668z_76" type="1"><li class="list__item" id="-m9668z_82"><p id="-m9668z_84">Copier <code class="code" id="-m9668z_85">nginx.conf</code> vers <code class="code" id="-m9668z_86">/tmp/nginx.conf</code> en vous assurant de ne pas &eacute;craser un fichier existant</p></li><li class="list__item" id="-m9668z_83"><p id="-m9668z_87">Copier tout le r&eacute;pertoire <code class="code" id="-m9668z_88">templates/</code> vers <code class="code" id="-m9668z_89">templates-backup/</code> en pr&eacute;servant les permissions et les dates</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Copie avec confirmation (-i) en cas d'existence
+# Simulation : on crée d'abord le fichier source
+mkdir -p templates
+touch templates/nginx.conf templates/supervisor.conf \
+      templates/cron.template
+
+cp -i templates/nginx.conf /tmp/nginx.conf
+
+# 2. Copie complète du répertoire avec préservation des attributs
+cp -a templates/ templates-backup/
+
+# Vérifier
+ls -la templates-backup/
+</div><p id="-m9668z_91">L'option <code class="code" id="-m9668z_93">-a</code> est &eacute;quivalente &agrave; <code class="code" id="-m9668z_94">-rp --preserve=all</code>: elle copie r&eacute;cursivement, pr&eacute;serve les permissions, les dates de modification et les liens symboliques. C'est l'option de r&eacute;f&eacute;rence pour les sauvegardes.</p></div></div></section></section></section><section class="chapter"><h3 id="d-placer-et-renommer-des-fichiers" data-toc="d-placer-et-renommer-des-fichiers">D&eacute;placer et renommer des fichiers</h3><p id="-m9668z_95">Si <code class="code" id="-m9668z_99">cp</code> est la photocopieuse, <code class="code" id="-m9668z_100">mv</code> (move) est le d&eacute;m&eacute;nageur. Il d&eacute;place un fichier ou un r&eacute;pertoire d'un endroit &agrave; un autre. Et comme renommer un fichier revient &agrave; le &quot;d&eacute;placer&quot; vers le m&ecirc;me endroit avec un nouveau nom, <code class="code" id="-m9668z_101">mv</code> sert aussi &agrave; renommer.</p><section class="chapter"><h4 id="la-commande-mv" data-toc="la-commande-mv">La commande <code class="code" id="-m9668z_106">mv</code></h4><div class="code-block" data-lang="bash">
+# Renommer un fichier (même répertoire, nouveau nom)
+mv ancien-nom.txt nouveau-nom.txt
+
+# Déplacer un fichier dans un répertoire
+mv rapport.pdf docs/
+
+# Déplacer et renommer en même temps
+mv draft-v2.md docs/rapport-final.md
+
+# Déplacer un répertoire entier
+mv src/ app/src/
+
+# Options utiles
+mv -i source dest   # demande confirmation si dest existe
+mv -v source dest   # verbose
+
+# Déplacer plusieurs fichiers dans un répertoire
+mv *.log logs/
+mv config.dev.json config.prod.json config/
+</div><p id="-m9668z_104">Contrairement &agrave; <code class="code" id="-m9668z_107">cp</code>, <code class="code" id="-m9668z_108">mv</code> n'a pas besoin de <code class="code" id="-m9668z_109">-r</code> pour les r&eacute;pertoires : il d&eacute;place simplement l'entr&eacute;e dans le syst&egrave;me de fichiers, ce qui fonctionne pour les fichiers comme pour les r&eacute;pertoires.</p><aside class="prompt" data-type="note" data-title="" id="-m9668z_105"><p>Sur le m&ecirc;me syst&egrave;me de fichiers, `mv` est instantan&eacute; car il ne fait que modifier les m&eacute;tadonn&eacute;es (l'inode reste le m&ecirc;me). Sur des syst&egrave;mes de fichiers diff&eacute;rents (par exemple de `/home` vers `/mnt/external`), `mv` doit copier puis supprimer, ce qui prend du temps proportionnel &agrave; la taille.</p></aside></section><section class="chapter"><h4 id="renommage-en-masse-avec-rename" data-toc="renommage-en-masse-avec-rename">Renommage en masse avec <code class="code" id="-m9668z_114">rename</code></h4><p id="-m9668z_111">Quand vous avez cent fichiers &agrave; renommer selon un pattern, <code class="code" id="-m9668z_115">mv</code> en boucle fonctionne mais la commande <code class="code" id="-m9668z_116">rename</code> est plus &eacute;l&eacute;gante. Elle utilise des expressions r&eacute;guli&egrave;res Perl.</p><div class="code-block" data-lang="bash">
+# Changer l'extension de tous les fichiers .txt en .md
+rename 's/\.txt$/.md/' *.txt
+
+# Mettre en minuscules
+rename 's/[A-Z]/lc($&amp;)/ge' *.txt
+
+# Remplacer des espaces par des underscores
+rename 's/ /_/g' *.txt
+</div><aside class="prompt" data-type="warning" data-title="" id="-m9668z_113"><p>Il existe deux versions de `rename` avec des syntaxes diff&eacute;rentes. La version Perl (mont&eacute;e ci-dessus) est celle d'Ubuntu/Debian. Sur CentOS/RHEL, la syntaxe est diff&eacute;rente. V&eacute;rifiez avec `rename --version` ou `man rename`.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-mv" data-toc="exemple-pratique-mv">Exemple pratique</h4><p id="-m9668z_117">Sc&eacute;nario : vous r&eacute;cup&eacute;rez des fichiers de logs export&eacute;s avec des noms contenant des espaces et des majuscules, et vous devez les normaliser.</p><div class="code-block" data-lang="bash">
+# Situation initiale : fichiers mal nommés
+ls
+# Application Log 2024-01.txt
+# Application Log 2024-02.txt
+# Error Report Jan.txt
+
+# Remplacer les espaces par des tirets
+rename 's/ /-/g' *.txt
+
+# Mettre tout en minuscules
+rename 'y/A-Z/a-z/' *.txt
+
+# Résultat
+ls
+# application-log-2024-01.txt
+# application-log-2024-02.txt
+# error-report-jan.txt
+</div></section></section><section class="chapter"><h3 id="supprimer-des-fichiers-et-des-r-pertoires" data-toc="supprimer-des-fichiers-et-des-r-pertoires">Supprimer des fichiers et des r&eacute;pertoires</h3><aside class="prompt" data-type="warning" data-title="" id="-m9668z_120"><p>La suppression en ligne de commande Linux est d&eacute;finitive. Il n'y a pas de corbeille, pas de &quot;Ctrl+Z&quot;, pas de r&eacute;cup&eacute;ration possible dans la plupart des cas. Prenez l'habitude de v&eacute;rifier ce que vous allez supprimer avant d'appuyer sur Entr&eacute;e.</p></aside><p id="-m9668z_121">La commande <code class="code" id="-m9668z_127">rm</code> (remove) supprime des fichiers. La commande <code class="code" id="-m9668z_128">rmdir</code> supprime des r&eacute;pertoires vides.</p><section class="chapter"><h4 id="la-commande-rm" data-toc="la-commande-rm">La commande <code class="code" id="-m9668z_132">rm</code></h4><div class="code-block" data-lang="bash">
+# Supprimer un fichier
+rm fichier.txt
+
+# Supprimer plusieurs fichiers
+rm fichier1.txt fichier2.txt fichier3.txt
+
+# Supprimer avec confirmation pour chaque fichier (-i)
+rm -i *.log
+
+# Supprimer récursivement un répertoire et son contenu (-r)
+rm -r ancien-projet/
+
+# Forcer la suppression sans confirmation (-f)
+# Utile dans les scripts pour éviter les erreurs sur fichiers inexistants
+rm -f fichier-peut-etre-inexistant.tmp
+
+# Combinaison la plus dangereuse : -rf
+# A utiliser avec une EXTREME prudence
+rm -rf build/
+</div><p id="-m9668z_131">La combinaison <code class="code" id="-m9668z_133">-rf</code> est puissante et dangereuse. Elle supprime r&eacute;cursivement et sans aucune confirmation. C'est ce que vous utiliserez pour nettoyer un r&eacute;pertoire <code class="code" id="-m9668z_134">build/</code> ou <code class="code" id="-m9668z_135">node_modules/</code> dans un script, mais jamais &agrave; la l&eacute;g&egrave;re en interactif.</p></section><section class="chapter"><h4 id="la-commande-rmdir" data-toc="la-commande-rmdir">La commande <code class="code" id="-m9668z_139">rmdir</code></h4><p id="-m9668z_137"><code class="code" id="-m9668z_140">rmdir</code> ne supprime que les r&eacute;pertoires vides. C'est une protection suppl&eacute;mentaire : si le r&eacute;pertoire contient encore des fichiers, la commande &eacute;choue sans rien supprimer.</p><div class="code-block" data-lang="bash">
+# Supprimer un répertoire vide
+rmdir ancien-dossier/
+
+# Supprimer une hiérarchie de répertoires vides
+rmdir -p parent/enfant/petit-enfant/
+</div></section><section class="chapter"><h4 id="bonnes-pratiques-de-suppression" data-toc="bonnes-pratiques-de-suppression">Bonnes pratiques de suppression</h4><p id="-m9668z_141">Voici les r&eacute;flexes &agrave; d&eacute;velopper pour ne jamais avoir de mauvaise surprise :</p><div class="code-block" data-lang="bash">
+# 1. Lister avant de supprimer
+ls *.log
+# Vérifier que la liste est correcte
+rm *.log
+
+# 2. Utiliser -i pour une confirmation interactive
+rm -i *.tmp
+
+# 3. Tester avec echo avant d'agir
+echo rm -r dossier-a-supprimer/
+# Si la commande affichée est correcte, relancer sans echo
+
+# 4. Pour rm -rf, vérifier le chemin absolu
+echo &quot;Suppression de : $(pwd)/build/&quot;
+rm -rf build/
+</div><aside class="prompt" data-type="tip" data-title="" id="-m9668z_143"><p>Une technique professionnelle : dans vos scripts, utilisez toujours `rm -rf` sur des chemins d&eacute;finis par des variables, et v&eacute;rifiez que la variable n'est pas vide avant d'agir. Un `rm -rf $DIR/` o&ugrave; `DIR` est vide devient `rm -rf /` &mdash; la catastrophe absolue. </p><div class="code-block" data-lang="bash">
+# DANGEREUX si DIR est vide
+rm -rf &quot;$DIR/&quot;
+
+# SECURISE
+if [ -n &quot;$DIR&quot; ] &amp;&amp; [ -d &quot;$DIR&quot; ]; then
+    rm -rf &quot;$DIR/&quot;
+fi
+</div></aside></section><section class="chapter"><h4 id="exemple-pratique-rm" data-toc="exemple-pratique-rm">Exemple pratique</h4><p id="-m9668z_145">Script de nettoyage d'un projet apr&egrave;s un build :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Nettoyer les artefacts de build avec sécurité
+
+set -euo pipefail
+
+PROJECT_DIR=&quot;$(pwd)&quot;
+
+# Vérification de sécurité
+if [ -z &quot;$PROJECT_DIR&quot; ]; then
+    echo &quot;Erreur : répertoire de projet indéfini&quot; &gt;&amp;2
+    exit 1
+fi
+
+echo &quot;Nettoyage du projet dans : $PROJECT_DIR&quot;
+
+# Supprimer les répertoires de build connus
+for dir in build dist .cache coverage; do
+    if [ -d &quot;$PROJECT_DIR/$dir&quot; ]; then
+        echo &quot;Suppression de $dir/&quot;
+        rm -rf &quot;$PROJECT_DIR/$dir&quot;
+    fi
+done
+
+# Supprimer les fichiers temporaires avec confirmation
+find &quot;$PROJECT_DIR&quot; -name &quot;*.tmp&quot; -o -name &quot;*.log&quot; | \
+    while read -r f; do
+        rm -v &quot;$f&quot;
+    done
+
+echo &quot;Nettoyage terminé.&quot;
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-m9668z_147">Vous avez travaill&eacute; sur un projet et vous devez nettoyer l'environnement apr&egrave;s un d&eacute;ploiement. Effectuez les op&eacute;rations suivantes :</p><ol class="list _decimal" id="-m9668z_148" type="1"><li class="list__item" id="-m9668z_150"><p id="-m9668z_155">Cr&eacute;ez (pour la simulation) les fichiers et r&eacute;pertoires suivants : <code class="code" id="-m9668z_156">build/</code>, <code class="code" id="-m9668z_157">dist/</code>, <code class="code" id="-m9668z_158">rapport.log</code>, <code class="code" id="-m9668z_159">debug.log</code>, <code class="code" id="-m9668z_160">session.tmp</code></p></li><li class="list__item" id="-m9668z_151"><p id="-m9668z_161">Supprimez <code class="code" id="-m9668z_162">rapport.log</code> avec une demande de confirmation</p></li><li class="list__item" id="-m9668z_152"><p id="-m9668z_163">Supprimez <code class="code" id="-m9668z_164">session.tmp</code> sans confirmation</p></li><li class="list__item" id="-m9668z_153"><p id="-m9668z_165">Supprimez le r&eacute;pertoire <code class="code" id="-m9668z_166">build/</code> et tout son contenu</p></li><li class="list__item" id="-m9668z_154"><p id="-m9668z_167">Tentez de supprimer <code class="code" id="-m9668z_168">dist/</code> avec <code class="code" id="-m9668z_169">rmdir</code> &mdash; observez le comportement</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer les éléments de simulation
+mkdir -p build/assets dist
+touch rapport.log debug.log session.tmp
+touch build/app.js build/assets/style.css
+touch dist/bundle.min.js
+
+# 2. Suppression avec confirmation
+rm -i rapport.log
+# Le shell demande : remove 'rapport.log'? -&gt; taper y puis Entrée
+
+# 3. Suppression sans confirmation
+rm session.tmp
+
+# 4. Suppression récursive du répertoire build/
+rm -r build/
+
+# 5. Tentative avec rmdir sur un répertoire non vide
+rmdir dist/
+# Résultat : rmdir: failed to remove 'dist/': Directory not empty
+# rmdir refuse car dist/ contient bundle.min.js
+
+# Pour supprimer dist/, il faut utiliser rm -r
+rm -r dist/
+</div><p id="-m9668z_171">L'&eacute;chec de <code class="code" id="-m9668z_173">rmdir</code> est un comportement de s&eacute;curit&eacute; pr&eacute;cieux : il vous prot&egrave;ge de supprimer accidentellement un r&eacute;pertoire qui contient encore des fichiers importants.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-m9668z_174">Vous &ecirc;tes d&eacute;veloppeur dans une &eacute;quipe qui maintient plusieurs microservices. On vous demande de pr&eacute;parer l'environnement de d&eacute;veloppement local pour un nouveau d&eacute;veloppeur qui rejoint l'&eacute;quipe.</p><p id="-m9668z_175">&Eacute;crivez une s&eacute;quence de commandes qui effectue les op&eacute;rations suivantes :</p><ol class="list _decimal" id="-m9668z_176" type="1"><li class="list__item" id="-m9668z_180"><p id="-m9668z_181">Cr&eacute;e la structure de r&eacute;pertoires du workspace :</p></li></ol><div class="code-block" data-lang="none">
+workspace/
+├── services/
+│   ├── api-gateway/
+│   ├── auth-service/
+│   └── notification-service/
+├── shared/
+│   ├── libs/
+│   └── configs/
+└── scripts/
+</div><ol class="list _decimal" id="-m9668z_178" type="1" start="2"><li class="list__item" id="-m9668z_182"><p id="-m9668z_186">Pour chaque service, cr&eacute;e les fichiers suivants : <code class="code" id="-m9668z_187">.env.example</code>, <code class="code" id="-m9668z_188">README.md</code>, <code class="code" id="-m9668z_189">Dockerfile</code></p></li><li class="list__item" id="-m9668z_183"><p id="-m9668z_190">Copie un fichier <code class="code" id="-m9668z_191">shared/configs/base.env</code> (que vous cr&eacute;erez) dans chaque service sous le nom <code class="code" id="-m9668z_192">.env</code></p></li><li class="list__item" id="-m9668z_184"><p id="-m9668z_193">D&eacute;place le fichier <code class="code" id="-m9668z_194">shared/configs/base.env</code> vers <code class="code" id="-m9668z_195">shared/configs/base.env.template</code></p></li><li class="list__item" id="-m9668z_185"><p id="-m9668z_196">Supprime les fichiers <code class="code" id="-m9668z_197">Dockerfile</code> des services <code class="code" id="-m9668z_198">auth-service</code> et <code class="code" id="-m9668z_199">notification-service</code> (avec confirmation)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer la structure de répertoires
+mkdir -p workspace/services/{api-gateway,auth-service,\
+notification-service} \
+         workspace/shared/{libs,configs} \
+         workspace/scripts
+
+cd workspace
+
+# 2. Créer les fichiers dans chaque service
+for service in services/api-gateway \
+               services/auth-service \
+               services/notification-service; do
+    touch &quot;$service/.env.example&quot; \
+          &quot;$service/README.md&quot;    \
+          &quot;$service/Dockerfile&quot;
+done
+
+# 3. Créer le fichier de config de base
+cat &gt; shared/configs/base.env &lt;&lt; 'EOF'
+NODE_ENV=development
+LOG_LEVEL=debug
+DB_HOST=localhost
+DB_PORT=5432
+EOF
+
+# Copier base.env dans chaque service sous le nom .env
+for service in services/api-gateway \
+               services/auth-service \
+               services/notification-service; do
+    cp shared/configs/base.env &quot;$service/.env&quot;
+done
+
+# 4. Renommer base.env en base.env.template
+mv shared/configs/base.env shared/configs/base.env.template
+
+# 5. Supprimer les Dockerfile de auth et notification avec confirmation
+rm -i services/auth-service/Dockerfile \
+      services/notification-service/Dockerfile
+
+# Vérifier le résultat
+tree workspace/
+</div><p id="-m9668z_201">Ce script illustre plusieurs points importants : la boucle <code class="code" id="-m9668z_202">for</code> pour &eacute;viter de r&eacute;p&eacute;ter les m&ecirc;mes op&eacute;rations, la substitution de commandes avec <code class="code" id="-m9668z_203">$()</code>, et l'utilisation d'un here document (<code class="code" id="-m9668z_204">&lt;&lt; 'EOF'</code>) pour cr&eacute;er un fichier avec du contenu.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-m9668z_205">Vous ma&icirc;trisez maintenant les quatre op&eacute;rations fondamentales de la gestion de fichiers sous Linux. La commande <code class="code" id="-m9668z_207">mkdir -p</code> avec l'expansion des accolades vous permet de cr&eacute;er des structures de projet complexes en une ligne. La commande <code class="code" id="-m9668z_208">cp</code> avec ses options vous offre un contr&ocirc;le pr&eacute;cis sur la fa&ccedil;on dont les fichiers sont copi&eacute;s. La commande <code class="code" id="-m9668z_209">mv</code> sert aussi bien &agrave; d&eacute;placer qu'&agrave; renommer, et son &eacute;quivalent <code class="code" id="-m9668z_210">rename</code> g&egrave;re les renommages en masse. Enfin, <code class="code" id="-m9668z_211">rm</code> et <code class="code" id="-m9668z_212">rmdir</code> suppriment des fichiers et r&eacute;pertoires, avec la r&egrave;gle d'or : toujours v&eacute;rifier avant d'agir, car la suppression est d&eacute;finitive.</p><p id="-m9668z_206">Ces commandes sont la base sur laquelle vous construirez des scripts plus complexes. Dans la partie suivante, vous d&eacute;couvrirez les liens symboliques &mdash; un m&eacute;canisme puissant pour partager des fichiers sans les dupliquer &mdash; et la commande <code class="code" id="-m9668z_213">find</code>, qui vous permettra de localiser et d'agir sur des fichiers selon des crit&egrave;res pr&eacute;cis dans des arborescences complexes.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-03-00.html" class="navigation-links__prev">Module 3 &mdash; Gestion des fichiers et r&eacute;pertoires</a><a href="module-03-02.html" class="navigation-links__next">Partie 2 &mdash; Liens symboliques et recherche de fichiers</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

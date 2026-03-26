@@ -1,0 +1,297 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.217452"><title>Atelier 2 &mdash; Pipes, redirections et traitement de texte | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-g-n-rer-les-donn-es-de-l-atelier","level":0,"title":"Étape 1 : Générer les données de l\u0027atelier","anchor":"#tape-1-g-n-rer-les-donn-es-de-l-atelier"},{"id":"tape-2-analyser-les-logs-d-acc-s","level":0,"title":"Étape 2 : Analyser les logs d\u0027accès","anchor":"#tape-2-analyser-les-logs-d-acc-s"},{"id":"tape-3-traiter-le-fichier-csv","level":0,"title":"Étape 3 : Traiter le fichier CSV","anchor":"#tape-3-traiter-le-fichier-csv"},{"id":"tape-4-manipuler-du-json-avec-jq","level":0,"title":"Étape 4 : Manipuler du JSON avec jq","anchor":"#tape-4-manipuler-du-json-avec-jq"},{"id":"tape-5-pipeline-avanc-rapport-complet","level":0,"title":"Étape 5 : Pipeline avancé — rapport complet","anchor":"#tape-5-pipeline-avanc-rapport-complet"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 2 &mdash; Pipes, redirections et traitement de texte | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 2 &mdash; Pipes, redirections et traitement de texte | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-02.html#webpage",
+    "url": "writerside-documentation/module-20-02.html",
+    "name": "Atelier 2 &mdash; Pipes, redirections et traitement de texte | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-02" data-main-title="Atelier 2 — Pipes, redirections et traitement de texte" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-02" id="module-20-02.md">Atelier 2 — Pipes, redirections et traitement de texte</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n3ft5_11">Votre application web est en production depuis deux semaines. Cette nuit, un utilisateur a signal&eacute; des erreurs. Votre responsable technique vous demande d'analyser les logs du serveur Nginx et de pr&eacute;parer un rapport synth&eacute;tique avant la r&eacute;union du matin. Vous avez acc&egrave;s aux logs bruts. Vous n'avez ni interface graphique ni outil tiers : juste votre terminal et les commandes Unix.</p><p id="-8n3ft5_12">Cet atelier vous place dans cette situation. Vous allez g&eacute;n&eacute;rer des fichiers de logs et de donn&eacute;es r&eacute;alistes, puis les analyser avec des pipelines de commandes. Vous travaillerez &eacute;galement sur un fichier CSV de donn&eacute;es m&eacute;tier, et vous interrogerez une API publique pour traiter du JSON.</p><p id="-8n3ft5_13">La capacit&eacute; &agrave; construire des pipelines de traitement est l'une des comp&eacute;tences les plus valoris&eacute;es chez un d&eacute;veloppeur Linux. Un pipeline bien construit peut analyser des millions de lignes en quelques secondes, sans aucun code Python ou Node.js.</p><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n3ft5_17"><li class="list__item" id="-8n3ft5_18"><p id="-8n3ft5_23">Analyser des fichiers de logs r&eacute;els avec <code class="code" id="-8n3ft5_24">grep</code>, <code class="code" id="-8n3ft5_25">awk</code>, <code class="code" id="-8n3ft5_26">sort</code>, <code class="code" id="-8n3ft5_27">uniq</code></p></li><li class="list__item" id="-8n3ft5_19"><p id="-8n3ft5_28">Extraire des informations structur&eacute;es avec <code class="code" id="-8n3ft5_29">cut</code> et <code class="code" id="-8n3ft5_30">awk</code></p></li><li class="list__item" id="-8n3ft5_20"><p id="-8n3ft5_31">Construire des pipelines multi-&eacute;tapes pour produire des rapports</p></li><li class="list__item" id="-8n3ft5_21"><p id="-8n3ft5_32">Utiliser les redirections pour capturer et trier les r&eacute;sultats</p></li><li class="list__item" id="-8n3ft5_22"><p id="-8n3ft5_33">Manipuler du JSON avec <code class="code" id="-8n3ft5_34">jq</code></p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n3ft5_35">2 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n3ft5_36"><li class="list__item" id="-8n3ft5_38"><p id="-8n3ft5_41">Ma&icirc;trise des modules 4 (Contenu des fichiers) et 6 (Pipes et redirections)</p></li><li class="list__item" id="-8n3ft5_39"><p id="-8n3ft5_42"><code class="code" id="-8n3ft5_43">jq</code> install&eacute; (<code class="code" id="-8n3ft5_44">sudo apt install jq</code>)</p></li><li class="list__item" id="-8n3ft5_40"><p id="-8n3ft5_45">Acc&egrave;s r&eacute;seau pour l'&eacute;tape <code class="code" id="-8n3ft5_46">curl</code> (optionnel, une alternative locale est fournie)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-g-n-rer-les-donn-es-de-l-atelier" data-toc="tape-1-g-n-rer-les-donn-es-de-l-atelier">&Eacute;tape 1 : G&eacute;n&eacute;rer les donn&eacute;es de l'atelier</h2><section class="chapter"><h3 id="1-1-cr-er-le-r-pertoire-de-travail" data-toc="1-1-cr-er-le-r-pertoire-de-travail">1.1 Cr&eacute;er le r&eacute;pertoire de travail</h3><div class="code-block" data-lang="bash">
+mkdir -p ~/atelier-02/{logs,data,rapports}
+cd ~/atelier-02
+</div></section><section class="chapter"><h3 id="1-2-g-n-rer-un-fichier-de-logs-nginx-r-aliste" data-toc="1-2-g-n-rer-un-fichier-de-logs-nginx-r-aliste">1.2 G&eacute;n&eacute;rer un fichier de logs Nginx r&eacute;aliste</h3><p id="-8n3ft5_51">Ex&eacute;cutez le script suivant pour g&eacute;n&eacute;rer un fichier de logs simul&eacute; :</p><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-02/logs/access.log &lt;&lt; 'EOF'
+192.168.1.10 - - [15/Jan/2024:08:12:01 +0000] &quot;GET /api/users HTTP/1.1&quot; 200 1234 &quot;-&quot; &quot;Mozilla/5.0&quot;
+10.0.0.5 - - [15/Jan/2024:08:12:03 +0000] &quot;POST /api/auth/login HTTP/1.1&quot; 200 456 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.42 - - [15/Jan/2024:08:12:05 +0000] &quot;GET /static/app.js HTTP/1.1&quot; 200 98765 &quot;-&quot; &quot;Chrome/120&quot;
+192.168.1.10 - - [15/Jan/2024:08:12:08 +0000] &quot;GET /api/products HTTP/1.1&quot; 404 234 &quot;-&quot; &quot;Mozilla/5.0&quot;
+10.0.0.22 - - [15/Jan/2024:08:12:11 +0000] &quot;DELETE /api/users/42 HTTP/1.1&quot; 403 89 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.55 - - [15/Jan/2024:08:12:15 +0000] &quot;GET /admin HTTP/1.1&quot; 301 0 &quot;-&quot; &quot;Mozilla/5.0&quot;
+192.168.1.10 - - [15/Jan/2024:08:12:18 +0000] &quot;GET /api/orders HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;Mozilla/5.0&quot;
+10.0.0.5 - - [15/Jan/2024:08:13:01 +0000] &quot;GET /api/users/1 HTTP/1.1&quot; 200 876 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.99 - - [15/Jan/2024:08:13:04 +0000] &quot;POST /api/products HTTP/1.1&quot; 201 345 &quot;-&quot; &quot;axios/1.0&quot;
+192.168.1.42 - - [15/Jan/2024:08:13:07 +0000] &quot;GET /static/styles.css HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Chrome/120&quot;
+10.0.0.22 - - [15/Jan/2024:08:13:10 +0000] &quot;GET /api/admin/users HTTP/1.1&quot; 403 89 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.10 - - [15/Jan/2024:08:13:15 +0000] &quot;GET /api/orders HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;Mozilla/5.0&quot;
+192.168.1.55 - - [15/Jan/2024:08:13:22 +0000] &quot;PUT /api/products/7 HTTP/1.1&quot; 200 234 &quot;-&quot; &quot;axios/1.0&quot;
+10.0.0.5 - - [15/Jan/2024:08:14:02 +0000] &quot;GET /api/users HTTP/1.1&quot; 200 1234 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.88 - - [15/Jan/2024:08:14:10 +0000] &quot;GET /api/products HTTP/1.1&quot; 404 234 &quot;-&quot; &quot;Python-urllib&quot;
+192.168.1.88 - - [15/Jan/2024:08:14:11 +0000] &quot;GET /api/products/abc HTTP/1.1&quot; 404 234 &quot;-&quot; &quot;Python-urllib&quot;
+192.168.1.88 - - [15/Jan/2024:08:14:12 +0000] &quot;GET /api/products/def HTTP/1.1&quot; 404 234 &quot;-&quot; &quot;Python-urllib&quot;
+192.168.1.10 - - [15/Jan/2024:08:14:20 +0000] &quot;GET /api/orders/99 HTTP/1.1&quot; 500 512 &quot;-&quot; &quot;Mozilla/5.0&quot;
+10.0.0.22 - - [15/Jan/2024:08:14:35 +0000] &quot;POST /api/auth/login HTTP/1.1&quot; 401 89 &quot;-&quot; &quot;curl/7.68&quot;
+10.0.0.22 - - [15/Jan/2024:08:14:36 +0000] &quot;POST /api/auth/login HTTP/1.1&quot; 401 89 &quot;-&quot; &quot;curl/7.68&quot;
+10.0.0.22 - - [15/Jan/2024:08:14:37 +0000] &quot;POST /api/auth/login HTTP/1.1&quot; 401 89 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.10 - - [15/Jan/2024:08:15:01 +0000] &quot;GET /api/users HTTP/1.1&quot; 200 1234 &quot;-&quot; &quot;Mozilla/5.0&quot;
+192.168.1.42 - - [15/Jan/2024:08:15:05 +0000] &quot;GET / HTTP/1.1&quot; 200 5432 &quot;-&quot; &quot;Chrome/120&quot;
+10.0.0.5 - - [15/Jan/2024:08:15:12 +0000] &quot;PATCH /api/users/1 HTTP/1.1&quot; 200 456 &quot;-&quot; &quot;curl/7.68&quot;
+192.168.1.99 - - [15/Jan/2024:08:15:20 +0000] &quot;GET /api/products HTTP/1.1&quot; 200 8765 &quot;-&quot; &quot;axios/1.0&quot;
+EOF
+</div></section><section class="chapter"><h3 id="1-3-g-n-rer-un-fichier-csv-de-donn-es-de-ventes" data-toc="1-3-g-n-rer-un-fichier-csv-de-donn-es-de-ventes">1.3 G&eacute;n&eacute;rer un fichier CSV de donn&eacute;es de ventes</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-02/data/ventes.csv &lt;&lt; 'EOF'
+id,produit,categorie,quantite,prix_unitaire,commercial,region
+1,Laptop Pro 15,Informatique,3,1299.99,Martin,Ile-de-France
+2,Souris ergonomique,Peripheriques,12,49.99,Dupont,PACA
+3,Clavier mecanique,Peripheriques,8,89.99,Martin,Ile-de-France
+4,Ecran 27 pouces,Informatique,5,399.99,Leroy,Bretagne
+5,Laptop Pro 15,Informatique,2,1299.99,Dupont,PACA
+6,Casque audio,Audio,15,129.99,Leroy,Bretagne
+7,Webcam HD,Peripheriques,20,79.99,Martin,Ile-de-France
+8,Disque SSD 1To,Stockage,10,149.99,Dupont,PACA
+9,Switch reseau,Reseau,4,299.99,Bernard,Normandie
+10,Imprimante laser,Impression,3,349.99,Leroy,Bretagne
+11,Laptop Air,Informatique,7,999.99,Martin,Ile-de-France
+12,Souris ergonomique,Peripheriques,5,49.99,Bernard,Normandie
+13,Ecran 27 pouces,Informatique,3,399.99,Dupont,PACA
+14,Casque audio,Audio,8,129.99,Martin,Ile-de-France
+15,Disque SSD 1To,Stockage,15,149.99,Bernard,Normandie
+16,Clavier mecanique,Peripheriques,4,89.99,Leroy,Bretagne
+17,Webcam HD,Peripheriques,10,79.99,Dupont,PACA
+18,Laptop Pro 15,Informatique,1,1299.99,Bernard,Normandie
+19,Switch reseau,Reseau,2,299.99,Martin,Ile-de-France
+20,Imprimante laser,Impression,6,349.99,Dupont,PACA
+EOF
+</div></section></section><section class="chapter"><h2 id="tape-2-analyser-les-logs-d-acc-s" data-toc="tape-2-analyser-les-logs-d-acc-s">&Eacute;tape 2 : Analyser les logs d'acc&egrave;s</h2><section class="chapter"><h3 id="2-1-compter-les-requ-tes-par-code-http" data-toc="2-1-compter-les-requ-tes-par-code-http">2.1 Compter les requ&ecirc;tes par code HTTP</h3><p id="-8n3ft5_59">Votre premi&egrave;re t&acirc;che est d'obtenir une vue d'ensemble du trafic par statut HTTP.</p><div class="code-block" data-lang="bash">
+# Extraire le code de statut (6e champ) et compter les occurrences
+awk '{print $9}' ~/atelier-02/logs/access.log \
+    | sort \
+    | uniq -c \
+    | sort -rn
+</div><p id="-8n3ft5_61">Le r&eacute;sultat doit ressembler &agrave; :</p><div class="code-block" data-lang="none">
+      9 200
+      4 404
+      3 500
+      3 401
+      2 403
+      1 304
+      1 301
+      1 201
+</div></section><section class="chapter"><h3 id="2-2-identifier-les-erreurs-500" data-toc="2-2-identifier-les-erreurs-500">2.2 Identifier les erreurs 500</h3><p id="-8n3ft5_63">Les erreurs 500 indiquent un bug serveur. Quelles URLs les provoquent ?</p><div class="code-block" data-lang="bash">
+grep ' 500 ' ~/atelier-02/logs/access.log \
+    | awk '{print $7}' \
+    | sort \
+    | uniq -c \
+    | sort -rn
+</div><p id="-8n3ft5_65">Vous constatez que <code class="code" id="-8n3ft5_66">/api/orders</code> g&eacute;n&egrave;re plusieurs erreurs 500. C'est une piste pour le d&eacute;bogage.</p></section><section class="chapter"><h3 id="2-3-d-tecter-un-comportement-suspect" data-toc="2-3-d-tecter-un-comportement-suspect">2.3 D&eacute;tecter un comportement suspect</h3><p id="-8n3ft5_67">Regardez l'IP <code class="code" id="-8n3ft5_71">10.0.0.22</code>: elle a fait trois tentatives de connexion cons&eacute;cutives en &eacute;chec (401). C'est un signe possible de brute-force.</p><div class="code-block" data-lang="bash">
+# Combien de requêtes par IP ?
+awk '{print $1}' ~/atelier-02/logs/access.log \
+    | sort \
+    | uniq -c \
+    | sort -rn
+</div><div class="code-block" data-lang="bash">
+# Toutes les requêtes de l'IP suspecte
+grep '^10.0.0.22' ~/atelier-02/logs/access.log
+</div><div class="code-block" data-lang="bash">
+# Compter les 401 de cette IP spécifiquement
+grep '^10.0.0.22' ~/atelier-02/logs/access.log \
+    | grep ' 401 ' \
+    | wc -l
+</div></section><section class="chapter"><h3 id="2-4-produire-un-rapport-et-le-sauvegarder" data-toc="2-4-produire-un-rapport-et-le-sauvegarder">2.4 Produire un rapport et le sauvegarder</h3><p id="-8n3ft5_72">Redirigez votre analyse dans un fichier de rapport :</p><div class="code-block" data-lang="bash">
+{
+    echo &quot;=== RAPPORT D'ANALYSE DES LOGS ===&quot;
+    echo &quot;Date d'analyse : $(date)&quot;
+    echo &quot;&quot;
+    echo &quot;--- Répartition des codes HTTP ---&quot;
+    awk '{print $9}' ~/atelier-02/logs/access.log \
+        | sort | uniq -c | sort -rn
+    echo &quot;&quot;
+    echo &quot;--- URLs générant des erreurs 500 ---&quot;
+    grep ' 500 ' ~/atelier-02/logs/access.log \
+        | awk '{print $7}' | sort | uniq -c
+    echo &quot;&quot;
+    echo &quot;--- Top 5 IPs par volume de requêtes ---&quot;
+    awk '{print $1}' ~/atelier-02/logs/access.log \
+        | sort | uniq -c | sort -rn | head -5
+    echo &quot;&quot;
+    echo &quot;--- IPs avec 3 échecs d'authentification ou plus ---&quot;
+    grep ' 401 ' ~/atelier-02/logs/access.log \
+        | awk '{print $1}' \
+        | sort | uniq -c | sort -rn \
+        | awk '$1 &gt;= 3 {print $2, &quot;:&quot; , $1, &quot;tentatives&quot;}'
+} | tee ~/atelier-02/rapports/rapport_logs.txt
+</div><aside class="prompt" data-type="note" data-title="" id="-8n3ft5_74"><p>L'op&eacute;rateur `tee` est ici pr&eacute;cieux : il affiche le r&eacute;sultat &agrave; l'&eacute;cran ET le sauvegarde dans un fichier simultan&eacute;ment. Id&eacute;al pour un rapport que vous voulez voir et conserver.</p></aside></section></section><section class="chapter"><h2 id="tape-3-traiter-le-fichier-csv" data-toc="tape-3-traiter-le-fichier-csv">&Eacute;tape 3 : Traiter le fichier CSV</h2><section class="chapter"><h3 id="3-1-vue-d-ensemble-du-fichier" data-toc="3-1-vue-d-ensemble-du-fichier">3.1 Vue d'ensemble du fichier</h3><div class="code-block" data-lang="bash">
+# Afficher les en-têtes
+head -1 ~/atelier-02/data/ventes.csv
+
+# Compter les lignes de données (hors en-tête)
+tail -n +2 ~/atelier-02/data/ventes.csv | wc -l
+</div></section><section class="chapter"><h3 id="3-2-extraire-les-donn-es-par-commercial" data-toc="3-2-extraire-les-donn-es-par-commercial">3.2 Extraire les donn&eacute;es par commercial</h3><p id="-8n3ft5_82">Qui sont les commerciaux pr&eacute;sents dans le fichier ?</p><div class="code-block" data-lang="bash">
+# Extraire la colonne &quot;commercial&quot; (6e champ), trier et dédupliquer
+cut -d',' -f6 ~/atelier-02/data/ventes.csv \
+    | tail -n +2 \
+    | sort \
+    | uniq
+</div><p id="-8n3ft5_84">Combien de ventes chaque commercial a-t-il r&eacute;alis&eacute;es ?</p><div class="code-block" data-lang="bash">
+cut -d',' -f6 ~/atelier-02/data/ventes.csv \
+    | tail -n +2 \
+    | sort \
+    | uniq -c \
+    | sort -rn
+</div></section><section class="chapter"><h3 id="3-3-calculer-le-chiffre-d-affaires-par-commercial-avec-awk" data-toc="3-3-calculer-le-chiffre-d-affaires-par-commercial-avec-awk">3.3 Calculer le chiffre d'affaires par commercial avec awk</h3><p id="-8n3ft5_86"><code class="code" id="-8n3ft5_88">awk</code> peut effectuer des calculs sur les colonnes. Le chiffre d'affaires d'une ligne est <code class="code" id="-8n3ft5_89">quantite * prix_unitaire</code> (colonnes 4 et 5).</p><div class="code-block" data-lang="bash">
+# CA total par commercial
+awk -F',' 'NR &gt; 1 {
+    ca[$6] += $4 * $5
+}
+END {
+    for (commercial in ca) {
+        printf &quot;%-12s : %.2f EUR\n&quot;, commercial, ca[commercial]
+    }
+}' ~/atelier-02/data/ventes.csv | sort -t':' -k2 -rn
+</div></section><section class="chapter"><h3 id="3-4-filtrer-les-ventes-sup-rieures-un-seuil" data-toc="3-4-filtrer-les-ventes-sup-rieures-un-seuil">3.4 Filtrer les ventes sup&eacute;rieures &agrave; un seuil</h3><p id="-8n3ft5_90">Affichez toutes les lignes dont le montant total (quantite * prix) d&eacute;passe 1000 euros :</p><div class="code-block" data-lang="bash">
+awk -F',' 'NR == 1 {print; next}
+$4 * $5 &gt; 1000 {print}' \
+    ~/atelier-02/data/ventes.csv
+</div></section><section class="chapter"><h3 id="3-5-exporter-un-sous-ensemble-de-colonnes" data-toc="3-5-exporter-un-sous-ensemble-de-colonnes">3.5 Exporter un sous-ensemble de colonnes</h3><p id="-8n3ft5_92">Vous avez besoin d'un fichier simplifi&eacute; avec seulement le produit, le commercial et le total, pour un rapport externe.</p><div class="code-block" data-lang="bash">
+awk -F',' 'NR == 1 {
+    print &quot;produit,commercial,total&quot;
+    next
+}
+{
+    printf &quot;%s,%s,%.2f\n&quot;, $2, $6, $4 * $5
+}' ~/atelier-02/data/ventes.csv \
+    &gt; ~/atelier-02/rapports/ventes_simplifiees.csv
+
+cat ~/atelier-02/rapports/ventes_simplifiees.csv
+</div></section></section><section class="chapter"><h2 id="tape-4-manipuler-du-json-avec-jq" data-toc="tape-4-manipuler-du-json-avec-jq">&Eacute;tape 4 : Manipuler du JSON avec jq</h2><section class="chapter"><h3 id="4-1-cr-er-un-fichier-json-de-test" data-toc="4-1-cr-er-un-fichier-json-de-test">4.1 Cr&eacute;er un fichier JSON de test</h3><p id="-8n3ft5_99">Si vous n'avez pas acc&egrave;s &agrave; internet pour requ&ecirc;ter une API, utilisez ce fichier local :</p><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-02/data/utilisateurs.json &lt;&lt; 'EOF'
+{
+  &quot;total&quot;: 5,
+  &quot;utilisateurs&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;nom&quot;: &quot;Dubois&quot;,
+      &quot;prenom&quot;: &quot;Alice&quot;,
+      &quot;email&quot;: &quot;alice.dubois@exemple.fr&quot;,
+      &quot;role&quot;: &quot;admin&quot;,
+      &quot;actif&quot;: true,
+      &quot;derniereConnexion&quot;: &quot;2024-01-15T08:30:00Z&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;nom&quot;: &quot;Martin&quot;,
+      &quot;prenom&quot;: &quot;Bob&quot;,
+      &quot;email&quot;: &quot;bob.martin@exemple.fr&quot;,
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;actif&quot;: true,
+      &quot;derniereConnexion&quot;: &quot;2024-01-14T17:22:00Z&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;nom&quot;: &quot;Leroy&quot;,
+      &quot;prenom&quot;: &quot;Claire&quot;,
+      &quot;email&quot;: &quot;claire.leroy@exemple.fr&quot;,
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;actif&quot;: false,
+      &quot;derniereConnexion&quot;: &quot;2023-12-01T09:15:00Z&quot;
+    },
+    {
+      &quot;id&quot;: 4,
+      &quot;nom&quot;: &quot;Bernard&quot;,
+      &quot;prenom&quot;: &quot;David&quot;,
+      &quot;email&quot;: &quot;david.bernard@exemple.fr&quot;,
+      &quot;role&quot;: &quot;moderateur&quot;,
+      &quot;actif&quot;: true,
+      &quot;derniereConnexion&quot;: &quot;2024-01-15T11:05:00Z&quot;
+    },
+    {
+      &quot;id&quot;: 5,
+      &quot;nom&quot;: &quot;Petit&quot;,
+      &quot;prenom&quot;: &quot;Emma&quot;,
+      &quot;email&quot;: &quot;emma.petit@exemple.fr&quot;,
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;actif&quot;: false,
+      &quot;derniereConnexion&quot;: &quot;2023-11-20T14:30:00Z&quot;
+    }
+  ]
+}
+EOF
+</div></section><section class="chapter"><h3 id="4-2-requ-tes-jq-de-base" data-toc="4-2-requ-tes-jq-de-base">4.2 Requ&ecirc;tes jq de base</h3><div class="code-block" data-lang="bash">
+# Formater proprement le JSON (pretty print)
+jq '.' ~/atelier-02/data/utilisateurs.json
+
+# Extraire seulement le total
+jq '.total' ~/atelier-02/data/utilisateurs.json
+
+# Extraire le tableau d'utilisateurs
+jq '.utilisateurs' ~/atelier-02/data/utilisateurs.json
+
+# Extraire le premier utilisateur
+jq '.utilisateurs[0]' ~/atelier-02/data/utilisateurs.json
+</div></section><section class="chapter"><h3 id="4-3-filtrer-et-transformer-avec-jq" data-toc="4-3-filtrer-et-transformer-avec-jq">4.3 Filtrer et transformer avec jq</h3><div class="code-block" data-lang="bash">
+# Lister tous les emails
+jq '.utilisateurs[].email' ~/atelier-02/data/utilisateurs.json
+
+# Lister uniquement les utilisateurs actifs
+jq '.utilisateurs[] | select(.actif == true)' \
+    ~/atelier-02/data/utilisateurs.json
+
+# Extraire nom et email des utilisateurs actifs
+jq '.utilisateurs[]
+    | select(.actif == true)
+    | {nom: .nom, email: .email}' \
+    ~/atelier-02/data/utilisateurs.json
+
+# Compter les utilisateurs actifs
+jq '[.utilisateurs[] | select(.actif == true)] | length' \
+    ~/atelier-02/data/utilisateurs.json
+
+# Produire un tableau CSV nom,role
+jq -r '.utilisateurs[] | &quot;\(.prenom) \(.nom),\(.role)&quot;' \
+    ~/atelier-02/data/utilisateurs.json
+</div><aside class="prompt" data-type="note" data-title="" id="-8n3ft5_103"><p>L'option `-r` (raw output) de `jq` supprime les guillemets autour des cha&icirc;nes. Elle est essentielle quand vous voulez int&eacute;grer la sortie de `jq` dans un pipeline avec d'autres commandes Unix.</p></aside></section><section class="chapter"><h3 id="4-4-combiner-jq-avec-d-autres-commandes" data-toc="4-4-combiner-jq-avec-d-autres-commandes">4.4 Combiner jq avec d'autres commandes</h3><div class="code-block" data-lang="bash">
+# Trier les utilisateurs par nom et afficher nom + role
+jq -r '.utilisateurs[] | &quot;\(.nom) \(.role)&quot;' \
+    ~/atelier-02/data/utilisateurs.json \
+    | sort
+
+# Compter les utilisateurs par rôle
+jq -r '.utilisateurs[].role' \
+    ~/atelier-02/data/utilisateurs.json \
+    | sort | uniq -c | sort -rn
+</div></section></section><section class="chapter"><h2 id="tape-5-pipeline-avanc-rapport-complet" data-toc="tape-5-pipeline-avanc-rapport-complet">&Eacute;tape 5 : Pipeline avanc&eacute; &mdash; rapport complet</h2><p id="-8n3ft5_106">Produisez un rapport complet qui combine les analyses de logs et de donn&eacute;es.</p><div class="code-block" data-lang="bash">
+{
+    echo &quot;==========================================&quot;
+    echo &quot;  RAPPORT QUOTIDIEN - $(date '+%d/%m/%Y')&quot;
+    echo &quot;==========================================&quot;
+    echo &quot;&quot;
+    echo &quot;--- LOGS SERVEUR ---&quot;
+    echo &quot;Total requêtes : $(wc -l &lt; ~/atelier-02/logs/access.log)&quot;
+    echo &quot;Erreurs 4xx : $(grep -c ' 4[0-9][0-9] ' \
+        ~/atelier-02/logs/access.log)&quot;
+    echo &quot;Erreurs 5xx : $(grep -c ' 5[0-9][0-9] ' \
+        ~/atelier-02/logs/access.log)&quot;
+    echo &quot;&quot;
+    echo &quot;--- VENTES DU JOUR ---&quot;
+    echo &quot;Nombre de transactions : $(tail -n +2 \
+        ~/atelier-02/data/ventes.csv | wc -l)&quot;
+    echo &quot;CA total :&quot;
+    awk -F',' 'NR &gt; 1 {total += $4 * $5}
+    END {printf &quot;  %.2f EUR\n&quot;, total}' \
+        ~/atelier-02/data/ventes.csv
+    echo &quot;&quot;
+    echo &quot;--- UTILISATEURS ACTIFS ---&quot;
+    echo &quot;Actifs : $(jq '[.utilisateurs[]
+        | select(.actif==true)] | length' \
+        ~/atelier-02/data/utilisateurs.json)&quot;
+    echo &quot;Inactifs : $(jq '[.utilisateurs[]
+        | select(.actif==false)] | length' \
+        ~/atelier-02/data/utilisateurs.json)&quot;
+} | tee ~/atelier-02/rapports/rapport_quotidien.txt
+</div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="points-cl-s-de-cet-atelier" data-toc="points-cl-s-de-cet-atelier">Points cl&eacute;s de cet atelier</h3><p id="-8n3ft5_109"><span class="control" id="-8n3ft5_113">Compter les codes HTTP correctement</span>: le champ du code HTTP dans les logs Nginx est en position 9 (<code class="code" id="-8n3ft5_114">$9</code> pour <code class="code" id="-8n3ft5_115">awk</code>). La syntaxe <code class="code" id="-8n3ft5_116">awk '{print $9}'</code> est pr&eacute;f&eacute;rable &agrave; <code class="code" id="-8n3ft5_117">cut</code> car elle tol&egrave;re les espaces variables.</p><p id="-8n3ft5_110"><span class="control" id="-8n3ft5_118">&Eacute;viter d'inclure l'en-t&ecirc;te CSV</span>: dans les fichiers CSV, utiliser <code class="code" id="-8n3ft5_119">tail -n +2</code> (afficher &agrave; partir de la ligne 2) ou le test <code class="code" id="-8n3ft5_120">NR &gt; 1</code> dans <code class="code" id="-8n3ft5_121">awk</code> pour sauter la ligne d'en-t&ecirc;te. C'est une erreur classique qui fausse les comptages.</p><p id="-8n3ft5_111"><span class="control" id="-8n3ft5_122">jq et le mode raw</span>: toujours utiliser <code class="code" id="-8n3ft5_123">-r</code> quand la sortie de <code class="code" id="-8n3ft5_124">jq</code> doit &ecirc;tre trait&eacute;e par une autre commande Unix. Sans ce flag, les guillemets sont inclus dans le texte et brisent les traitements suivants.</p><p id="-8n3ft5_112"><span class="control" id="-8n3ft5_125">Le bloc <code class="code" id="-8n3ft5_127">{}</code> avec <code class="code" id="-8n3ft5_128">tee</code></span>: regrouper plusieurs commandes dans un bloc <code class="code" id="-8n3ft5_126">{ cmd1; cmd2; cmd3; }</code> permet de rediriger ou de passer dans un pipe toutes leurs sorties combin&eacute;es en une seule op&eacute;ration.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n3ft5_129">Les pipelines Unix sont une forme d'artisanat : chaque commande fait une chose simple, et leur composition produit des analyses sophistiqu&eacute;es. Vous avez ici combin&eacute; <code class="code" id="-8n3ft5_131">awk</code>, <code class="code" id="-8n3ft5_132">grep</code>, <code class="code" id="-8n3ft5_133">sort</code>, <code class="code" id="-8n3ft5_134">uniq</code>, <code class="code" id="-8n3ft5_135">cut</code> et <code class="code" id="-8n3ft5_136">jq</code> pour produire des rapports qu'un d&eacute;veloppeur Python mettrait une heure &agrave; coder.</p><p id="-8n3ft5_130">Cette approche est pr&eacute;cieuse en situation d'urgence, quand vous n'avez pas le temps d'&eacute;crire un script et que vous devez r&eacute;pondre &agrave; votre responsable dans les dix prochaines minutes.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-01.html" class="navigation-links__prev">Atelier 1 &mdash; Navigation et manipulation de fichiers</a><a href="module-20-03.html" class="navigation-links__next">Atelier 3 &mdash; Permissions et utilisateurs</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

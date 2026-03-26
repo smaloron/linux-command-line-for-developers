@@ -1,0 +1,268 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.122714"><title>TP : Configuration d'un serveur Node.js depuis le terminal | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-la-structure-du-projet","level":0,"title":"Étape 1 : Mise en place de la structure du projet","anchor":"#tape-1-mise-en-place-de-la-structure-du-projet"},{"id":"tape-2-correction-d-un-script-bugu-avec-vim","level":0,"title":"Étape 2 : Correction d\u0027un script bugué avec vim","anchor":"#tape-2-correction-d-un-script-bugu-avec-vim"},{"id":"tape-3-cr-ation-du-script-de-health-check","level":0,"title":"Étape 3 : Création du script de health check","anchor":"#tape-3-cr-ation-du-script-de-health-check"},{"id":"tape-4-documentation-de-l-intervention","level":0,"title":"Étape 4 : Documentation de l\u0027intervention","anchor":"#tape-4-documentation-de-l-intervention"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Configuration d'un serveur Node.js depuis le terminal | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Configuration d'un serveur Node.js depuis le terminal | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05-99-tp.html#webpage",
+    "url": "writerside-documentation/module-05-99-tp.html",
+    "name": "TP : Configuration d'un serveur Node.js depuis le terminal | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05-99-TP" data-main-title="TP : Configuration d'un serveur Node.js depuis le terminal" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-05-00.md|Module 5 — Éditeurs de texte en ligne de commande"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05-99-TP" id="module-05-99-TP.md">TP : Configuration d'un serveur Node.js depuis le terminal</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="p4mugx_13">Vous venez d'&ecirc;tre recrut&eacute; dans une startup de e-commerce. Votre premier jour, votre responsable technique vous confie une mission : configurer l'environnement de staging pour une application Node.js existante. Le serveur est accessible uniquement en SSH. Pas d'acc&egrave;s graphique, pas de VS Code connect&eacute; &agrave; distance.</p><p id="p4mugx_14">L'application utilise Express.js, se connecte &agrave; une base de donn&eacute;es PostgreSQL et &agrave; un service Redis pour le cache. Un fichier <code class="code" id="p4mugx_16">app.js</code> partiel vous est fourni, ainsi qu'un fichier de configuration avec des erreurs volontaires que vous devrez corriger.</p><p id="p4mugx_15">Vous devrez cr&eacute;er et modifier plusieurs fichiers de configuration, corriger des erreurs dans des scripts existants, et documenter votre intervention. Tout cela en ligne de commande, avec <code class="code" id="p4mugx_17">nano</code> et <code class="code" id="p4mugx_18">vim</code>.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="p4mugx_19"><li class="list__item" id="p4mugx_20"><p id="p4mugx_24">Cr&eacute;er des fichiers de configuration depuis le terminal en utilisant <code class="code" id="p4mugx_25">nano</code></p></li><li class="list__item" id="p4mugx_21"><p id="p4mugx_26">Corriger un fichier existant avec erreurs en utilisant <code class="code" id="p4mugx_27">vim</code> et ses commandes de substitution</p></li><li class="list__item" id="p4mugx_22"><p id="p4mugx_28">R&eacute;diger un fichier de documentation en Markdown depuis le terminal</p></li><li class="list__item" id="p4mugx_23"><p id="p4mugx_29">Choisir l'outil adapt&eacute; selon le contexte de chaque t&acirc;che</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="p4mugx_30">90 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="p4mugx_31"><li class="list__item" id="p4mugx_33"><p id="p4mugx_37"><code class="code" id="p4mugx_38">nano</code> install&eacute; (<code class="code" id="p4mugx_39">sudo apt install nano</code> si absent)</p></li><li class="list__item" id="p4mugx_34"><p id="p4mugx_40"><code class="code" id="p4mugx_41">vim</code> install&eacute; (<code class="code" id="p4mugx_42">sudo apt install vim</code> si absent)</p></li><li class="list__item" id="p4mugx_35"><p id="p4mugx_43">Connaissance des commandes de base du terminal (modules 1 &agrave; 4)</p></li><li class="list__item" id="p4mugx_36"><p id="p4mugx_44">Aucun serveur r&eacute;el n&eacute;cessaire : tout se fait en local dans un r&eacute;pertoire de travail</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-la-structure-du-projet" data-toc="tape-1-mise-en-place-de-la-structure-du-projet">&Eacute;tape 1 : Mise en place de la structure du projet</h2><section class="chapter"><h3 id="1-1-cr-er-l-arborescence-du-projet" data-toc="1-1-cr-er-l-arborescence-du-projet">1.1 Cr&eacute;er l'arborescence du projet</h3><p id="p4mugx_48">Cr&eacute;ez un r&eacute;pertoire de travail <code class="code" id="p4mugx_52">tp-editeurs</code> dans votre r&eacute;pertoire personnel, puis cr&eacute;ez la structure de r&eacute;pertoires suivante :</p><div class="code-block" data-lang="none">
+tp-editeurs/
+├── config/
+├── scripts/
+├── logs/
+└── docs/
+</div><div class="code-block" data-lang="bash">
+mkdir -p ~/tp-editeurs/{config,scripts,logs,docs}
+cd ~/tp-editeurs
+</div><p id="p4mugx_51">V&eacute;rifiez la structure avec <code class="code" id="p4mugx_53">tree</code> ou <code class="code" id="p4mugx_54">ls -la</code>.</p></section><section class="chapter"><h3 id="1-2-cr-er-le-fichier-de-variables-d-environnement" data-toc="1-2-cr-er-le-fichier-de-variables-d-environnement">1.2 Cr&eacute;er le fichier de variables d'environnement</h3><p id="p4mugx_55">Avec <code class="code" id="p4mugx_57">nano</code>, cr&eacute;ez le fichier <code class="code" id="p4mugx_58">config/app.env</code> contenant les variables d'environnement suivantes. Ces variables seront utilis&eacute;es par l'application Node.js :</p><div class="code-block" data-lang="none">
+NODE_ENV=staging
+PORT=3000
+HOST=0.0.0.0
+
+DB_HOST=db-staging.internal
+DB_PORT=5432
+DB_NAME=ecommerce_staging
+DB_USER=app_user
+DB_PASSWORD=ChangeMe123!
+
+REDIS_HOST=redis-staging.internal
+REDIS_PORT=6379
+
+JWT_SECRET=staging-secret-key-change-in-prod
+LOG_LEVEL=debug
+</div></section><section class="chapter"><h3 id="1-3-cr-er-le-fichier-de-configuration-nginx" data-toc="1-3-cr-er-le-fichier-de-configuration-nginx">1.3 Cr&eacute;er le fichier de configuration Nginx</h3><p id="p4mugx_59">Avec <code class="code" id="p4mugx_62">nano</code>, cr&eacute;ez le fichier <code class="code" id="p4mugx_63">config/nginx.conf</code> avec le contenu suivant, qui configure Nginx comme reverse proxy vers l'application Node.js :</p><div class="code-block" data-lang="nginx">
+server {
+    listen 80;
+    server_name staging.monapp.com;
+
+    access_log /var/log/nginx/monapp-staging.access.log;
+    error_log  /var/log/nginx/monapp-staging.error.log;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    location /health {
+        proxy_pass http://127.0.0.1:3000/health;
+        access_log off;
+    }
+}
+</div></section></section><section class="chapter"><h2 id="tape-2-correction-d-un-script-bugu-avec-vim" data-toc="tape-2-correction-d-un-script-bugu-avec-vim">&Eacute;tape 2 : Correction d'un script bugu&eacute; avec vim</h2><section class="chapter"><h3 id="2-1-cr-er-le-fichier-de-d-part" data-toc="2-1-cr-er-le-fichier-de-d-part">2.1 Cr&eacute;er le fichier de d&eacute;part</h3><p id="p4mugx_66">Cr&eacute;ez le fichier <code class="code" id="p4mugx_68">scripts/deploy-buggy.sh</code> avec le contenu suivant (copiez-le tel quel, avec les erreurs intentionnelles) :</p><div class="code-block" data-lang="bash">
+cat &gt; scripts/deploy-buggy.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# Script de déploiement — staging
+# Ce script contient des erreurs volontaires à corriger
+
+set -euo pipefail
+
+APP_DIR=&quot;/var/www/monapp&quot;
+LOG_FILE=&quot;/var/log/deploy-staging.log&quot;
+ENVIRONNEMENT=&quot;STAGNG&quot;
+NODE_VERSION=&quot;18&quot;
+
+log() {
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] $1&quot; | tee -a $LOG_FILE
+}
+
+log &quot;=== Début du déploiement sur $ENVIRONNEMENT ===&quot;
+
+# Aller dans le répertoire de l'application
+if [ ! -d &quot;$APP_DIR&quot; ]; then
+    log &quot;ERREUR : répertoire $APP_DIR introuvable&quot;
+    exit 1
+fi
+
+cd $APP_DIR
+
+# Récupérer les dernières modifications
+log &quot;Pull des dernières modifications...&quot;
+git pull orgin main
+
+# Installer les dépendances
+log &quot;Installation des dépendances...&quot;
+npm installl --production
+
+# Builder l'application
+log &quot;Build de l'application...&quot;
+npm run buildd
+
+# Relancer le service
+log &quot;Relance du service monapp...&quot;
+systemctl restartt monapp-staging
+
+# Vérifier que le service tourne
+sleep 2
+if systemctl is-activve monapp-staging &gt; /dev/null 2&gt;&amp;1; then
+    log &quot;Service démarré avec succès&quot;
+else
+    log &quot;ERREUR : le service n'a pas démarré&quot;
+    exit 1
+fi
+
+log &quot;=== Déploiement terminé avec succès ===&quot;
+SCRIPT
+</div></section><section class="chapter"><h3 id="2-2-identifier-et-corriger-les-erreurs-avec-vim" data-toc="2-2-identifier-et-corriger-les-erreurs-avec-vim">2.2 Identifier et corriger les erreurs avec vim</h3><p id="p4mugx_69">Ouvrez le fichier avec <code class="code" id="p4mugx_75">vim</code> et corrigez toutes les erreurs en utilisant les commandes de substitution (<code class="code" id="p4mugx_76">:s</code> et <code class="code" id="p4mugx_77">:%s</code>). Les erreurs &agrave; corriger sont :</p><ul class="list _bullet" id="p4mugx_70"><li class="list__item" id="p4mugx_78"><p id="p4mugx_84"><code class="code" id="p4mugx_85">STAGNG</code> &rarr; <code class="code" id="p4mugx_86">STAGING</code> (faute dans la valeur de la variable)</p></li><li class="list__item" id="p4mugx_79"><p id="p4mugx_87"><code class="code" id="p4mugx_88">orgin</code> &rarr; <code class="code" id="p4mugx_89">origin</code> (faute dans la commande git)</p></li><li class="list__item" id="p4mugx_80"><p id="p4mugx_90"><code class="code" id="p4mugx_91">installl</code> &rarr; <code class="code" id="p4mugx_92">install</code> (faute dans la commande npm)</p></li><li class="list__item" id="p4mugx_81"><p id="p4mugx_93"><code class="code" id="p4mugx_94">buildd</code> &rarr; <code class="code" id="p4mugx_95">build</code> (faute dans la commande npm)</p></li><li class="list__item" id="p4mugx_82"><p id="p4mugx_96"><code class="code" id="p4mugx_97">restartt</code> &rarr; <code class="code" id="p4mugx_98">restart</code> (faute dans systemctl)</p></li><li class="list__item" id="p4mugx_83"><p id="p4mugx_99"><code class="code" id="p4mugx_100">is-activve</code> &rarr; <code class="code" id="p4mugx_101">is-active</code> (faute dans systemctl)</p></li></ul><p id="p4mugx_71">Apr&egrave;s correction, rendez le script ex&eacute;cutable et v&eacute;rifiez sa syntaxe Bash :</p><div class="code-block" data-lang="bash">
+chmod +x scripts/deploy-buggy.sh
+bash -n scripts/deploy-buggy.sh
+</div><p id="p4mugx_73">La commande <code class="code" id="p4mugx_102">bash -n</code> v&eacute;rifie la syntaxe sans ex&eacute;cuter le script. Aucune erreur ne doit s'afficher.</p></section></section><section class="chapter"><h2 id="tape-3-cr-ation-du-script-de-health-check" data-toc="tape-3-cr-ation-du-script-de-health-check">&Eacute;tape 3 : Cr&eacute;ation du script de health check</h2><section class="chapter"><h3 id="3-1-cr-er-le-script-avec-nano" data-toc="3-1-cr-er-le-script-avec-nano">3.1 Cr&eacute;er le script avec nano</h3><p id="p4mugx_105">Avec <code class="code" id="p4mugx_110">nano</code>, cr&eacute;ez le fichier <code class="code" id="p4mugx_111">scripts/healthcheck.sh</code>. Ce script v&eacute;rifie que l'application r&eacute;pond correctement en interrogeant son endpoint <code class="code" id="p4mugx_112">/health</code>.</p><p id="p4mugx_106">Le script doit :</p><ul class="list _bullet" id="p4mugx_107"><li class="list__item" id="p4mugx_113"><p id="p4mugx_118">D&eacute;finir l'URL &agrave; tester (<code class="code" id="p4mugx_119">http://localhost:3000/health</code>)</p></li><li class="list__item" id="p4mugx_114"><p id="p4mugx_120">Utiliser <code class="code" id="p4mugx_121">curl</code> pour tester l'URL (avec un timeout de 5 secondes)</p></li><li class="list__item" id="p4mugx_115"><p id="p4mugx_122">Afficher &quot;OK&quot; si le code de retour HTTP est 200</p></li><li class="list__item" id="p4mugx_116"><p id="p4mugx_123">Afficher &quot;ERREUR&quot; suivi du code HTTP sinon</p></li><li class="list__item" id="p4mugx_117"><p id="p4mugx_124">Retourner le code de sortie 0 si OK, 1 si erreur</p></li></ul><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Vérifie que l'application Node.js répond correctement
+# Usage : ./healthcheck.sh
+
+URL=&quot;http://localhost:3000/health&quot;
+TIMEOUT=5
+
+# Effectuer la requête et récupérer le code HTTP
+HTTP_CODE=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; \
+    --connect-timeout $TIMEOUT &quot;$URL&quot; 2&gt;/dev/null || echo &quot;000&quot;)
+
+if [ &quot;$HTTP_CODE&quot; -eq 200 ]; then
+    echo &quot;[OK] Application disponible (HTTP $HTTP_CODE)&quot;
+    exit 0
+else
+    echo &quot;[ERREUR] Application indisponible (HTTP $HTTP_CODE)&quot;
+    exit 1
+fi
+</div><p id="p4mugx_109">Rendez-le ex&eacute;cutable avec <code class="code" id="p4mugx_125">chmod +x scripts/healthcheck.sh</code>.</p></section><section class="chapter"><h3 id="3-2-modifier-l-url-avec-vim" data-toc="3-2-modifier-l-url-avec-vim">3.2 Modifier l'URL avec vim</h3><p id="p4mugx_126">Apr&egrave;s r&eacute;flexion, votre responsable vous indique que le health check doit utiliser le hostname <code class="code" id="p4mugx_128">staging.monapp.com</code> au lieu de <code class="code" id="p4mugx_129">localhost</code>. Ouvrez le fichier avec <code class="code" id="p4mugx_130">vim</code> et effectuez le remplacement avec la commande <code class="code" id="p4mugx_131">:s</code>.</p></section></section><section class="chapter"><h2 id="tape-4-documentation-de-l-intervention" data-toc="tape-4-documentation-de-l-intervention">&Eacute;tape 4 : Documentation de l'intervention</h2><section class="chapter"><h3 id="4-1-cr-er-le-fichier-de-documentation" data-toc="4-1-cr-er-le-fichier-de-documentation">4.1 Cr&eacute;er le fichier de documentation</h3><p id="p4mugx_134">Avec <code class="code" id="p4mugx_137">nano</code>, cr&eacute;ez le fichier <code class="code" id="p4mugx_138">docs/intervention.md</code> qui documente votre intervention de configuration. Ce fichier doit contenir :</p><ul class="list _bullet" id="p4mugx_135"><li class="list__item" id="p4mugx_139"><p id="p4mugx_145">Un titre &quot;Rapport d'intervention &mdash; Configuration staging&quot;</p></li><li class="list__item" id="p4mugx_140"><p id="p4mugx_146">La date du jour (vous pouvez l'&eacute;crire manuellement)</p></li><li class="list__item" id="p4mugx_141"><p id="p4mugx_147">Votre nom (fictif si vous le souhaitez)</p></li><li class="list__item" id="p4mugx_142"><p id="p4mugx_148">Une section &quot;Fichiers cr&eacute;&eacute;s&quot; listant les fichiers que vous avez cr&eacute;&eacute;s avec leur emplacement et leur r&ocirc;le</p></li><li class="list__item" id="p4mugx_143"><p id="p4mugx_149">Une section &quot;Corrections effectu&eacute;es&quot; d&eacute;crivant les erreurs corrig&eacute;es dans <code class="code" id="p4mugx_150">deploy-buggy.sh</code></p></li><li class="list__item" id="p4mugx_144"><p id="p4mugx_151">Une section &quot;Points d'attention&quot; avec au moins deux remarques sur des &eacute;l&eacute;ments &agrave; v&eacute;rifier ou am&eacute;liorer avant la mise en production</p></li></ul><p id="p4mugx_136">R&eacute;digez ce fichier avec vos propres mots. Il doit faire au minimum 20 lignes.</p></section><section class="chapter"><h3 id="4-2-v-rification-finale" data-toc="4-2-v-rification-finale">4.2 V&eacute;rification finale</h3><p id="p4mugx_152">Une fois tous les fichiers cr&eacute;&eacute;s, effectuez une v&eacute;rification compl&egrave;te de votre travail :</p><div class="code-block" data-lang="bash">
+# Vérifier la structure finale
+tree ~/tp-editeurs
+
+# Vérifier le nombre de lignes de chaque fichier
+wc -l ~/tp-editeurs/config/*.env
+wc -l ~/tp-editeurs/config/*.conf
+wc -l ~/tp-editeurs/scripts/*.sh
+wc -l ~/tp-editeurs/docs/*.md
+
+# Vérifier la syntaxe des scripts
+bash -n ~/tp-editeurs/scripts/deploy-buggy.sh
+bash -n ~/tp-editeurs/scripts/healthcheck.sh
+
+# Vérifier les permissions des scripts
+ls -la ~/tp-editeurs/scripts/
+</div><p id="p4mugx_154">Les deux scripts doivent avoir le bit ex&eacute;cutable (<code class="code" id="p4mugx_156">x</code>) et passer la v&eacute;rification de syntaxe sans erreur.</p></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="tape-1-structure-et-fichiers-de-configuration" data-toc="tape-1-structure-et-fichiers-de-configuration">&Eacute;tape 1 &mdash; Structure et fichiers de configuration</h3><p id="p4mugx_162"><span class="control" id="p4mugx_169">Structure du projet :</span></p><div class="code-block" data-lang="bash">
+mkdir -p ~/tp-editeurs/{config,scripts,logs,docs}
+cd ~/tp-editeurs
+</div><p id="p4mugx_164"><span class="control" id="p4mugx_170">Fichier config/app.env (cr&eacute;&eacute; avec nano) :</span></p><div class="code-block" data-lang="bash">
+nano config/app.env
+# Saisir le contenu, Ctrl+O, Entrée, Ctrl+X
+</div><p id="p4mugx_166">Le contenu est celui fourni dans l'&eacute;nonc&eacute;. Aucune modification n'est requise, recopiez-le tel quel.</p><p id="p4mugx_167"><span class="control" id="p4mugx_171">Fichier config/nginx.conf (cr&eacute;&eacute; avec nano) :</span></p><div class="code-block" data-lang="bash">
+nano config/nginx.conf
+# Même procédure
+</div></section><section class="chapter"><h3 id="tape-2-correction-avec-vim" data-toc="tape-2-correction-avec-vim">&Eacute;tape 2 &mdash; Correction avec vim</h3><div class="code-block" data-lang="bash">
+vim scripts/deploy-buggy.sh
+</div><p id="p4mugx_173">S&eacute;quence de commandes vim (mode Commande) :</p><div class="code-block" data-lang="none">
+:%s/STAGNG/STAGING/g
+:%s/orgin/origin/g
+:%s/installl/install/g
+:%s/buildd/build/g
+:%s/restartt/restart/g
+:%s/is-activve/is-active/g
+:wq
+</div><p id="p4mugx_175">V&eacute;rification :</p><div class="code-block" data-lang="bash">
+chmod +x scripts/deploy-buggy.sh
+bash -n scripts/deploy-buggy.sh
+echo &quot;Code retour : $?&quot;
+# Doit afficher : Code retour : 0
+</div><p id="p4mugx_177"><span class="control" id="p4mugx_179">Pourquoi utiliser vim ici plut&ocirc;t que nano ?</span></p><p id="p4mugx_178"><code class="code" id="p4mugx_180">vim</code> est plus efficace pour les corrections multiples gr&acirc;ce &agrave; la commande <code class="code" id="p4mugx_181">:%s</code>. Avec <code class="code" id="p4mugx_182">nano</code>, il aurait fallu faire <code class="code" id="p4mugx_183">Ctrl+\</code> six fois de suite. Avec <code class="code" id="p4mugx_184">vim</code>, les six substitutions peuvent &ecirc;tre effectu&eacute;es en s&eacute;quence rapide en mode Commande.</p></section><section class="chapter"><h3 id="tape-3-health-check" data-toc="tape-3-health-check">&Eacute;tape 3 &mdash; Health check</h3><p id="p4mugx_185"><span class="control" id="p4mugx_193">Cr&eacute;ation avec nano :</span></p><div class="code-block" data-lang="bash">
+nano scripts/healthcheck.sh
+# Saisir le contenu de l'énoncé
+chmod +x scripts/healthcheck.sh
+</div><p id="p4mugx_187"><span class="control" id="p4mugx_194">Modification avec vim :</span></p><div class="code-block" data-lang="bash">
+vim scripts/healthcheck.sh
+</div><p id="p4mugx_189">En mode Commande :</p><div class="code-block" data-lang="none">
+:%s/localhost/staging.monapp.com/g
+:wq
+</div><p id="p4mugx_191">Ligne modifi&eacute;e :</p><div class="code-block" data-lang="bash">
+URL=&quot;http://staging.monapp.com/health&quot;
+</div></section><section class="chapter"><h3 id="tape-4-documentation" data-toc="tape-4-documentation">&Eacute;tape 4 &mdash; Documentation</h3><p id="p4mugx_195">Exemple de fichier <code class="code" id="p4mugx_197">docs/intervention.md</code>:</p><div class="code-block" data-lang="markdown">
+# Rapport d'intervention — Configuration staging
+
+**Date** : 26 février 2026
+**Intervenant** : Jean Dupont
+**Durée** : 1h30
+
+## Fichiers créés
+
+### config/app.env
+Variables d'environnement de l'application Node.js pour le serveur
+de staging. Contient les credentials de base de données PostgreSQL
+et Redis, ainsi que les paramètres de l'application.
+
+A NE PAS COMMITER — contient des secrets.
+
+### config/nginx.conf
+Configuration Nginx en reverse proxy vers l'application Node.js
+sur le port 3000. Configure les logs d'accès et d'erreur séparés
+pour le staging.
+
+### scripts/deploy-buggy.sh
+Script de déploiement automatisé (après correction des erreurs,
+voir section suivante).
+
+### scripts/healthcheck.sh
+Script de surveillance : vérifie que l'endpoint /health de
+l'application répond avec un HTTP 200.
+
+## Corrections effectuées
+
+Le fichier deploy-buggy.sh contenait 6 fautes de frappe :
+
+- STAGNG → STAGING (variable ENVIRONNEMENT)
+- orgin → origin (commande git pull)
+- installl → install (commande npm)
+- buildd → build (commande npm run)
+- restartt → restart (commande systemctl)
+- is-activve → is-active (commande systemctl is-active)
+
+Toutes les corrections ont été effectuées avec vim, commande :%s.
+La syntaxe du script a été vérifiée avec bash -n.
+
+## Points d'attention
+
+1. Le mot de passe DB_PASSWORD dans app.env est un placeholder
+   (ChangeMe123!). Il doit être remplacé par un mot de passe fort
+   avant tout déploiement réel.
+
+2. Le JWT_SECRET est générique et prévisible. En production, il
+   doit s'agir d'une chaîne aléatoire d'au moins 256 bits.
+
+3. Le script healthcheck.sh ne vérifie pas le contenu de la
+   réponse, seulement le code HTTP. Une amélioration serait de
+   vérifier que la réponse JSON contient un champ &quot;status&quot;: &quot;ok&quot;.
+
+4. Le fichier app.env devrait être dans .gitignore et ne jamais
+   être commité dans le dépôt Git.
+</div></section><section class="chapter"><h3 id="v-rification-finale" data-toc="v-rification-finale">V&eacute;rification finale</h3><div class="code-block" data-lang="bash">
+tree ~/tp-editeurs
+</div><p id="p4mugx_199">R&eacute;sultat attendu :</p><div class="code-block" data-lang="none">
+/home/user/tp-editeurs
+├── config
+│   ├── app.env
+│   └── nginx.conf
+├── docs
+│   └── intervention.md
+├── logs
+└── scripts
+    ├── deploy-buggy.sh
+    └── healthcheck.sh
+
+4 directories, 5 files
+</div><div class="code-block" data-lang="bash">
+ls -la ~/tp-editeurs/scripts/
+</div><p id="p4mugx_202">Les deux fichiers <code class="code" id="p4mugx_205">.sh</code> doivent afficher <code class="code" id="p4mugx_206">-rwxr-xr-x</code> (ou similaire avec le <code class="code" id="p4mugx_207">x</code> pr&eacute;sent).</p><div class="code-block" data-lang="bash">
+bash -n ~/tp-editeurs/scripts/deploy-buggy.sh &amp;&amp; echo &quot;OK&quot;
+bash -n ~/tp-editeurs/scripts/healthcheck.sh &amp;&amp; echo &quot;OK&quot;
+</div><p id="p4mugx_204">Les deux commandes doivent afficher &quot;OK&quot; sans message d'erreur.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-05-03.html" class="navigation-links__prev">Partie 3 &mdash; Choisir le bon &eacute;diteur</a><a href="module-05-conclusion.html" class="navigation-links__next">Conclusion &mdash; Module 5</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

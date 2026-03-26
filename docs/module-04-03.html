@@ -1,0 +1,184 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.173081"><title>Partie 3 &mdash; Rechercher dans le contenu | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 3 &mdash; Rechercher dans le contenu | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-04-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 3 &mdash; Rechercher dans le contenu | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-04-03.html#webpage",
+    "url": "writerside-documentation/module-04-03.html",
+    "name": "Partie 3 &mdash; Rechercher dans le contenu | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-04-03" data-main-title="Partie 3 — Rechercher dans le contenu" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-04-00.md|Module 4 — Visualiser et manipuler le contenu des fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-04-03" id="module-04-03.md">Partie 3 — Rechercher dans le contenu</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-7kqm1w_6">Trouver une aiguille dans une botte de foin. C'est exactement ce que font <code class="code" id="-7kqm1w_12">grep</code> et les expressions r&eacute;guli&egrave;res, mais avec une efficacit&eacute; redoutable : rechercher un motif pr&eacute;cis dans des milliers de fichiers en quelques secondes.</p><p id="-7kqm1w_7">Imaginez un enqu&ecirc;teur qui doit retrouver toutes les mentions d'un suspect dans des milliers de documents. Il ne les parcourt pas un &agrave; un &mdash; il a un outil de recherche qui fait &ccedil;a pour lui, en quelques secondes. <code class="code" id="-7kqm1w_13">grep</code> est cet outil pour le texte.</p><p id="-7kqm1w_8">Dans votre quotidien de d&eacute;veloppeur, vous rechercherez des patterns dans le code source (<code class="code" id="-7kqm1w_14">grep -r &quot;TODO&quot; src/</code>), des erreurs dans des logs (<code class="code" id="-7kqm1w_15">grep &quot;ERROR&quot; app.log</code>), des configurations dans des fichiers syst&egrave;me (<code class="code" id="-7kqm1w_16">grep &quot;Port&quot; /etc/ssh/sshd_config</code>). <code class="code" id="-7kqm1w_17">grep</code> sera syst&eacute;matiquement pr&eacute;sent dans vos pipelines.</p><section class="chapter"><h3 id="la-commande-grep" data-toc="la-commande-grep">La commande <code class="code" id="-7kqm1w_23">grep</code></h3><p id="-7kqm1w_19"><code class="code" id="-7kqm1w_24">grep</code> (Global Regular Expression Print) recherche un motif dans un fichier ou l'entr&eacute;e standard et affiche les lignes qui correspondent. C'est l'un des outils les plus utilis&eacute;s de tout l'&eacute;cosyst&egrave;me Unix.</p><div class="code-block" data-lang="bash">
+# Rechercher un mot dans un fichier
+grep &quot;erreur&quot; app.log
+
+# Recherche insensible à la casse
+grep -i &quot;erreur&quot; app.log
+
+# Afficher les numéros de ligne
+grep -n &quot;erreur&quot; app.log
+
+# Recherche récursive dans un répertoire
+grep -r &quot;TODO&quot; src/
+
+# Recherche récursive avec numéros de ligne
+grep -rn &quot;TODO&quot; src/
+
+# Afficher uniquement les noms des fichiers contenant le motif
+grep -rl &quot;TODO&quot; src/
+
+# Compter les occurrences
+grep -c &quot;erreur&quot; app.log
+
+# Inverser la recherche (lignes NE contenant PAS le motif)
+grep -v &quot;DEBUG&quot; app.log
+
+# Afficher N lignes de contexte autour de la correspondance
+grep -A 3 &quot;ERROR&quot; app.log    # 3 lignes après
+grep -B 2 &quot;ERROR&quot; app.log    # 2 lignes avant
+grep -C 2 &quot;ERROR&quot; app.log    # 2 lignes avant ET après
+</div><section class="chapter"><h4 id="exemple-pratique-8" data-toc="exemple-pratique-8">Exemple pratique</h4><p id="-7kqm1w_25">Vous d&eacute;veloppez une application TypeScript et vous voulez trouver tous les fichiers contenant des <code class="code" id="-7kqm1w_28">console.log</code> oubli&eacute;s avant une mise en production.</p><div class="code-block" data-lang="bash">
+# Trouver les console.log dans les fichiers TypeScript
+grep -rn &quot;console.log&quot; --include=&quot;*.ts&quot; src/
+
+# Sortie :
+# src/auth/login.ts:42:    console.log('User logged in:', userId);
+# src/api/users.ts:18:    console.log('Fetching user', id);
+# src/utils/helpers.ts:7: console.log('Debug:', data);
+</div><div class="code-block" data-lang="bash">
+# Variante : ne pas chercher dans les tests
+grep -rn &quot;console.log&quot; --include=&quot;*.ts&quot; \
+    --exclude-dir=&quot;__tests__&quot; src/
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-7kqm1w_29">Vous avez un fichier de configuration Nginx (<code class="code" id="-7kqm1w_32">/etc/nginx/nginx.conf</code>). Vous voulez :</p><ol class="list _decimal" id="-7kqm1w_30" type="1"><li class="list__item" id="-7kqm1w_33"><p id="-7kqm1w_37">Trouver toutes les lignes contenant le mot &quot;server&quot;</p></li><li class="list__item" id="-7kqm1w_34"><p id="-7kqm1w_38">Trouver les m&ecirc;mes lignes avec leurs num&eacute;ros</p></li><li class="list__item" id="-7kqm1w_35"><p id="-7kqm1w_39">Compter combien de fois le mot &quot;proxy&quot; appara&icirc;t</p></li><li class="list__item" id="-7kqm1w_36"><p id="-7kqm1w_40">Afficher les lignes ne contenant pas de commentaire (les commentaires commencent par <code class="code" id="-7kqm1w_41">#</code>)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Lignes contenant &quot;server&quot;
+grep &quot;server&quot; /etc/nginx/nginx.conf
+
+# 2. Avec numéros de ligne
+grep -n &quot;server&quot; /etc/nginx/nginx.conf
+
+# 3. Compter les occurrences de &quot;proxy&quot;
+grep -c &quot;proxy&quot; /etc/nginx/nginx.conf
+
+# 4. Lignes sans commentaire
+grep -v &quot;^#&quot; /etc/nginx/nginx.conf
+</div><p id="-7kqm1w_43">Pour la question 4, le <code class="code" id="-7kqm1w_45">^</code> dans <code class="code" id="-7kqm1w_46">&quot;^#&quot;</code> signifie &quot;commence par&quot; &mdash; c'est votre premi&egrave;re rencontre avec les expressions r&eacute;guli&egrave;res, que nous allons maintenant approfondir.</p></div></div></section></section></section><section class="chapter"><h3 id="introduction-aux-expressions-r-guli-res" data-toc="introduction-aux-expressions-r-guli-res">Introduction aux expressions r&eacute;guli&egrave;res</h3><p id="-7kqm1w_47">Les expressions r&eacute;guli&egrave;res (regex) sont un langage de description de motifs. Elles permettent de d&eacute;crire des recherches complexes que l'on ne pourrait pas exprimer avec un simple mot.</p><p id="-7kqm1w_48">Imaginez que vous cherchez non pas &quot;le mot exact ERROR&quot; mais &quot;toute ligne qui commence par une date en format AAAA-MM-JJ suivie du mot ERROR&quot;. Les regex vous permettent d'exprimer &ccedil;a.</p><p id="-7kqm1w_49">Voici les m&eacute;tacaract&egrave;res fondamentaux :</p><div class="code-block" data-lang="none">
+.       Un caractère quelconque (sauf saut de ligne)
+*       Le caractère précédent, 0 fois ou plus
++       Le caractère précédent, 1 fois ou plus (avec -E)
+?       Le caractère précédent, 0 ou 1 fois (avec -E)
+^       Début de ligne
+$       Fin de ligne
+[abc]   Un caractère parmi a, b ou c
+[^abc]  Un caractère qui n'est PAS a, b ou c
+[0-9]   Un chiffre
+[a-z]   Une lettre minuscule
+[a-zA-Z] Une lettre (minuscule ou majuscule)
+\d      Un chiffre (avec -P pour PCRE)
+\w      Un caractère de mot (lettre, chiffre, _) (avec -P)
+\s      Un espace blanc (avec -P)
+(a|b)   a ou b (avec -E)
+</div><aside class="prompt" data-type="note" data-title="" id="-7kqm1w_51"><p>`grep` de base utilise les expressions r&eacute;guli&egrave;res basiques (BRE). Pour les regex &eacute;tendues (avec `+`, `?`, `|`, `()`), utilisez `grep -E` (ou son alias `egrep`). Pour les regex Perl compl&egrave;tes (avec `\d`, `\w`), utilisez `grep -P`.</p></aside><div class="code-block" data-lang="bash">
+# Lignes commençant par un chiffre
+grep &quot;^[0-9]&quot; fichier.txt
+
+# Lignes se terminant par un point-virgule
+grep &quot;;$&quot; fichier.js
+
+# Lignes vides
+grep &quot;^$&quot; fichier.txt
+
+# Lignes non vides
+grep -v &quot;^$&quot; fichier.txt
+
+# Trouver des adresses email (pattern simplifié)
+grep -E &quot;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}&quot; \
+    fichier.txt
+
+# Trouver des lignes avec exactement un espace entre deux mots
+grep -E &quot;^[a-z]+ [a-z]+$&quot; fichier.txt
+
+# Trouver des codes HTTP 4xx ou 5xx dans un log
+grep -E &quot; [45][0-9]{2} &quot; access.log
+</div><p id="-7kqm1w_53">Le diagramme suivant illustre comment une regex correspond &agrave; une cha&icirc;ne :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 961.359375 174"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="961.359375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M182.516,87L186.682,87C190.849,87,199.182,87,205.432,87C211.682,87,215.849,87,219.349,87C222.849,87,225.682,87,227.099,87L228.516,87"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M485.375,87L489.542,87C493.708,87,502.042,87,508.333,87.042C514.625,87.083,518.875,87.167,522.458,87.237C526.042,87.307,528.959,87.364,530.417,87.393L531.876,87.422"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M658.645,64.333L668.892,59.444C679.138,54.555,699.632,44.778,713.113,39.889C726.594,35,733.063,35,738.865,35C744.667,35,749.802,35,752.37,35L754.938,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_3" d="M658.645,110.667L668.892,115.389C679.138,120.112,699.632,129.556,714.677,134.278C729.721,139,739.318,139,748.247,139C757.177,139,765.44,139,769.572,139L773.703,139"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(720.125, 35)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g transform="translate(720.125, 139)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(95.2578125, 87)" id="flowchart-A-1170" class="node default"><rect height="54" width="174.515625" y="-27" x="-87.2578125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-57.2578125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="114.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>[2024]-[03]-[15]</p></span></div></foreignObject></g></g><g transform="translate(358.9453125, 87)" id="flowchart-B-1171" class="node default"><rect height="54" width="252.859375" y="-27" x="-126.4296875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-96.4296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="192.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>^[0-9]{4}-[0-9]{2}-[0-9]{2}$</p></span></div></foreignObject></g></g><g transform="translate(608.34375, 87)" id="flowchart-C-1173" class="node default"><polygon transform="translate(-72.96875,72.96875)" class="label-container" points="72.96875,0 145.9375,-72.96875 72.96875,-145.9375 0,-72.96875"></polygon><g transform="translate(-45.96875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="91.9375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Correspond ?</p></span></div></foreignObject></g></g><g transform="translate(856.1484375, 35)" id="flowchart-D-1175" class="node default"><rect height="54" width="194.421875" y="-27" x="-97.2109375" data-et="node" data-id="abc" style="fill:#d4edda !important" class="basic label-container"></rect><g transform="translate(-67.2109375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="134.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ligne sélectionnée</p></span></div></foreignObject></g></g><g transform="translate(856.1484375, 139)" id="flowchart-E-1177" class="node default"><rect height="54" width="156.890625" y="-27" x="-78.4453125" data-et="node" data-id="abc" style="fill:#f8d7da !important" class="basic label-container"></rect><g transform="translate(-48.4453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="96.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ligne ignorée</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="exemple-pratique-9" data-toc="exemple-pratique-9">Exemple pratique</h4><p id="-7kqm1w_57">Vous analysez un fichier de logs d'application. Vous voulez extraire uniquement les lignes qui correspondent &agrave; des erreurs critiques, dont vous savez qu'elles ont le format <code class="code" id="-7kqm1w_59">[CRITICAL]</code> ou <code class="code" id="-7kqm1w_60">[ERROR]</code> suivi du code d'erreur entre parenth&egrave;ses.</p><div class="code-block" data-lang="bash">
+# Lignes contenant [CRITICAL] ou [ERROR]
+grep -E &quot;\[(CRITICAL|ERROR)\]&quot; app.log
+
+# Erreurs avec un code numérique entre parenthèses
+grep -E &quot;\[(CRITICAL|ERROR)\] \([0-9]+\)&quot; app.log
+
+# Compter par niveau de sévérité
+grep -c &quot;\[CRITICAL\]&quot; app.log
+grep -c &quot;\[ERROR\]&quot; app.log
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-7kqm1w_61">Vous avez un fichier <code class="code" id="-7kqm1w_65">contacts.txt</code> contenant des lignes au format libre avec des informations de contacts m&eacute;lang&eacute;es. Vous voulez extraire :</p><ol class="list _decimal" id="-7kqm1w_62" type="1"><li class="list__item" id="-7kqm1w_66"><p id="-7kqm1w_69">Toutes les lignes contenant une adresse email</p></li><li class="list__item" id="-7kqm1w_67"><p id="-7kqm1w_70">Toutes les lignes contenant un num&eacute;ro de t&eacute;l&eacute;phone fran&ccedil;ais (format : 0X XX XX XX XX)</p></li><li class="list__item" id="-7kqm1w_68"><p id="-7kqm1w_71">Toutes les lignes commen&ccedil;ant par &quot;M.&quot; ou &quot;Mme&quot;</p></li></ol><p id="-7kqm1w_63">&Eacute;crivez les trois commandes <code class="code" id="-7kqm1w_72">grep -E</code> correspondantes.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Lignes avec une adresse email (pattern simplifié)
+grep -E &quot;[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}&quot; \
+    contacts.txt
+
+# 2. Numéro de téléphone français (0X XX XX XX XX)
+grep -E &quot;0[0-9]( [0-9]{2}){4}&quot; contacts.txt
+
+# 3. Lignes commençant par M. ou Mme
+grep -E &quot;^M(me|\.)&quot; contacts.txt
+</div><p id="-7kqm1w_74">Les expressions r&eacute;guli&egrave;res peuvent &ecirc;tre intimidantes au d&eacute;but. La bonne approche est de les construire progressivement : commencez par le pattern le plus simple, testez-le, puis affinez-le. <code class="code" id="-7kqm1w_76">grep -E &quot;0[0-9]&quot;</code> d'abord, puis ajoutez les groupes de chiffres.</p></div></div></section></section></section><section class="chapter"><h3 id="recherche-dans-les-fichiers-de-code-avec-grep" data-toc="recherche-dans-les-fichiers-de-code-avec-grep">Recherche dans les fichiers de code avec <code class="code" id="-7kqm1w_83">grep</code></h3><p id="-7kqm1w_78">En tant que d&eacute;veloppeur, <code class="code" id="-7kqm1w_84">grep</code> devient votre outil de navigation dans le code source. Voici les patterns les plus utiles au quotidien.</p><div class="code-block" data-lang="bash">
+# Trouver tous les TODOs et FIXMEs dans le projet
+grep -rn &quot;TODO\|FIXME&quot; --include=&quot;*.{js,ts,py}&quot; src/
+
+# Trouver les imports d'un module spécifique
+grep -rn &quot;from 'express'&quot; --include=&quot;*.ts&quot; .
+
+# Trouver les définitions de fonctions en Python
+grep -n &quot;^def &quot; script.py
+
+# Trouver les classes en TypeScript
+grep -n &quot;^class &quot; --include=&quot;*.ts&quot; -r src/
+
+# Trouver les appels à console.error (mais pas console.log)
+grep -rn &quot;console\.error&quot; --include=&quot;*.js&quot; src/
+
+# Chercher une variable et ses utilisations
+grep -rn &quot;\bmonVariable\b&quot; src/
+</div><p id="-7kqm1w_80">Le <code class="code" id="-7kqm1w_85">\b</code> dans <code class="code" id="-7kqm1w_86">\bmonVariable\b</code> est une &quot;fronti&egrave;re de mot&quot; : il s'assure que vous trouvez <code class="code" id="-7kqm1w_87">monVariable</code> mais pas <code class="code" id="-7kqm1w_88">maMonVariable</code> ni <code class="code" id="-7kqm1w_89">monVariableTemp</code>. Tr&egrave;s utile pour &eacute;viter les faux positifs lors de recherches dans du code.</p><div class="code-block" data-lang="bash">
+# Exclure les répertoires node_modules et .git
+grep -rn &quot;pattern&quot; --exclude-dir={node_modules,.git} .
+
+# Chercher dans des extensions spécifiques
+grep -rn &quot;pattern&quot; --include=&quot;*.{ts,tsx}&quot; .
+
+# Afficher uniquement les noms de fichiers avec le nombre
+# de correspondances
+grep -rc &quot;TODO&quot; --include=&quot;*.ts&quot; src/ | grep -v &quot;:0$&quot;
+</div><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-7kqm1w_90">Vous travaillez sur un projet TypeScript. Vous voulez faire un &quot;audit&quot; du code avant une mise en production. &Eacute;crivez les commandes <code class="code" id="-7kqm1w_93">grep</code> permettant de :</p><ol class="list _decimal" id="-7kqm1w_91" type="1"><li class="list__item" id="-7kqm1w_94"><p id="-7kqm1w_97">Lister tous les fichiers <code class="code" id="-7kqm1w_98">.ts</code> contenant des <code class="code" id="-7kqm1w_99">console.log</code></p></li><li class="list__item" id="-7kqm1w_95"><p id="-7kqm1w_100">Trouver toutes les variables d&eacute;clar&eacute;es avec <code class="code" id="-7kqm1w_101">var</code> (d&eacute;conseill&eacute; en TypeScript moderne, il faut utiliser <code class="code" id="-7kqm1w_102">const</code> ou <code class="code" id="-7kqm1w_103">let</code>)</p></li><li class="list__item" id="-7kqm1w_96"><p id="-7kqm1w_104">Compter le nombre total de <code class="code" id="-7kqm1w_105">TODO</code> dans tout le projet (dossier <code class="code" id="-7kqm1w_106">src/</code>, fichiers <code class="code" id="-7kqm1w_107">.ts</code> uniquement)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Fichiers contenant des console.log
+grep -rl &quot;console\.log&quot; --include=&quot;*.ts&quot; src/
+
+# 2. Déclarations var (en début de ligne, avec indentation possible)
+grep -rn &quot;^\s*var &quot; --include=&quot;*.ts&quot; src/
+
+# 3. Compter les TODO
+grep -rc &quot;TODO&quot; --include=&quot;*.ts&quot; src/ \
+    | cut -d':' -f2 \
+    | paste -sd+ \
+    | bc
+</div><p id="-7kqm1w_109">Pour la question 3, le pipeline est int&eacute;ressant : <code class="code" id="-7kqm1w_111">grep -rc</code> affiche <code class="code" id="-7kqm1w_112">fichier:nombre</code> pour chaque fichier. <code class="code" id="-7kqm1w_113">cut -d':' -f2</code> extrait les nombres. <code class="code" id="-7kqm1w_114">paste -sd+</code> les joint avec <code class="code" id="-7kqm1w_115">+</code>. <code class="code" id="-7kqm1w_116">bc</code> fait l'addition. Alternativement, <code class="code" id="-7kqm1w_117">grep -rn &quot;TODO&quot; --include=&quot;*.ts&quot; src/ | wc -l</code> est plus simple et tout aussi correct.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-7kqm1w_118">Vous &ecirc;tes d&eacute;veloppeur dans une &eacute;quipe qui vous a confi&eacute; la t&acirc;che d'analyser la qualit&eacute; d'un d&eacute;p&ocirc;t legacy avant migration. Le d&eacute;p&ocirc;t contient des fichiers <code class="code" id="-7kqm1w_122">.js</code> dans <code class="code" id="-7kqm1w_123">src/</code> et des fichiers de log dans <code class="code" id="-7kqm1w_124">logs/</code>.</p><p id="-7kqm1w_119">Construisez les commandes r&eacute;pondant aux besoins suivants :</p><ol class="list _decimal" id="-7kqm1w_120" type="1"><li class="list__item" id="-7kqm1w_125"><p id="-7kqm1w_128"><span class="control" id="-7kqm1w_129">Inventaire des dettes techniques</span>: trouvez tous les fichiers <code class="code" id="-7kqm1w_130">.js</code> contenant <code class="code" id="-7kqm1w_131">TODO</code>, <code class="code" id="-7kqm1w_132">FIXME</code> ou <code class="code" id="-7kqm1w_133">HACK</code>. Affichez le nom du fichier, le num&eacute;ro de ligne et la ligne en question.</p></li><li class="list__item" id="-7kqm1w_126"><p id="-7kqm1w_134"><span class="control" id="-7kqm1w_135">Analyse des erreurs en production</span>: le fichier <code class="code" id="-7kqm1w_136">logs/prod.log</code> contient des lignes au format <code class="code" id="-7kqm1w_137">[2024-03-15 10:23:01] [LEVEL] message</code>. Extrayez uniquement les lignes de niveau <code class="code" id="-7kqm1w_138">ERROR</code> ou <code class="code" id="-7kqm1w_139">CRITICAL</code> de la derni&egrave;re semaine (supposons que les dates commencent par <code class="code" id="-7kqm1w_140">[2024-03-1</code> pour simplifier).</p></li><li class="list__item" id="-7kqm1w_127"><p id="-7kqm1w_141"><span class="control" id="-7kqm1w_142">D&eacute;tection de credentials oubli&eacute;s</span>: cherchez dans tous les fichiers <code class="code" id="-7kqm1w_143">.js</code> et <code class="code" id="-7kqm1w_144">.ts</code> des lignes contenant <code class="code" id="-7kqm1w_145">password</code>, <code class="code" id="-7kqm1w_146">secret</code> ou <code class="code" id="-7kqm1w_147">apikey</code> (insensible &agrave; la casse), en excluant les fichiers de test (<code class="code" id="-7kqm1w_148">.test.js</code>, <code class="code" id="-7kqm1w_149">.spec.ts</code>).</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Dettes techniques
+grep -rn -E &quot;TODO|FIXME|HACK&quot; --include=&quot;*.js&quot; src/
+
+# 2. Erreurs et critiques de la dernière semaine
+grep -E &quot;\[2024-03-1[0-9]&quot; logs/prod.log \
+    | grep -E &quot;\[(ERROR|CRITICAL)\]&quot;
+
+# 3. Détection de credentials potentiels
+grep -rni -E &quot;password|secret|apikey&quot; \
+    --include=&quot;*.js&quot; \
+    --include=&quot;*.ts&quot; \
+    --exclude=&quot;*.test.js&quot; \
+    --exclude=&quot;*.spec.ts&quot; \
+    src/
+</div><p id="-7kqm1w_151">Pour la question 2, on cha&icirc;ne deux <code class="code" id="-7kqm1w_154">grep</code>: le premier filtre par date, le second filtre par niveau. On aurait pu &eacute;crire la regex en une seule commande :</p><div class="code-block" data-lang="bash">
+grep -E &quot;\[2024-03-1[0-9].+\[(ERROR|CRITICAL)\]&quot; logs/prod.log
+</div><p id="-7kqm1w_153">Pour la question 3, l'option <code class="code" id="-7kqm1w_155">-i</code> rend la recherche insensible &agrave; la casse, ce qui permet de capturer <code class="code" id="-7kqm1w_156">password</code>, <code class="code" id="-7kqm1w_157">PASSWORD</code>, <code class="code" id="-7kqm1w_158">Password</code> et toutes les variantes.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-7kqm1w_159"><code class="code" id="-7kqm1w_161">grep</code> est devenu l'un de vos outils les plus polyvalents. La ma&icirc;trise des expressions r&eacute;guli&egrave;res de base &mdash; <code class="code" id="-7kqm1w_162">^</code>, <code class="code" id="-7kqm1w_163">$</code>, <code class="code" id="-7kqm1w_164">.</code>, <code class="code" id="-7kqm1w_165">*</code>, <code class="code" id="-7kqm1w_166">+</code>, <code class="code" id="-7kqm1w_167">[]</code>, <code class="code" id="-7kqm1w_168">|</code> &mdash; vous permet de d&eacute;crire des motifs pr&eacute;cis que vous ne pourriez pas exprimer autrement.</p><p id="-7kqm1w_160">Ce qui rend <code class="code" id="-7kqm1w_169">grep</code> vraiment puissant, c'est son int&eacute;gration dans les pipelines : <code class="code" id="-7kqm1w_170">tail -f logs/app.log | grep &quot;ERROR&quot;</code> pour un monitoring en temps r&eacute;el, ou <code class="code" id="-7kqm1w_171">grep -r &quot;pattern&quot; src/ | wc -l</code> pour compter des occurrences &agrave; travers tout un projet. Dans la partie suivante, vous apprendrez &agrave; transformer le texte avec <code class="code" id="-7kqm1w_172">sed</code>, <code class="code" id="-7kqm1w_173">awk</code> et <code class="code" id="-7kqm1w_174">jq</code> &mdash; et &agrave; modifier des fichiers directement depuis la ligne de commande.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04-02.html" class="navigation-links__prev">Partie 2 &mdash; Compter et analyser le contenu</a><a href="module-04-04.html" class="navigation-links__next">Partie 4 &mdash; Transformer le contenu</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

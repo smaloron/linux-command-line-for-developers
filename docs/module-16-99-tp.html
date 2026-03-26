@@ -1,0 +1,308 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.208392"><title>TP : Diagnose et remise en service d'un serveur satur&eacute; | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-diagnostic-initial","level":0,"title":"Étape 1 : Diagnostic initial","anchor":"#tape-1-diagnostic-initial"},{"id":"tape-2-lib-ration-d-urgence-de-l-espace-disque","level":0,"title":"Étape 2 : Libération d\u0027urgence de l\u0027espace disque","anchor":"#tape-2-lib-ration-d-urgence-de-l-espace-disque"},{"id":"tape-3-configuration-du-disque-suppl-mentaire","level":0,"title":"Étape 3 : Configuration du disque supplémentaire","anchor":"#tape-3-configuration-du-disque-suppl-mentaire"},{"id":"tape-4-mise-en-place-de-la-rotation-des-logs","level":0,"title":"Étape 4 : Mise en place de la rotation des logs","anchor":"#tape-4-mise-en-place-de-la-rotation-des-logs"},{"id":"tape-5-script-de-monitoring-et-pr-vention","level":0,"title":"Étape 5 : Script de monitoring et prévention","anchor":"#tape-5-script-de-monitoring-et-pr-vention"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Diagnose et remise en service d'un serveur satur&eacute; | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-16-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Diagnose et remise en service d'un serveur satur&eacute; | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-16-99-tp.html#webpage",
+    "url": "writerside-documentation/module-16-99-tp.html",
+    "name": "TP : Diagnose et remise en service d'un serveur satur&eacute; | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-16-99-TP" data-main-title="TP : Diagnose et remise en service d'un serveur saturé" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-16-00.md|Module 16 — Stockage et espace disque"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-16-99-TP" id="module-16-99-TP.md">TP : Diagnose et remise en service d'un serveur saturé</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-7u80v3_14">L'entreprise TechFlow vous contacte en urgence. Leur serveur de production h&eacute;berge une application web Node.js avec une base de donn&eacute;es PostgreSQL. Depuis ce matin, les utilisateurs re&ccedil;oivent des erreurs 500 et l'&eacute;quipe de support est d&eacute;bord&eacute;e d'appels.</p><p id="-7u80v3_15">En acc&eacute;dant au serveur via SSH, vous constatez rapidement que l'application ne r&eacute;pond plus. Votre mission est de diagnostiquer la situation, de remettre le service en ligne le plus rapidement possible, puis de mettre en place des mesures pr&eacute;ventives pour &eacute;viter que l'incident se reproduise.</p><p id="-7u80v3_16">Le serveur dispose des caract&eacute;ristiques suivantes :</p><ul class="list _bullet" id="-7u80v3_17"><li class="list__item" id="-7u80v3_19"><p id="-7u80v3_26">Ubuntu 22.04 LTS</p></li><li class="list__item" id="-7u80v3_20"><p id="-7u80v3_27">Partition racine <code class="code" id="-7u80v3_28">/</code> de 40 Go</p></li><li class="list__item" id="-7u80v3_21"><p id="-7u80v3_29">Partition <code class="code" id="-7u80v3_30">/var</code> de 30 Go (logs, donn&eacute;es variables)</p></li><li class="list__item" id="-7u80v3_22"><p id="-7u80v3_31">Application Node.js (PM2) avec logs dans <code class="code" id="-7u80v3_32">/var/log/nodeapp/</code></p></li><li class="list__item" id="-7u80v3_23"><p id="-7u80v3_33">PostgreSQL avec donn&eacute;es dans <code class="code" id="-7u80v3_34">/var/lib/postgresql/</code></p></li><li class="list__item" id="-7u80v3_24"><p id="-7u80v3_35">Nginx comme reverse proxy, logs dans <code class="code" id="-7u80v3_36">/var/log/nginx/</code></p></li><li class="list__item" id="-7u80v3_25"><p id="-7u80v3_37">Un disque non utilis&eacute; <code class="code" id="-7u80v3_38">/dev/sdb</code> de 200 Go ajout&eacute; la semaine derni&egrave;re mais jamais configur&eacute;</p></li></ul><p id="-7u80v3_18">Pour r&eacute;aliser ce TP, vous pouvez travailler sur votre propre machine Linux ou dans un conteneur Docker. Les commandes sont pr&eacute;sent&eacute;es avec les valeurs que vous seriez susceptible de rencontrer ; adaptez selon votre environnement.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="-7u80v3_39"><li class="list__item" id="-7u80v3_40"><p id="-7u80v3_45">Diagnostiquer m&eacute;thodiquement un incident de disque plein</p></li><li class="list__item" id="-7u80v3_41"><p id="-7u80v3_46">Identifier et lib&eacute;rer de l'espace en urgence</p></li><li class="list__item" id="-7u80v3_42"><p id="-7u80v3_47">Configurer un nouveau disque pour &eacute;tendre la capacit&eacute; de stockage</p></li><li class="list__item" id="-7u80v3_43"><p id="-7u80v3_48">Mettre en place la rotation automatique des logs</p></li><li class="list__item" id="-7u80v3_44"><p id="-7u80v3_49">Cr&eacute;er un script de monitoring pr&eacute;ventif</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-7u80v3_50">2 heures &agrave; 2 heures 30 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-7u80v3_51"><li class="list__item" id="-7u80v3_53"><p id="-7u80v3_57">Linux (Ubuntu/Debian recommand&eacute;) ou macOS avec un shell bash</p></li><li class="list__item" id="-7u80v3_54"><p id="-7u80v3_58">Droits <code class="code" id="-7u80v3_59">sudo</code> ou acc&egrave;s root</p></li><li class="list__item" id="-7u80v3_55"><p id="-7u80v3_60">Connaissances des modules 1 &agrave; 6 de ce cours (navigation, fichiers, redirections, pipes)</p></li><li class="list__item" id="-7u80v3_56"><p id="-7u80v3_61">Avoir suivi les parties 1 et 2 de ce module</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-diagnostic-initial" data-toc="tape-1-diagnostic-initial">&Eacute;tape 1 : Diagnostic initial</h2><section class="chapter"><h3 id="1-1-valuer-l-tat-g-n-ral-du-disque" data-toc="1-1-valuer-l-tat-g-n-ral-du-disque">1.1 &Eacute;valuer l'&eacute;tat g&eacute;n&eacute;ral du disque</h3><p id="-7u80v3_65">La premi&egrave;re chose &agrave; faire lors d'un incident est d'&eacute;tablir un &eacute;tat des lieux rapide. Lancez les commandes suivantes et notez les r&eacute;sultats.</p><div class="code-block" data-lang="bash">
+# Vue d'ensemble des partitions
+df -h
+
+# Vérifier les inodes (parfois la cause d'un disque &quot;plein&quot;
+# alors qu'il reste de l'espace)
+df -ih
+
+# État des périphériques de stockage
+lsblk -f
+</div><p id="-7u80v3_67"><span class="control" id="-7u80v3_69">Questions &agrave; se poser :</span></p><ul class="list _bullet" id="-7u80v3_68"><li class="list__item" id="-7u80v3_70"><p id="-7u80v3_73">Quelle partition est proche de la saturation ?</p></li><li class="list__item" id="-7u80v3_71"><p id="-7u80v3_74">Y a-t-il des inodes &eacute;puis&eacute;s ?</p></li><li class="list__item" id="-7u80v3_72"><p id="-7u80v3_75">Voit-on le disque <code class="code" id="-7u80v3_76">/dev/sdb</code> dans la liste ? Est-il mont&eacute; ?</p></li></ul></section><section class="chapter"><h3 id="1-2-identifier-les-r-pertoires-les-plus-volumineux" data-toc="1-2-identifier-les-r-pertoires-les-plus-volumineux">1.2 Identifier les r&eacute;pertoires les plus volumineux</h3><p id="-7u80v3_77">Une fois la partition probl&eacute;matique identifi&eacute;e, zoomez progressivement.</p><div class="code-block" data-lang="bash">
+# Identifier les gros consommateurs à la racine de la partition /var
+sudo du -sh /var/* 2&gt;/dev/null | sort -rh | head -10
+
+# Zoomer sur le répertoire le plus volumineux
+# (adapter le chemin selon les résultats précédents)
+sudo du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+
+# Si ncdu est disponible, l'exploration interactive est plus rapide
+# sudo apt install ncdu
+sudo ncdu /var
+</div><p id="-7u80v3_79">Notez le ou les r&eacute;pertoires probl&eacute;matiques avant de passer &agrave; l'&eacute;tape 2.</p></section><section class="chapter"><h3 id="1-3-identifier-les-fichiers-ouverts-et-les-processus-actifs" data-toc="1-3-identifier-les-fichiers-ouverts-et-les-processus-actifs">1.3 Identifier les fichiers ouverts et les processus actifs</h3><p id="-7u80v3_80">Avant toute suppression, v&eacute;rifiez qu'un processus n'est pas en train d'&eacute;crire dans les fichiers que vous allez toucher.</p><div class="code-block" data-lang="bash">
+# Quels processus écrivent dans /var/log/nodeapp ?
+sudo lsof +D /var/log/nodeapp/
+
+# Vérifier l'état des services principaux
+sudo systemctl status nginx
+sudo systemctl status postgresql
+# (adapter le nom du service Node.js selon votre config)
+sudo systemctl status pm2-root 2&gt;/dev/null \
+    || sudo systemctl status nodeapp 2&gt;/dev/null \
+    || true
+</div></section></section><section class="chapter"><h2 id="tape-2-lib-ration-d-urgence-de-l-espace-disque" data-toc="tape-2-lib-ration-d-urgence-de-l-espace-disque">&Eacute;tape 2 : Lib&eacute;ration d'urgence de l'espace disque</h2><section class="chapter"><h3 id="2-1-nettoyer-les-logs-applicatifs-volumineux" data-toc="2-1-nettoyer-les-logs-applicatifs-volumineux">2.1 Nettoyer les logs applicatifs volumineux</h3><p id="-7u80v3_86">Vous avez identifi&eacute; des fichiers de logs d&eacute;passant plusieurs gigaoctets. Il faut lib&eacute;rer de l'espace sans perdre la possibilit&eacute; d'&eacute;crire de nouveaux logs.</p><div class="code-block" data-lang="bash">
+# Vérifier la taille exacte du fichier problématique
+ls -lh /var/log/nodeapp/combined.log
+
+# Créer une archive compressée du fichier avant de le tronquer
+# (garde une trace pour analyse ultérieure)
+sudo gzip -c /var/log/nodeapp/combined.log \
+    &gt; /var/log/nodeapp/combined.log.$(date +%Y%m%d).gz
+
+# Tronquer le fichier original (ne pas le supprimer si un processus
+# écrit dedans)
+sudo truncate -s 0 /var/log/nodeapp/combined.log
+
+# Vérifier l'espace libéré
+df -h /var
+</div></section><section class="chapter"><h3 id="2-2-nettoyer-les-caches-syst-me" data-toc="2-2-nettoyer-les-caches-syst-me">2.2 Nettoyer les caches syst&egrave;me</h3><div class="code-block" data-lang="bash">
+# Nettoyer le cache APT
+sudo apt clean
+sudo apt autoremove -y
+
+# Afficher l'espace libéré
+df -h /
+
+# Nettoyer les anciens journaux systemd
+sudo journalctl --vacuum-size=200M
+
+# Vérifier qu'il ne reste pas de fichiers temporaires volumineux
+sudo du -sh /tmp/* 2&gt;/dev/null | sort -rh | head -5
+</div></section><section class="chapter"><h3 id="2-3-v-rifier-que-les-services-red-marrent" data-toc="2-3-v-rifier-que-les-services-red-marrent">2.3 V&eacute;rifier que les services red&eacute;marrent</h3><div class="code-block" data-lang="bash">
+# Redémarrer les services qui étaient bloqués
+sudo systemctl restart nginx
+sudo systemctl status nginx
+
+# Tester que nginx répond correctement
+curl -I http://localhost
+
+# Vérifier les logs pour confirmer
+sudo tail -n 20 /var/log/nginx/error.log
+</div></section></section><section class="chapter"><h2 id="tape-3-configuration-du-disque-suppl-mentaire" data-toc="tape-3-configuration-du-disque-suppl-mentaire">&Eacute;tape 3 : Configuration du disque suppl&eacute;mentaire</h2><section class="chapter"><h3 id="3-1-pr-parer-le-nouveau-disque" data-toc="3-1-pr-parer-le-nouveau-disque">3.1 Pr&eacute;parer le nouveau disque</h3><p id="-7u80v3_95">Le disque <code class="code" id="-7u80v3_97">/dev/sdb</code> de 200 Go est disponible mais non configur&eacute;. Vous allez le pr&eacute;parer pour h&eacute;berger les logs applicatifs.</p><div class="code-block" data-lang="bash">
+# Vérifier l'état du disque
+lsblk /dev/sdb
+sudo fdisk -l /dev/sdb
+
+# Créer la table de partitions et une partition unique
+# (parted est plus adapté aux grands disques que fdisk)
+sudo parted /dev/sdb --script \
+    mklabel gpt \
+    mkpart primary ext4 0% 100%
+
+# Vérifier la partition créée
+lsblk /dev/sdb
+</div></section><section class="chapter"><h3 id="3-2-formater-et-nommer-la-partition" data-toc="3-2-formater-et-nommer-la-partition">3.2 Formater et nommer la partition</h3><div class="code-block" data-lang="bash">
+# Formater en ext4 avec un label descriptif
+sudo mkfs.ext4 -L applogs /dev/sdb1
+
+# Vérifier les informations de la nouvelle partition
+sudo blkid /dev/sdb1
+lsblk -f /dev/sdb
+</div></section><section class="chapter"><h3 id="3-3-migrer-les-logs-vers-le-nouveau-disque" data-toc="3-3-migrer-les-logs-vers-le-nouveau-disque">3.3 Migrer les logs vers le nouveau disque</h3><p id="-7u80v3_99">Vous allez d&eacute;placer le r&eacute;pertoire <code class="code" id="-7u80v3_101">/var/log/nodeapp</code> vers le nouveau disque, puis cr&eacute;er un lien symbolique pour que l'application continue de fonctionner sans modification.</p><div class="code-block" data-lang="bash">
+# Créer le point de montage temporaire
+sudo mkdir -p /mnt/new-logs
+
+# Monter la nouvelle partition
+sudo mount /dev/sdb1 /mnt/new-logs
+
+# Créer la structure de répertoires
+sudo mkdir -p /mnt/new-logs/nodeapp
+sudo chown -R root:root /mnt/new-logs/nodeapp
+
+# Copier les logs existants (si vous souhaitez les conserver)
+sudo cp -a /var/log/nodeapp/. /mnt/new-logs/nodeapp/
+
+# Démonter la partition temporaire
+sudo umount /mnt/new-logs
+sudo rmdir /mnt/new-logs
+
+# Créer le point de montage définitif
+sudo mkdir -p /opt/applogs
+
+# Monter définitivement sur /opt/applogs
+sudo mount /dev/sdb1 /opt/applogs
+df -h /opt/applogs
+</div></section><section class="chapter"><h3 id="3-4-configurer-le-montage-permanent" data-toc="3-4-configurer-le-montage-permanent">3.4 Configurer le montage permanent</h3><div class="code-block" data-lang="bash">
+# Récupérer l'UUID de la nouvelle partition
+LOGS_UUID=$(sudo blkid -s UUID -o value /dev/sdb1)
+echo &quot;UUID de la partition : $LOGS_UUID&quot;
+
+# Sauvegarder fstab
+sudo cp /etc/fstab /etc/fstab.backup.$(date +%Y%m%d%H%M%S)
+cat /etc/fstab.backup.* | head -5  # vérifier la sauvegarde
+
+# Ajouter l'entrée dans fstab
+echo &quot;UUID=$LOGS_UUID  /opt/applogs  ext4  defaults,noatime  0  2&quot; \
+    | sudo tee -a /etc/fstab
+
+# Tester la configuration sans redémarrer
+sudo umount /opt/applogs
+sudo mount -a
+df -h /opt/applogs
+
+# Vérifier le contenu du fstab
+cat /etc/fstab
+</div></section></section><section class="chapter"><h2 id="tape-4-mise-en-place-de-la-rotation-des-logs" data-toc="tape-4-mise-en-place-de-la-rotation-des-logs">&Eacute;tape 4 : Mise en place de la rotation des logs</h2><section class="chapter"><h3 id="4-1-configurer-logrotate-pour-l-application" data-toc="4-1-configurer-logrotate-pour-l-application">4.1 Configurer logrotate pour l'application</h3><div class="code-block" data-lang="bash">
+# Créer la configuration logrotate
+sudo tee /etc/logrotate.d/nodeapp &lt;&lt; 'EOF'
+/var/log/nodeapp/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    size 100M
+    create 0640 root root
+    postrotate
+        # Envoyer SIGUSR2 à PM2 pour qu'il recharge les fichiers de logs
+        pm2 reloadLogs 2&gt;/dev/null || true
+    endscript
+}
+EOF
+
+# Tester la configuration (mode dry-run)
+sudo logrotate --debug /etc/logrotate.d/nodeapp
+
+# Forcer une rotation pour vérifier
+sudo logrotate --force /etc/logrotate.d/nodeapp
+
+# Vérifier le résultat
+ls -lh /var/log/nodeapp/
+</div></section><section class="chapter"><h3 id="4-2-nettoyer-les-logs-nginx" data-toc="4-2-nettoyer-les-logs-nginx">4.2 Nettoyer les logs Nginx</h3><div class="code-block" data-lang="bash">
+# Vérifier la configuration logrotate existante pour Nginx
+cat /etc/logrotate.d/nginx
+
+# Si absent ou insuffisant, créer/modifier
+sudo tee /etc/logrotate.d/nginx &lt;&lt; 'EOF'
+/var/log/nginx/*.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    size 50M
+    sharedscripts
+    postrotate
+        if [ -f /var/run/nginx.pid ]; then
+            kill -USR1 $(cat /var/run/nginx.pid)
+        fi
+    endscript
+}
+EOF
+
+# Tester
+sudo logrotate --debug /etc/logrotate.d/nginx
+</div></section></section><section class="chapter"><h2 id="tape-5-script-de-monitoring-et-pr-vention" data-toc="tape-5-script-de-monitoring-et-pr-vention">&Eacute;tape 5 : Script de monitoring et pr&eacute;vention</h2><section class="chapter"><h3 id="5-1-cr-er-le-script-de-surveillance" data-toc="5-1-cr-er-le-script-de-surveillance">5.1 Cr&eacute;er le script de surveillance</h3><div class="code-block" data-lang="bash">
+sudo tee /usr/local/bin/disk-health-check.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# disk-health-check.sh — surveillance de l'espace disque
+# Usage : disk-health-check.sh [seuil_warning] [seuil_critique]
+
+set -uo pipefail
+
+WARNING_THRESHOLD=&quot;${1:-80}&quot;
+CRITICAL_THRESHOLD=&quot;${2:-90}&quot;
+HOSTNAME=$(hostname -f)
+LOG_FILE=&quot;/var/log/disk-health.log&quot;
+EXIT_CODE=0
+
+log() {
+    local level=&quot;$1&quot;
+    local message=&quot;$2&quot;
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    echo &quot;[$timestamp] [$level] $message&quot; | tee -a &quot;$LOG_FILE&quot;
+}
+
+check_disk_space() {
+    log &quot;INFO&quot; &quot;Vérification de l'espace disque sur $HOSTNAME&quot;
+
+    while IFS= read -r line; do
+        local device usage mount_point
+        device=$(echo &quot;$line&quot; | awk '{print $1}')
+        usage=$(echo &quot;$line&quot; | awk '{gsub(/%/,&quot;&quot;); print $5}')
+        mount_point=$(echo &quot;$line&quot; | awk '{print $6}')
+
+        if [ &quot;$usage&quot; -ge &quot;$CRITICAL_THRESHOLD&quot; ]; then
+            log &quot;CRITIQUE&quot; &quot;$mount_point ($device) : ${usage}% utilise&quot;
+            EXIT_CODE=2
+        elif [ &quot;$usage&quot; -ge &quot;$WARNING_THRESHOLD&quot; ]; then
+            log &quot;WARNING&quot; &quot;$mount_point ($device) : ${usage}% utilise&quot;
+            [ &quot;$EXIT_CODE&quot; -lt 1 ] &amp;&amp; EXIT_CODE=1
+        else
+            log &quot;OK&quot; &quot;$mount_point ($device) : ${usage}% utilise&quot;
+        fi
+    done &lt; &lt;(df -h | grep &quot;^/dev&quot; | grep -v &quot;loop&quot;)
+}
+
+check_inode_usage() {
+    log &quot;INFO&quot; &quot;Vérification des inodes&quot;
+
+    while IFS= read -r line; do
+        local device usage mount_point
+        device=$(echo &quot;$line&quot; | awk '{print $1}')
+        usage=$(echo &quot;$line&quot; | awk '{gsub(/%/,&quot;&quot;); print $5}')
+        mount_point=$(echo &quot;$line&quot; | awk '{print $6}')
+
+        # Ignorer les valeurs non numériques (ex: -)
+        if [[ &quot;$usage&quot; =~ ^[0-9]+$ ]] &amp;&amp; [ &quot;$usage&quot; -ge &quot;$CRITICAL_THRESHOLD&quot; ]; then
+            log &quot;CRITIQUE&quot; &quot;Inodes $mount_point ($device) : ${usage}% utilises&quot;
+            EXIT_CODE=2
+        fi
+    done &lt; &lt;(df -i | grep &quot;^/dev&quot; | grep -v &quot;loop&quot;)
+}
+
+check_disk_space
+check_inode_usage
+
+log &quot;INFO&quot; &quot;Vérification terminée (code: $EXIT_CODE)&quot;
+exit &quot;$EXIT_CODE&quot;
+SCRIPT
+
+sudo chmod +x /usr/local/bin/disk-health-check.sh
+
+# Tester le script
+sudo /usr/local/bin/disk-health-check.sh 50 80
+</div></section><section class="chapter"><h3 id="5-2-planifier-la-surveillance-automatique" data-toc="5-2-planifier-la-surveillance-automatique">5.2 Planifier la surveillance automatique</h3><div class="code-block" data-lang="bash">
+# Ajouter une vérification toutes les 30 minutes
+sudo tee /etc/cron.d/disk-health &lt;&lt; 'EOF'
+# Surveillance de l'espace disque toutes les 30 minutes
+*/30 * * * * root /usr/local/bin/disk-health-check.sh &gt;&gt; /var/log/disk-health.log 2&gt;&amp;1
+
+# Rapport quotidien à 8h00 (avec envoi mail si configuré)
+0 8 * * * root /usr/local/bin/disk-health-check.sh 70 85 \
+    &amp;&amp; echo &quot;Disques OK&quot; || echo &quot;ALERTE disque !&quot;
+EOF
+
+# Vérifier la syntaxe cron
+cat /etc/cron.d/disk-health
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-capitulatif-des-commandes-cl-s" data-toc="r-capitulatif-des-commandes-cl-s">R&eacute;capitulatif des commandes cl&eacute;s</h3><p id="-7u80v3_116"><span class="control" id="-7u80v3_126">Phase 1 &mdash; Diagnostic</span></p><div class="code-block" data-lang="bash">
+# Commandes essentielles de diagnostic
+df -h &amp;&amp; df -ih
+lsblk -f
+sudo du -sh /var/* 2&gt;/dev/null | sort -rh | head -10
+sudo du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+sudo lsof +D /var/log/nodeapp/
+</div><p id="-7u80v3_118"><span class="control" id="-7u80v3_127">Phase 2 &mdash; Lib&eacute;ration d'urgence</span></p><div class="code-block" data-lang="bash">
+# Libérer l'espace sans casser les processus actifs
+sudo truncate -s 0 /var/log/nodeapp/combined.log
+sudo apt clean &amp;&amp; sudo apt autoremove -y
+sudo journalctl --vacuum-size=200M
+</div><p id="-7u80v3_120"><span class="control" id="-7u80v3_128">Phase 3 &mdash; Nouveau disque</span></p><div class="code-block" data-lang="bash">
+# Préparation complète d'un nouveau disque
+sudo parted /dev/sdb --script mklabel gpt mkpart primary ext4 0% 100%
+sudo mkfs.ext4 -L applogs /dev/sdb1
+sudo mkdir -p /opt/applogs
+sudo mount /dev/sdb1 /opt/applogs
+LOGS_UUID=$(sudo blkid -s UUID -o value /dev/sdb1)
+echo &quot;UUID=$LOGS_UUID /opt/applogs ext4 defaults,noatime 0 2&quot; \
+    | sudo tee -a /etc/fstab
+sudo umount /opt/applogs &amp;&amp; sudo mount -a
+</div><p id="-7u80v3_122"><span class="control" id="-7u80v3_129">Phase 4 &mdash; Rotation des logs</span></p><p id="-7u80v3_123">La cl&eacute; est la directive <code class="code" id="-7u80v3_130">size 100M</code> combin&eacute;e &agrave; <code class="code" id="-7u80v3_131">daily</code>: logrotate intervient d&egrave;s que le fichier d&eacute;passe 100 Mo ou chaque jour.</p><p id="-7u80v3_124"><span class="control" id="-7u80v3_132">Phase 5 &mdash; Monitoring</span></p><p id="-7u80v3_125">Le script utilise <code class="code" id="-7u80v3_133">df -h</code> en combinaison avec <code class="code" id="-7u80v3_134">awk</code> pour extraire le pourcentage d'utilisation. Les deux seuils (warning/critique) permettent des alertes gradu&eacute;es.</p></section><section class="chapter"><h3 id="points-de-vigilance" data-toc="points-de-vigilance">Points de vigilance</h3><p id="-7u80v3_135">Trois erreurs fr&eacute;quentes dans ce type d'intervention :</p><ul class="list _bullet" id="-7u80v3_136"><li class="list__item" id="-7u80v3_137"><p id="-7u80v3_140"><span class="control" id="-7u80v3_141">Supprimer un fichier de log ouvert</span> au lieu de le tronquer. Le processus continue d'&eacute;crire dans l'inode lib&eacute;r&eacute;, l'espace n'est pas rendu au syst&egrave;me tant que le processus est vivant.</p></li><li class="list__item" id="-7u80v3_138"><p id="-7u80v3_142"><span class="control" id="-7u80v3_143">Oublier de tester <code class="code" id="-7u80v3_145">/etc/fstab</code></span> avec <code class="code" id="-7u80v3_144">sudo mount -a</code> avant de red&eacute;marrer. Une erreur dans ce fichier peut emp&ecirc;cher le d&eacute;marrage du serveur.</p></li><li class="list__item" id="-7u80v3_139"><p id="-7u80v3_146"><span class="control" id="-7u80v3_147">Configurer logrotate sans le signal <code class="code" id="-7u80v3_148">postrotate</code></span>. Sans ce signal, l'application continue d'&eacute;crire dans l'ancien fichier renomm&eacute; plut&ocirc;t que dans le nouveau fichier cr&eacute;&eacute; par logrotate.</p></li></ul></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-16-02.html" class="navigation-links__prev">Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers</a><a href="module-16-conclusion.html" class="navigation-links__next">Conclusion du module 16</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

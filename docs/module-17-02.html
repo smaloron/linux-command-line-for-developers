@@ -1,0 +1,299 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.248936"><title>Partie 2 &mdash; Timers systemd | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Timers systemd | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-17-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Timers systemd | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-17-02.html#webpage",
+    "url": "writerside-documentation/module-17-02.html",
+    "name": "Partie 2 &mdash; Timers systemd | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-17-02" data-main-title="Partie 2 — Timers systemd" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-17-00.md|Module 17 — Tâches planifiées"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-17-02" id="module-17-02.md">Partie 2 — Timers systemd</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-5r1za9_6">Vous venez de ma&icirc;triser cron, un outil fiable qui a fait ses preuves pendant des d&eacute;cennies. Mais imaginez maintenant devoir r&eacute;pondre &agrave; ces questions : &quot;Est-ce que la t&acirc;che de backup s'est ex&eacute;cut&eacute;e cette nuit ?&quot; ou &quot;Depuis combien de temps le health check tourne-t-il ?&quot; Avec cron, vous devez aller fouiller dans des fichiers de logs dispers&eacute;s. Avec les <span class="control" id="-5r1za9_14">timers systemd</span>, ces informations sont disponibles en une seule commande.</p><p id="-5r1za9_7">Sur les distributions Linux modernes (Ubuntu 16.04+, Debian 8+, CentOS 7+), systemd est le gestionnaire de services par d&eacute;faut. Il g&egrave;re non seulement les services qui tournent en permanence (comme Nginx ou PostgreSQL), mais aussi les t&acirc;ches ponctuelles gr&acirc;ce &agrave; ses <span class="control" id="-5r1za9_15">timers</span>. Un timer systemd est en quelque sorte un cron &eacute;volu&eacute; : il b&eacute;n&eacute;ficie de la journalisation int&eacute;gr&eacute;e de systemd, d'une meilleure gestion des erreurs, et d'une syntaxe plus lisible.</p><p id="-5r1za9_8">Pensez-y comme &agrave; la diff&eacute;rence entre un post-it avec une heure griffonn&eacute;e dessus (cron) et un rendez-vous dans un agenda num&eacute;rique synchronis&eacute; (timer systemd) : l'information est au m&ecirc;me endroit que tout le reste, consultable et tra&ccedil;able.</p><section class="chapter"><h3 id="architecture-service-timer" data-toc="architecture-service-timer">Architecture : service + timer</h3><p id="-5r1za9_16">Contrairement &agrave; cron o&ugrave; une seule ligne suffit, un timer systemd requiert <span class="control" id="-5r1za9_23">deux fichiers</span> distincts :</p><ol class="list _decimal" id="-5r1za9_17" type="1"><li class="list__item" id="-5r1za9_24"><p id="-5r1za9_26">Un fichier <span class="control" id="-5r1za9_27">service</span> (<code class="code" id="-5r1za9_28">.service</code>) : il d&eacute;crit <span class="emphasis" id="-5r1za9_29">quoi</span> ex&eacute;cuter</p></li><li class="list__item" id="-5r1za9_25"><p id="-5r1za9_30">Un fichier <span class="control" id="-5r1za9_31">timer</span> (<code class="code" id="-5r1za9_32">.timer</code>) : il d&eacute;crit <span class="emphasis" id="-5r1za9_33">quand</span> l'ex&eacute;cuter</p></li></ol><div class="code-block" data-lang="none">
+┌──────────────────────────────────────────────────────────┐
+│                      systemd                             │
+│                                                          │
+│  ┌─────────────────┐      active      ┌───────────────┐ │
+│  │  backup.timer   │ ─────────────▶   │ backup.service│ │
+│  │  (quand ?)      │   déclenche      │ (quoi ?)      │ │
+│  │  OnCalendar=... │                  │ ExecStart=... │ │
+│  └─────────────────┘                  └───────────────┘ │
+│                                                          │
+│  journalctl -u backup.service ← logs centralisés        │
+└──────────────────────────────────────────────────────────┘
+</div><p id="-5r1za9_19">Les fichiers de configuration des unit&eacute;s systemd se trouvent dans plusieurs r&eacute;pertoires selon leur port&eacute;e :</p><div class="code-block" data-lang="none">
+/lib/systemd/system/      → unités fournies par les paquets
+/etc/systemd/system/      → unités système personnalisées (root)
+~/.config/systemd/user/   → unités de l'utilisateur courant
+</div><p id="-5r1za9_21">Pour vos t&acirc;ches personnalis&eacute;es, vous travaillerez dans <code class="code" id="-5r1za9_34">/etc/systemd/system/</code>.</p></section><section class="chapter"><h3 id="cr-er-un-service-systemd-pour-une-t-che" data-toc="cr-er-un-service-systemd-pour-une-t-che">Cr&eacute;er un service systemd pour une t&acirc;che</h3><p id="-5r1za9_35">Avant d'&eacute;crire le timer, il faut cr&eacute;er le service qui d&eacute;crit la t&acirc;che &agrave; ex&eacute;cuter. Un service de type <code class="code" id="-5r1za9_40">oneshot</code> est con&ccedil;u pour les t&acirc;ches qui s'ex&eacute;cutent, font leur travail, et se terminent (par opposition aux services permanents comme un serveur web).</p><p id="-5r1za9_36">Voici la structure d'un fichier service minimal pour une t&acirc;che planifi&eacute;e :</p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/backup-db.service
+
+[Unit]
+# Description affichée dans systemctl status
+Description=Sauvegarde quotidienne de la base de données
+# Ce service ne démarre pas au boot (le timer s'en charge)
+After=network.target
+
+[Service]
+# Type oneshot : la tâche démarre, fait son travail, se termine
+Type=oneshot
+# Utilisateur sous lequel s'exécute la commande
+User=deploy
+# Groupe
+Group=deploy
+# La commande à exécuter
+ExecStart=/srv/scripts/backup-db.sh
+# Répertoire de travail
+WorkingDirectory=/srv/scripts
+# Variables d'environnement si nécessaire
+Environment=&quot;DB_HOST=localhost&quot;
+Environment=&quot;BACKUP_DIR=/var/backups/db&quot;
+</div><p id="-5r1za9_38">La section <code class="code" id="-5r1za9_41">[Unit]</code> contient des m&eacute;tadonn&eacute;es et des d&eacute;pendances. La section <code class="code" id="-5r1za9_42">[Service]</code> d&eacute;crit comment ex&eacute;cuter la t&acirc;che. Notez l'absence de section <code class="code" id="-5r1za9_43">[Install]</code>: ce service n'est pas activ&eacute; directement au d&eacute;marrage, c'est le timer qui le d&eacute;clenche.</p></section><section class="chapter"><h3 id="cr-er-le-timer-systemd" data-toc="cr-er-le-timer-systemd">Cr&eacute;er le timer systemd</h3><p id="-5r1za9_44">Le fichier timer porte le m&ecirc;me nom que le service, avec l'extension <code class="code" id="-5r1za9_48">.timer</code>. Il contient la configuration temporelle :</p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/backup-db.timer
+
+[Unit]
+Description=Déclencher la sauvegarde DB chaque nuit à 3h00
+# Associe ce timer à son service
+Requires=backup-db.service
+
+[Timer]
+# Planification calendaire (syntaxe OnCalendar)
+OnCalendar=*-*-* 03:00:00
+# Décaler aléatoirement jusqu'à 5 minutes pour éviter
+# les pics de charge simultanés
+RandomizedDelaySec=300
+# Rattraper les exécutions manquées si le système
+# était éteint
+Persistent=true
+
+[Install]
+# Ce timer est géré par la cible multi-user
+WantedBy=timers.target
+</div><p id="-5r1za9_46">La directive cl&eacute; est <code class="code" id="-5r1za9_49">OnCalendar</code>, qui d&eacute;finit quand le timer se d&eacute;clenche.</p><section class="chapter"><h4 id="la-syntaxe-oncalendar" data-toc="la-syntaxe-oncalendar">La syntaxe OnCalendar</h4><p id="-5r1za9_50">La syntaxe <code class="code" id="-5r1za9_56">OnCalendar</code> de systemd est plus lisible que les cinq champs de cron. Elle suit le format : <code class="code" id="-5r1za9_57">jour_semaine ann&eacute;e-mois-jour heure:minute:seconde</code></p><div class="code-block" data-lang="ini">
+# Chaque jour à 3h00
+OnCalendar=daily
+OnCalendar=*-*-* 03:00:00
+
+# Chaque heure (équivalents)
+OnCalendar=hourly
+OnCalendar=*-*-* *:00:00
+
+# Chaque lundi à 9h00
+OnCalendar=Mon *-*-* 09:00:00
+
+# Le 1er de chaque mois à minuit
+OnCalendar=*-*-01 00:00:00
+
+# Toutes les 5 minutes
+OnCalendar=*-*-* *:0/5:00
+
+# Du lundi au vendredi à 8h30
+OnCalendar=Mon..Fri *-*-* 08:30:00
+
+# Mots-clés prédéfinis
+OnCalendar=minutely    # Chaque minute
+OnCalendar=hourly      # Chaque heure
+OnCalendar=daily       # Chaque jour à minuit
+OnCalendar=weekly      # Chaque lundi à minuit
+OnCalendar=monthly     # Le 1er de chaque mois à minuit
+OnCalendar=yearly      # Le 1er janvier à minuit
+</div><p id="-5r1za9_52">Il existe aussi des directives de d&eacute;clenchement relatif, pour des t&acirc;ches qui s'ex&eacute;cutent <span class="emphasis" id="-5r1za9_58">apr&egrave;s</span> le d&eacute;marrage du syst&egrave;me plut&ocirc;t qu'&agrave; une heure pr&eacute;cise :</p><div class="code-block" data-lang="ini">
+# 5 minutes après le démarrage du système
+OnBootSec=5min
+
+# 10 minutes après l'activation du timer
+OnActiveSec=10min
+
+# 30 secondes après la dernière exécution du service
+OnUnitActiveSec=30s
+</div><aside class="prompt" data-type="tip" data-title="" id="-5r1za9_54"><p>Utilisez la commande suivante pour v&eacute;rifier votre expression <code class="code" id="-5r1za9_59">OnCalendar</code> avant de l'activer : </p><div class="code-block" data-lang="bash">
+systemd-analyze calendar &quot;Mon *-*-* 09:00:00&quot;
+</div><p id="-5r1za9_61">Elle affiche les prochaines dates d'ex&eacute;cution et confirme que la syntaxe est correcte.</p></aside></section></section><section class="chapter"><h3 id="activer-et-g-rer-un-timer" data-toc="activer-et-g-rer-un-timer">Activer et g&eacute;rer un timer</h3><p id="-5r1za9_62">Une fois vos fichiers cr&eacute;&eacute;s, quelques commandes suffisent pour mettre le timer en service :</p><div class="code-block" data-lang="bash">
+# Informer systemd des nouveaux fichiers (obligatoire après création
+# ou modification)
+sudo systemctl daemon-reload
+
+# Activer le timer (le démarrer maintenant ET au prochain boot)
+sudo systemctl enable --now backup-db.timer
+
+# Vérifier l'état du timer
+systemctl status backup-db.timer
+
+# Lister tous les timers actifs
+systemctl list-timers
+
+# Déclencher manuellement le service (pour tester)
+sudo systemctl start backup-db.service
+
+# Consulter les logs du service
+journalctl -u backup-db.service
+
+# Suivre les logs en temps réel
+journalctl -u backup-db.service -f
+
+# Voir les dernières exécutions
+journalctl -u backup-db.service --since &quot;24 hours ago&quot;
+
+# Désactiver le timer
+sudo systemctl disable --now backup-db.timer
+</div><p id="-5r1za9_64">La sortie de <code class="code" id="-5r1za9_68">systemctl list-timers</code> est particuli&egrave;rement utile : elle affiche pour chaque timer le temps restant avant la prochaine ex&eacute;cution et l'heure de la derni&egrave;re ex&eacute;cution :</p><div class="code-block" data-lang="none">
+NEXT                         LEFT          LAST                         PASSED
+Sun 2025-01-05 03:00:00 CET  6h left       Sat 2025-01-04 03:00:00 CET  17h ago
+</div><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-5r1za9_69">Voici un exemple complet : un timer qui nettoie les sessions expir&eacute;es d'une application web toutes les heures.</p><p id="-5r1za9_70"><span class="control" id="-5r1za9_78">&Eacute;tape 1 : le script</span></p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# /srv/scripts/clean-sessions.sh
+# Nettoyage des sessions expirées (plus de 60 minutes)
+
+set -euo pipefail
+
+SESSION_DIR=&quot;/var/www/app/sessions&quot;
+LOG_PREFIX=&quot;[$(date '+%Y-%m-%d %H:%M:%S')]&quot;
+
+echo &quot;${LOG_PREFIX} Début du nettoyage des sessions&quot;
+# Supprimer les fichiers non modifiés depuis plus de 60 minutes
+count=$(find &quot;${SESSION_DIR}&quot; -type f -mmin +60 | wc -l)
+find &quot;${SESSION_DIR}&quot; -type f -mmin +60 -delete
+echo &quot;${LOG_PREFIX} ${count} sessions supprimées&quot;
+</div><p id="-5r1za9_72"><span class="control" id="-5r1za9_79">&Eacute;tape 2 : le fichier service</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/clean-sessions.service
+[Unit]
+Description=Nettoyage des sessions web expirées
+After=network.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+ExecStart=/srv/scripts/clean-sessions.sh
+</div><p id="-5r1za9_74"><span class="control" id="-5r1za9_80">&Eacute;tape 3 : le fichier timer</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/clean-sessions.timer
+[Unit]
+Description=Nettoyage des sessions - toutes les heures
+Requires=clean-sessions.service
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</div><p id="-5r1za9_76"><span class="control" id="-5r1za9_81">&Eacute;tape 4 : activation</span></p><div class="code-block" data-lang="bash">
+sudo systemctl daemon-reload
+sudo systemctl enable --now clean-sessions.timer
+# Vérification
+systemctl list-timers clean-sessions.timer
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-5r1za9_82">Vous devez cr&eacute;er un timer systemd pour g&eacute;n&eacute;rer un rapport hebdomadaire chaque lundi &agrave; 8h00. Le rapport est produit par le script <code class="code" id="-5r1za9_85">/srv/scripts/weekly-report.sh</code>, qui doit s'ex&eacute;cuter en tant qu'utilisateur <code class="code" id="-5r1za9_86">analytics</code> et groupe <code class="code" id="-5r1za9_87">analytics</code>.</p><p id="-5r1za9_83">R&eacute;digez les deux fichiers n&eacute;cessaires (<code class="code" id="-5r1za9_88">weekly-report.service</code> et <code class="code" id="-5r1za9_89">weekly-report.timer</code>) et listez les commandes d'activation.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><p id="-5r1za9_90"><span class="control" id="-5r1za9_98">Fichier service :</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/weekly-report.service
+[Unit]
+Description=Génération du rapport hebdomadaire
+After=network.target
+
+[Service]
+Type=oneshot
+User=analytics
+Group=analytics
+ExecStart=/srv/scripts/weekly-report.sh
+WorkingDirectory=/srv/scripts
+</div><p id="-5r1za9_92"><span class="control" id="-5r1za9_99">Fichier timer :</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/weekly-report.timer
+[Unit]
+Description=Rapport hebdomadaire - chaque lundi à 8h00
+Requires=weekly-report.service
+
+[Timer]
+OnCalendar=Mon *-*-* 08:00:00
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</div><p id="-5r1za9_94"><span class="control" id="-5r1za9_100">Commandes d'activation :</span></p><div class="code-block" data-lang="bash">
+# Recharger la configuration systemd
+sudo systemctl daemon-reload
+
+# Activer et démarrer le timer
+sudo systemctl enable --now weekly-report.timer
+
+# Vérifier que le timer est bien actif
+systemctl status weekly-report.timer
+
+# Vérifier la prochaine exécution
+systemctl list-timers weekly-report.timer
+
+# Tester le service manuellement
+sudo systemctl start weekly-report.service
+
+# Consulter les logs
+journalctl -u weekly-report.service --since &quot;1 hour ago&quot;
+</div><p id="-5r1za9_96"><span class="control" id="-5r1za9_101">Pourquoi <code class="code" id="-5r1za9_102">Persistent=true</code>?</span> Si le syst&egrave;me est &eacute;teint le lundi matin &agrave; 8h00 (maintenance, panne), systemd rattrapera l'ex&eacute;cution manqu&eacute;e d&egrave;s le prochain d&eacute;marrage. Sans cette option, le rapport de la semaine serait tout simplement perdu.</p></div></div></section></section></section><section class="chapter"><h3 id="cron-ou-timer-systemd-lequel-choisir" data-toc="cron-ou-timer-systemd-lequel-choisir">Cron ou timer systemd : lequel choisir ?</h3><p id="-5r1za9_103">Les deux outils coexistent sur les syst&egrave;mes Linux modernes. Voici les crit&egrave;res pour faire le bon choix :</p><p id="-5r1za9_104"><span class="control" id="-5r1za9_109">Pr&eacute;f&eacute;rez cron quand :</span></p><ul class="list _bullet" id="-5r1za9_105"><li class="list__item" id="-5r1za9_110"><p id="-5r1za9_114">La t&acirc;che est simple (une ligne de commande)</p></li><li class="list__item" id="-5r1za9_111"><p id="-5r1za9_115">Vous avez besoin d'une syntaxe universelle, portable sur tous les syst&egrave;mes Unix (y compris macOS et BSD)</p></li><li class="list__item" id="-5r1za9_112"><p id="-5r1za9_116">Vous g&eacute;rez des t&acirc;ches dans le contexte d'un utilisateur non-root sans acc&egrave;s sudo</p></li><li class="list__item" id="-5r1za9_113"><p id="-5r1za9_117">Vous voulez une solution rapide &agrave; mettre en place</p></li></ul><p id="-5r1za9_106"><span class="control" id="-5r1za9_118">Pr&eacute;f&eacute;rez les timers systemd quand :</span></p><ul class="list _bullet" id="-5r1za9_107"><li class="list__item" id="-5r1za9_119"><p id="-5r1za9_125">Vous avez besoin de logs centralis&eacute;s et consultables avec <code class="code" id="-5r1za9_126">journalctl</code></p></li><li class="list__item" id="-5r1za9_120"><p id="-5r1za9_127">Vous voulez pouvoir consulter l'heure de la derni&egrave;re ex&eacute;cution et la prochaine avec <code class="code" id="-5r1za9_128">systemctl list-timers</code></p></li><li class="list__item" id="-5r1za9_121"><p id="-5r1za9_129">La t&acirc;che est complexe et d&eacute;j&agrave; g&eacute;r&eacute;e comme un service systemd</p></li><li class="list__item" id="-5r1za9_122"><p id="-5r1za9_130">Vous avez besoin de <code class="code" id="-5r1za9_131">Persistent=true</code> pour rattraper les ex&eacute;cutions manqu&eacute;es</p></li><li class="list__item" id="-5r1za9_123"><p id="-5r1za9_132">Vous d&eacute;ployez sur des infrastructures modernes o&ugrave; systemd est la norme</p></li><li class="list__item" id="-5r1za9_124"><p id="-5r1za9_133">Vous voulez &eacute;viter les &eacute;cueils li&eacute;s au PATH de cron</p></li></ul></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-5r1za9_134">Vous travaillez sur un serveur de production qui h&eacute;berge une application Node.js. Le chef de projet vous demande de mettre en place deux automatisations critiques via systemd :</p><p id="-5r1za9_135"><span class="control" id="-5r1za9_139">Automatisation 1 : cleanup des images upload&eacute;es</span> Le script <code class="code" id="-5r1za9_140">/srv/app/scripts/cleanup-images.sh</code> supprime les images temporaires de plus de 48h dans <code class="code" id="-5r1za9_141">/srv/app/uploads/tmp/</code>. Il doit s'ex&eacute;cuter tous les jours &agrave; 4h00, en tant qu'utilisateur <code class="code" id="-5r1za9_142">nodeapp</code>, groupe <code class="code" id="-5r1za9_143">nodeapp</code>. L'ex&eacute;cution manqu&eacute;e (si le serveur &eacute;tait &eacute;teint) doit &ecirc;tre rattrap&eacute;e au prochain d&eacute;marrage.</p><p id="-5r1za9_136"><span class="control" id="-5r1za9_144">Automatisation 2 : ping de monitoring</span> Le script <code class="code" id="-5r1za9_145">/srv/app/scripts/heartbeat.sh</code> envoie un signal &agrave; votre outil de monitoring externe (Uptime Kuma, Healthchecks.io, etc.), permettant de d&eacute;tecter si votre application s'est arr&ecirc;t&eacute;e. Il doit s'ex&eacute;cuter toutes les minutes.</p><p id="-5r1za9_137">Cr&eacute;ez les quatre fichiers n&eacute;cessaires (deux services, deux timers) avec les commandes d'activation compl&egrave;tes.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-5r1za9_146"><span class="control" id="-5r1za9_156">Automatisation 1 : cleanup-images</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/cleanup-images.service
+[Unit]
+Description=Nettoyage des images uploadées temporaires (&gt;48h)
+After=network.target
+
+[Service]
+Type=oneshot
+User=nodeapp
+Group=nodeapp
+ExecStart=/srv/app/scripts/cleanup-images.sh
+WorkingDirectory=/srv/app/scripts
+</div><div class="code-block" data-lang="ini">
+# /etc/systemd/system/cleanup-images.timer
+[Unit]
+Description=Cleanup images - chaque nuit à 4h00
+Requires=cleanup-images.service
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</div><p id="-5r1za9_149"><span class="control" id="-5r1za9_157">Automatisation 2 : heartbeat</span></p><div class="code-block" data-lang="ini">
+# /etc/systemd/system/heartbeat.service
+[Unit]
+Description=Heartbeat vers le monitoring externe
+After=network.target
+
+[Service]
+Type=oneshot
+User=nodeapp
+Group=nodeapp
+ExecStart=/srv/app/scripts/heartbeat.sh
+</div><div class="code-block" data-lang="ini">
+# /etc/systemd/system/heartbeat.timer
+[Unit]
+Description=Heartbeat monitoring - chaque minute
+Requires=heartbeat.service
+
+[Timer]
+OnCalendar=minutely
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+</div><p id="-5r1za9_152"><span class="control" id="-5r1za9_158">Commandes d'activation :</span></p><div class="code-block" data-lang="bash">
+# Recharger systemd après ajout des fichiers
+sudo systemctl daemon-reload
+
+# Activer les deux timers
+sudo systemctl enable --now cleanup-images.timer
+sudo systemctl enable --now heartbeat.timer
+
+# Vérifier l'état des deux timers
+systemctl list-timers cleanup-images.timer heartbeat.timer
+
+# Tester manuellement les services
+sudo systemctl start cleanup-images.service
+sudo systemctl start heartbeat.service
+
+# Consulter les logs
+journalctl -u cleanup-images.service -n 20
+journalctl -u heartbeat.service -n 20
+</div><p id="-5r1za9_154"><span class="control" id="-5r1za9_159">Analyse des choix :</span></p><ul class="list _bullet" id="-5r1za9_155"><li class="list__item" id="-5r1za9_160"><p id="-5r1za9_163"><code class="code" id="-5r1za9_164">Persistent=true</code> pour le cleanup : si le serveur est red&eacute;marr&eacute; apr&egrave;s 4h00, la t&acirc;che s'ex&eacute;cutera d&egrave;s le boot pour r&eacute;cup&eacute;rer l'ex&eacute;cution manqu&eacute;e.</p></li><li class="list__item" id="-5r1za9_161"><p id="-5r1za9_165"><code class="code" id="-5r1za9_166">Persistent=false</code> pour le heartbeat : il n'est pas utile de rattraper les heartbeats manqu&eacute;s. La prochaine ex&eacute;cution &agrave; la prochaine minute suffit.</p></li><li class="list__item" id="-5r1za9_162"><p id="-5r1za9_167"><code class="code" id="-5r1za9_168">RandomizedDelaySec=300</code> pour le cleanup (pas de d&eacute;lai pour le heartbeat) : ajouter un d&eacute;lai al&eacute;atoire de 0 &agrave; 5 minutes &eacute;vite les pics de charge si plusieurs serveurs ex&eacute;cutent la m&ecirc;me t&acirc;che en m&ecirc;me temps.</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-5r1za9_169">Les timers systemd apportent une couche de robustesse et de visibilit&eacute; que cron ne peut pas offrir nativement. Avec <code class="code" id="-5r1za9_171">journalctl</code>, vous avez acc&egrave;s &agrave; l'historique complet des ex&eacute;cutions. Avec <code class="code" id="-5r1za9_172">systemctl list-timers</code>, vous voyez d'un coup d'&oelig;il l'&eacute;tat de toute votre planification. Et avec <code class="code" id="-5r1za9_173">Persistent=true</code>, vous ne perdez plus jamais une ex&eacute;cution &agrave; cause d'un red&eacute;marrage serveur.</p><p id="-5r1za9_170">La distinction cl&eacute; &agrave; retenir est architecturale : un timer systemd s&eacute;pare le <span class="emphasis" id="-5r1za9_174">quand</span> (le fichier <code class="code" id="-5r1za9_175">.timer</code>) du <span class="emphasis" id="-5r1za9_176">quoi</span> (le fichier <code class="code" id="-5r1za9_177">.service</code>). Cette s&eacute;paration permet aussi de d&eacute;clencher le service manuellement pour tester, ind&eacute;pendamment du timer. Vous disposez maintenant de tous les outils pour automatiser fiablement vos t&acirc;ches de maintenance et d'exploitation.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-17-01.html" class="navigation-links__prev">Partie 1 &mdash; cron, le planificateur Unix</a><a href="module-17-99-tp.html" class="navigation-links__next">TP : Automatisation d'un serveur de production</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

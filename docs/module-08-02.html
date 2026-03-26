@@ -1,0 +1,214 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.841372"><title>Partie 2 &mdash; Visualiser les processus | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Visualiser les processus | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Visualiser les processus | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-02.html#webpage",
+    "url": "writerside-documentation/module-08-02.html",
+    "name": "Partie 2 &mdash; Visualiser les processus | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-02" data-main-title="Partie 2 — Visualiser les processus" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 — Gestion des processus"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-02" id="module-08-02.md">Partie 2 — Visualiser les processus</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jwa64f_6">Vous savez maintenant ce qu'est un processus. Il est temps d'apprendre &agrave; les observer. Imaginez un contr&ocirc;leur a&eacute;rien : il ne pilote pas les avions lui-m&ecirc;me, mais il surveille tous les vols sur son radar, voit leur position, leur altitude, leur vitesse, et intervient si quelque chose ne va pas. Votre terminal est ce radar pour les processus de votre syst&egrave;me.</p><p id="-jwa64f_7">Linux met &agrave; votre disposition plusieurs outils compl&eacute;mentaires : <code class="code" id="-jwa64f_12">ps</code> pour une photographie instantan&eacute;e et scriptable, <code class="code" id="-jwa64f_13">top</code> pour un monitoring temps r&eacute;el, et <code class="code" id="-jwa64f_14">htop</code> pour une exp&eacute;rience interactive plus riche. Chacun a ses forces ; un bon d&eacute;veloppeur sait lequel utiliser selon la situation.</p><section class="chapter"><h3 id="la-commande-ps-la-photographie-des-processus" data-toc="la-commande-ps-la-photographie-des-processus">La commande <code class="code" id="-jwa64f_27">ps</code>: la photographie des processus</h3><p id="-jwa64f_16">Comment obtenir une liste pr&eacute;cise des processus, filtrable et int&eacute;grable dans des scripts ?</p><p id="-jwa64f_17"><code class="code" id="-jwa64f_28">ps</code> (Process Status) affiche une photographie de l'&eacute;tat des processus &agrave; l'instant T. C'est un outil de choix pour les scripts et pour les requ&ecirc;tes pr&eacute;cises car sa sortie est stable et analysable avec <code class="code" id="-jwa64f_29">grep</code>, <code class="code" id="-jwa64f_30">awk</code> ou <code class="code" id="-jwa64f_31">sort</code>.</p><p id="-jwa64f_18"><code class="code" id="-jwa64f_32">ps</code> supporte deux syntaxes d'options, ce qui peut pr&ecirc;ter &agrave; confusion :</p><ul class="list _bullet" id="-jwa64f_19"><li class="list__item" id="-jwa64f_33"><p id="-jwa64f_35"><span class="control" id="-jwa64f_36">Syntaxe BSD</span> (sans tiret) : <code class="code" id="-jwa64f_37">ps aux</code></p></li><li class="list__item" id="-jwa64f_34"><p id="-jwa64f_38"><span class="control" id="-jwa64f_39">Syntaxe Unix</span> (avec tiret) : <code class="code" id="-jwa64f_40">ps -ef</code></p></li></ul><div class="code-block" data-lang="bash">
+# Syntaxe BSD : tous les processus, format étendu
+ps aux
+
+# Syntaxe Unix : tous les processus, format complet
+ps -ef
+
+# Colonnes de ps aux :
+# USER  PID  %CPU  %MEM  VSZ   RSS   TTY  STAT  START  TIME  COMMAND
+</div><p id="-jwa64f_21">D&eacute;cortiquons les colonnes importantes :</p><ul class="list _bullet" id="-jwa64f_22"><li class="list__item" id="-jwa64f_41"><p id="-jwa64f_50"><span class="control" id="-jwa64f_51">PID</span>: identifiant du processus</p></li><li class="list__item" id="-jwa64f_42"><p id="-jwa64f_52"><span class="control" id="-jwa64f_53">%CPU</span>: pourcentage CPU consomm&eacute; (peut d&eacute;passer 100 % sur multi-core)</p></li><li class="list__item" id="-jwa64f_43"><p id="-jwa64f_54"><span class="control" id="-jwa64f_55">%MEM</span>: pourcentage de la RAM physique utilis&eacute;e</p></li><li class="list__item" id="-jwa64f_44"><p id="-jwa64f_56"><span class="control" id="-jwa64f_57">VSZ</span>: taille virtuelle en Ko (m&eacute;moire allou&eacute;e)</p></li><li class="list__item" id="-jwa64f_45"><p id="-jwa64f_58"><span class="control" id="-jwa64f_59">RSS</span>: Resident Set Size &mdash; m&eacute;moire r&eacute;ellement en RAM (en Ko)</p></li><li class="list__item" id="-jwa64f_46"><p id="-jwa64f_60"><span class="control" id="-jwa64f_61">STAT</span>: &eacute;tat du processus (R, S, D, T, Z)</p></li><li class="list__item" id="-jwa64f_47"><p id="-jwa64f_62"><span class="control" id="-jwa64f_63">START</span>: heure ou date de d&eacute;marrage</p></li><li class="list__item" id="-jwa64f_48"><p id="-jwa64f_64"><span class="control" id="-jwa64f_65">TIME</span>: temps CPU total consomm&eacute;</p></li><li class="list__item" id="-jwa64f_49"><p id="-jwa64f_66"><span class="control" id="-jwa64f_67">COMMAND</span>: commande avec ses arguments</p></li></ul><div class="code-block" data-lang="bash">
+# Afficher uniquement les processus de l'utilisateur courant
+ps u
+
+# Afficher un processus spécifique par PID
+ps -p 1234 -o pid,ppid,stat,comm,args
+
+# Afficher les processus triés par consommation CPU
+ps aux --sort=-%cpu | head -10
+
+# Afficher les processus triés par consommation mémoire
+ps aux --sort=-%mem | head -10
+
+# Rechercher un processus par nom
+ps aux | grep node
+
+# Afficher les enfants d'un processus (format arbre)
+ps --forest -o pid,ppid,stat,comm -p 1024 --ppid 1024
+</div><section class="chapter"><h4 id="format-personnalis-avec-o" data-toc="format-personnalis-avec-o">Format personnalis&eacute; avec <code class="code" id="-jwa64f_71">-o</code></h4><p id="-jwa64f_69">L'option <code class="code" id="-jwa64f_72">-o</code> permet de choisir exactement les colonnes affich&eacute;es. C'est tr&egrave;s utile dans les scripts :</p><div class="code-block" data-lang="bash">
+# Format personnalisé : PID, nom, CPU, mémoire, état
+ps -eo pid,comm,%cpu,%mem,stat --sort=-%cpu | head -20
+
+# Trouver le PID d'un processus par son nom exactement
+ps -C node -o pid=
+
+# Afficher PID et commande pour un PID donné
+ps -p 42 -o pid=,comm=
+</div></section><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="-jwa64f_73">Sc&eacute;nario courant : votre application Node.js se plaint que le port 3000 est d&eacute;j&agrave; occup&eacute;. Vous voulez savoir quel processus l'utilise et obtenir son PID pour le terminer.</p><div class="code-block" data-lang="bash">
+# Étape 1 : trouver le PID du processus sur le port 3000
+# (méthode réseau — vue en détail dans le module réseau)
+lsof -ti :3000
+
+# Étape 2 : en avoir plus d'informations
+PID=$(lsof -ti :3000)
+ps -p $PID -o pid,ppid,user,stat,comm,args
+
+# Étape 3 : vérifier si c'est bien notre application
+ps -p $PID -o pid,comm,args
+# Résultat : 2345 node  node server.js
+
+# Étape 4 : mémoriser pour terminer plus tard
+echo &quot;Processus à terminer : $PID&quot;
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-jwa64f_75">En utilisant uniquement <code class="code" id="-jwa64f_78">ps</code> et ses options, r&eacute;pondez aux questions suivantes sur votre syst&egrave;me :</p><ol class="list _decimal" id="-jwa64f_76" type="1"><li class="list__item" id="-jwa64f_79"><p id="-jwa64f_83">Combien de processus <code class="code" id="-jwa64f_84">bash</code> tournent en ce moment ?</p></li><li class="list__item" id="-jwa64f_80"><p id="-jwa64f_85">Quel est le processus qui consomme le plus de m&eacute;moire RSS ?</p></li><li class="list__item" id="-jwa64f_81"><p id="-jwa64f_86">Y a-t-il des processus dans l'&eacute;tat &quot;D&quot; (disk sleep) ?</p></li><li class="list__item" id="-jwa64f_82"><p id="-jwa64f_87">Affichez uniquement le PID et le nom de tous les processus dont le parent est PID 1.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Nombre de processus bash
+ps aux | grep -c '[b]ash'
+# Le pattern [b]ash évite que grep se compte lui-même
+
+# Méthode plus propre :
+pgrep -c bash
+
+# 2. Processus consommant le plus de mémoire RSS
+ps aux --sort=-rss | head -2 | tail -1
+# (head -2 pour sauter l'en-tête, tail -1 pour le premier résultat)
+
+# Format plus lisible :
+ps -eo pid,comm,rss --sort=-rss | head -6
+
+# 3. Processus en disk sleep (état D)
+ps aux | awk '$8 ~ /D/ {print $0}'
+# (La colonne 8 est STAT dans ps aux)
+
+# 4. Enfants directs de PID 1
+ps --ppid 1 -o pid,comm
+</div><p id="-jwa64f_89"><span class="control" id="-jwa64f_91">Astuce</span>: le pattern <code class="code" id="-jwa64f_92">[b]ash</code> dans grep est une technique classique pour &eacute;viter que grep ne se retrouve dans ses propres r&eacute;sultats. <code class="code" id="-jwa64f_93">grep bash</code> trouverait aussi le processus <code class="code" id="-jwa64f_94">grep bash</code>, alors que <code class="code" id="-jwa64f_95">grep '[b]ash'</code> ne peut pas se trouver lui-m&ecirc;me (le pattern entre crochets ne correspond pas &agrave; la cha&icirc;ne <code class="code" id="-jwa64f_96">[b]ash</code>).</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-top-le-monitoring-en-temps-r-el" data-toc="la-commande-top-le-monitoring-en-temps-r-el">La commande <code class="code" id="-jwa64f_104">top</code>: le monitoring en temps r&eacute;el</h3><p id="-jwa64f_98">Comment surveiller l'&eacute;volution des ressources syst&egrave;me dans le temps, sans avoir &agrave; relancer <code class="code" id="-jwa64f_105">ps</code> en boucle ?</p><p id="-jwa64f_99"><code class="code" id="-jwa64f_106">top</code> affiche un tableau mis &agrave; jour toutes les 3 secondes (par d&eacute;faut) montrant les processus class&eacute;s par consommation CPU d&eacute;croissante. C'est l'outil de diagnostic imm&eacute;diat, disponible partout, sans installation.</p><div class="code-block" data-lang="bash">
+# Lancer top
+top
+
+# Lancer top avec un intervalle de rafraîchissement de 1 seconde
+top -d 1
+
+# Lancer top pour un utilisateur spécifique
+top -u deploy
+
+# Lancer top et quitter après 3 rafraîchissements (pour scripts)
+top -b -n 3 | head -30
+</div><section class="chapter"><h4 id="lire-l-en-t-te-de-top" data-toc="lire-l-en-t-te-de-top">Lire l'en-t&ecirc;te de top</h4><p id="-jwa64f_107">L'en-t&ecirc;te de <code class="code" id="-jwa64f_110">top</code> contient des informations syst&egrave;me pr&eacute;cieuses :</p><div class="code-block" data-lang="none">
+top - 14:32:15 up 3 days, 2:18,  2 users,  load average: 0.52, 0.48, 0.41
+Tasks: 234 total,   1 running, 233 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  2.3 us,  0.8 sy,  0.0 ni, 96.5 id,  0.3 wa,  0.0 hi,  0.1 si
+MiB Mem :  7856.4 total,   1234.2 free,   3421.8 used,   3200.4 buff/cache
+MiB Swap:  2048.0 total,   2048.0 free,      0.0 used.   4200.6 avail Mem
+</div><ul class="list _bullet" id="-jwa64f_109"><li class="list__item" id="-jwa64f_111"><p id="-jwa64f_115"><span class="control" id="-jwa64f_116">load average</span>: charge moyenne sur 1, 5 et 15 minutes. Une valeur inf&eacute;rieure au nombre de c&oelig;urs CPU = pas de saturation</p></li><li class="list__item" id="-jwa64f_112"><p id="-jwa64f_117"><span class="control" id="-jwa64f_118">Tasks</span>: nombre total de processus par &eacute;tat</p></li><li class="list__item" id="-jwa64f_113"><p id="-jwa64f_119"><span class="control" id="-jwa64f_121">%Cpu(s)</span>:</p><ul class="list _bullet" id="-jwa64f_120"><li class="list__item" id="-jwa64f_122"><p id="-jwa64f_126"><code class="code" id="-jwa64f_127">us</code>: processus utilisateur</p></li><li class="list__item" id="-jwa64f_123"><p id="-jwa64f_128"><code class="code" id="-jwa64f_129">sy</code>: processus syst&egrave;me (noyau)</p></li><li class="list__item" id="-jwa64f_124"><p id="-jwa64f_130"><code class="code" id="-jwa64f_131">wa</code>: attente I/O disque (&eacute;lev&eacute; = goulot d'&eacute;tranglement disque)</p></li><li class="list__item" id="-jwa64f_125"><p id="-jwa64f_132"><code class="code" id="-jwa64f_133">id</code>: idle (inactif) &mdash; devrait &ecirc;tre &eacute;lev&eacute; sur un syst&egrave;me sain</p></li></ul></li><li class="list__item" id="-jwa64f_114"><p id="-jwa64f_134"><span class="control" id="-jwa64f_135">MiB Mem / Swap</span>: utilisation m&eacute;moire. Si le swap est utilis&eacute;, votre syst&egrave;me manque de RAM</p></li></ul></section><section class="chapter"><h4 id="raccourcis-clavier-dans-top" data-toc="raccourcis-clavier-dans-top">Raccourcis clavier dans top</h4><p id="-jwa64f_136">Pendant que <code class="code" id="-jwa64f_138">top</code> tourne, ces touches modifient son comportement :</p><div class="table-wrapper"><table class="wide" id="-jwa64f_137"><thead><tr class="ijRowHead" id="-jwa64f_139"><th id="-jwa64f_151"><p>Touche</p></th><th id="-jwa64f_152"><p>Action</p></th></tr></thead><tbody><tr id="-jwa64f_140"><td id="-jwa64f_153"><p><code class="code" id="-jwa64f_155">q</code></p></td><td id="-jwa64f_154"><p>Quitter</p></td></tr><tr id="-jwa64f_141"><td id="-jwa64f_156"><p><code class="code" id="-jwa64f_158">h</code></p></td><td id="-jwa64f_157"><p>Afficher l'aide</p></td></tr><tr id="-jwa64f_142"><td id="-jwa64f_159"><p><code class="code" id="-jwa64f_161">M</code></p></td><td id="-jwa64f_160"><p>Trier par utilisation m&eacute;moire</p></td></tr><tr id="-jwa64f_143"><td id="-jwa64f_162"><p><code class="code" id="-jwa64f_164">P</code></p></td><td id="-jwa64f_163"><p>Trier par utilisation CPU (d&eacute;faut)</p></td></tr><tr id="-jwa64f_144"><td id="-jwa64f_165"><p><code class="code" id="-jwa64f_167">T</code></p></td><td id="-jwa64f_166"><p>Trier par temps CPU total</p></td></tr><tr id="-jwa64f_145"><td id="-jwa64f_168"><p><code class="code" id="-jwa64f_170">k</code></p></td><td id="-jwa64f_169"><p>Tuer un processus (demande le PID)</p></td></tr><tr id="-jwa64f_146"><td id="-jwa64f_171"><p><code class="code" id="-jwa64f_173">r</code></p></td><td id="-jwa64f_172"><p>Changer la priorit&eacute; (renice)</p></td></tr><tr id="-jwa64f_147"><td id="-jwa64f_174"><p><code class="code" id="-jwa64f_176">1</code></p></td><td id="-jwa64f_175"><p>Afficher chaque c&oelig;ur CPU s&eacute;par&eacute;ment</p></td></tr><tr id="-jwa64f_148"><td id="-jwa64f_177"><p><code class="code" id="-jwa64f_179">u</code></p></td><td id="-jwa64f_178"><p>Filtrer par utilisateur</p></td></tr><tr id="-jwa64f_149"><td id="-jwa64f_180"><p><code class="code" id="-jwa64f_182">f</code></p></td><td id="-jwa64f_181"><p>G&eacute;rer les colonnes affich&eacute;es</p></td></tr><tr id="-jwa64f_150"><td id="-jwa64f_183"><p><code class="code" id="-jwa64f_185">Espace</code></p></td><td id="-jwa64f_184"><p>Rafra&icirc;chir imm&eacute;diatement</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-jwa64f_186">Lancez <code class="code" id="-jwa64f_189">top</code> et r&eacute;pondez aux questions suivantes sans quitter l'interface :</p><ol class="list _decimal" id="-jwa64f_187" type="1"><li class="list__item" id="-jwa64f_190"><p id="-jwa64f_194">Quelle est la charge moyenne sur les 5 derni&egrave;res minutes ?</p></li><li class="list__item" id="-jwa64f_191"><p id="-jwa64f_195">Quelle quantit&eacute; de m&eacute;moire est disponible pour de nouveaux processus ?</p></li><li class="list__item" id="-jwa64f_192"><p id="-jwa64f_196">Affichez les processus tri&eacute;s par consommation m&eacute;moire. Quel est le premier ?</p></li><li class="list__item" id="-jwa64f_193"><p id="-jwa64f_197">Trouvez un moyen d'afficher les c&oelig;urs CPU individuellement. Combien en avez-vous ?</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="none">
+1. Load average 5 min : ligne &quot;top - HH:MM:SS up ... load average: X, [Y], Z&quot;
+   → C'est la deuxième valeur
+
+2. Mémoire disponible : ligne &quot;MiB Mem&quot; → colonne &quot;avail Mem&quot;
+   (différent de &quot;free&quot; : inclut la mémoire buffer/cache récupérable)
+
+3. Trier par mémoire : appuyer sur M (majuscule)
+   Le premier processus affiché est le plus gourmand en RAM
+
+4. Afficher les cœurs individuels : appuyer sur 1
+   Chaque ligne Cpu0, Cpu1... correspond à un cœur logique
+</div><p id="-jwa64f_199"><span class="control" id="-jwa64f_201">&Agrave; noter</span>: &quot;avail Mem&quot; est plus pertinent que &quot;free&quot; pour savoir si votre syst&egrave;me peut lancer de nouveaux processus. Linux utilise la m&eacute;moire &quot;free&quot; pour le cache disque (buff/cache), ce qui am&eacute;liore les performances. Cette m&eacute;moire est imm&eacute;diatement r&eacute;cup&eacute;rable si un nouveau processus en a besoin.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-htop-le-monitoring-interactif" data-toc="la-commande-htop-le-monitoring-interactif">La commande <code class="code" id="-jwa64f_209">htop</code>: le monitoring interactif</h3><p id="-jwa64f_203"><code class="code" id="-jwa64f_210">top</code> fait le travail, mais son interface est aust&egrave;re et ses raccourcis peu intuitifs. <code class="code" id="-jwa64f_211">htop</code> est une alternative moderne, color&eacute;e et enti&egrave;rement interactive &agrave; la souris, disponible &agrave; l'installation sur toutes les distributions.</p><div class="code-block" data-lang="bash">
+# Installer htop si absent
+sudo apt install htop
+
+# Lancer htop
+htop
+
+# Lancer htop pour un utilisateur spécifique
+htop -u deploy
+
+# Lancer htop avec mise à jour toutes les secondes
+htop -d 10  # -d exprimé en dixièmes de seconde
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 526.84375 278"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="526.84375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M113.531,35L130.858,35C148.185,35,182.839,35,209.563,35C236.288,35,255.083,35,273.212,35C291.341,35,308.803,35,317.535,35L326.266,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_1" d="M102.727,139L121.854,139C140.982,139,179.237,139,207.568,139C235.9,139,254.307,139,272.048,139C289.789,139,306.863,139,315.4,139L323.938,139"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_2" d="M107.109,243L125.507,243C143.904,243,180.698,243,207.758,243C234.819,243,252.146,243,268.806,243C285.466,243,301.46,243,309.456,243L317.453,243"></path></g><g class="edgeLabels"><g transform="translate(217.4921875, 35)" class="edgeLabel"><g transform="translate(-78.9609375, -12)" class="label"><foreignObject height="24" width="157.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>instantané, scriptable</p></span></div></foreignObject></g></g><g transform="translate(217.4921875, 139)" class="edgeLabel"><g transform="translate(-72.8359375, -12)" class="label"><foreignObject height="24" width="145.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>temps réel, minimal</p></span></div></foreignObject></g></g><g transform="translate(217.4921875, 243)" class="edgeLabel"><g transform="translate(-57.515625, -12)" class="label"><foreignObject height="24" width="115.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>interactif, riche</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(60.765625, 35)" id="flowchart-A-1679" class="node default"><rect height="54" width="105.53125" y="-27" x="-52.765625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-22.765625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="45.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>ps aux</p></span></div></foreignObject></g></g><g transform="translate(420.1484375, 35)" id="flowchart-B-1680" class="node default"><rect height="54" width="179.765625" y="-27" x="-89.8828125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-59.8828125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="119.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Analyse / scripts</p></span></div></foreignObject></g></g><g transform="translate(60.765625, 139)" id="flowchart-C-1681" class="node default"><rect height="54" width="83.921875" y="-27" x="-41.9609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-11.9609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="23.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>top</p></span></div></foreignObject></g></g><g transform="translate(420.1484375, 139)" id="flowchart-D-1682" class="node default"><rect height="54" width="184.421875" y="-27" x="-92.2109375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-62.2109375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="124.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Diagnostic rapide</p></span></div></foreignObject></g></g><g transform="translate(60.765625, 243)" id="flowchart-E-1683" class="node default"><rect height="54" width="92.6875" y="-27" x="-46.34375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-16.34375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="32.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>htop</p></span></div></foreignObject></g></g><g transform="translate(420.1484375, 243)" id="flowchart-F-1684" class="node default"><rect height="54" width="197.390625" y="-27" x="-98.6953125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-68.6953125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="137.390625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Exploration, action</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="fonctionnalit-s-cl-s-de-htop" data-toc="fonctionnalit-s-cl-s-de-htop">Fonctionnalit&eacute;s cl&eacute;s de htop</h4><ul class="list _bullet" id="-jwa64f_212"><li class="list__item" id="-jwa64f_213"><p id="-jwa64f_220"><span class="control" id="-jwa64f_221">Barres CPU et m&eacute;moire</span> color&eacute;es en haut (vert = user, bleu = kernel, orange = iowait)</p></li><li class="list__item" id="-jwa64f_214"><p id="-jwa64f_222"><span class="control" id="-jwa64f_223">Arborescence des processus</span> activable avec F5 (vue parent-enfant visuelle)</p></li><li class="list__item" id="-jwa64f_215"><p id="-jwa64f_224"><span class="control" id="-jwa64f_225">Recherche</span> avec F3 ou <code class="code" id="-jwa64f_226">/</code>: surligne les processus correspondants</p></li><li class="list__item" id="-jwa64f_216"><p id="-jwa64f_227"><span class="control" id="-jwa64f_228">Filtrage</span> avec F4 : n'affiche que les processus correspondants</p></li><li class="list__item" id="-jwa64f_217"><p id="-jwa64f_229"><span class="control" id="-jwa64f_231">Actions</span> directement sur les processus s&eacute;lectionn&eacute;s :</p><ul class="list _bullet" id="-jwa64f_230"><li class="list__item" id="-jwa64f_232"><p id="-jwa64f_234">F9 : envoyer un signal (Kill menu)</p></li><li class="list__item" id="-jwa64f_233"><p id="-jwa64f_235">F7 / F8 : modifier la priorit&eacute; (nice)</p></li></ul></li><li class="list__item" id="-jwa64f_218"><p id="-jwa64f_236"><span class="control" id="-jwa64f_237">Navigation</span> &agrave; la souris ou au clavier</p></li><li class="list__item" id="-jwa64f_219"><p id="-jwa64f_238"><span class="control" id="-jwa64f_239">Colonnes personnalisables</span> avec F2 &rarr; Columns</p></li></ul></section><section class="chapter"><h4 id="raccourcis-essentiels-de-htop" data-toc="raccourcis-essentiels-de-htop">Raccourcis essentiels de htop</h4><div class="table-wrapper"><table class="wide" id="-jwa64f_240"><thead><tr class="ijRowHead" id="-jwa64f_241"><th id="-jwa64f_254"><p>Touche</p></th><th id="-jwa64f_255"><p>Action</p></th></tr></thead><tbody><tr id="-jwa64f_242"><td id="-jwa64f_256"><p><code class="code" id="-jwa64f_258">F1</code>/<code class="code" id="-jwa64f_259">h</code></p></td><td id="-jwa64f_257"><p>Aide</p></td></tr><tr id="-jwa64f_243"><td id="-jwa64f_260"><p><code class="code" id="-jwa64f_262">F2</code></p></td><td id="-jwa64f_261"><p>Configuration</p></td></tr><tr id="-jwa64f_244"><td id="-jwa64f_263"><p><code class="code" id="-jwa64f_265">F3</code>/<code class="code" id="-jwa64f_266">/</code></p></td><td id="-jwa64f_264"><p>Rechercher un processus</p></td></tr><tr id="-jwa64f_245"><td id="-jwa64f_267"><p><code class="code" id="-jwa64f_269">F4</code></p></td><td id="-jwa64f_268"><p>Filtrer (afficher seulement les matches)</p></td></tr><tr id="-jwa64f_246"><td id="-jwa64f_270"><p><code class="code" id="-jwa64f_272">F5</code></p></td><td id="-jwa64f_271"><p>Basculer vue arbre / liste</p></td></tr><tr id="-jwa64f_247"><td id="-jwa64f_273"><p><code class="code" id="-jwa64f_275">F6</code></p></td><td id="-jwa64f_274"><p>Choisir la colonne de tri</p></td></tr><tr id="-jwa64f_248"><td id="-jwa64f_276"><p><code class="code" id="-jwa64f_278">F9</code>/<code class="code" id="-jwa64f_279">k</code></p></td><td id="-jwa64f_277"><p>Envoyer un signal au processus s&eacute;lectionn&eacute;</p></td></tr><tr id="-jwa64f_249"><td id="-jwa64f_280"><p><code class="code" id="-jwa64f_282">F10</code>/<code class="code" id="-jwa64f_283">q</code></p></td><td id="-jwa64f_281"><p>Quitter</p></td></tr><tr id="-jwa64f_250"><td id="-jwa64f_284"><p><code class="code" id="-jwa64f_286">Espace</code></p></td><td id="-jwa64f_285"><p>Marquer un processus</p></td></tr><tr id="-jwa64f_251"><td id="-jwa64f_287"><p><code class="code" id="-jwa64f_289">U</code></p></td><td id="-jwa64f_288"><p>D&eacute;marquer tous</p></td></tr><tr id="-jwa64f_252"><td id="-jwa64f_290"><p><code class="code" id="-jwa64f_292">t</code></p></td><td id="-jwa64f_291"><p>Basculer vue arborescence</p></td></tr><tr id="-jwa64f_253"><td id="-jwa64f_293"><p><code class="code" id="-jwa64f_295">H</code></p></td><td id="-jwa64f_294"><p>Afficher/masquer les threads</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="la-commande-pgrep-chercher-un-processus-par-nom" data-toc="la-commande-pgrep-chercher-un-processus-par-nom">La commande <code class="code" id="-jwa64f_299">pgrep</code>: chercher un processus par nom</h4><p id="-jwa64f_297">Quand vous avez juste besoin du PID d'un processus par son nom, sans analyser la sortie compl&egrave;te de <code class="code" id="-jwa64f_300">ps</code>:</p><div class="code-block" data-lang="bash">
+# Trouver le PID d'un processus par son nom
+pgrep node
+
+# Avec le nom du processus (-l)
+pgrep -l node
+
+# Tous les processus d'un utilisateur
+pgrep -u deploy
+
+# Processus dont le nom correspond exactement
+pgrep -x bash
+
+# Compter les processus correspondants
+pgrep -c node
+</div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jwa64f_301">Une alerte vous est remont&eacute;e : votre serveur de staging est lent. Vous vous connectez en SSH et devez &eacute;tablir un diagnostic complet en moins de 5 minutes.</p><p id="-jwa64f_302">En utilisant <code class="code" id="-jwa64f_306">ps</code>, <code class="code" id="-jwa64f_307">top</code> (ou <code class="code" id="-jwa64f_308">htop</code>) et <code class="code" id="-jwa64f_309">pgrep</code>, produisez un rapport de diagnostic qui r&eacute;pond &agrave; :</p><ol class="list _decimal" id="-jwa64f_303" type="1"><li class="list__item" id="-jwa64f_310"><p id="-jwa64f_315">Quelle est la charge CPU moyenne sur les 15 derni&egrave;res minutes ? Le syst&egrave;me est-il satur&eacute; (comparer au nombre de c&oelig;urs) ?</p></li><li class="list__item" id="-jwa64f_311"><p id="-jwa64f_316">Quels sont les 5 processus qui consomment le plus de CPU ? Et les 5 qui consomment le plus de m&eacute;moire ?</p></li><li class="list__item" id="-jwa64f_312"><p id="-jwa64f_317">Y a-t-il des processus dans un &eacute;tat anormal (D ou Z) ?</p></li><li class="list__item" id="-jwa64f_313"><p id="-jwa64f_318">Votre application (imaginons qu'elle s'appelle <code class="code" id="-jwa64f_319">myapp</code>) tourne-t-elle ? Depuis quand ?</p></li><li class="list__item" id="-jwa64f_314"><p id="-jwa64f_320">Quelle est la m&eacute;moire totale disponible pour de nouveaux processus ?</p></li></ol><p id="-jwa64f_304">&Eacute;crivez un mini-script <code class="code" id="-jwa64f_321">diagnostic.sh</code> qui produit ce rapport.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# diagnostic.sh - Rapport de diagnostic serveur
+
+set -euo pipefail
+
+echo &quot;======================================&quot;
+echo &quot;  RAPPORT DE DIAGNOSTIC SERVEUR&quot;
+echo &quot;  $(date)&quot;
+echo &quot;======================================&quot;
+echo
+
+# 1. Charge CPU
+echo &quot;--- CHARGE SYSTÈME ---&quot;
+uptime
+LOAD15=$(uptime | awk -F'load average:' '{print $2}' | \
+    awk -F',' '{print $3}' | tr -d ' ')
+CORES=$(nproc)
+echo &quot;Cœurs CPU : $CORES&quot;
+echo &quot;Load 15min : $LOAD15&quot;
+echo
+
+# 2. Top 5 processus CPU et mémoire
+echo &quot;--- TOP 5 PAR CPU ---&quot;
+ps aux --sort=-%cpu --no-headers | head -5 | \
+    awk '{printf &quot;PID %-6s CPU %-5s MEM %-5s %s\n&quot;, \
+         $2, $3, $4, $11}'
+echo
+
+echo &quot;--- TOP 5 PAR MÉMOIRE ---&quot;
+ps aux --sort=-%mem --no-headers | head -5 | \
+    awk '{printf &quot;PID %-6s CPU %-5s MEM %-5s %s\n&quot;, \
+         $2, $3, $4, $11}'
+echo
+
+# 3. Processus anormaux
+echo &quot;--- ÉTATS ANORMAUX ---&quot;
+ZOMBIES=$(ps -eo stat= | grep -c 'Z' || true)
+DISKWAIT=$(ps -eo stat= | grep -c 'D' || true)
+echo &quot;Zombies    : $ZOMBIES&quot;
+echo &quot;Disk sleep : $DISKWAIT&quot;
+if [ &quot;$ZOMBIES&quot; -gt 0 ]; then
+    echo &quot;Détail zombies :&quot;
+    ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'
+fi
+echo
+
+# 4. Application myapp
+echo &quot;--- APPLICATION myapp ---&quot;
+if pgrep -x myapp &gt; /dev/null 2&gt;&amp;1; then
+    MYAPP_PID=$(pgrep -x myapp)
+    ps -p &quot;$MYAPP_PID&quot; -o pid,stat,start,time,comm
+else
+    echo &quot;ATTENTION : myapp ne tourne pas !&quot;
+fi
+echo
+
+# 5. Mémoire disponible
+echo &quot;--- MÉMOIRE ---&quot;
+free -h
+echo
+
+echo &quot;======================================&quot;
+echo &quot;  FIN DU RAPPORT&quot;
+echo &quot;======================================&quot;
+</div><div class="code-block" data-lang="bash">
+# Rendre exécutable et lancer
+chmod +x diagnostic.sh
+./diagnostic.sh
+</div><p id="-jwa64f_324"><span class="control" id="-jwa64f_325">Interpr&eacute;tation de la charge</span>: si la valeur de load average sur 15 minutes d&eacute;passe le nombre de c&oelig;urs, votre syst&egrave;me est satur&eacute;. Par exemple, un load de 8.5 sur un serveur 4 c&oelig;urs signifie que les processus attendent en moyenne 2 fois pour obtenir du CPU.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jwa64f_326">Vous avez maintenant trois outils compl&eacute;mentaires pour observer les processus Linux. <code class="code" id="-jwa64f_328">ps</code> est votre couteau suisse pour les scripts et les requ&ecirc;tes pr&eacute;cises : sa sortie structur&eacute;e se pr&ecirc;te &agrave; l'analyse par <code class="code" id="-jwa64f_329">awk</code>, <code class="code" id="-jwa64f_330">grep</code> et <code class="code" id="-jwa64f_331">sort</code>. <code class="code" id="-jwa64f_332">top</code> vous donne une vue temps r&eacute;el imm&eacute;diate, sans installation, pr&eacute;sent sur tous les syst&egrave;mes. <code class="code" id="-jwa64f_333">htop</code> offre une exp&eacute;rience interactive plus riche pour l'exploration et l'action directe.</p><p id="-jwa64f_327">Ces outils ne servent pas uniquement &agrave; satisfaire votre curiosit&eacute; : ils sont votre premier r&eacute;flexe face &agrave; un probl&egrave;me de performance. Dans la partie suivante, vous allez apprendre &agrave; agir sur ces processus : les lancer en arri&egrave;re-plan, les suspendre, les reprendre, et les terminer proprement.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-01.html" class="navigation-links__prev">Partie 1 &mdash; Qu'est-ce qu'un processus ?</a><a href="module-08-03.html" class="navigation-links__next">Partie 3 &mdash; G&eacute;rer les processus</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

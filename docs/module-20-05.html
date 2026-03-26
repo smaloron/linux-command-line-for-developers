@@ -1,0 +1,489 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.249316"><title>Atelier 5 &mdash; &Eacute;crire des scripts Bash | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-bonnes-pratiques-avant-d-crire-la-premi-re-ligne","level":0,"title":"Étape 1 : Bonnes pratiques avant d\u0027écrire la première ligne","anchor":"#tape-1-bonnes-pratiques-avant-d-crire-la-premi-re-ligne"},{"id":"tape-2-script-de-setup-d-environnement","level":0,"title":"Étape 2 : Script de setup d\u0027environnement","anchor":"#tape-2-script-de-setup-d-environnement"},{"id":"tape-3-script-de-d-ploiement","level":0,"title":"Étape 3 : Script de déploiement","anchor":"#tape-3-script-de-d-ploiement"},{"id":"tape-4-script-de-backup-avec-rotation","level":0,"title":"Étape 4 : Script de backup avec rotation","anchor":"#tape-4-script-de-backup-avec-rotation"},{"id":"tape-5-rendre-les-scripts-configurables","level":0,"title":"Étape 5 : Rendre les scripts configurables","anchor":"#tape-5-rendre-les-scripts-configurables"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 5 &mdash; &Eacute;crire des scripts Bash | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-05.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 5 &mdash; &Eacute;crire des scripts Bash | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-05.html#webpage",
+    "url": "writerside-documentation/module-20-05.html",
+    "name": "Atelier 5 &mdash; &Eacute;crire des scripts Bash | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-05" data-main-title="Atelier 5 — Écrire des scripts Bash" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-05" id="module-20-05.md">Atelier 5 — Écrire des scripts Bash</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n1iuk_11">Vous g&eacute;rez l'infrastructure de d&eacute;veloppement de votre &eacute;quipe. Chaque semaine, les m&ecirc;mes t&acirc;ches se r&eacute;p&egrave;tent : lancer les tests, d&eacute;ployer sur staging, faire un backup de la base de donn&eacute;es, v&eacute;rifier que les services fonctionnent. &Agrave; chaque fois, vous tapez les m&ecirc;mes commandes, dans le m&ecirc;me ordre, avec le risque d'en oublier une.</p><p id="-8n1iuk_12">Un d&eacute;veloppeur efficace automatise. L'automatisation commence par quelques scripts Bash bien &eacute;crits. Ces scripts ne sont pas de simples suites de commandes : ils g&egrave;rent les erreurs, informent l'op&eacute;rateur, et s'adaptent &agrave; leur environnement.</p><p id="-8n1iuk_13">Cet atelier vous fait &eacute;crire trois scripts r&eacute;alistes, du plus simple au plus complexe : un script de setup d'environnement, un script de d&eacute;ploiement, et un script de backup avec rotation.</p><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n1iuk_17"><li class="list__item" id="-8n1iuk_18"><p id="-8n1iuk_22">&Eacute;crire des scripts Bash robustes avec gestion des erreurs</p></li><li class="list__item" id="-8n1iuk_19"><p id="-8n1iuk_23">Utiliser les variables, les conditions et les boucles en situation r&eacute;elle</p></li><li class="list__item" id="-8n1iuk_20"><p id="-8n1iuk_24">Impl&eacute;menter une rotation de sauvegardes</p></li><li class="list__item" id="-8n1iuk_21"><p id="-8n1iuk_25">Rendre les scripts configurables et r&eacute;utilisables</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n1iuk_26">2h30</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n1iuk_27"><li class="list__item" id="-8n1iuk_29"><p id="-8n1iuk_31">Ma&icirc;trise du module 14 (Scripting Bash)</p></li><li class="list__item" id="-8n1iuk_30"><p id="-8n1iuk_32">Un environnement Linux avec <code class="code" id="-8n1iuk_33">bash</code>, <code class="code" id="-8n1iuk_34">git</code> (optionnel), <code class="code" id="-8n1iuk_35">tar</code></p></li></ul></section></section><section class="chapter"><h2 id="tape-1-bonnes-pratiques-avant-d-crire-la-premi-re-ligne" data-toc="tape-1-bonnes-pratiques-avant-d-crire-la-premi-re-ligne">&Eacute;tape 1 : Bonnes pratiques avant d'&eacute;crire la premi&egrave;re ligne</h2><section class="chapter"><h3 id="1-1-l-en-t-te-obligatoire" data-toc="1-1-l-en-t-te-obligatoire">1.1 L'en-t&ecirc;te obligatoire</h3><p id="-8n1iuk_38">Tout script Bash professionnel commence par ces trois lignes :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -euo pipefail
+
+# Description courte du script
+# Auteur : Votre Nom
+# Date : $(date '+%Y-%m-%d')
+</div><p id="-8n1iuk_40">Ce que fait <code class="code" id="-8n1iuk_43">set -euo pipefail</code>:</p><ul class="list _bullet" id="-8n1iuk_41"><li class="list__item" id="-8n1iuk_44"><p id="-8n1iuk_47"><code class="code" id="-8n1iuk_48">-e</code>: stoppe le script d&egrave;s qu'une commande &eacute;choue</p></li><li class="list__item" id="-8n1iuk_45"><p id="-8n1iuk_49"><code class="code" id="-8n1iuk_50">-u</code>: stoppe le script si une variable non d&eacute;finie est utilis&eacute;e</p></li><li class="list__item" id="-8n1iuk_46"><p id="-8n1iuk_51"><code class="code" id="-8n1iuk_52">-o pipefail</code>: propage les erreurs dans les pipes</p></li></ul><p id="-8n1iuk_42">Sans ces options, un script peut continuer &agrave; s'ex&eacute;cuter apr&egrave;s une erreur silencieuse, avec des cons&eacute;quences impr&eacute;visibles.</p></section><section class="chapter"><h3 id="1-2-journalisation-minimale" data-toc="1-2-journalisation-minimale">1.2 Journalisation minimale</h3><div class="code-block" data-lang="bash">
+# Préparer le répertoire de travail
+mkdir -p ~/atelier-05/scripts ~/atelier-05/logs
+
+# Fonctions de log réutilisables
+cat &gt; ~/atelier-05/scripts/_utils.sh &lt;&lt; 'EOF'
+#!/bin/bash
+# Fonctions utilitaires partagées entre les scripts
+
+LOG_FILE=&quot;${LOG_FILE:-/tmp/scripts.log}&quot;
+
+log_info() {
+    local message=&quot;$1&quot;
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] [INFO]  $message&quot; \
+        | tee -a &quot;$LOG_FILE&quot;
+}
+
+log_warn() {
+    local message=&quot;$1&quot;
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] [WARN]  $message&quot; \
+        | tee -a &quot;$LOG_FILE&quot; &gt;&amp;2
+}
+
+log_error() {
+    local message=&quot;$1&quot;
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] [ERROR] $message&quot; \
+        | tee -a &quot;$LOG_FILE&quot; &gt;&amp;2
+}
+
+log_success() {
+    local message=&quot;$1&quot;
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] [OK]    $message&quot; \
+        | tee -a &quot;$LOG_FILE&quot;
+}
+EOF
+</div></section></section><section class="chapter"><h2 id="tape-2-script-de-setup-d-environnement" data-toc="tape-2-script-de-setup-d-environnement">&Eacute;tape 2 : Script de setup d'environnement</h2><p id="-8n1iuk_55">Ce script installe et configure un environnement de d&eacute;veloppement Node.js sur un nouveau serveur Ubuntu.</p><section class="chapter"><h3 id="2-1-crire-le-script" data-toc="2-1-crire-le-script">2.1 &Eacute;crire le script</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-05/scripts/setup_env.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+# ==========================================================
+# setup_env.sh — Configure un environnement de dev Node.js
+# ==========================================================
+
+# Importer les utilitaires de log
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+source &quot;$SCRIPT_DIR/_utils.sh&quot;
+
+# -- Configuration ------------------------------------------
+NODE_VERSION=&quot;20&quot;
+APP_USER=&quot;${1:-deploy}&quot;  # Premier argument ou &quot;deploy&quot; par défaut
+APP_DIR=&quot;/srv/app&quot;
+
+# -- Fonctions ----------------------------------------------
+check_root() {
+    if [ &quot;$(id -u)&quot; -ne 0 ]; then
+        log_error &quot;Ce script doit être exécuté avec sudo.&quot;
+        exit 1
+    fi
+}
+
+install_packages() {
+    log_info &quot;Mise à jour du système...&quot;
+    apt-get update -qq
+    log_info &quot;Installation des paquets essentiels...&quot;
+    apt-get install -y -q \
+        curl \
+        git \
+        build-essential \
+        jq \
+        htop \
+        tree
+    log_success &quot;Paquets installés.&quot;
+}
+
+install_nodejs() {
+    if command -v node &amp;&gt;/dev/null; then
+        local current_version
+        current_version=$(node --version)
+        log_warn &quot;Node.js déjà installé : $current_version&quot;
+        return 0
+    fi
+
+    log_info &quot;Installation de Node.js $NODE_VERSION...&quot;
+    curl -fsSL \
+        &quot;https://deb.nodesource.com/setup_${NODE_VERSION}.x&quot; \
+        | bash -
+    apt-get install -y nodejs
+    log_success &quot;Node.js installé : $(node --version)&quot;
+}
+
+create_app_user() {
+    if id &quot;$APP_USER&quot; &amp;&gt;/dev/null; then
+        log_warn &quot;L'utilisateur '$APP_USER' existe déjà.&quot;
+        return 0
+    fi
+    log_info &quot;Création de l'utilisateur '$APP_USER'...&quot;
+    useradd -m -s /bin/bash &quot;$APP_USER&quot;
+    log_success &quot;Utilisateur '$APP_USER' créé.&quot;
+}
+
+setup_app_directory() {
+    log_info &quot;Création du répertoire applicatif '$APP_DIR'...&quot;
+    mkdir -p &quot;$APP_DIR&quot;
+    chown -R &quot;$APP_USER:$APP_USER&quot; &quot;$APP_DIR&quot;
+    chmod 755 &quot;$APP_DIR&quot;
+    log_success &quot;Répertoire '$APP_DIR' configuré.&quot;
+}
+
+configure_git() {
+    log_info &quot;Configuration de Git...&quot;
+    git config --system core.autocrlf false
+    git config --system init.defaultBranch main
+    log_success &quot;Git configuré.&quot;
+}
+
+# -- Gestionnaire d'erreur ----------------------------------
+on_error() {
+    log_error &quot;Le script a échoué à la ligne $1.&quot;
+    log_error &quot;Vérifiez les logs : $LOG_FILE&quot;
+    exit 1
+}
+
+trap 'on_error $LINENO' ERR
+
+# -- Point d'entrée -----------------------------------------
+main() {
+    log_info &quot;====== Démarrage du setup d'environnement ======&quot;
+    log_info &quot;Utilisateur applicatif cible : $APP_USER&quot;
+
+    check_root
+    install_packages
+    install_nodejs
+    create_app_user
+    setup_app_directory
+    configure_git
+
+    log_success &quot;===== Setup terminé avec succès =====&quot;
+    log_info &quot;Prochaines étapes :&quot;
+    log_info &quot;  1. Cloner le dépôt dans $APP_DIR&quot;
+    log_info &quot;  2. Configurer les variables d'environnement&quot;
+    log_info &quot;  3. Lancer : npm install &amp;&amp; npm run build&quot;
+}
+
+main &quot;$@&quot;
+EOF
+
+chmod +x ~/atelier-05/scripts/setup_env.sh
+</div></section><section class="chapter"><h3 id="2-2-analyser-le-script" data-toc="2-2-analyser-le-script">2.2 Analyser le script</h3><p id="-8n1iuk_59">Avant de l'ex&eacute;cuter, r&eacute;pondez &agrave; ces questions en lisant le code :</p><ul class="list _bullet" id="-8n1iuk_60"><li class="list__item" id="-8n1iuk_62"><p id="-8n1iuk_66">Que se passe-t-il si le script est lanc&eacute; sans <code class="code" id="-8n1iuk_67">sudo</code>?</p></li><li class="list__item" id="-8n1iuk_63"><p id="-8n1iuk_68">Que fait la ligne <code class="code" id="-8n1iuk_69">APP_USER=&quot;${1:-deploy}&quot;</code>?</p></li><li class="list__item" id="-8n1iuk_64"><p id="-8n1iuk_70">Pourquoi utilise-t-on <code class="code" id="-8n1iuk_71">command -v node &amp;&gt;/dev/null</code> plut&ocirc;t que <code class="code" id="-8n1iuk_72">which node</code>?</p></li><li class="list__item" id="-8n1iuk_65"><p id="-8n1iuk_73">&Agrave; quoi sert le <code class="code" id="-8n1iuk_74">trap 'on_error $LINENO' ERR</code>?</p></li></ul></section></section><section class="chapter"><h2 id="tape-3-script-de-d-ploiement" data-toc="tape-3-script-de-d-ploiement">&Eacute;tape 3 : Script de d&eacute;ploiement</h2><p id="-8n1iuk_75">Ce script simule un d&eacute;ploiement : pull Git, installation des d&eacute;pendances, build, et red&eacute;marrage du service.</p><section class="chapter"><h3 id="3-1-pr-parer-l-environnement-simul" data-toc="3-1-pr-parer-l-environnement-simul">3.1 Pr&eacute;parer l'environnement simul&eacute;</h3><div class="code-block" data-lang="bash">
+# Créer un faux projet pour tester sans vrai serveur
+mkdir -p ~/atelier-05/fake-app
+cd ~/atelier-05/fake-app
+git init
+echo '{&quot;name&quot;: &quot;fake-app&quot;, &quot;version&quot;: &quot;1.0.0&quot;}' &gt; package.json
+echo 'console.log(&quot;App démarrée&quot;);' &gt; app.js
+echo '# Fake App' &gt; README.md
+git add .
+git commit -m &quot;Initial commit&quot;
+</div></section><section class="chapter"><h3 id="3-2-crire-le-script-de-d-ploiement" data-toc="3-2-crire-le-script-de-d-ploiement">3.2 &Eacute;crire le script de d&eacute;ploiement</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-05/scripts/deploy.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+# ==========================================================
+# deploy.sh — Déploiement de l'application
+# Usage : ./deploy.sh [staging|production]
+# ==========================================================
+
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+source &quot;$SCRIPT_DIR/_utils.sh&quot;
+
+# -- Configuration ------------------------------------------
+ENVIRONMENT=&quot;${1:-staging}&quot;
+APP_DIR=&quot;${APP_DIR:-$HOME/atelier-05/fake-app}&quot;
+BRANCH=&quot;main&quot;
+SERVICE_NAME=&quot;fake-app&quot;  # Nom du service systemd
+TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
+
+# -- Validation ---------------------------------------------
+validate_environment() {
+    case &quot;$ENVIRONMENT&quot; in
+        staging|production)
+            log_info &quot;Environnement : $ENVIRONMENT&quot;
+            ;;
+        *)
+            log_error \
+                &quot;Environnement invalide : '$ENVIRONMENT'.&quot;
+            log_error &quot;Valeurs acceptées : staging, production&quot;
+            exit 1
+            ;;
+    esac
+
+    if [ ! -d &quot;$APP_DIR&quot; ]; then
+        log_error &quot;Répertoire applicatif introuvable : $APP_DIR&quot;
+        exit 1
+    fi
+}
+
+# -- Étapes de déploiement ----------------------------------
+pull_code() {
+    log_info &quot;Récupération du code (branche : $BRANCH)...&quot;
+    cd &quot;$APP_DIR&quot;
+
+    # Vérifier qu'il n'y a pas de modifications non committées
+    if ! git diff --quiet; then
+        log_error &quot;Des fichiers modifiés non committés existent.&quot;
+        log_error &quot;Annulez ou commitez avant de déployer.&quot;
+        exit 1
+    fi
+
+    git fetch origin
+    git checkout &quot;$BRANCH&quot;
+    git pull origin &quot;$BRANCH&quot;
+
+    local commit
+    commit=$(git log --oneline -1)
+    log_success &quot;Code à jour. Commit : $commit&quot;
+}
+
+install_dependencies() {
+    log_info &quot;Installation des dépendances...&quot;
+    cd &quot;$APP_DIR&quot;
+
+    if [ -f &quot;package.json&quot; ]; then
+        # npm ci est plus strict et reproductible que npm install
+        npm install --silent 2&gt;/dev/null \
+            || log_warn &quot;npm install sans lock file.&quot;
+        log_success &quot;Dépendances installées.&quot;
+    else
+        log_warn &quot;Pas de package.json trouvé, étape ignorée.&quot;
+    fi
+}
+
+build_app() {
+    log_info &quot;Build de l'application...&quot;
+    cd &quot;$APP_DIR&quot;
+
+    # Vérifier si un script build est défini
+    if node -e &quot;require('./package.json').scripts.build&quot; \
+            &amp;&gt;/dev/null 2&gt;&amp;1; then
+        npm run build
+        log_success &quot;Build réussi.&quot;
+    else
+        log_warn &quot;Pas de script 'build', étape ignorée.&quot;
+    fi
+}
+
+run_tests() {
+    # En production, on vérifie les tests avant de redémarrer
+    if [ &quot;$ENVIRONMENT&quot; = &quot;production&quot; ]; then
+        log_info &quot;Exécution des tests...&quot;
+        cd &quot;$APP_DIR&quot;
+        if node -e &quot;require('./package.json').scripts.test&quot; \
+                &amp;&gt;/dev/null 2&gt;&amp;1; then
+            npm test
+            log_success &quot;Tests passés.&quot;
+        else
+            log_warn &quot;Pas de script 'test', étape ignorée.&quot;
+        fi
+    fi
+}
+
+restart_service() {
+    log_info &quot;Redémarrage du service '$SERVICE_NAME'...&quot;
+
+    if systemctl is-active --quiet &quot;$SERVICE_NAME&quot; 2&gt;/dev/null; then
+        systemctl restart &quot;$SERVICE_NAME&quot;
+        log_success &quot;Service redémarré.&quot;
+    else
+        log_warn \
+            &quot;Service '$SERVICE_NAME' inactif ou introuvable.&quot;
+        log_warn \
+            &quot;Démarrage manuel : node $APP_DIR/app.js&quot;
+    fi
+}
+
+notify_success() {
+    log_success &quot;=== Déploiement terminé ===&quot;
+    log_success &quot;Environnement : $ENVIRONMENT&quot;
+    log_success &quot;Heure         : $(date '+%H:%M:%S')&quot;
+    log_success &quot;Commit        : $(cd &quot;$APP_DIR&quot; &amp;&amp; git log --oneline -1)&quot;
+}
+
+# -- Gestion d'erreur ---------------------------------------
+on_deploy_error() {
+    local line=&quot;$1&quot;
+    log_error &quot;DÉPLOIEMENT ÉCHOUÉ à la ligne $line.&quot;
+    log_error &quot;Rollback nécessaire. Logs : $LOG_FILE&quot;
+    # Dans un vrai script, on déclencherait ici un rollback
+    exit 1
+}
+
+trap 'on_deploy_error $LINENO' ERR
+
+# -- Point d'entrée -----------------------------------------
+main() {
+    LOG_FILE=&quot;$HOME/atelier-05/logs/deploy_${TIMESTAMP}.log&quot;
+    log_info &quot;=== Démarrage du déploiement ($ENVIRONMENT) ===&quot;
+
+    validate_environment
+    pull_code
+    install_dependencies
+    build_app
+    run_tests
+    restart_service
+    notify_success
+}
+
+main &quot;$@&quot;
+EOF
+
+chmod +x ~/atelier-05/scripts/deploy.sh
+</div></section><section class="chapter"><h3 id="3-3-tester-le-script" data-toc="3-3-tester-le-script">3.3 Tester le script</h3><div class="code-block" data-lang="bash">
+# Déploiement sur staging (sans vraie connexion réseau)
+LOG_FILE=~/atelier-05/logs/test_deploy.log \
+    bash ~/atelier-05/scripts/deploy.sh staging
+
+# Voir les logs
+cat ~/atelier-05/logs/test_deploy.log
+</div></section></section><section class="chapter"><h2 id="tape-4-script-de-backup-avec-rotation" data-toc="tape-4-script-de-backup-avec-rotation">&Eacute;tape 4 : Script de backup avec rotation</h2><p id="-8n1iuk_83">Ce script cr&eacute;e une sauvegarde compress&eacute;e et conserve uniquement les N derni&egrave;res sauvegardes.</p><section class="chapter"><h3 id="4-1-crire-le-script-de-backup" data-toc="4-1-crire-le-script-de-backup">4.1 &Eacute;crire le script de backup</h3><div class="code-block" data-lang="bash">
+mkdir -p ~/atelier-05/backups
+
+cat &gt; ~/atelier-05/scripts/backup.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+# ==========================================================
+# backup.sh — Sauvegarde avec rotation automatique
+# Usage : ./backup.sh [source] [destination] [nb_a_garder]
+# ==========================================================
+
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+source &quot;$SCRIPT_DIR/_utils.sh&quot;
+
+# -- Configuration ------------------------------------------
+SOURCE_DIR=&quot;${1:-$HOME/atelier-05/fake-app}&quot;
+BACKUP_DIR=&quot;${2:-$HOME/atelier-05/backups}&quot;
+MAX_BACKUPS=&quot;${3:-5}&quot;
+TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
+BACKUP_NAME=&quot;backup_${TIMESTAMP}.tar.gz&quot;
+LOG_FILE=&quot;$BACKUP_DIR/backup.log&quot;
+
+# -- Fonctions ----------------------------------------------
+validate_inputs() {
+    if [ ! -d &quot;$SOURCE_DIR&quot; ]; then
+        log_error &quot;Source introuvable : '$SOURCE_DIR'&quot;
+        exit 1
+    fi
+
+    mkdir -p &quot;$BACKUP_DIR&quot;
+
+    if ! [[ &quot;$MAX_BACKUPS&quot; =~ ^[0-9]+$ ]] \
+            || [ &quot;$MAX_BACKUPS&quot; -lt 1 ]; then
+        log_error \
+            &quot;Nombre de backups invalide : '$MAX_BACKUPS'&quot;
+        exit 1
+    fi
+}
+
+create_backup() {
+    local backup_path=&quot;$BACKUP_DIR/$BACKUP_NAME&quot;
+
+    log_info &quot;Création de la sauvegarde : $BACKUP_NAME&quot;
+    log_info &quot;Source : $SOURCE_DIR&quot;
+
+    tar -czf &quot;$backup_path&quot; \
+        --exclude=&quot;node_modules&quot; \
+        --exclude=&quot;.git&quot; \
+        --exclude=&quot;*.log&quot; \
+        -C &quot;$(dirname &quot;$SOURCE_DIR&quot;)&quot; \
+        &quot;$(basename &quot;$SOURCE_DIR&quot;)&quot;
+
+    local size
+    size=$(du -sh &quot;$backup_path&quot; | cut -f1)
+    log_success &quot;Sauvegarde créée : $BACKUP_NAME ($size)&quot;
+}
+
+rotate_backups() {
+    log_info &quot;Rotation des sauvegardes (max : $MAX_BACKUPS)...&quot;
+
+    # Lister les sauvegardes par date (les plus anciennes en premier)
+    local backups
+    mapfile -t backups &lt; &lt;(
+        ls -t &quot;$BACKUP_DIR&quot;/backup_*.tar.gz 2&gt;/dev/null
+    )
+    local count=&quot;${#backups[@]}&quot;
+
+    log_info &quot;$count sauvegarde(s) présente(s).&quot;
+
+    if [ &quot;$count&quot; -le &quot;$MAX_BACKUPS&quot; ]; then
+        log_info &quot;Aucune rotation nécessaire.&quot;
+        return 0
+    fi
+
+    # Supprimer les sauvegardes en trop (les plus anciennes)
+    local to_delete=$(( count - MAX_BACKUPS ))
+    log_info &quot;Suppression de $to_delete sauvegarde(s) ancienne(s).&quot;
+
+    for ((i = MAX_BACKUPS; i &lt; count; i++)); do
+        log_info &quot;  Suppression : $(basename &quot;${backups[$i]}&quot;)&quot;
+        rm -f &quot;${backups[$i]}&quot;
+    done
+
+    log_success &quot;Rotation terminée. $MAX_BACKUPS backup(s) conservé(s).&quot;
+}
+
+show_summary() {
+    log_info &quot;=== Sauvegardes actuelles ===&quot;
+    ls -lh &quot;$BACKUP_DIR&quot;/backup_*.tar.gz 2&gt;/dev/null \
+        | awk '{print &quot;  &quot; $9, &quot;(&quot; $5 &quot;)&quot;}' \
+        || log_warn &quot;Aucune sauvegarde trouvée.&quot;
+    log_info &quot;Espace disque disponible :&quot;
+    df -h &quot;$BACKUP_DIR&quot; | tail -1 \
+        | awk '{print &quot;  Disponible: &quot; $4 &quot; sur &quot; $2}'
+}
+
+# -- Point d'entrée -----------------------------------------
+main() {
+    log_info &quot;=== Démarrage de la sauvegarde ===&quot;
+    validate_inputs
+    create_backup
+    rotate_backups
+    show_summary
+    log_success &quot;=== Sauvegarde terminée ===&quot;
+}
+
+main &quot;$@&quot;
+EOF
+
+chmod +x ~/atelier-05/scripts/backup.sh
+</div></section><section class="chapter"><h3 id="4-2-tester-la-rotation" data-toc="4-2-tester-la-rotation">4.2 Tester la rotation</h3><div class="code-block" data-lang="bash">
+# Lancer la sauvegarde 7 fois pour déclencher la rotation
+# (MAX_BACKUPS=3 pour accélérer le test)
+for i in $(seq 1 7); do
+    echo &quot;--- Sauvegarde $i ---&quot;
+    sleep 1  # Nécessaire pour avoir des timestamps différents
+    bash ~/atelier-05/scripts/backup.sh \
+        ~/atelier-05/fake-app \
+        ~/atelier-05/backups \
+        3
+done
+
+# Vérifier qu'il ne reste que 3 sauvegardes
+ls ~/atelier-05/backups/backup_*.tar.gz | wc -l
+</div></section></section><section class="chapter"><h2 id="tape-5-rendre-les-scripts-configurables" data-toc="tape-5-rendre-les-scripts-configurables">&Eacute;tape 5 : Rendre les scripts configurables</h2><section class="chapter"><h3 id="5-1-cr-er-un-fichier-de-configuration-centralis" data-toc="5-1-cr-er-un-fichier-de-configuration-centralis">5.1 Cr&eacute;er un fichier de configuration centralis&eacute;</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/atelier-05/scripts/config.sh &lt;&lt; 'EOF'
+#!/bin/bash
+# Configuration centralisée pour tous les scripts
+
+export APP_DIR=&quot;$HOME/atelier-05/fake-app&quot;
+export BACKUP_DIR=&quot;$HOME/atelier-05/backups&quot;
+export LOG_DIR=&quot;$HOME/atelier-05/logs&quot;
+export MAX_BACKUPS=5
+export SERVICE_NAME=&quot;fake-app&quot;
+export DEPLOY_BRANCH=&quot;main&quot;
+EOF
+</div><div class="code-block" data-lang="bash">
+# Sourcer la config dans un script
+source ~/atelier-05/scripts/config.sh
+bash ~/atelier-05/scripts/backup.sh
+</div></section><section class="chapter"><h3 id="5-2-v-rification-finale" data-toc="5-2-v-rification-finale">5.2 V&eacute;rification finale</h3><div class="code-block" data-lang="bash">
+# Vérifier les scripts avec ShellCheck (si installé)
+# ShellCheck détecte les erreurs et mauvaises pratiques Bash
+which shellcheck &amp;&gt;/dev/null &amp;&amp; \
+    shellcheck ~/atelier-05/scripts/*.sh \
+    || echo &quot;ShellCheck non installé. Installez avec : apt install shellcheck&quot;
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-ponses-aux-questions-de-l-tape-2" data-toc="r-ponses-aux-questions-de-l-tape-2">R&eacute;ponses aux questions de l'&eacute;tape 2</h3><p id="-8n1iuk_96"><span class="control" id="-8n1iuk_99"><code class="code" id="-8n1iuk_102">APP_USER=&quot;${1:-deploy}&quot;</code></span>: utilise le premier argument pass&eacute; au script. Si aucun argument n'est fourni (<code class="code" id="-8n1iuk_100">$1</code> est vide ou ind&eacute;fini), utilise la valeur par d&eacute;faut <code class="code" id="-8n1iuk_101">deploy</code>. Cette syntaxe de substitution de param&egrave;tre est l'une des plus utiles de Bash.</p><p id="-8n1iuk_97"><span class="control" id="-8n1iuk_103"><code class="code" id="-8n1iuk_106">command -v node &amp;&gt;/dev/null</code></span>: <code class="code" id="-8n1iuk_104">command -v</code> retourne le chemin d'une commande si elle existe, et un code de retour non nul sinon. C'est la m&eacute;thode portable recommand&eacute;e. <code class="code" id="-8n1iuk_105">which</code> existe sur la plupart des syst&egrave;mes mais n'est pas garantie et son comportement varie.</p><p id="-8n1iuk_98"><span class="control" id="-8n1iuk_107"><code class="code" id="-8n1iuk_110">trap 'on_error $LINENO' ERR</code></span>: d&eacute;clenche la fonction <code class="code" id="-8n1iuk_108">on_error</code> d&egrave;s qu'une commande &eacute;choue (signal ERR). <code class="code" id="-8n1iuk_109">$LINENO</code> contient le num&eacute;ro de la ligne courante au moment du d&eacute;clenchement, ce qui facilite le diagnostic.</p></section><section class="chapter"><h3 id="points-d-am-lioration-possibles" data-toc="points-d-am-lioration-possibles">Points d'am&eacute;lioration possibles</h3><p id="-8n1iuk_111">Un vrai script de d&eacute;ploiement en production comporterait &eacute;galement : un m&eacute;canisme de rollback automatique (garder la version pr&eacute;c&eacute;dente et revenir dessus en cas d'&eacute;chec), des notifications (Slack, email), une v&eacute;rification de l'&eacute;tat de l'application apr&egrave;s red&eacute;marrage (health check avec <code class="code" id="-8n1iuk_112">curl</code>), et un verrou pour &eacute;viter deux d&eacute;ploiements simultan&eacute;s.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n1iuk_113">Vous disposez maintenant de scripts r&eacute;utilisables que vous pouvez adapter &agrave; vos projets r&eacute;els. La cl&eacute; d'un bon script Bash est sa robustesse : il doit se comporter correctement dans les cas nominaux, mais aussi &eacute;chouer proprement (et lisiblement) quand quelque chose se passe mal. L'en-t&ecirc;te <code class="code" id="-8n1iuk_114">set -euo pipefail</code> et le <code class="code" id="-8n1iuk_115">trap ERR</code> sont vos deux meilleurs alli&eacute;s pour cela.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-04.html" class="navigation-links__prev">Atelier 4 &mdash; R&eacute;seau et SSH</a><a href="module-20-06.html" class="navigation-links__next">Atelier 6 &mdash; Administration serveur</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

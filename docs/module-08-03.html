@@ -1,0 +1,340 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.858631"><title>Partie 3 &mdash; G&eacute;rer les processus | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 3 &mdash; G&eacute;rer les processus | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 3 &mdash; G&eacute;rer les processus | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-03.html#webpage",
+    "url": "writerside-documentation/module-08-03.html",
+    "name": "Partie 3 &mdash; G&eacute;rer les processus | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-03" data-main-title="Partie 3 — Gérer les processus" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 — Gestion des processus"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-03" id="module-08-03.md">Partie 3 — Gérer les processus</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jw9j4w_6">Observer les processus, c'est bien. Les contr&ocirc;ler, c'est mieux. Dans cette partie, vous allez apprendre &agrave; orchestrer vos processus comme un chef d'orchestre : lancer une t&acirc;che longue en arri&egrave;re-plan pendant que vous continuez &agrave; travailler, suspendre et reprendre un processus, d&eacute;tacher un processus de votre terminal pour qu'il survive &agrave; la fermeture de la session.</p><p id="-jw9j4w_7">Pensez &agrave; un musicien qui doit simultan&eacute;ment diriger son groupe (premier plan) et enregistrer une piste d'accompagnement (arri&egrave;re-plan). Les deux t&acirc;ches coexistent, et le musicien peut passer d'une &agrave; l'autre selon ses besoins. Linux offre exactement ce m&eacute;canisme pour vos processus.</p><section class="chapter"><h3 id="premier-plan-et-arri-re-plan" data-toc="premier-plan-et-arri-re-plan">Premier plan et arri&egrave;re-plan</h3><p id="-jw9j4w_13">Pourquoi voulez-vous lancer un processus en arri&egrave;re-plan ? Parce que certaines t&acirc;ches sont longues &mdash; un <code class="code" id="-jw9j4w_24">npm install</code>, une migration de base de donn&eacute;es, un build Docker &mdash; et vous ne voulez pas bloquer votre terminal pendant toute leur dur&eacute;e.</p><p id="-jw9j4w_14">Par d&eacute;faut, quand vous lancez une commande, elle s'ex&eacute;cute en <span class="control" id="-jw9j4w_25">premier plan</span> (foreground) : votre shell est bloqu&eacute; jusqu'&agrave; ce qu'elle se termine. Vous ne pouvez rien taper pendant ce temps.</p><div class="code-block" data-lang="bash">
+# Commande en premier plan (bloque le terminal)
+npm install
+
+# Pendant ce temps... vous attendez.
+</div><p id="-jw9j4w_16">Pour lancer une commande en <span class="control" id="-jw9j4w_26">arri&egrave;re-plan</span> (background), ajoutez <code class="code" id="-jw9j4w_27">&amp;</code> &agrave; la fin :</p><div class="code-block" data-lang="bash">
+# Commande en arrière-plan (ne bloque pas le terminal)
+npm install &amp;
+# Le shell affiche : [1] 3456
+# [1] = numéro de job, 3456 = PID
+
+# Vous pouvez continuer à taper d'autres commandes
+echo &quot;Je travaille pendant que npm installe&quot;
+</div><p id="-jw9j4w_18">Le shell affiche deux informations importantes :</p><ul class="list _bullet" id="-jw9j4w_19"><li class="list__item" id="-jw9j4w_28"><p id="-jw9j4w_30"><code class="code" id="-jw9j4w_31">[1]</code>: le <span class="control" id="-jw9j4w_32">num&eacute;ro de job</span> &mdash; identifiant local au shell</p></li><li class="list__item" id="-jw9j4w_29"><p id="-jw9j4w_33"><code class="code" id="-jw9j4w_34">3456</code>: le <span class="control" id="-jw9j4w_35">PID</span> &mdash; identifiant global dans le syst&egrave;me</p></li></ul><div class="code-block" data-lang="bash">
+# Lancer plusieurs processus en arrière-plan
+npm install &amp;
+gradle build &amp;
+docker pull nginx &amp;
+
+# Les trois s'exécutent en parallèle
+</div><section class="chapter"><h4 id="capturer-le-pid-d-un-processus-lanc-en-arri-re-plan" data-toc="capturer-le-pid-d-un-processus-lanc-en-arri-re-plan">Capturer le PID d'un processus lanc&eacute; en arri&egrave;re-plan</h4><p id="-jw9j4w_36">La variable <code class="code" id="-jw9j4w_38">$!</code> contient toujours le PID du dernier processus lanc&eacute; en arri&egrave;re-plan. C'est indispensable dans les scripts :</p><div class="code-block" data-lang="bash">
+# Lancer et mémoriser le PID
+npm run dev &amp;
+DEV_PID=$!
+echo &quot;Serveur de dev lancé avec PID : $DEV_PID&quot;
+
+# Vérifier qu'il tourne encore
+sleep 2
+if kill -0 $DEV_PID 2&gt;/dev/null; then
+    echo &quot;Serveur toujours actif&quot;
+else
+    echo &quot;Le serveur s'est arrêté !&quot;
+fi
+</div></section><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-jw9j4w_39">Voici un workflow typique de d&eacute;veloppement avec processus en arri&egrave;re-plan :</p><div class="code-block" data-lang="bash">
+# 1. Lancer la base de données en arrière-plan
+docker run -d -p 5432:5432 --name pg postgres:15
+# (-d = detached mode, pas besoin de &amp; pour Docker)
+
+# 2. Attendre qu'elle soit prête, puis lancer le backend
+sleep 3 &amp;&amp; npm run dev &amp;
+BACKEND_PID=$!
+echo &quot;Backend PID : $BACKEND_PID&quot;
+
+# 3. Dans le même terminal, lancer le frontend
+npm run dev:client &amp;
+FRONTEND_PID=$!
+echo &quot;Frontend PID : $FRONTEND_PID&quot;
+
+# 4. Ouvrir les logs
+# (on les verra dans la section redirections)
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-jw9j4w_41">Lancez trois commandes en arri&egrave;re-plan (par exemple <code class="code" id="-jw9j4w_43">sleep 30</code>, <code class="code" id="-jw9j4w_44">sleep 60</code>, <code class="code" id="-jw9j4w_45">sleep 90</code>). M&eacute;morisez leur PID avec <code class="code" id="-jw9j4w_46">$!</code> dans des variables nomm&eacute;es. V&eacute;rifiez qu'ils tournent avec <code class="code" id="-jw9j4w_47">ps</code>. Identifiez lequel a le PID le plus &eacute;lev&eacute;.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Lancer trois processus en arrière-plan
+sleep 30 &amp;
+PID1=$!
+
+sleep 60 &amp;
+PID2=$!
+
+sleep 90 &amp;
+PID3=$!
+
+echo &quot;PID sleep 30 : $PID1&quot;
+echo &quot;PID sleep 60 : $PID2&quot;
+echo &quot;PID sleep 90 : $PID3&quot;
+
+# Vérifier avec ps
+ps -p $PID1,$PID2,$PID3 -o pid,stat,comm,args
+
+# Le PID le plus élevé (généralement le dernier lancé)
+echo &quot;PID le plus élevé : $(echo &quot;$PID1 $PID2 $PID3&quot; | \
+    tr ' ' '\n' | sort -n | tail -1)&quot;
+
+# Nettoyer
+kill $PID1 $PID2 $PID3
+</div></div></div></section></section></section><section class="chapter"><h3 id="la-commande-jobs-g-rer-les-t-ches-du-shell" data-toc="la-commande-jobs-g-rer-les-t-ches-du-shell">La commande <code class="code" id="-jw9j4w_58">jobs</code>: g&eacute;rer les t&acirc;ches du shell</h3><p id="-jw9j4w_51">Linux distingue les <span class="control" id="-jw9j4w_59">PIDs</span> (identifiants globaux, visibles par tous) et les <span class="control" id="-jw9j4w_60">jobs</span> (identifiants locaux au shell courant). La commande <code class="code" id="-jw9j4w_61">jobs</code> vous montre les t&acirc;ches g&eacute;r&eacute;es par votre shell en cours.</p><div class="code-block" data-lang="bash">
+# Afficher les jobs du shell courant
+jobs
+
+# Résultat typique :
+# [1]   Running    sleep 100 &amp;
+# [2]-  Running    npm install &amp;
+# [3]+  Stopped    vim fichier.js
+</div><p id="-jw9j4w_53">La colonne de statut indique :</p><ul class="list _bullet" id="-jw9j4w_54"><li class="list__item" id="-jw9j4w_62"><p id="-jw9j4w_66"><code class="code" id="-jw9j4w_67">Running</code>: s'ex&eacute;cute en arri&egrave;re-plan</p></li><li class="list__item" id="-jw9j4w_63"><p id="-jw9j4w_68"><code class="code" id="-jw9j4w_69">Stopped</code>: suspendu (via Ctrl+Z)</p></li><li class="list__item" id="-jw9j4w_64"><p id="-jw9j4w_70"><code class="code" id="-jw9j4w_71">Done</code>: termin&eacute; avec succ&egrave;s</p></li><li class="list__item" id="-jw9j4w_65"><p id="-jw9j4w_72"><code class="code" id="-jw9j4w_73">Terminated</code>: termin&eacute; suite &agrave; un signal</p></li></ul><p id="-jw9j4w_55">Le <code class="code" id="-jw9j4w_74">+</code> indique le job &quot;courant&quot; (le dernier manipul&eacute;), le <code class="code" id="-jw9j4w_75">-</code> indique le pr&eacute;c&eacute;dent. Ces marqueurs servent pour <code class="code" id="-jw9j4w_76">fg</code> et <code class="code" id="-jw9j4w_77">bg</code> sans argument.</p><div class="code-block" data-lang="bash">
+# Afficher avec les PIDs
+jobs -l
+
+# Résultat :
+# [1]  2345 Running    sleep 100 &amp;
+# [2]- 2346 Running    npm install &amp;
+# [3]+ 2347 Stopped    vim fichier.js
+</div></section><section class="chapter"><h3 id="suspendre-reprendre-et-basculer-entre-premier-et-arri-re-plan" data-toc="suspendre-reprendre-et-basculer-entre-premier-et-arri-re-plan">Suspendre, reprendre et basculer entre premier et arri&egrave;re-plan</h3><p id="-jw9j4w_78">Voici les commandes pour d&eacute;placer les processus entre les plans :</p><div class="code-block" data-lang="bash">
+# Suspendre le processus en premier plan
+Ctrl+Z
+# Résultat : [1]+  Stopped    commande
+
+# Reprendre le dernier job suspendu en arrière-plan
+bg
+
+# Reprendre un job spécifique en arrière-plan (par numéro de job)
+bg %2
+
+# Ramener le dernier job en premier plan
+fg
+
+# Ramener un job spécifique en premier plan
+fg %1
+
+# Ramener un job en premier plan par PID
+fg %2345
+
+# Tuer un job par son numéro
+kill %3
+</div><section class="chapter"><h4 id="workflow-typique-vim-background-retour" data-toc="workflow-typique-vim-background-retour">Workflow typique : vim &rarr; background &rarr; retour</h4><div class="code-block" data-lang="bash">
+# Vous éditez un fichier avec vim
+vim server.js
+
+# Vous devez tester rapidement quelque chose
+# Ctrl+Z pour suspendre vim
+^Z
+# [1]+  Stopped    vim server.js
+
+# Tester votre commande
+node server.js
+
+# Revenir à vim
+fg
+# Reprend là où vous en étiez
+</div><p id="-jw9j4w_83">Ce workflow est tr&egrave;s courant quand on travaille dans un terminal unique sans multiplexeur. <code class="code" id="-jw9j4w_85">Ctrl+Z</code> + <code class="code" id="-jw9j4w_86">fg</code> remplace l'ouverture d'un nouvel onglet.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1231.921875 222"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1231.921875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M168.48,91L178.833,95.333C189.187,99.667,209.894,108.333,222.803,112.667C235.712,117,240.823,117,245.267,117C249.711,117,253.488,117,255.377,117L257.266,117"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M181.675,37L189.83,34.167C197.984,31.333,214.293,25.667,246.718,22.833C279.143,20,327.685,20,385.063,20C442.44,20,508.654,20,577.331,20C646.008,20,717.148,20,782.193,20C847.237,20,906.185,20,945.332,27.083C984.479,34.167,1003.824,48.333,1022.632,62.106C1041.44,75.879,1059.71,89.258,1068.845,95.947L1077.98,102.637"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M491.188,91.536L505.134,88.446C519.081,85.357,546.974,79.179,567.894,76.808C588.814,74.438,602.76,75.875,616.044,77.245C629.327,78.614,641.948,79.915,648.258,80.565L654.568,81.216"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_B_3" d="M1012.234,158.297L1004.384,160.248C996.534,162.198,980.833,166.099,943.509,168.05C906.185,170,847.237,170,782.193,170C717.148,170,646.008,170,602.317,167.833C558.626,165.667,542.385,161.333,526.788,157.172C511.191,153.01,496.238,149.021,488.762,147.026L481.286,145.031"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_4" d="M1059.085,159L1043.426,166.167C1027.768,173.333,996.45,187.667,969.773,188.167C943.096,188.667,921.06,175.333,899.593,162.345C878.127,149.357,857.231,136.714,846.783,130.392L836.336,124.071"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_C_5" d="M918.031,95L925.882,95C933.732,95,949.432,95,961.208,95.95C972.983,96.899,980.833,98.798,988.036,100.541C995.238,102.283,1001.792,103.869,1005.069,104.661L1008.347,105.454"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_B_6" d="M658.547,108.374L644.6,109.812C630.654,111.249,602.76,114.125,581.84,115.562C560.921,117,546.974,117,533.694,117C520.414,117,507.801,117,501.494,117L495.188,117"></path></g><g class="edgeLabels"><g transform="translate(230.6015625, 117)" class="edgeLabel"><g transform="translate(-5.6640625, -12)" class="label"><foreignObject height="24" width="11.328125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>&amp;</p></span></div></foreignObject></g></g><g transform="translate(574.8671875, 20)" class="edgeLabel"><g transform="translate(-22.1015625, -12)" class="label"><foreignObject height="24" width="44.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Ctrl+Z</p></span></div></foreignObject></g></g><g transform="translate(574.8671875, 73)" class="edgeLabel"><g transform="translate(-7, -12)" class="label"><foreignObject height="24" width="14"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>fg</p></span></div></foreignObject></g></g><g transform="translate(788.2890625, 170)" class="edgeLabel"><g transform="translate(-8.5, -12)" class="label"><foreignObject height="24" width="17"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>bg</p></span></div></foreignObject></g></g><g transform="translate(965.1328125, 202)" class="edgeLabel"><g transform="translate(-7, -12)" class="label"><foreignObject height="24" width="14"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>fg</p></span></div></foreignObject></g></g><g transform="translate(965.1328125, 95)" class="edgeLabel"><g transform="translate(-22.1015625, -12)" class="label"><foreignObject height="24" width="44.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Ctrl+Z</p></span></div></foreignObject></g></g><g transform="translate(574.8671875, 117)" class="edgeLabel"><g transform="translate(-58.6796875, -12)" class="label"><foreignObject height="24" width="117.359375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>&amp;&amp; (dans script)</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(103.96875, 64)" id="flowchart-A-1685" class="node default"><rect height="54" width="191.9375" y="-27" x="-95.96875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-65.96875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="131.9375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Commande lancée</p></span></div></foreignObject></g></g><g transform="translate(376.2265625, 117)" id="flowchart-B-1686" class="node default"><rect height="54" width="229.921875" y="-27" x="-114.9609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-84.9609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="169.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Arrière-plan\n(Running)</p></span></div></foreignObject></g></g><g transform="translate(1118.078125, 132)" id="flowchart-C-1688" class="node default"><rect height="54" width="211.6875" y="-27" x="-105.84375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-75.84375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="151.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Suspendu\n(Stopped)</p></span></div></foreignObject></g></g><g transform="translate(788.2890625, 95)" id="flowchart-D-1690" class="node default"><rect height="54" width="259.484375" y="-27" x="-129.7421875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-99.7421875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="199.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Premier plan\n(Foreground)</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-jw9j4w_87">Reproduisez le sc&eacute;nario suivant :</p><ol class="list _decimal" id="-jw9j4w_88" type="1"><li class="list__item" id="-jw9j4w_90"><p id="-jw9j4w_97">Lancez <code class="code" id="-jw9j4w_98">top</code> en premier plan</p></li><li class="list__item" id="-jw9j4w_91"><p id="-jw9j4w_99">Suspendez-le avec Ctrl+Z</p></li><li class="list__item" id="-jw9j4w_92"><p id="-jw9j4w_100">Lancez <code class="code" id="-jw9j4w_101">sleep 200</code> en arri&egrave;re-plan</p></li><li class="list__item" id="-jw9j4w_93"><p id="-jw9j4w_102">Affichez la liste des jobs</p></li><li class="list__item" id="-jw9j4w_94"><p id="-jw9j4w_103">Ramenez <code class="code" id="-jw9j4w_104">top</code> en premier plan</p></li><li class="list__item" id="-jw9j4w_95"><p id="-jw9j4w_105">Quittez <code class="code" id="-jw9j4w_106">top</code> avec <code class="code" id="-jw9j4w_107">q</code></p></li><li class="list__item" id="-jw9j4w_96"><p id="-jw9j4w_108">Terminez le <code class="code" id="-jw9j4w_109">sleep</code> sans l'amener en premier plan</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Lancer top en premier plan
+top
+# → top s'affiche
+
+# 2. Suspendre (Ctrl+Z dans le terminal)
+# ^Z
+# [1]+  Stopped    top
+
+# 3. Lancer sleep en arrière-plan
+sleep 200 &amp;
+# [2] 4567
+
+# 4. Afficher les jobs
+jobs
+# [1]+  Stopped    top
+# [2]-  Running    sleep 200 &amp;
+
+# 5. Ramener top en premier plan
+fg %1
+# top reprend l'affichage
+
+# 6. Quitter top
+# → appuyer q dans top
+
+# 7. Terminer sleep sans le ramener en premier plan
+kill %2
+# [2]+  Terminated    sleep 200
+</div></div></div></section></section></section><section class="chapter"><h3 id="d-tacher-un-processus-du-terminal-avec-nohup" data-toc="d-tacher-un-processus-du-terminal-avec-nohup">D&eacute;tacher un processus du terminal avec <code class="code" id="-jw9j4w_120">nohup</code></h3><p id="-jw9j4w_113"><code class="code" id="-jw9j4w_121">nohup</code> r&eacute;sout un probl&egrave;me crucial : par d&eacute;faut, quand votre terminal se ferme (ou que votre connexion SSH se coupe), tous les processus enfants re&ccedil;oivent un signal SIGHUP et se terminent. Pour un serveur de d&eacute;veloppement ou un processus de d&eacute;ploiement, c'est catastrophique.</p><p id="-jw9j4w_114"><code class="code" id="-jw9j4w_122">nohup</code> (&quot;no hangup&quot;) prot&egrave;ge un processus contre ce signal :</p><div class="code-block" data-lang="bash">
+# Lancer un processus qui survive à la fermeture du terminal
+nohup node server.js &amp;
+
+# nohup redirige automatiquement stdout et stderr vers nohup.out
+# si la sortie n'est pas déjà redirigée
+
+# Mieux : rediriger soi-même les sorties
+nohup node server.js &gt; /var/log/myapp.log 2&gt;&amp;1 &amp;
+echo &quot;Serveur lancé, PID : $!&quot;
+</div><p id="-jw9j4w_116">Pour retrouver un processus lanc&eacute; avec nohup apr&egrave;s reconnexion :</p><div class="code-block" data-lang="bash">
+# Par son nom
+pgrep -l node
+
+# Ou avec ps
+ps aux | grep node
+
+# Pour le terminer proprement
+pkill -f &quot;node server.js&quot;
+</div><section class="chapter"><h4 id="disown-d-tacher-un-processus-d-j-lanc" data-toc="disown-d-tacher-un-processus-d-j-lanc"><code class="code" id="-jw9j4w_126">disown</code>: d&eacute;tacher un processus d&eacute;j&agrave; lanc&eacute;</h4><p id="-jw9j4w_124">Vous avez lanc&eacute; un processus sans <code class="code" id="-jw9j4w_127">nohup</code> et vous r&eacute;alisez que vous devez fermer le terminal ? <code class="code" id="-jw9j4w_128">disown</code> d&eacute;tache a posteriori un job de la liste des jobs du shell :</p><div class="code-block" data-lang="bash">
+# Processus déjà lancé en arrière-plan
+npm run build &amp;
+
+# Oups, je dois fermer le terminal
+# Retirer le job de la liste du shell
+disown %1
+
+# Ou avec le PID directement
+disown 5678
+
+# Vérifier qu'il n'est plus dans jobs
+jobs  # Ne l'affiche plus
+# Le processus continuera même si le terminal se ferme
+</div></section><section class="chapter"><h4 id="exemple-pratique-3b" data-toc="exemple-pratique-3b">Exemple pratique</h4><p id="-jw9j4w_129">Script de d&eacute;ploiement qui lance l'application en arri&egrave;re-plan et log correctement :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy.sh
+
+APP_DIR=&quot;/opt/myapp&quot;
+LOG_DIR=&quot;/var/log/myapp&quot;
+LOG_FILE=&quot;$LOG_DIR/app-$(date +%Y%m%d-%H%M%S).log&quot;
+
+# S'assurer que le répertoire de logs existe
+mkdir -p &quot;$LOG_DIR&quot;
+
+# Arrêter l'ancienne instance si elle tourne
+OLD_PID=$(pgrep -f &quot;node server.js&quot; || true)
+if [ -n &quot;$OLD_PID&quot; ]; then
+    echo &quot;Arrêt de l'ancienne instance (PID: $OLD_PID)&quot;
+    kill &quot;$OLD_PID&quot;
+    sleep 2
+fi
+
+# Lancer la nouvelle instance
+cd &quot;$APP_DIR&quot;
+nohup node server.js &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1 &amp;
+NEW_PID=$!
+
+echo &quot;Nouvelle instance lancée (PID: $NEW_PID)&quot;
+echo &quot;Logs : $LOG_FILE&quot;
+
+# Vérifier qu'elle a bien démarré
+sleep 3
+if kill -0 &quot;$NEW_PID&quot; 2&gt;/dev/null; then
+    echo &quot;Démarrage réussi&quot;
+else
+    echo &quot;ERREUR : le processus s'est arrêté&quot;
+    echo &quot;Dernières lignes de log :&quot;
+    tail -20 &quot;$LOG_FILE&quot;
+    exit 1
+fi
+</div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jw9j4w_131">Vous devez mettre en place un environnement de d&eacute;veloppement complet depuis votre terminal, en g&eacute;rant plusieurs processus simultan&eacute;ment.</p><p id="-jw9j4w_132"><span class="control" id="-jw9j4w_137">Contexte</span>: une application full-stack avec un backend Node.js, un watcher de compilation TypeScript, et une base de donn&eacute;es PostgreSQL en Docker.</p><p id="-jw9j4w_133">&Eacute;crivez un script <code class="code" id="-jw9j4w_138">start-dev.sh</code> qui :</p><ol class="list _decimal" id="-jw9j4w_134" type="1"><li class="list__item" id="-jw9j4w_139"><p id="-jw9j4w_144">Lance PostgreSQL via Docker en arri&egrave;re-plan et attend qu'il soit pr&ecirc;t (utilisez <code class="code" id="-jw9j4w_145">docker compose up -d</code> ou simulez avec <code class="code" id="-jw9j4w_146">sleep</code>)</p></li><li class="list__item" id="-jw9j4w_140"><p id="-jw9j4w_147">Lance le compilateur TypeScript en mode watch en arri&egrave;re-plan, avec ses logs redirig&eacute;s vers <code class="code" id="-jw9j4w_148">logs/tsc.log</code></p></li><li class="list__item" id="-jw9j4w_141"><p id="-jw9j4w_149">Lance le serveur Node.js en arri&egrave;re-plan, avec ses logs redirig&eacute;s vers <code class="code" id="-jw9j4w_150">logs/server.log</code></p></li><li class="list__item" id="-jw9j4w_142"><p id="-jw9j4w_151">Affiche un r&eacute;sum&eacute; avec les PIDs de chaque processus</p></li><li class="list__item" id="-jw9j4w_143"><p id="-jw9j4w_152">&Eacute;crit les PIDs dans un fichier <code class="code" id="-jw9j4w_153">.pids</code> pour pouvoir les arr&ecirc;ter facilement plus tard</p></li></ol><p id="-jw9j4w_135">&Eacute;crivez &eacute;galement un script <code class="code" id="-jw9j4w_154">stop-dev.sh</code> qui lit le fichier <code class="code" id="-jw9j4w_155">.pids</code> et arr&ecirc;te tous les processus proprement.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# start-dev.sh
+
+set -euo pipefail
+
+LOG_DIR=&quot;./logs&quot;
+PID_FILE=&quot;./.pids&quot;
+
+mkdir -p &quot;$LOG_DIR&quot;
+
+echo &quot;Démarrage de l'environnement de développement...&quot;
+
+# 1. Base de données (Docker)
+echo &quot;[1/3] Démarrage de PostgreSQL...&quot;
+docker compose up -d db 2&gt;/dev/null || \
+    echo &quot;  (Docker non disponible, simulation)&quot;
+# Attendre que Postgres accepte les connexions
+sleep 2
+echo &quot;  PostgreSQL prêt&quot;
+
+# 2. Compilateur TypeScript en watch
+echo &quot;[2/3] Démarrage du watcher TypeScript...&quot;
+# Simulation : dans un vrai projet, ce serait :
+# npx tsc --watch &gt; &quot;$LOG_DIR/tsc.log&quot; 2&gt;&amp;1 &amp;
+sleep 3600 &amp;   # Simulation
+TSC_PID=$!
+echo &quot;  TypeScript watcher PID : $TSC_PID&quot;
+
+# 3. Serveur Node.js
+echo &quot;[3/3] Démarrage du serveur Node.js...&quot;
+# Dans un vrai projet :
+# node dist/server.js &gt; &quot;$LOG_DIR/server.log&quot; 2&gt;&amp;1 &amp;
+sleep 3600 &amp;   # Simulation
+SERVER_PID=$!
+echo &quot;  Serveur Node.js PID : $SERVER_PID&quot;
+
+# 4. Résumé
+echo
+echo &quot;==============================&quot;
+echo &quot;  Environnement démarré&quot;
+echo &quot;==============================&quot;
+echo &quot;TypeScript watcher : PID $TSC_PID&quot;
+echo &quot;Serveur Node.js    : PID $SERVER_PID&quot;
+echo &quot;Logs disponibles   : $LOG_DIR/&quot;
+echo
+
+# 5. Sauvegarder les PIDs
+cat &gt; &quot;$PID_FILE&quot; &lt;&lt; EOF
+TSC_PID=$TSC_PID
+SERVER_PID=$SERVER_PID
+EOF
+
+echo &quot;PIDs sauvegardés dans $PID_FILE&quot;
+echo &quot;Pour arrêter : ./stop-dev.sh&quot;
+</div><div class="code-block" data-lang="bash">
+#!/bin/bash
+# stop-dev.sh
+
+set -euo pipefail
+
+PID_FILE=&quot;./.pids&quot;
+
+if [ ! -f &quot;$PID_FILE&quot; ]; then
+    echo &quot;Fichier $PID_FILE introuvable.&quot;
+    echo &quot;L'environnement est-il démarré ?&quot;
+    exit 1
+fi
+
+# Charger les PIDs
+# shellcheck source=/dev/null
+source &quot;$PID_FILE&quot;
+
+echo &quot;Arrêt de l'environnement de développement...&quot;
+
+# Arrêter chaque processus proprement
+for VAR_NAME in TSC_PID SERVER_PID; do
+    PID=&quot;${!VAR_NAME}&quot;
+    if kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+        echo &quot;Arrêt $VAR_NAME (PID: $PID)...&quot;
+        kill &quot;$PID&quot;
+    else
+        echo &quot;$VAR_NAME (PID: $PID) déjà arrêté&quot;
+    fi
+done
+
+# Arrêter Docker si utilisé
+docker compose stop db 2&gt;/dev/null || true
+
+# Nettoyer
+rm -f &quot;$PID_FILE&quot;
+echo &quot;Environnement arrêté.&quot;
+</div><div class="code-block" data-lang="bash">
+# Rendre les scripts exécutables
+chmod +x start-dev.sh stop-dev.sh
+
+# Utilisation
+./start-dev.sh
+./stop-dev.sh
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jw9j4w_159">Vous ma&icirc;trisez maintenant les m&eacute;canismes de contr&ocirc;le des processus en temps r&eacute;el. L'op&eacute;rateur <code class="code" id="-jw9j4w_161">&amp;</code>, <code class="code" id="-jw9j4w_162">Ctrl+Z</code>, <code class="code" id="-jw9j4w_163">fg</code>, <code class="code" id="-jw9j4w_164">bg</code> et <code class="code" id="-jw9j4w_165">jobs</code> vous permettent d'orchestrer plusieurs t&acirc;ches dans un terminal unique. <code class="code" id="-jw9j4w_166">nohup</code> et <code class="code" id="-jw9j4w_167">disown</code> vous donnent le contr&ocirc;le sur la dur&eacute;e de vie des processus au-del&agrave; de votre session.</p><p id="-jw9j4w_160">Ces comp&eacute;tences sont le socle de tout script de d&eacute;ploiement s&eacute;rieux. Dans la partie suivante, vous allez apprendre &agrave; communiquer avec les processus via les signaux &mdash; le m&eacute;canisme qui vous permettra de les terminer proprement, de recharger leur configuration sans red&eacute;marrage, et de comprendre ce qui se passe quand vous appuyez sur Ctrl+C.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-02.html" class="navigation-links__prev">Partie 2 &mdash; Visualiser les processus</a><a href="module-08-04.html" class="navigation-links__next">Partie 4 &mdash; Signaux et arr&ecirc;t des processus</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.123074"><title>Partie 1 &mdash; Diagnostiquer l'espace disque | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 1 &mdash; Diagnostiquer l'espace disque | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-16-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 1 &mdash; Diagnostiquer l'espace disque | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-16-01.html#webpage",
+    "url": "writerside-documentation/module-16-01.html",
+    "name": "Partie 1 &mdash; Diagnostiquer l'espace disque | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-16-01" data-main-title="Partie 1 — Diagnostiquer l'espace disque" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-16-00.md|Module 16 — Stockage et espace disque"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-16-01" id="module-16-01.md">Partie 1 — Diagnostiquer l'espace disque</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-kfgwht_6">Savoir qu'un disque est plein, c'est bien. Savoir o&ugrave; se trouvent les gigaoctets qui le remplissent, c'est mieux. Dans cette partie, vous allez apprendre &agrave; lire l'&eacute;tat d'un syst&egrave;me de fichiers, &agrave; explorer son contenu en profondeur et &agrave; identifier rapidement les zones probl&eacute;matiques.</p><p id="-kfgwht_7">Pensez &agrave; un m&eacute;decin qui examine un patient. Il commence par les constantes g&eacute;n&eacute;rales (tension, temp&eacute;rature), puis zoome sur la zone douloureuse pour un diagnostic pr&eacute;cis. La d&eacute;marche est identique pour un disque : d'abord la vue d'ensemble avec <code class="code" id="-kfgwht_14">df</code>, ensuite le d&eacute;tail r&eacute;pertoire par r&eacute;pertoire avec <code class="code" id="-kfgwht_15">du</code>, enfin l'exploration interactive avec <code class="code" id="-kfgwht_16">ncdu</code> si la situation est complexe.</p><p id="-kfgwht_8">Cette progression du g&eacute;n&eacute;ral vers le particulier est la cl&eacute; d'un diagnostic efficace. En quelques minutes, vous serez capable de localiser le probl&egrave;me et de prendre une d&eacute;cision &eacute;clair&eacute;e.</p><section class="chapter"><h3 id="la-commande-df-vue-d-ensemble-du-syst-me-de-fichiers" data-toc="la-commande-df-vue-d-ensemble-du-syst-me-de-fichiers">La commande <code class="code" id="-kfgwht_27">df</code> &mdash; vue d'ensemble du syst&egrave;me de fichiers</h3><p id="-kfgwht_18">Avez-vous d&eacute;j&agrave; regard&eacute; l'indicateur de carburant de votre voiture ? Un coup d'oeil suffit pour savoir si vous &ecirc;tes &agrave; sec ou si vous pouvez encore rouler. La commande <code class="code" id="-kfgwht_28">df</code> (Disk Free) joue exactement ce r&ocirc;le pour vos partitions : elle vous donne en un instant l'&eacute;tat de remplissage de chaque syst&egrave;me de fichiers mont&eacute; sur la machine.</p><p id="-kfgwht_19">Sans arguments, <code class="code" id="-kfgwht_29">df</code> affiche des tailles en blocs de 512 octets, ce qui est peu lisible. En pratique, on utilise presque toujours l'option <code class="code" id="-kfgwht_30">-h</code> (human-readable) qui convertit automatiquement en Ko, Mo, Go ou To.</p><div class="code-block" data-lang="bash">
+df -h
+</div><p id="-kfgwht_21">Exemple de sortie typique sur un serveur Ubuntu :</p><div class="code-block" data-lang="none">
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           392M  1.1M  391M   1% /run
+/dev/sda1        20G   14G  4.9G  74% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+/dev/sda2       100G   67G   33G  67% /data
+</div><p id="-kfgwht_23">La colonne <code class="code" id="-kfgwht_31">Use%</code> est votre indicateur principal. Une partition &agrave; 90 % ou plus m&eacute;rite votre attention ; au-del&agrave; de 95 %, c'est une urgence.</p><section class="chapter"><h4 id="options-utiles-de-df" data-toc="options-utiles-de-df">Options utiles de <code class="code" id="-kfgwht_35">df</code></h4><div class="code-block" data-lang="bash">
+# Afficher seulement les systèmes de fichiers locaux (exclure tmpfs, etc.)
+df -h --type=ext4
+df -h --type=xfs
+
+# Afficher le type de système de fichiers
+df -hT
+
+# Afficher les inodes disponibles (un disque peut être plein
+# en inodes même si l'espace est disponible)
+df -i
+
+# Afficher uniquement une partition spécifique
+df -h /var
+</div><aside class="prompt" data-type="note" data-title="" id="-kfgwht_34"><p>Un disque peut &ecirc;tre plein de deux fa&ccedil;ons : manque d'espace disque (blocs) ou manque d'inodes. Un inode est une entr&eacute;e dans la table des m&eacute;tadonn&eacute;es pour chaque fichier ou r&eacute;pertoire. Certaines applications cr&eacute;ant des millions de petits fichiers peuvent &eacute;puiser les inodes sans consommer beaucoup d'espace. Pensez &agrave; v&eacute;rifier `df -i` si `df -h` ne montre rien d'anormal.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-df" data-toc="exemple-pratique-df">Exemple pratique</h4><p id="-kfgwht_36">Vous recevez un appel : &quot;L'application plante, les logs ne s'&eacute;crivent plus.&quot; Voici votre r&eacute;flexe imm&eacute;diat :</p><div class="code-block" data-lang="bash">
+# Première commande à taper
+df -h
+
+# Si /var est pleine (c'est là que vivent les logs)
+df -h /var
+
+# Vérifier aussi les inodes
+df -ih /var
+</div><p id="-kfgwht_38">Si vous voyez <code class="code" id="-kfgwht_39">/var</code> &agrave; 100 %, vous avez trouv&eacute; le probl&egrave;me. L'&eacute;tape suivante est de zoomer avec <code class="code" id="-kfgwht_40">du</code>.</p></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-kfgwht_41">Vous administrez un serveur avec la sortie <code class="code" id="-kfgwht_45">df -h</code> suivante :</p><div class="code-block" data-lang="none">
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        20G   19G  200M  99% /
+/dev/sdb1       500G  120G  380G  24% /backup
+tmpfs           2.0G  500M  1.5G  25% /run
+</div><p id="-kfgwht_43">Identifiez le ou les probl&egrave;mes et d&eacute;crivez les actions imm&eacute;diates &agrave; entreprendre. Quelle commande lanceriez-vous ensuite pour approfondir le diagnostic ?</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="-kfgwht_46">La partition racine <code class="code" id="-kfgwht_56">/</code> est &agrave; 99 % de remplissage &mdash; c'est une situation critique. La partition <code class="code" id="-kfgwht_57">/backup</code> est saine (24 %).</p><p id="-kfgwht_47"><span class="control" id="-kfgwht_58">Actions imm&eacute;diates :</span></p><ol class="list _decimal" id="-kfgwht_48" type="1"><li class="list__item" id="-kfgwht_59"><p id="-kfgwht_60">Identifier les r&eacute;pertoires volumineux sur la partition racine :</p></li></ol><div class="code-block" data-lang="bash">
+du -sh /* 2&gt;/dev/null | sort -rh | head -20
+</div><ol class="list _decimal" id="-kfgwht_50" type="1" start="2"><li class="list__item" id="-kfgwht_61"><p id="-kfgwht_62">Se concentrer sur les suspects habituels :</p></li></ol><div class="code-block" data-lang="bash">
+# Vérifier les logs
+du -sh /var/log/*
+
+# Vérifier les packages temporaires
+du -sh /var/cache/apt/
+
+# Vérifier les répertoires home
+du -sh /home/*
+
+# Vérifier /tmp
+du -sh /tmp/*
+</div><ol class="list _decimal" id="-kfgwht_52" type="1" start="3"><li class="list__item" id="-kfgwht_63"><p id="-kfgwht_64">Actions de nettoyage rapide possibles :</p></li></ol><div class="code-block" data-lang="bash">
+# Nettoyer le cache APT
+sudo apt clean
+
+# Supprimer les anciens noyaux Linux inutilisés
+sudo apt autoremove
+
+# Nettoyer les logs journald anciens
+sudo journalctl --vacuum-size=500M
+</div><p id="-kfgwht_54"><span class="control" id="-kfgwht_65">Point cl&eacute; :</span> la partition <code class="code" id="-kfgwht_66">/backup</code> a 380 Go libres. Si possible, d&eacute;placer ou archiver les fichiers volumineux de <code class="code" id="-kfgwht_67">/</code> vers <code class="code" id="-kfgwht_68">/backup</code> peut soulager la situation en urgence.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-du-analyser-la-consommation-par-r-pertoire" data-toc="la-commande-du-analyser-la-consommation-par-r-pertoire">La commande <code class="code" id="-kfgwht_78">du</code> &mdash; analyser la consommation par r&eacute;pertoire</h3><p id="-kfgwht_70">Si <code class="code" id="-kfgwht_79">df</code> vous dit que la partition est pleine, <code class="code" id="-kfgwht_80">du</code> (Disk Usage) vous dit <span class="emphasis" id="-kfgwht_81">pourquoi</span>. C'est l'outil de d&eacute;tection des coupables : il calcule la taille r&eacute;elle occup&eacute;e par chaque r&eacute;pertoire et son contenu.</p><p id="-kfgwht_71">La syntaxe de base est simple, mais les options font toute la diff&eacute;rence :</p><div class="code-block" data-lang="bash">
+# Taille d'un répertoire spécifique (récursif)
+du -sh /var/log
+
+# Taille de tous les éléments du répertoire courant
+du -sh *
+
+# Trier du plus grand au plus petit (les 20 premiers)
+du -sh * | sort -rh | head -20
+</div><p id="-kfgwht_73">L'option <code class="code" id="-kfgwht_82">-s</code> (summarize) affiche un seul total par argument plut&ocirc;t que le d&eacute;tail de chaque sous-r&eacute;pertoire. L'option <code class="code" id="-kfgwht_83">-h</code> rend les tailles lisibles. La combinaison avec <code class="code" id="-kfgwht_84">sort -rh</code> (tri par taille d&eacute;croissante, human-readable) est le pattern classique pour trouver rapidement les gros consommateurs.</p><section class="chapter"><h4 id="strat-gie-de-descente-progressive" data-toc="strat-gie-de-descente-progressive">Strat&eacute;gie de descente progressive</h4><p id="-kfgwht_85">La bonne pratique est de commencer au niveau racine et de descendre vers les r&eacute;pertoires probl&eacute;matiques :</p><div class="code-block" data-lang="bash">
+# Etape 1 : vue globale depuis la racine
+sudo du -sh /* 2&gt;/dev/null | sort -rh | head -10
+
+# Exemple de sortie :
+# 45G    /var
+# 12G    /home
+# 8.2G   /usr
+# 2.1G   /opt
+
+# Etape 2 : zoomer sur /var
+sudo du -sh /var/* 2&gt;/dev/null | sort -rh | head -10
+
+# Exemple de sortie :
+# 38G    /var/log
+# 4.2G   /var/lib
+# 1.8G   /var/cache
+
+# Etape 3 : zoomer sur /var/log
+sudo du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+
+# Exemple de sortie :
+# 35G    /var/log/app-production.log
+# 1.2G   /var/log/nginx
+# 800M   /var/log/mysql
+</div><p id="-kfgwht_87">En trois &eacute;tapes, vous avez localis&eacute; un fichier de log de 35 Go qui n'a visiblement pas de rotation configur&eacute;e.</p></section><section class="chapter"><h4 id="autres-usages-utiles-de-du" data-toc="autres-usages-utiles-de-du">Autres usages utiles de <code class="code" id="-kfgwht_91">du</code></h4><div class="code-block" data-lang="bash">
+# Afficher la profondeur de récursion (ici 1 niveau)
+du -h --max-depth=1 /var
+
+# Trouver les fichiers de plus de 100 Mo
+find / -type f -size +100M -exec du -sh {} \; 2&gt;/dev/null \
+    | sort -rh | head -20
+
+# Calculer la taille totale d'un répertoire
+du -sh /home/user/projet
+
+# Exclure certains répertoires (ex: les montages réseau)
+du -sh --exclude=/proc --exclude=/sys /*
+</div><aside class="prompt" data-type="tip" data-title="" id="-kfgwht_90"><p>La redirection `2&gt;/dev/null` dans les commandes `du` permet d'ignorer les erreurs &quot;Permission denied&quot; sur les r&eacute;pertoires syst&egrave;me inaccessibles. Sans elle, la sortie est pollu&eacute;e par ces messages d'erreur.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-du" data-toc="exemple-pratique-du">Exemple pratique</h4><p id="-kfgwht_92">Sc&eacute;nario : votre conteneur Docker d'application grossit chaque semaine. Vous voulez comprendre pourquoi.</p><div class="code-block" data-lang="bash">
+# Depuis l'hôte Docker, inspecter les volumes
+du -sh /var/lib/docker/volumes/*
+
+# Inspecter les images et conteneurs Docker
+du -sh /var/lib/docker/overlay2/* | sort -rh | head -10
+
+# Ou utiliser directement la commande Docker
+docker system df
+
+# Détail par image
+docker system df -v
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-kfgwht_94">Vous avez la sortie suivante apr&egrave;s avoir lanc&eacute; <code class="code" id="-kfgwht_100">du -sh /var/log/* | sort -rh | head -5</code>:</p><div class="code-block" data-lang="none">
+12G     /var/log/app
+3.2G    /var/log/nginx
+800M    /var/log/mysql
+120M    /var/log/syslog
+45M     /var/log/auth.log
+</div><p id="-kfgwht_96">En explorant <code class="code" id="-kfgwht_101">/var/log/app</code>, vous trouvez :</p><div class="code-block" data-lang="bash">
+du -sh /var/log/app/*
+# 11G    /var/log/app/access.log
+# 800M   /var/log/app/error.log
+# 200M   /var/log/app/debug.log
+</div><p id="-kfgwht_98">Proposez un plan d'action en deux temps : une action imm&eacute;diate pour lib&eacute;rer de l'espace, et une action durable pour &eacute;viter que la situation se reproduise.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="-kfgwht_102"><span class="control" id="-kfgwht_112">Action imm&eacute;diate &mdash; lib&eacute;rer de l'espace :</span></p><p id="-kfgwht_103">Le fichier <code class="code" id="-kfgwht_113">access.log</code> de 11 Go est le principal coupable. Plusieurs options selon le contexte :</p><div class="code-block" data-lang="bash">
+# Option 1 : tronquer le fichier (le vide sans le supprimer,
+# le processus qui écrit dedans peut continuer)
+sudo truncate -s 0 /var/log/app/access.log
+
+# Option 2 : si le fichier peut être supprimé et recréé
+# (nécessite de redémarrer l'application ou d'envoyer un signal)
+sudo mv /var/log/app/access.log /var/log/app/access.log.old
+sudo kill -USR1 $(pgrep -f myapp)  # signal de rechargement des logs
+
+# Option 3 : archiver et compresser
+sudo gzip /var/log/app/access.log.old
+sudo mv /var/log/app/access.log.old.gz /backup/logs/
+</div><aside class="prompt" data-type="warning" data-title="" id="-kfgwht_105"><p>Ne jamais supprimer un fichier de log pendant qu'un processus &eacute;crit dedans sans lui signaler de rouvrir le fichier. Sinon, le processus continue d'&eacute;crire dans l'inode supprim&eacute;, l'espace n'est pas lib&eacute;r&eacute;, et le fichier dispara&icirc;t d&eacute;finitivement au prochain red&eacute;marrage.</p></aside><p id="-kfgwht_106"><span class="control" id="-kfgwht_114">Action durable &mdash; configurer logrotate :</span></p><div class="code-block" data-lang="bash">
+# Créer un fichier de configuration logrotate
+sudo nano /etc/logrotate.d/myapp
+</div><p id="-kfgwht_108">Contenu du fichier :</p><div class="code-block" data-lang="none">
+/var/log/app/*.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    postrotate
+        kill -USR1 $(pgrep -f myapp) 2&gt;/dev/null || true
+    endscript
+}
+</div><p id="-kfgwht_110">Cette configuration conserve 7 jours de logs compress&eacute;s, &eacute;vitant toute accumulation future.</p></div></div></section></section></section><section class="chapter"><h3 id="ncdu-exploration-interactive-de-l-espace-disque" data-toc="ncdu-exploration-interactive-de-l-espace-disque"><code class="code" id="-kfgwht_122">ncdu</code> &mdash; exploration interactive de l'espace disque</h3><p id="-kfgwht_116">La commande <code class="code" id="-kfgwht_123">du</code> est puissante mais son usage en pipeline peut &ecirc;tre laborieux quand on explore une arborescence complexe. <code class="code" id="-kfgwht_124">ncdu</code> (NCurses Disk Usage) offre une interface interactive dans le terminal, permettant de naviguer dans les r&eacute;pertoires comme dans un explorateur de fichiers.</p><div class="code-block" data-lang="bash">
+# Installer ncdu
+sudo apt install ncdu
+
+# Lancer l'analyse depuis la racine
+sudo ncdu /
+
+# Analyser un répertoire spécifique
+ncdu /var
+</div><p id="-kfgwht_118">Une fois lanc&eacute;, <code class="code" id="-kfgwht_125">ncdu</code> analyse le r&eacute;pertoire et affiche un tableau tri&eacute; par taille. Les commandes de navigation sont simples :</p><div class="table-wrapper"><table class="wide" id="-kfgwht_119"><thead><tr class="ijRowHead" id="-kfgwht_126"><th id="-kfgwht_133"><p>Touche</p></th><th id="-kfgwht_134"><p>Action</p></th></tr></thead><tbody><tr id="-kfgwht_127"><td id="-kfgwht_135"><p><code class="code" id="-kfgwht_137">&uarr;</code>/<code class="code" id="-kfgwht_138">&darr;</code> ou <code class="code" id="-kfgwht_139">j</code>/<code class="code" id="-kfgwht_140">k</code></p></td><td id="-kfgwht_136"><p>Naviguer dans la liste</p></td></tr><tr id="-kfgwht_128"><td id="-kfgwht_141"><p><code class="code" id="-kfgwht_143">Entr&eacute;e</code></p></td><td id="-kfgwht_142"><p>Entrer dans un r&eacute;pertoire</p></td></tr><tr id="-kfgwht_129"><td id="-kfgwht_144"><p><code class="code" id="-kfgwht_146">&larr;</code> ou <code class="code" id="-kfgwht_147">n</code></p></td><td id="-kfgwht_145"><p>Remonter au r&eacute;pertoire parent</p></td></tr><tr id="-kfgwht_130"><td id="-kfgwht_148"><p><code class="code" id="-kfgwht_150">d</code></p></td><td id="-kfgwht_149"><p>Supprimer le fichier ou r&eacute;pertoire s&eacute;lectionn&eacute;</p></td></tr><tr id="-kfgwht_131"><td id="-kfgwht_151"><p><code class="code" id="-kfgwht_153">?</code></p></td><td id="-kfgwht_152"><p>Afficher l'aide</p></td></tr><tr id="-kfgwht_132"><td id="-kfgwht_154"><p><code class="code" id="-kfgwht_156">q</code></p></td><td id="-kfgwht_155"><p>Quitter</p></td></tr></tbody></table></div><p id="-kfgwht_120"><code class="code" id="-kfgwht_157">ncdu</code> est particuli&egrave;rement efficace lors d'un diagnostic d'urgence : en quelques secondes de navigation, vous localisez les zones probl&eacute;matiques sans avoir &agrave; taper plusieurs commandes <code class="code" id="-kfgwht_158">du</code> successives.</p><section class="chapter"><h4 id="exemple-pratique-ncdu" data-toc="exemple-pratique-ncdu">Exemple pratique</h4><div class="code-block" data-lang="bash">
+# Analyser l'espace occupé par Docker
+sudo ncdu /var/lib/docker
+
+# Analyser les répertoires home des utilisateurs
+sudo ncdu /home
+
+# Exporter le résultat pour analyse ultérieure
+sudo ncdu -o /tmp/disk-report.json /var
+# Puis relire le rapport
+ncdu -f /tmp/disk-report.json
+</div></section></section><section class="chapter"><h3 id="lsblk-lister-les-p-riph-riques-de-stockage" data-toc="lsblk-lister-les-p-riph-riques-de-stockage"><code class="code" id="-kfgwht_169">lsblk</code> &mdash; lister les p&eacute;riph&eacute;riques de stockage</h3><p id="-kfgwht_162">Avant de monter un nouveau volume ou de comprendre l'organisation des partitions, il faut avoir une vue claire des p&eacute;riph&eacute;riques de stockage disponibles. <code class="code" id="-kfgwht_170">lsblk</code> (List Block Devices) fournit cette vue en arbre.</p><div class="code-block" data-lang="bash">
+lsblk
+</div><p id="-kfgwht_164">Exemple de sortie :</p><div class="code-block" data-lang="none">
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+sda      8:0    0   20G  0 disk
+├─sda1   8:1    0   18G  0 part /
+└─sda2   8:2    0    2G  0 part [SWAP]
+sdb      8:16   0  500G  0 disk
+└─sdb1   8:17   0  500G  0 part /backup
+sr0     11:0    1 1024M  0 rom
+</div><p id="-kfgwht_166">La colonne <code class="code" id="-kfgwht_171">MOUNTPOINT</code> indique o&ugrave; est mont&eacute; chaque p&eacute;riph&eacute;rique. Si elle est vide, le p&eacute;riph&eacute;rique existe mais n'est pas mont&eacute;.</p><div class="code-block" data-lang="bash">
+# Afficher aussi les UUID (utiles pour /etc/fstab)
+lsblk -f
+
+# Afficher les tailles
+lsblk -o NAME,SIZE,TYPE,MOUNTPOINT,FSTYPE
+
+# Afficher sans les périphériques de type loop (snap, etc.)
+lsblk --exclude 7
+</div><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-kfgwht_172">Sur un serveur, vous ajoutez un nouveau disque <code class="code" id="-kfgwht_176">/dev/sdc</code> de 200 Go. La commande <code class="code" id="-kfgwht_177">lsblk</code> retourne :</p><div class="code-block" data-lang="none">
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+sda      8:0    0   20G  0 disk
+└─sda1   8:1    0   20G  0 part /
+sdb      8:16   0  100G  0 disk
+└─sdb1   8:17   0  100G  0 part /data
+sdc      8:32   0  200G  0 disk
+</div><p id="-kfgwht_174"><code class="code" id="-kfgwht_178">/dev/sdc</code> appara&icirc;t sans partition et sans point de montage. Listez les &eacute;tapes n&eacute;cessaires pour rendre ce disque utilisable (vous verrez les d&eacute;tails dans la partie suivante, mais essayez de les anticiper logiquement).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><p id="-kfgwht_179">Pour rendre <code class="code" id="-kfgwht_191">/dev/sdc</code> utilisable, il faut :</p><ol class="list _decimal" id="-kfgwht_180" type="1"><li class="list__item" id="-kfgwht_192"><p id="-kfgwht_193"><span class="control" id="-kfgwht_194">Cr&eacute;er une table de partitions et une partition</span> sur le disque brut</p></li></ol><div class="code-block" data-lang="bash">
+# Utiliser fdisk ou parted
+sudo fdisk /dev/sdc
+# Dans fdisk : n (nouvelle partition), p (primaire),
+# 1, Entrée, Entrée, w (écrire et quitter)
+</div><ol class="list _decimal" id="-kfgwht_182" type="1" start="2"><li class="list__item" id="-kfgwht_195"><p id="-kfgwht_196"><span class="control" id="-kfgwht_197">Formater la partition</span> avec un syst&egrave;me de fichiers</p></li></ol><div class="code-block" data-lang="bash">
+sudo mkfs.ext4 /dev/sdc1
+</div><ol class="list _decimal" id="-kfgwht_184" type="1" start="3"><li class="list__item" id="-kfgwht_198"><p id="-kfgwht_199"><span class="control" id="-kfgwht_200">Cr&eacute;er un point de montage</span></p></li></ol><div class="code-block" data-lang="bash">
+sudo mkdir -p /archive
+</div><ol class="list _decimal" id="-kfgwht_186" type="1" start="4"><li class="list__item" id="-kfgwht_201"><p id="-kfgwht_202"><span class="control" id="-kfgwht_203">Monter la partition</span></p></li></ol><div class="code-block" data-lang="bash">
+sudo mount /dev/sdc1 /archive
+</div><ol class="list _decimal" id="-kfgwht_188" type="1" start="5"><li class="list__item" id="-kfgwht_204"><p id="-kfgwht_205"><span class="control" id="-kfgwht_206">Rendre le montage permanent</span> (apr&egrave;s red&eacute;marrage) en &eacute;ditant <code class="code" id="-kfgwht_207">/etc/fstab</code></p></li></ol><div class="code-block" data-lang="bash">
+# Récupérer l'UUID
+sudo blkid /dev/sdc1
+# Ajouter dans /etc/fstab :
+# UUID=xxxx-xxxx /archive ext4 defaults 0 2
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-kfgwht_208">Vous &ecirc;tes d&eacute;veloppeur dans une startup et vous recevez un message Slack &agrave; 21h : &quot;L'appli est down, plus rien ne marche.&quot; En vous connectant au serveur, vous constatez que toutes les requ&ecirc;tes HTTP retournent 500.</p><p id="-kfgwht_209">Le serveur a les caract&eacute;ristiques suivantes :</p><ul class="list _bullet" id="-kfgwht_210"><li class="list__item" id="-kfgwht_213"><p id="-kfgwht_218">Partition principale <code class="code" id="-kfgwht_219">/</code> de 30 Go</p></li><li class="list__item" id="-kfgwht_214"><p id="-kfgwht_220">Partition <code class="code" id="-kfgwht_221">/var</code> de 50 Go d&eacute;di&eacute;e aux logs et donn&eacute;es variables</p></li><li class="list__item" id="-kfgwht_215"><p id="-kfgwht_222">Application Node.js avec logs dans <code class="code" id="-kfgwht_223">/var/log/nodeapp/</code></p></li><li class="list__item" id="-kfgwht_216"><p id="-kfgwht_224">Base de donn&eacute;es PostgreSQL dans <code class="code" id="-kfgwht_225">/var/lib/postgresql/</code></p></li><li class="list__item" id="-kfgwht_217"><p id="-kfgwht_226">Nginx comme reverse proxy, logs dans <code class="code" id="-kfgwht_227">/var/log/nginx/</code></p></li></ul><p id="-kfgwht_211">R&eacute;digez la s&eacute;quence compl&egrave;te de commandes de diagnostic, du plus g&eacute;n&eacute;ral au plus pr&eacute;cis, pour identifier la cause du probl&egrave;me et proposer une r&eacute;solution imm&eacute;diate ET durable.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="-kfgwht_228"><span class="control" id="-kfgwht_244">Phase 1 : vue d'ensemble</span></p><div class="code-block" data-lang="bash">
+# État global des partitions
+df -h
+
+# Vérifier aussi les inodes
+df -ih
+</div><p id="-kfgwht_230">Supposons que la sortie montre <code class="code" id="-kfgwht_245">/var</code> &agrave; 100 %.</p><p id="-kfgwht_231"><span class="control" id="-kfgwht_246">Phase 2 : identifier les coupables sur /var</span></p><div class="code-block" data-lang="bash">
+# Vue d'ensemble de /var
+sudo du -sh /var/* 2&gt;/dev/null | sort -rh | head -10
+
+# Résultat hypothétique :
+# 44G   /var/log
+# 5G    /var/lib
+# 1G    /var/cache
+</div><div class="code-block" data-lang="bash">
+# Zoomer sur /var/log
+sudo du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+
+# Résultat hypothétique :
+# 42G   /var/log/nodeapp
+# 1.5G  /var/log/nginx
+# 500M  /var/log/postgresql
+</div><div class="code-block" data-lang="bash">
+# Détail dans /var/log/nodeapp
+sudo du -sh /var/log/nodeapp/* | sort -rh
+# 40G   /var/log/nodeapp/combined.log
+# 1.8G  /var/log/nodeapp/error.log
+</div><p id="-kfgwht_235"><span class="control" id="-kfgwht_247">Phase 3 : action imm&eacute;diate</span></p><div class="code-block" data-lang="bash">
+# Vérifier si l'application écrit encore dans le fichier
+lsof /var/log/nodeapp/combined.log
+
+# Tronquer le fichier sans le supprimer
+# (le processus Node.js continue d'y écrire)
+sudo truncate -s 0 /var/log/nodeapp/combined.log
+
+# Vérifier que l'espace est libéré
+df -h /var
+
+# Redémarrer Nginx pour relancer les connexions
+sudo systemctl restart nginx
+
+# Vérifier l'état de l'application
+sudo systemctl status nodeapp
+</div><p id="-kfgwht_237"><span class="control" id="-kfgwht_248">Phase 4 : action durable avec logrotate</span></p><div class="code-block" data-lang="bash">
+sudo nano /etc/logrotate.d/nodeapp
+</div><div class="code-block" data-lang="none">
+/var/log/nodeapp/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    size 100M
+    postrotate
+        systemctl reload nodeapp 2&gt;/dev/null || true
+    endscript
+}
+</div><div class="code-block" data-lang="bash">
+# Tester la configuration logrotate
+sudo logrotate --debug /etc/logrotate.d/nodeapp
+
+# Forcer une rotation immédiate pour vérification
+sudo logrotate --force /etc/logrotate.d/nodeapp
+</div><p id="-kfgwht_241"><span class="control" id="-kfgwht_249">Phase 5 : monitoring pr&eacute;ventif</span></p><div class="code-block" data-lang="bash">
+# Script d'alerte basique dans /usr/local/bin/check-disk.sh
+cat &lt;&lt; 'EOF' | sudo tee /usr/local/bin/check-disk.sh
+#!/bin/bash
+THRESHOLD=85
+df -h | awk 'NR&gt;1 {
+    gsub(/%/, &quot;&quot;, $5)
+    if ($5 &gt; '&quot;$THRESHOLD&quot;') {
+        print &quot;ALERTE : &quot; $6 &quot; est a &quot; $5 &quot;% (&quot; $3 &quot; utilises sur &quot; $2 &quot;)&quot;
+    }
+}'
+EOF
+sudo chmod +x /usr/local/bin/check-disk.sh
+
+# Planifier via cron toutes les heures
+echo &quot;0 * * * * /usr/local/bin/check-disk.sh | mail -s 'Alerte disque' admin@example.com&quot; \
+    | sudo crontab -
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-kfgwht_250">Dans cette partie, vous avez acquis les r&eacute;flexes essentiels pour diagnostiquer l'espace disque d'un serveur Linux. La d&eacute;marche progressive &mdash; <code class="code" id="-kfgwht_253">df</code> pour la vue d'ensemble, <code class="code" id="-kfgwht_254">du</code> pour localiser les coupables, <code class="code" id="-kfgwht_255">ncdu</code> pour l'exploration interactive &mdash; vous permettra de r&eacute;soudre efficacement la grande majorit&eacute; des incidents li&eacute;s au stockage.</p><p id="-kfgwht_251">Vous avez &eacute;galement appris &agrave; utiliser <code class="code" id="-kfgwht_256">lsblk</code> pour comprendre l'organisation physique des p&eacute;riph&eacute;riques de stockage, pr&eacute;requis indispensable avant toute op&eacute;ration de montage ou de gestion de partitions.</p><p id="-kfgwht_252">La partie suivante vous apprendra &agrave; manipuler concr&egrave;tement les syst&egrave;mes de fichiers : monter des volumes temporairement ou d&eacute;finitivement, comprendre <code class="code" id="-kfgwht_257">/etc/fstab</code> et g&eacute;rer les cas d'usage courants en d&eacute;veloppement et en d&eacute;ploiement.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-16-00.html" class="navigation-links__prev">Module 16 &mdash; Stockage et espace disque</a><a href="module-16-02.html" class="navigation-links__next">Partie 2 &mdash; Monter et g&eacute;rer les syst&egrave;mes de fichiers</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

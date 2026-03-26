@@ -1,0 +1,260 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.521723"><title>Partie 2 &mdash; vim, l'&eacute;diteur omnipr&eacute;sent | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final-de-la-partie","level":0,"title":"Exercice final de la partie","anchor":"#exercice-final-de-la-partie"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; vim, l'&eacute;diteur omnipr&eacute;sent | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; vim, l'&eacute;diteur omnipr&eacute;sent | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05-02.html#webpage",
+    "url": "writerside-documentation/module-05-02.html",
+    "name": "Partie 2 &mdash; vim, l'&eacute;diteur omnipr&eacute;sent | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05-02" data-main-title="Partie 2 — vim, l'éditeur omniprésent" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-05-00.md|Module 5 — Éditeurs de texte en ligne de commande"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05-02" id="module-05-02.md">Partie 2 — vim, l'éditeur omniprésent</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z73n16m_6">Il existe une blague dans le monde des d&eacute;veloppeurs : &quot;Comment sort-on de vim ?&quot; La r&eacute;ponse classique ? &quot;On ne sait pas, c'est pour &ccedil;a qu'il y a autant de processus vim actifs sur les serveurs de production.&quot;</p><p id="z73n16m_7">Cette blague r&eacute;sume l'exp&eacute;rience de nombreux d&eacute;veloppeurs qui ont ouvert <code class="code" id="z73n16m_15">vim</code> par erreur ou par n&eacute;cessit&eacute; et ne savaient pas quoi faire. Pourtant, <code class="code" id="z73n16m_16">vim</code> est l'&eacute;diteur pr&eacute;sent sur absolument tous les syst&egrave;mes Linux, souvent install&eacute; par d&eacute;faut, et parfois le seul disponible. Sur un serveur minimal, un conteneur Alpine, ou un syst&egrave;me embarqu&eacute;, <code class="code" id="z73n16m_17">vim</code> (ou son anc&ecirc;tre <code class="code" id="z73n16m_18">vi</code>) sera l&agrave;.</p><p id="z73n16m_8">Imaginez un pilote de ligne. Il a un cockpit ultramoderne avec &eacute;crans tactiles et automatismes. Mais il sait aussi piloter aux instruments, en manuel, dans les conditions les plus difficiles. Cette comp&eacute;tence fondamentale ne dispara&icirc;t pas avec la technologie. Ma&icirc;triser <code class="code" id="z73n16m_19">vim</code> en mode basique, c'est votre pilotage aux instruments.</p><p id="z73n16m_9">Dans cette partie, vous apprendrez &agrave; naviguer dans <code class="code" id="z73n16m_20">vim</code>, &agrave; passer d'un mode &agrave; l'autre, &agrave; &eacute;diter, sauvegarder et quitter. Vous d&eacute;couvrirez aussi quelques fonctionnalit&eacute;s qui font de <code class="code" id="z73n16m_21">vim</code> un outil puissant pour les d&eacute;veloppeurs qui souhaitent aller plus loin.</p><section class="chapter"><h3 id="comprendre-les-modes-de-vim" data-toc="comprendre-les-modes-de-vim">Comprendre les modes de vim</h3><p id="z73n16m_22"><code class="code" id="z73n16m_31">vim</code> est fondamentalement diff&eacute;rent des autres &eacute;diteurs. L&agrave; o&ugrave; <code class="code" id="z73n16m_32">nano</code> est toujours en mode &quot;saisie de texte&quot;, <code class="code" id="z73n16m_33">vim</code> fonctionne avec des modes distincts. C'est la notion la plus importante &agrave; comprendre, et la source de toute la confusion chez les d&eacute;butants.</p><p id="z73n16m_23">Pensez &agrave; un outil multifonction (comme un couteau suisse). Selon la position du s&eacute;lecteur, l'outil fait quelque chose de diff&eacute;rent : couper, ouvrir, visser. <code class="code" id="z73n16m_34">vim</code> fonctionne de la m&ecirc;me fa&ccedil;on.</p><p id="z73n16m_24">Les trois modes principaux sont :</p><div class="code-block" data-lang="none">
+Mode Normal     Mode par défaut — chaque touche est une commande
+Mode Insertion  Saisie de texte — fonctionne comme un éditeur classique
+Mode Commande   Saisir des commandes complexes (:w, :q, :s, etc.)
+</div><p id="z73n16m_26">Le diagramme suivant illustre les transitions entre les modes :</p><p id="z73n16m_28">La r&egrave;gle d'or : <span class="control" id="z73n16m_35">si vous &ecirc;tes perdu dans vim, appuyez sur <code class="code" id="z73n16m_36">Echap</code> plusieurs fois</span>. Vous reviendrez toujours en mode Normal.</p><section class="chapter"><h4 id="exemple-pratique-vim-1" data-toc="exemple-pratique-vim-1">Exemple pratique &mdash; Premiers pas dans vim</h4><p id="z73n16m_37">Ouvrons vim et effectuons une modification simple :</p><div class="code-block" data-lang="bash">
+vim test.txt
+</div><p id="z73n16m_39">Vous vous retrouvez en mode Normal. Voici la s&eacute;quence pour &eacute;crire du texte :</p><ol class="list _decimal" id="z73n16m_40" type="1"><li class="list__item" id="z73n16m_44"><p id="z73n16m_49">Appuyez sur <code class="code" id="z73n16m_50">i</code> &rarr; vous passez en mode Insertion (le bas de l'&eacute;cran affiche <code class="code" id="z73n16m_51">-- INS&Eacute;RER --</code> ou <code class="code" id="z73n16m_52">-- INSERT --</code>)</p></li><li class="list__item" id="z73n16m_45"><p id="z73n16m_53">Tapez : <code class="code" id="z73n16m_54">Bonjour depuis vim !</code></p></li><li class="list__item" id="z73n16m_46"><p id="z73n16m_55">Appuyez sur <code class="code" id="z73n16m_56">Echap</code> &rarr; retour en mode Normal</p></li><li class="list__item" id="z73n16m_47"><p id="z73n16m_57">Tapez <code class="code" id="z73n16m_58">:w</code> puis <code class="code" id="z73n16m_59">Entr&eacute;e</code> &rarr; sauvegarde</p></li><li class="list__item" id="z73n16m_48"><p id="z73n16m_60">Tapez <code class="code" id="z73n16m_61">:q</code> puis <code class="code" id="z73n16m_62">Entr&eacute;e</code> &rarr; quitter</p></li></ol><p id="z73n16m_41">Ou en une seule commande : <code class="code" id="z73n16m_63">:wq</code> pour sauvegarder et quitter.</p><div class="code-block" data-lang="none">
+Bonjour depuis vim !
+~
+~
+~
+:wq
+</div><p id="z73n16m_43">Les <code class="code" id="z73n16m_64">~</code> repr&eacute;sentent les lignes vides du fichier. Elles n'ont aucun contenu.</p></section><section class="chapter"><h4 id="exercice-1-entrer-et-sortir-de-vim" data-toc="exercice-1-entrer-et-sortir-de-vim">Exercice 1 &mdash; Entrer et sortir de vim</h4><p id="z73n16m_65">Effectuez les actions suivantes :</p><ol class="list _decimal" id="z73n16m_66" type="1"><li class="list__item" id="z73n16m_69"><p id="z73n16m_75">Ouvrez vim avec <code class="code" id="z73n16m_76">vim exercice.txt</code></p></li><li class="list__item" id="z73n16m_70"><p id="z73n16m_77">Passez en mode Insertion avec <code class="code" id="z73n16m_78">i</code></p></li><li class="list__item" id="z73n16m_71"><p id="z73n16m_79">&Eacute;crivez trois lignes de texte au choix</p></li><li class="list__item" id="z73n16m_72"><p id="z73n16m_80">Revenez en mode Normal avec <code class="code" id="z73n16m_81">Echap</code></p></li><li class="list__item" id="z73n16m_73"><p id="z73n16m_82">Sauvegardez avec <code class="code" id="z73n16m_83">:w</code></p></li><li class="list__item" id="z73n16m_74"><p id="z73n16m_84">Quittez avec <code class="code" id="z73n16m_85">:q</code></p></li></ol><p id="z73n16m_67">Ensuite, rouvrez le fichier et quittez sans sauvegarder en utilisant <code class="code" id="z73n16m_86">:q!</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+vim exercice.txt
+</div><p id="z73n16m_88">S&eacute;quence de touches :</p><ul class="list _bullet" id="z73n16m_89"><li class="list__item" id="z73n16m_95"><p id="z73n16m_100"><code class="code" id="z73n16m_101">i</code> &rarr; mode Insertion</p></li><li class="list__item" id="z73n16m_96"><p id="z73n16m_102">Taper le texte sur 3 lignes (avec <code class="code" id="z73n16m_103">Entr&eacute;e</code> pour les sauts)</p></li><li class="list__item" id="z73n16m_97"><p id="z73n16m_104"><code class="code" id="z73n16m_105">Echap</code> &rarr; mode Normal</p></li><li class="list__item" id="z73n16m_98"><p id="z73n16m_106"><code class="code" id="z73n16m_107">:w</code> puis <code class="code" id="z73n16m_108">Entr&eacute;e</code> &rarr; sauvegarde</p></li><li class="list__item" id="z73n16m_99"><p id="z73n16m_109"><code class="code" id="z73n16m_110">:q</code> puis <code class="code" id="z73n16m_111">Entr&eacute;e</code> &rarr; quitter</p></li></ul><p id="z73n16m_90">Pour rouvrir et quitter sans sauvegarder :</p><div class="code-block" data-lang="bash">
+vim exercice.txt
+</div><ul class="list _bullet" id="z73n16m_92"><li class="list__item" id="z73n16m_112"><p id="z73n16m_114"><code class="code" id="z73n16m_115">Echap</code> (pour s'assurer d'&ecirc;tre en mode Normal)</p></li><li class="list__item" id="z73n16m_113"><p id="z73n16m_116"><code class="code" id="z73n16m_117">:q!</code> puis <code class="code" id="z73n16m_118">Entr&eacute;e</code></p></li></ul><p id="z73n16m_93">Le <code class="code" id="z73n16m_119">!</code> force l'action m&ecirc;me si des modifications non sauvegard&eacute;es existent. Vim ne vous demandera pas de confirmation.</p></div></div></section></section></section><section class="chapter"><h3 id="navigation-en-mode-normal" data-toc="navigation-en-mode-normal">Navigation en mode Normal</h3><p id="z73n16m_120">En mode Normal, chaque touche du clavier d&eacute;clenche une action. La navigation est l'une des forces de <code class="code" id="z73n16m_132">vim</code>: une fois ma&icirc;tris&eacute;e, elle est plus rapide que n'importe quel &eacute;diteur graphique car vous ne quittez jamais le clavier.</p><p id="z73n16m_121"><span class="control" id="z73n16m_133">Navigation caract&egrave;re par caract&egrave;re :</span></p><div class="code-block" data-lang="none">
+h   Se déplacer à gauche (← )
+j   Se déplacer vers le bas (↓)
+k   Se déplacer vers le haut (↑)
+l   Se déplacer à droite (→)
+</div><p id="z73n16m_123">Ces quatre touches sont votre boussole. Elles correspondent &agrave; la position des doigts en home row sur un clavier QWERTY. Sur un clavier AZERTY, vous pouvez aussi utiliser les fl&egrave;ches directement.</p><p id="z73n16m_124"><span class="control" id="z73n16m_134">Navigation par mots et lignes :</span></p><div class="code-block" data-lang="none">
+w       Mot suivant (début)
+b       Mot précédent (début)
+e       Fin du mot courant
+0       Début de la ligne
+^       Premier caractère non-blanc de la ligne
+$       Fin de la ligne
+</div><p id="z73n16m_126"><span class="control" id="z73n16m_135">Navigation dans le fichier :</span></p><div class="code-block" data-lang="none">
+gg      Début du fichier
+G       Fin du fichier
+42G     Aller à la ligne 42
+Ctrl+F  Page suivante (Forward)
+Ctrl+B  Page précédente (Backward)
+H       Haut de l'écran visible (High)
+M       Milieu de l'écran visible (Middle)
+L       Bas de l'écran visible (Low)
+</div><p id="z73n16m_128"><span class="control" id="z73n16m_136">Recherche :</span></p><div class="code-block" data-lang="none">
+/motif  Chercher vers l'avant
+?motif  Chercher vers l'arrière
+n       Occurrence suivante
+N       Occurrence précédente
+*       Chercher le mot sous le curseur (vers l'avant)
+#       Chercher le mot sous le curseur (vers l'arrière)
+</div><p id="z73n16m_130"><span class="control" id="z73n16m_137">Un multiplicateur puissant :</span> en mode Normal, vous pouvez pr&eacute;fixer presque toutes les commandes par un nombre. <code class="code" id="z73n16m_138">5j</code> descend de 5 lignes, <code class="code" id="z73n16m_139">3w</code> avance de 3 mots, <code class="code" id="z73n16m_140">10k</code> remonte de 10 lignes. C'est l'une des caract&eacute;ristiques qui rendent <code class="code" id="z73n16m_141">vim</code> si efficace.</p><section class="chapter"><h4 id="exercice-2-navigation-dans-vim" data-toc="exercice-2-navigation-dans-vim">Exercice 2 &mdash; Navigation dans vim</h4><p id="z73n16m_142">Cr&eacute;ez un fichier de test avec <code class="code" id="z73n16m_146">seq 1 30 &gt; numbers.txt</code> (g&eacute;n&egrave;re un fichier avec les nombres de 1 &agrave; 30, un par ligne), puis ouvrez-le avec <code class="code" id="z73n16m_147">vim</code>.</p><p id="z73n16m_143">Entra&icirc;nez-vous &agrave; :</p><ol class="list _decimal" id="z73n16m_144" type="1"><li class="list__item" id="z73n16m_148"><p id="z73n16m_153">Aller &agrave; la derni&egrave;re ligne avec <code class="code" id="z73n16m_154">G</code></p></li><li class="list__item" id="z73n16m_149"><p id="z73n16m_155">Revenir au d&eacute;but avec <code class="code" id="z73n16m_156">gg</code></p></li><li class="list__item" id="z73n16m_150"><p id="z73n16m_157">Aller &agrave; la ligne 15 avec <code class="code" id="z73n16m_158">15G</code></p></li><li class="list__item" id="z73n16m_151"><p id="z73n16m_159">Chercher le nombre <code class="code" id="z73n16m_160">7</code> avec <code class="code" id="z73n16m_161">/7</code></p></li><li class="list__item" id="z73n16m_152"><p id="z73n16m_162">Naviguer vers les occurrences suivantes avec <code class="code" id="z73n16m_163">n</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer le fichier de test
+seq 1 30 &gt; numbers.txt
+
+# Ouvrir dans vim
+vim numbers.txt
+</div><p id="z73n16m_165">S&eacute;quence en mode Normal :</p><ul class="list _bullet" id="z73n16m_166"><li class="list__item" id="z73n16m_169"><p id="z73n16m_175"><code class="code" id="z73n16m_176">G</code> &rarr; curseur sur la ligne 30</p></li><li class="list__item" id="z73n16m_170"><p id="z73n16m_177"><code class="code" id="z73n16m_178">gg</code> &rarr; curseur sur la ligne 1</p></li><li class="list__item" id="z73n16m_171"><p id="z73n16m_179"><code class="code" id="z73n16m_180">15G</code> &rarr; curseur sur la ligne 15 (affiche &quot;15&quot;)</p></li><li class="list__item" id="z73n16m_172"><p id="z73n16m_181"><code class="code" id="z73n16m_182">/7</code> puis <code class="code" id="z73n16m_183">Entr&eacute;e</code> &rarr; trouve &quot;7&quot; (mais aussi &quot;17&quot;, &quot;27&quot;)</p></li><li class="list__item" id="z73n16m_173"><p id="z73n16m_184"><code class="code" id="z73n16m_185">n</code> &rarr; occurrence suivante</p></li><li class="list__item" id="z73n16m_174"><p id="z73n16m_186"><code class="code" id="z73n16m_187">N</code> &rarr; occurrence pr&eacute;c&eacute;dente</p></li></ul><p id="z73n16m_167"><span class="control" id="z73n16m_188">Note</span>: la recherche <code class="code" id="z73n16m_189">/7</code> trouve toutes les occurrences contenant &quot;7&quot;, pas seulement la valeur exacte &quot;7&quot;. Pour chercher exactement &quot;7&quot;, utilisez <code class="code" id="z73n16m_190">/^7$</code> (d&eacute;but de ligne, &quot;7&quot;, fin de ligne).</p></div></div></section></section></section><section class="chapter"><h3 id="diter-en-mode-insertion-et-normal" data-toc="diter-en-mode-insertion-et-normal">&Eacute;diter en mode Insertion et Normal</h3><p id="z73n16m_191">Entrer dans le mode Insertion depuis le mode Normal peut se faire de plusieurs fa&ccedil;ons, chacune positionnant le curseur diff&eacute;remment :</p><div class="code-block" data-lang="none">
+i   Insérer avant le curseur
+a   Insérer après le curseur (Append)
+I   Insérer au début de la ligne
+A   Insérer à la fin de la ligne
+o   Ouvrir une nouvelle ligne EN DESSOUS (Open)
+O   Ouvrir une nouvelle ligne AU-DESSUS
+s   Supprimer le caractère sous le curseur et passer en Insertion
+</div><p id="z73n16m_193"><span class="control" id="z73n16m_199">Op&eacute;rations d'&eacute;dition en mode Normal :</span></p><p id="z73n16m_194">Ces commandes ne n&eacute;cessitent pas de passer en mode Insertion. Elles agissent directement sur le texte :</p><div class="code-block" data-lang="none">
+x       Supprimer le caractère sous le curseur (Delete)
+dd      Supprimer la ligne entière
+D       Supprimer du curseur jusqu'à la fin de la ligne
+dw      Supprimer jusqu'au mot suivant
+d$      Supprimer jusqu'à la fin de la ligne
+d0      Supprimer jusqu'au début de la ligne
+yy      Copier la ligne entière (Yank)
+yw      Copier jusqu'au mot suivant
+p       Coller après le curseur (Put)
+P       Coller avant le curseur
+u       Annuler (Undo) — peut être répété
+Ctrl+R  Refaire (Redo)
+r       Remplacer un seul caractère (puis saisir le nouveau)
+.       Répéter la dernière commande (très puissant)
+</div><p id="z73n16m_196"><span class="control" id="z73n16m_200">La puissance des modificateurs :</span> comme pour la navigation, vous pouvez combiner un nombre avec ces commandes. <code class="code" id="z73n16m_201">3dd</code> supprime 3 lignes, <code class="code" id="z73n16m_202">2yy</code> copie 2 lignes, <code class="code" id="z73n16m_203">5x</code> supprime 5 caract&egrave;res.</p><section class="chapter"><h4 id="exemple-pratique-vim-2" data-toc="exemple-pratique-vim-2">Exemple pratique &mdash; &Eacute;dition efficace</h4><p id="z73n16m_204">Voici un sc&eacute;nario r&eacute;aliste : vous devez corriger un fichier de configuration qui contient des erreurs :</p><div class="code-block" data-lang="bash">
+vim config.ini
+</div><p id="z73n16m_206">Contenu initial (avec erreurs) :</p><div class="code-block" data-lang="ini">
+[database]
+hostt=localhost
+portt=5432
+naaaame=myapp
+
+[server]
+porttt=8080
+</div><p id="z73n16m_208">Correction en mode Normal :</p><ul class="list _bullet" id="z73n16m_209"><li class="list__item" id="z73n16m_211"><p id="z73n16m_215">Positionnez le curseur sur &quot;hostt&quot;, tapez <code class="code" id="z73n16m_216">e</code> pour aller &agrave; la fin du mot &rarr; curseur sur le dernier &quot;t&quot;</p></li><li class="list__item" id="z73n16m_212"><p id="z73n16m_217"><code class="code" id="z73n16m_218">x</code> pour supprimer ce &quot;t&quot; en trop</p></li><li class="list__item" id="z73n16m_213"><p id="z73n16m_219">Pour &quot;portt&quot; : utilisez <code class="code" id="z73n16m_220">/portt</code> puis <code class="code" id="z73n16m_221">n</code> pour trouver chaque occurrence, et <code class="code" id="z73n16m_222">x</code> pour supprimer le &quot;t&quot; en trop</p></li><li class="list__item" id="z73n16m_214"><p id="z73n16m_223">Pour &quot;naaaame&quot; : <code class="code" id="z73n16m_224">r</code> permet de remplacer, mais ici il faut supprimer plusieurs caract&egrave;res : <code class="code" id="z73n16m_225">4x</code> supprime les 4 &quot;a&quot; en trop d'un coup</p></li></ul><div class="code-block" data-lang="none">
+[database]
+host=localhost
+port=5432
+name=myapp
+
+[server]
+port=8080
+</div></section><section class="chapter"><h4 id="exercice-3-dition-d-un-fichier" data-toc="exercice-3-dition-d-un-fichier">Exercice 3 &mdash; &Eacute;dition d'un fichier</h4><p id="z73n16m_226">Cr&eacute;ez un fichier <code class="code" id="z73n16m_230">erreurs.txt</code> avec <code class="code" id="z73n16m_231">nano</code> contenant :</p><div class="code-block" data-lang="none">
+Ligne un aveve une erreur.
+Ligne deux sans erreur.
+Ligne trois aveve une autre erreur.
+Ligne quatre sans erreur.
+Ligne cinq aveve une erreur.
+</div><p id="z73n16m_228">Puis ouvrez-le dans <code class="code" id="z73n16m_232">vim</code> et corrigez les fautes &quot;aveve&quot; en &quot;avec&quot; en utilisant uniquement le mode Normal (sans passer en Insertion). Utilisez les commandes de suppression de caract&egrave;res.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><p id="z73n16m_233">Le mot &quot;aveve&quot; contient un &quot;v&quot; et un &quot;e&quot; en trop. Pour corriger :</p><p id="z73n16m_234"><span class="control" id="z73n16m_243">M&eacute;thode 1 &mdash; Suppression de caract&egrave;res :</span></p><ul class="list _bullet" id="z73n16m_235"><li class="list__item" id="z73n16m_244"><p id="z73n16m_248">Cherchez <code class="code" id="z73n16m_249">/aveve</code> puis <code class="code" id="z73n16m_250">Entr&eacute;e</code></p></li><li class="list__item" id="z73n16m_245"><p id="z73n16m_251">Placez le curseur sur le premier &quot;v&quot; en trop (3&egrave;me caract&egrave;re)</p></li><li class="list__item" id="z73n16m_246"><p id="z73n16m_252"><code class="code" id="z73n16m_253">2x</code> pour supprimer &quot;ve&quot; (2 caract&egrave;res)</p></li><li class="list__item" id="z73n16m_247"><p id="z73n16m_254"><code class="code" id="z73n16m_255">n</code> pour l'occurrence suivante, r&eacute;p&eacute;tez <code class="code" id="z73n16m_256">2x</code></p></li></ul><p id="z73n16m_236"><span class="control" id="z73n16m_257">M&eacute;thode 2 &mdash; Commande de substitution (mode Commande) :</span></p><div class="code-block" data-lang="none">
+:%s/aveve/avec/g
+</div><p id="z73n16m_238">Cette commande est plus efficace pour plusieurs occurrences :</p><ul class="list _bullet" id="z73n16m_239"><li class="list__item" id="z73n16m_258"><p id="z73n16m_262"><code class="code" id="z73n16m_263">%</code>: sur tout le fichier</p></li><li class="list__item" id="z73n16m_259"><p id="z73n16m_264"><code class="code" id="z73n16m_265">s</code>: substituer</p></li><li class="list__item" id="z73n16m_260"><p id="z73n16m_266"><code class="code" id="z73n16m_267">/aveve/avec/</code>: remplacer &quot;aveve&quot; par &quot;avec&quot;</p></li><li class="list__item" id="z73n16m_261"><p id="z73n16m_268"><code class="code" id="z73n16m_269">g</code>: toutes les occurrences de chaque ligne (global)</p></li></ul><p id="z73n16m_240">Sauvegardez avec <code class="code" id="z73n16m_270">:wq</code>.</p><p id="z73n16m_241"><span class="control" id="z73n16m_271">Point p&eacute;dagogique</span>: pour les remplacements multiples, la commande <code class="code" id="z73n16m_272">:s</code> est bien plus efficace que la correction manuelle. C'est l'une des raisons pour lesquelles <code class="code" id="z73n16m_273">vim</code> est si puissant pour des t&acirc;ches d'&eacute;dition en masse.</p></div></div></section></section></section><section class="chapter"><h3 id="les-commandes-essentielles-mode-commande" data-toc="les-commandes-essentielles-mode-commande">Les commandes essentielles (mode Commande)</h3><p id="z73n16m_274">Le mode Commande, accessible avec <code class="code" id="z73n16m_284">:</code> depuis le mode Normal, offre des op&eacute;rations puissantes sur l'ensemble du fichier.</p><p id="z73n16m_275"><span class="control" id="z73n16m_285">Fichier :</span></p><div class="code-block" data-lang="none">
+:w              Sauvegarder
+:w nom.txt      Sauvegarder sous un autre nom
+:q              Quitter
+:q!             Quitter sans sauvegarder (forcer)
+:wq             Sauvegarder et quitter
+:wq!            Sauvegarder et quitter (forcer)
+ZZ              Sauvegarder et quitter (mode Normal, sans :)
+</div><p id="z73n16m_277"><span class="control" id="z73n16m_286">Substitution (rechercher-remplacer) :</span></p><div class="code-block" data-lang="none">
+:s/ancien/nouveau/      Remplacer la 1ère occur. de la ligne courante
+:s/ancien/nouveau/g     Remplacer toutes les occur. de la ligne courante
+:%s/ancien/nouveau/g    Remplacer dans tout le fichier
+:%s/ancien/nouveau/gc   Remplacer avec confirmation pour chaque occur.
+:5,15s/ancien/nouveau/g Remplacer entre les lignes 5 et 15
+</div><p id="z73n16m_279"><span class="control" id="z73n16m_287">Affichage et navigation :</span></p><div class="code-block" data-lang="none">
+:set number         Afficher les numéros de ligne
+:set nonumber       Masquer les numéros de ligne
+:set hlsearch       Surligner les résultats de recherche
+:nohlsearch         Désactiver le surlignage temporairement
+:syntax on          Activer la coloration syntaxique
+:42                 Aller à la ligne 42
+</div><p id="z73n16m_281"><span class="control" id="z73n16m_288">Op&eacute;rations sur les lignes :</span></p><div class="code-block" data-lang="none">
+:d          Supprimer la ligne courante
+:5,10d      Supprimer les lignes 5 à 10
+:5,10y      Copier les lignes 5 à 10
+</div><section class="chapter"><h4 id="exercice-4-substitution-avanc-e" data-toc="exercice-4-substitution-avanc-e">Exercice 4 &mdash; Substitution avanc&eacute;e</h4><p id="z73n16m_289">Vous disposez d'un fichier <code class="code" id="z73n16m_293">urls.txt</code> contenant une liste d'URLs de d&eacute;veloppement :</p><div class="code-block" data-lang="none">
+http://dev.monapp.com/api/users
+http://dev.monapp.com/api/products
+http://dev.monapp.com/api/orders
+http://dev.monapp.com/admin
+</div><p id="z73n16m_291">Avec une seule commande de substitution dans <code class="code" id="z73n16m_294">vim</code>, transformez toutes ces URLs pour pointer vers <code class="code" id="z73n16m_295">prod.monapp.com</code> au lieu de <code class="code" id="z73n16m_296">dev.monapp.com</code>, et remplacez <code class="code" id="z73n16m_297">http</code> par <code class="code" id="z73n16m_298">https</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h5></div><div class="collapse__content"><p id="z73n16m_299">Deux commandes suffisent depuis le mode Commande :</p><div class="code-block" data-lang="none">
+:%s/dev\.monapp\.com/prod.monapp.com/g
+:%s/http:/https:/g
+</div><p id="z73n16m_301">Note : dans la premi&egrave;re commande, les points sont &eacute;chapp&eacute;s avec <code class="code" id="z73n16m_306">\.</code> car en expression r&eacute;guli&egrave;re, <code class="code" id="z73n16m_307">.</code> signifie &quot;n'importe quel caract&egrave;re&quot;. L'&eacute;chapper garantit de ne remplacer que les vrais points.</p><p id="z73n16m_302">R&eacute;sultat :</p><div class="code-block" data-lang="none">
+https://prod.monapp.com/api/users
+https://prod.monapp.com/api/products
+https://prod.monapp.com/api/orders
+https://prod.monapp.com/admin
+</div><p id="z73n16m_304">Il est aussi possible de combiner les deux op&eacute;rations en une seule commande plus complexe, mais deux commandes successives sont plus lisibles et moins risqu&eacute;es.</p></div></div></section></section></section><section class="chapter"><h3 id="configuration-minimale-de-vim-pour-le-d-veloppement" data-toc="configuration-minimale-de-vim-pour-le-d-veloppement">Configuration minimale de vim pour le d&eacute;veloppement</h3><p id="z73n16m_308"><code class="code" id="z73n16m_313">vim</code> est configurable via le fichier <code class="code" id="z73n16m_314">~/.vimrc</code>. Cette configuration personnalise <code class="code" id="z73n16m_315">vim</code> &agrave; votre d&eacute;marrage. Voici une configuration minimale et comment&eacute;e, adapt&eacute;e &agrave; un d&eacute;veloppeur CDA :</p><div class="code-block" data-lang="vim">
+&quot; === Configuration vim pour le développement ===
+&quot; Les lignes commençant par &quot; sont des commentaires
+
+&quot; Activer la détection du type de fichier
+filetype on
+filetype plugin on
+filetype indent on
+
+&quot; Coloration syntaxique
+syntax enable
+
+&quot; Numérotation des lignes
+set number
+
+&quot; Numérotation relative (utile pour les mouvements : 5j, 3k)
+&quot; set relativenumber
+
+&quot; Indentation
+set tabstop=4        &quot; Taille d'une tabulation
+set shiftwidth=4     &quot; Taille d'une indentation automatique
+set expandtab        &quot; Convertir les tabulations en espaces
+set autoindent       &quot; Hériter de l'indentation de la ligne précédente
+set smartindent      &quot; Indentation intelligente pour le code
+
+&quot; Recherche
+set ignorecase       &quot; Insensible à la casse par défaut
+set smartcase        &quot; Sensible si la recherche contient des majuscules
+set hlsearch         &quot; Surligner les résultats
+set incsearch        &quot; Recherche en temps réel (pendant la frappe)
+
+&quot; Interface
+set ruler            &quot; Afficher la position du curseur
+set showmatch        &quot; Surligner la parenthèse/accolade correspondante
+set showcmd          &quot; Afficher la commande en cours de frappe
+set wildmenu         &quot; Complétion améliorée en mode Commande
+set laststatus=2     &quot; Toujours afficher la barre de statut
+
+&quot; Encodage
+set encoding=utf-8
+
+&quot; Ne pas créer de fichiers de sauvegarde (optionnel)
+&quot; set nobackup
+&quot; set noswapfile
+
+&quot; Rendre Echap plus réactif
+set timeoutlen=1000
+set ttimeoutlen=50
+</div><p id="z73n16m_310">Pour appliquer cette configuration sans relancer <code class="code" id="z73n16m_316">vim</code>:</p><div class="code-block" data-lang="none">
+:source ~/.vimrc
+</div><section class="chapter"><h4 id="exemple-pratique-vim-3" data-toc="exemple-pratique-vim-3">Exemple pratique &mdash; Installer et tester la configuration</h4><div class="code-block" data-lang="bash">
+# Créer ou éditer le fichier de configuration
+vim ~/.vimrc
+</div><p id="z73n16m_318">Passez en mode Insertion avec <code class="code" id="z73n16m_324">i</code>, collez la configuration ci-dessus (Ctrl+Shift+V dans la plupart des terminaux), puis <code class="code" id="z73n16m_325">Echap</code>, <code class="code" id="z73n16m_326">:wq</code>.</p><p id="z73n16m_319">V&eacute;rification :</p><div class="code-block" data-lang="bash">
+vim test.py
+</div><p id="z73n16m_321">Vous devriez voir :</p><ul class="list _bullet" id="z73n16m_322"><li class="list__item" id="z73n16m_327"><p id="z73n16m_330">Les num&eacute;ros de ligne &agrave; gauche</p></li><li class="list__item" id="z73n16m_328"><p id="z73n16m_331">La coloration syntaxique Python</p></li><li class="list__item" id="z73n16m_329"><p id="z73n16m_332">La barre de statut en bas indiquant la position du curseur</p></li></ul></section></section></section><section class="chapter"><h2 id="exercice-final-de-la-partie" data-toc="exercice-final-de-la-partie">Exercice final de la partie</h2><p id="z73n16m_333">Votre &eacute;quipe utilise un script <code class="code" id="z73n16m_339">deploy.sh</code> dont le contenu comporte plusieurs probl&egrave;mes &agrave; corriger. Vous devez effectuer toutes les modifications uniquement avec <code class="code" id="z73n16m_340">vim</code>, sans utiliser <code class="code" id="z73n16m_341">nano</code> ni aucun autre &eacute;diteur.</p><p id="z73n16m_334">Cr&eacute;ez d'abord ce fichier avec <code class="code" id="z73n16m_342">echo</code> ou <code class="code" id="z73n16m_343">cat</code>:</p><div class="code-block" data-lang="bash">
+cat &gt; deploy.sh &lt;&lt; 'EOF'
+#!/bin/bash
+# Script de deploiement - VERSION : 1.0.0
+# AUTEUR : dev@example.com
+
+ENVIRONNEMENT=&quot;STAGING&quot;
+PORT=&quot;3000&quot;
+APP_DIR=&quot;/var/www/app&quot;
+LOG_FILE=&quot;/var/log/deploy.log&quot;
+
+echo &quot;Debut du déploiement sur $ENVIRONNEMENT&quot;
+
+cd $APP_DIR
+git pull originn main
+npm installll
+npm run buildd
+
+systemctl restartt monapp
+echo &quot;Deploiement terminé&quot;
+EOF
+</div><p id="z73n16m_336">Avec <code class="code" id="z73n16m_344">vim</code>, effectuez les corrections suivantes :</p><ol class="list _decimal" id="z73n16m_337" type="1"><li class="list__item" id="z73n16m_345"><p id="z73n16m_349">Remplacez <code class="code" id="z73n16m_350">STAGING</code> par <code class="code" id="z73n16m_351">PRODUCTION</code> dans la variable <code class="code" id="z73n16m_352">ENVIRONNEMENT</code></p></li><li class="list__item" id="z73n16m_346"><p id="z73n16m_353">Corrigez les fautes de frappe : <code class="code" id="z73n16m_354">originn</code> &rarr; <code class="code" id="z73n16m_355">origin</code>, <code class="code" id="z73n16m_356">installll</code> &rarr; <code class="code" id="z73n16m_357">install</code>, <code class="code" id="z73n16m_358">buildd</code> &rarr; <code class="code" id="z73n16m_359">build</code>, <code class="code" id="z73n16m_360">restartt</code> &rarr; <code class="code" id="z73n16m_361">restart</code></p></li><li class="list__item" id="z73n16m_347"><p id="z73n16m_362">Ajoutez <code class="code" id="z73n16m_363">echo &quot;$(date) - D&eacute;ploiement termin&eacute;&quot; &gt;&gt; $LOG_FILE</code> comme derni&egrave;re ligne avant <code class="code" id="z73n16m_364">EOF</code></p></li><li class="list__item" id="z73n16m_348"><p id="z73n16m_365">Sauvegardez et quittez</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+vim deploy.sh
+</div><p id="z73n16m_367"><span class="control" id="z73n16m_378">Correction 1 &mdash; Substitution de STAGING :</span></p><div class="code-block" data-lang="none">
+:%s/STAGING/PRODUCTION/g
+</div><p id="z73n16m_369"><span class="control" id="z73n16m_379">Correction 2 &mdash; Fautes de frappe (quatre substitutions) :</span></p><div class="code-block" data-lang="none">
+:%s/originn/origin/g
+:%s/installll/install/g
+:%s/buildd/build/g
+:%s/restartt/restart/g
+</div><p id="z73n16m_371">Ou en une seule s&eacute;quence plus rapide avec <code class="code" id="z73n16m_380">/originn</code> puis <code class="code" id="z73n16m_381">cw</code> (change word) + saisie + <code class="code" id="z73n16m_382">Echap</code> pour chaque mot.</p><p id="z73n16m_372"><span class="control" id="z73n16m_383">Correction 3 &mdash; Ajouter la ligne finale :</span></p><ul class="list _bullet" id="z73n16m_373"><li class="list__item" id="z73n16m_384"><p id="z73n16m_388"><code class="code" id="z73n16m_389">G</code> pour aller &agrave; la derni&egrave;re ligne</p></li><li class="list__item" id="z73n16m_385"><p id="z73n16m_390"><code class="code" id="z73n16m_391">o</code> pour ouvrir une nouvelle ligne en dessous et passer en Insertion</p></li><li class="list__item" id="z73n16m_386"><p id="z73n16m_392">Tapez : <code class="code" id="z73n16m_393">echo &quot;$(date) - D&eacute;ploiement termin&eacute;&quot; &gt;&gt; $LOG_FILE</code></p></li><li class="list__item" id="z73n16m_387"><p id="z73n16m_394"><code class="code" id="z73n16m_395">Echap</code></p></li></ul><p id="z73n16m_374"><span class="control" id="z73n16m_396">Sauvegarde :</span></p><div class="code-block" data-lang="none">
+:wq
+</div><p id="z73n16m_376"><span class="control" id="z73n16m_397">R&eacute;sultat final :</span></p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Script de deploiement - VERSION : 1.0.0
+# AUTEUR : dev@example.com
+
+ENVIRONNEMENT=&quot;PRODUCTION&quot;
+PORT=&quot;3000&quot;
+APP_DIR=&quot;/var/www/app&quot;
+LOG_FILE=&quot;/var/log/deploy.log&quot;
+
+echo &quot;Debut du déploiement sur $ENVIRONNEMENT&quot;
+
+cd $APP_DIR
+git pull origin main
+npm install
+npm run build
+
+systemctl restart monapp
+echo &quot;Deploiement terminé&quot;
+echo &quot;$(date) - Déploiement terminé&quot; &gt;&gt; $LOG_FILE
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="z73n16m_398"><code class="code" id="z73n16m_402">vim</code> n'est pas l'&eacute;diteur le plus intuitif, mais c'est l'un des plus universellement disponibles et des plus puissants une fois ma&icirc;tris&eacute;. Vous avez appris l'essentiel : comprendre les modes, naviguer sans les fl&egrave;ches, &eacute;diter avec les commandes en mode Normal et effectuer des substitutions avanc&eacute;es en mode Commande.</p><p id="z73n16m_399">Retenez ces trois r&egrave;gles d'or :</p><ul class="list _bullet" id="z73n16m_400"><li class="list__item" id="z73n16m_403"><p id="z73n16m_406">Si vous &ecirc;tes bloqu&eacute;, <code class="code" id="z73n16m_407">Echap</code> plusieurs fois ram&egrave;ne en mode Normal</p></li><li class="list__item" id="z73n16m_404"><p id="z73n16m_408"><code class="code" id="z73n16m_409">:q!</code> quitte sans sauvegarder, toujours</p></li><li class="list__item" id="z73n16m_405"><p id="z73n16m_410"><code class="code" id="z73n16m_411">:wq</code> sauvegarde et quitte</p></li></ul><p id="z73n16m_401">Avec <code class="code" id="z73n16m_412">vimtutor</code> (tapez <code class="code" id="z73n16m_413">vimtutor</code> dans votre terminal), vous acc&eacute;derez &agrave; un tutoriel interactif int&eacute;gr&eacute; d'environ 30 minutes qui consolide toutes ces notions de mani&egrave;re progressive. C'est la meilleure fa&ccedil;on de gagner en autonomie.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-05-01.html" class="navigation-links__prev">Partie 1 &mdash; nano, l'&eacute;diteur accessible</a><a href="module-05-03.html" class="navigation-links__next">Partie 3 &mdash; Choisir le bon &eacute;diteur</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

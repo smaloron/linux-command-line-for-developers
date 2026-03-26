@@ -1,0 +1,526 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.307545"><title>TP : Automatiser la mise en place d'un environnement de d&eacute;veloppement | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-la-structure-du-script","level":0,"title":"Étape 1 : Mise en place de la structure du script","anchor":"#tape-1-mise-en-place-de-la-structure-du-script"},{"id":"tape-2-installation-des-composants","level":0,"title":"Étape 2 : Installation des composants","anchor":"#tape-2-installation-des-composants"},{"id":"tape-3-configuration-du-shell","level":0,"title":"Étape 3 : Configuration du shell","anchor":"#tape-3-configuration-du-shell"},{"id":"tape-4-rapport-de-v-rification","level":0,"title":"Étape 4 : Rapport de vérification","anchor":"#tape-4-rapport-de-v-rification"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Automatiser la mise en place d'un environnement de d&eacute;veloppement | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-11-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Automatiser la mise en place d'un environnement de d&eacute;veloppement | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-11-99-tp.html#webpage",
+    "url": "writerside-documentation/module-11-99-tp.html",
+    "name": "TP : Automatiser la mise en place d'un environnement de d&eacute;veloppement | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-11-99-TP" data-main-title="TP : Automatiser la mise en place d'un environnement de développement" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-11-00.md|Module 11 — Gestion des paquets et des logiciels"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-11-99-TP" id="module-11-99-TP.md">TP : Automatiser la mise en place d'un environnement de développement</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="z8ert3a_13">Vous venez d'int&eacute;grer la soci&eacute;t&eacute; <span class="control" id="z8ert3a_17">DevStack SARL</span> en tant que Concepteur D&eacute;veloppeur d'Applications. L'&eacute;quipe technique souffre d'un probl&egrave;me r&eacute;current : chaque nouveau d&eacute;veloppeur passe une &agrave; deux journ&eacute;es &agrave; configurer son poste de travail, en suivant un document Word qui n'est plus &agrave; jour depuis six mois. Certains outils manquent, les versions diff&egrave;rent d'un poste &agrave; l'autre, et des bugs inexplicables surgissent en local alors que tout fonctionne en production.</p><p id="z8ert3a_14">Votre manager vous confie une mission : remplacer ce document Word par un script de provisioning automatis&eacute;, idempotent et document&eacute;. Ce script devra installer l'ensemble de la stack technique de l'&eacute;quipe sur Ubuntu 22.04, &ecirc;tre ex&eacute;cutable plusieurs fois sans effet de bord, et produire un rapport de v&eacute;rification en fin d'ex&eacute;cution.</p><p id="z8ert3a_15">La stack technique de DevStack SARL comprend :</p><ul class="list _bullet" id="z8ert3a_16"><li class="list__item" id="z8ert3a_18"><p id="z8ert3a_24">Les utilitaires syst&egrave;me de base (git, curl, jq, tree, htop...)</p></li><li class="list__item" id="z8ert3a_19"><p id="z8ert3a_25">Docker Engine et Docker Compose (pour l'environnement local)</p></li><li class="list__item" id="z8ert3a_20"><p id="z8ert3a_26">Node.js 20 via nvm (pour les services backend TypeScript)</p></li><li class="list__item" id="z8ert3a_21"><p id="z8ert3a_27">Python 3.11 via pyenv (pour les scripts de donn&eacute;es et l'IA)</p></li><li class="list__item" id="z8ert3a_22"><p id="z8ert3a_28">GitHub CLI (<code class="code" id="z8ert3a_29">gh</code>) pour l'int&eacute;gration avec les d&eacute;p&ocirc;ts de l'entreprise</p></li><li class="list__item" id="z8ert3a_23"><p id="z8ert3a_30">Des alias et configurations shell pour harmoniser l'exp&eacute;rience</p></li></ul></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="z8ert3a_31"><li class="list__item" id="z8ert3a_32"><p id="z8ert3a_37">&Eacute;crire un script Bash de provisioning complet, structur&eacute; et document&eacute;</p></li><li class="list__item" id="z8ert3a_33"><p id="z8ert3a_38">Rendre le script idempotent (r&eacute;ex&eacute;cutable sans effets de bord)</p></li><li class="list__item" id="z8ert3a_34"><p id="z8ert3a_39">Appliquer les bonnes pratiques : <code class="code" id="z8ert3a_40">set -euo pipefail</code>, fonctions utilitaires, messages de progression clairs</p></li><li class="list__item" id="z8ert3a_35"><p id="z8ert3a_41">Utiliser les trois m&eacute;thodes d'installation : APT, gestionnaire de versions, d&eacute;p&ocirc;t tiers</p></li><li class="list__item" id="z8ert3a_36"><p id="z8ert3a_42">Produire un rapport de v&eacute;rification des installations</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="z8ert3a_43">3 &agrave; 4 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="z8ert3a_44"><li class="list__item" id="z8ert3a_46"><p id="z8ert3a_51">Ubuntu 22.04 LTS (machine virtuelle, WSL 2, ou machine physique)</p></li><li class="list__item" id="z8ert3a_47"><p id="z8ert3a_52">Connexion internet</p></li><li class="list__item" id="z8ert3a_48"><p id="z8ert3a_53">Compte utilisateur avec droits sudo</p></li><li class="list__item" id="z8ert3a_49"><p id="z8ert3a_54">Notions de scripting Bash (Module 14)</p></li><li class="list__item" id="z8ert3a_50"><p id="z8ert3a_55">Modules 11-01, 11-02, 11-03 compl&eacute;t&eacute;s</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-la-structure-du-script" data-toc="tape-1-mise-en-place-de-la-structure-du-script">&Eacute;tape 1 : Mise en place de la structure du script</h2><section class="chapter"><h3 id="1-1-cr-er-le-fichier-et-en-d-finir-la-structure" data-toc="1-1-cr-er-le-fichier-et-en-d-finir-la-structure">1.1 Cr&eacute;er le fichier et en d&eacute;finir la structure</h3><p id="z8ert3a_58">Commencez par cr&eacute;er le fichier <code class="code" id="z8ert3a_62">setup.sh</code> et d&eacute;finir sa structure de base. Un bon script de provisioning se lit comme un document : il a une en-t&ecirc;te document&eacute;e, des fonctions claires, et une progression logique.</p><div class="code-block" data-lang="bash">
+mkdir -p ~/devstack-setup
+cd ~/devstack-setup
+touch setup.sh
+chmod +x setup.sh
+</div><p id="z8ert3a_60">Ouvrez <code class="code" id="z8ert3a_63">setup.sh</code> et commencez par l'en-t&ecirc;te et les fonctions utilitaires :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# =============================================================================
+# setup.sh — Script de provisioning DevStack SARL
+# Système cible : Ubuntu 22.04 LTS
+# Auteur : [Votre nom]
+# Usage  : bash setup.sh
+# =============================================================================
+
+set -euo pipefail
+
+# ---- Couleurs ----
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# ---- Fonctions utilitaires ----
+log()     { echo -e &quot;${BLUE}[INFO]${NC}  $1&quot;; }
+success() { echo -e &quot;${GREEN}[OK]${NC}    $1&quot;; }
+warn()    { echo -e &quot;${YELLOW}[WARN]${NC}  $1&quot;; }
+error()   { echo -e &quot;${RED}[ERROR]${NC} $1&quot;; exit 1; }
+
+# Vérifie si une commande est disponible
+is_installed() { command -v &quot;$1&quot; &amp;&gt;/dev/null; }
+
+# Vérifie si un paquet APT est installé
+apt_installed() { dpkg -s &quot;$1&quot; &amp;&gt;/dev/null 2&gt;&amp;1; }
+
+# Affiche une section
+section() {
+    echo &quot;&quot;
+    echo -e &quot;${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}&quot;
+    echo -e &quot;${BLUE}  $1${NC}&quot;
+    echo -e &quot;${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}&quot;
+}
+</div></section><section class="chapter"><h3 id="1-2-ajouter-le-message-d-accueil-et-les-v-rifications-initiales" data-toc="1-2-ajouter-le-message-d-accueil-et-les-v-rifications-initiales">1.2 Ajouter le message d'accueil et les v&eacute;rifications initiales</h3><div class="code-block" data-lang="bash">
+# ---- Message d'accueil ----
+echo &quot;&quot;
+echo -e &quot;${GREEN}&quot;
+echo &quot;  ██████╗ ███████╗██╗   ██╗███████╗████████╗ █████╗  ██████╗██╗  ██╗&quot;
+echo &quot;  ██╔══██╗██╔════╝██║   ██║██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝&quot;
+echo &quot;  ██║  ██║█████╗  ██║   ██║███████╗   ██║   ███████║██║     █████╔╝ &quot;
+echo &quot;  ██║  ██║██╔══╝  ╚██╗ ██╔╝╚════██║   ██║   ██╔══██║██║     ██╔═██╗ &quot;
+echo &quot;  ██████╔╝███████╗ ╚████╔╝ ███████║   ██║   ██║  ██║╚██████╗██║  ██╗&quot;
+echo -e &quot;${NC}&quot;
+echo &quot;  Script de provisioning — DevStack SARL&quot;
+echo &quot;&quot;
+
+# ---- Vérifications initiales ----
+log &quot;Vérification du système...&quot;
+
+# Vérifier qu'on est sur Ubuntu
+if ! grep -q &quot;Ubuntu&quot; /etc/os-release 2&gt;/dev/null; then
+    warn &quot;Ce script est optimisé pour Ubuntu. Continuez à vos risques.&quot;
+fi
+
+# Vérifier les droits sudo
+if ! sudo -n true 2&gt;/dev/null; then
+    log &quot;Ce script nécessite des droits sudo. Veuillez entrer votre mot de passe.&quot;
+fi
+sudo true
+
+success &quot;Système vérifié.&quot;
+</div><p id="z8ert3a_65"><span class="control" id="z8ert3a_68">Questions de r&eacute;flexion pour cette &eacute;tape</span>:</p><ul class="list _bullet" id="z8ert3a_66"><li class="list__item" id="z8ert3a_69"><p id="z8ert3a_72">Pourquoi utiliser <code class="code" id="z8ert3a_73">set -euo pipefail</code> plut&ocirc;t que <code class="code" id="z8ert3a_74">set -e</code> seul ?</p></li><li class="list__item" id="z8ert3a_70"><p id="z8ert3a_75">Quelle est la diff&eacute;rence entre <code class="code" id="z8ert3a_76">is_installed</code> et <code class="code" id="z8ert3a_77">apt_installed</code>?</p></li><li class="list__item" id="z8ert3a_71"><p id="z8ert3a_78">Pourquoi v&eacute;rifier les droits <code class="code" id="z8ert3a_79">sudo</code> d&egrave;s le d&eacute;but plut&ocirc;t qu'attendre la premi&egrave;re commande qui en a besoin ?</p></li></ul></section></section><section class="chapter"><h2 id="tape-2-installation-des-composants" data-toc="tape-2-installation-des-composants">&Eacute;tape 2 : Installation des composants</h2><section class="chapter"><h3 id="2-1-utilitaires-syst-me" data-toc="2-1-utilitaires-syst-me">2.1 Utilitaires syst&egrave;me</h3><p id="z8ert3a_85">Ajoutez une fonction pour installer les utilitaires de base de fa&ccedil;on idempotente. La fonction doit d&eacute;tecter les paquets d&eacute;j&agrave; install&eacute;s et n'installer que ceux qui manquent.</p><div class="code-block" data-lang="bash">
+install_base_tools() {
+    section &quot;Utilitaires système&quot;
+
+    local packages=(
+        build-essential
+        ca-certificates
+        curl
+        git
+        gnupg
+        htop
+        jq
+        less
+        lsof
+        net-tools
+        openssh-client
+        tree
+        unzip
+        vim
+        wget
+    )
+
+    local to_install=()
+
+    for pkg in &quot;${packages[@]}&quot;; do
+        if apt_installed &quot;$pkg&quot;; then
+            success &quot;$pkg déjà installé.&quot;
+        else
+            to_install+=(&quot;$pkg&quot;)
+        fi
+    done
+
+    if [ ${#to_install[@]} -eq 0 ]; then
+        success &quot;Tous les utilitaires de base sont déjà installés.&quot;
+        return
+    fi
+
+    log &quot;Installation de : ${to_install[*]}&quot;
+    sudo apt update -q
+    sudo apt install -y &quot;${to_install[@]}&quot;
+
+    success &quot;Utilitaires installés.&quot;
+}
+</div></section><section class="chapter"><h3 id="2-2-docker" data-toc="2-2-docker">2.2 Docker</h3><p id="z8ert3a_87">Ajoutez une fonction <code class="code" id="z8ert3a_90">install_docker</code> qui :</p><ul class="list _bullet" id="z8ert3a_88"><li class="list__item" id="z8ert3a_91"><p id="z8ert3a_95">v&eacute;rifie si Docker est d&eacute;j&agrave; install&eacute;</p></li><li class="list__item" id="z8ert3a_92"><p id="z8ert3a_96">sinon, ajoute le d&eacute;p&ocirc;t officiel et installe Docker Engine et Compose</p></li><li class="list__item" id="z8ert3a_93"><p id="z8ert3a_97">ajoute l'utilisateur courant au groupe docker</p></li><li class="list__item" id="z8ert3a_94"><p id="z8ert3a_98">active et d&eacute;marre le service</p></li></ul><p id="z8ert3a_89">R&eacute;f&eacute;rez-vous aux commandes de la partie 11-03. La fonction doit afficher un message d'avertissement si l'utilisateur devra se d&eacute;connecter pour activer le groupe docker.</p></section><section class="chapter"><h3 id="2-3-node-js-via-nvm" data-toc="2-3-node-js-via-nvm">2.3 Node.js via nvm</h3><p id="z8ert3a_99">Ajoutez une fonction <code class="code" id="z8ert3a_101">install_nodejs</code> qui :</p><ul class="list _bullet" id="z8ert3a_100"><li class="list__item" id="z8ert3a_102"><p id="z8ert3a_107">v&eacute;rifie si nvm est d&eacute;j&agrave; pr&eacute;sent (<code class="code" id="z8ert3a_108">$HOME/.nvm</code>)</p></li><li class="list__item" id="z8ert3a_103"><p id="z8ert3a_109">si absent, installe nvm via le script officiel</p></li><li class="list__item" id="z8ert3a_104"><p id="z8ert3a_110">charge nvm dans le script courant</p></li><li class="list__item" id="z8ert3a_105"><p id="z8ert3a_111">v&eacute;rifie si Node.js 20 est install&eacute;, sinon l'installe</p></li><li class="list__item" id="z8ert3a_106"><p id="z8ert3a_112">d&eacute;finit Node.js 20 comme version par d&eacute;faut</p></li></ul></section><section class="chapter"><h3 id="2-4-python-via-pyenv" data-toc="2-4-python-via-pyenv">2.4 Python via pyenv</h3><p id="z8ert3a_113">Ajoutez une fonction <code class="code" id="z8ert3a_115">install_python</code> qui :</p><ul class="list _bullet" id="z8ert3a_114"><li class="list__item" id="z8ert3a_116"><p id="z8ert3a_120">installe les d&eacute;pendances de compilation n&eacute;cessaires via APT</p></li><li class="list__item" id="z8ert3a_117"><p id="z8ert3a_121">installe pyenv si absent</p></li><li class="list__item" id="z8ert3a_118"><p id="z8ert3a_122">installe Python 3.11 si absent</p></li><li class="list__item" id="z8ert3a_119"><p id="z8ert3a_123">d&eacute;finit Python 3.11 comme version globale</p></li></ul></section><section class="chapter"><h3 id="2-5-github-cli" data-toc="2-5-github-cli">2.5 GitHub CLI</h3><p id="z8ert3a_124">Ajoutez une fonction <code class="code" id="z8ert3a_126">install_github_cli</code> qui utilise le d&eacute;p&ocirc;t APT officiel de GitHub CLI pour installer <code class="code" id="z8ert3a_127">gh</code>.</p></section></section><section class="chapter"><h2 id="tape-3-configuration-du-shell" data-toc="tape-3-configuration-du-shell">&Eacute;tape 3 : Configuration du shell</h2><section class="chapter"><h3 id="3-1-configurer-le-fichier-bashrc" data-toc="3-1-configurer-le-fichier-bashrc">3.1 Configurer le fichier ~/.bashrc</h3><p id="z8ert3a_129">Ajoutez une fonction <code class="code" id="z8ert3a_132">configure_shell</code> qui ajoute les configurations n&eacute;cessaires dans <code class="code" id="z8ert3a_133">~/.bashrc</code>. La fonction doit &ecirc;tre idempotente : elle ne doit pas ajouter plusieurs fois la m&ecirc;me configuration. Utilisez un marqueur de section pour d&eacute;tecter si la configuration a d&eacute;j&agrave; &eacute;t&eacute; ajout&eacute;e.</p><div class="code-block" data-lang="bash">
+configure_shell() {
+    section &quot;Configuration du shell&quot;
+
+    local marker=&quot;# === DevStack SARL Setup ===&quot;
+
+    if grep -q &quot;$marker&quot; ~/.bashrc 2&gt;/dev/null; then
+        success &quot;Configuration shell déjà présente dans ~/.bashrc.&quot;
+        return
+    fi
+
+    log &quot;Ajout des configurations dans ~/.bashrc...&quot;
+
+    cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === DevStack SARL Setup ===
+
+# nvm
+export NVM_DIR=&quot;$HOME/.nvm&quot;
+[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+[ -s &quot;$NVM_DIR/bash_completion&quot; ] &amp;&amp; \. &quot;$NVM_DIR/bash_completion&quot;
+
+# pyenv
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+
+# Alias utiles
+alias ll='ls -lah'
+alias gs='git status'
+alias gp='git pull'
+alias dc='docker compose'
+alias dps='docker ps --format &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+
+# === Fin DevStack SARL Setup ===
+EOF
+
+    success &quot;Configuration shell ajoutée.&quot;
+}
+</div></section></section><section class="chapter"><h2 id="tape-4-rapport-de-v-rification" data-toc="tape-4-rapport-de-v-rification">&Eacute;tape 4 : Rapport de v&eacute;rification</h2><section class="chapter"><h3 id="4-1-crire-la-fonction-de-rapport" data-toc="4-1-crire-la-fonction-de-rapport">4.1 &Eacute;crire la fonction de rapport</h3><p id="z8ert3a_136">La derni&egrave;re &eacute;tape du script doit produire un rapport clair sur l'&eacute;tat de l'environnement. Ajoutez une fonction <code class="code" id="z8ert3a_139">print_report</code> qui :</p><ul class="list _bullet" id="z8ert3a_137"><li class="list__item" id="z8ert3a_140"><p id="z8ert3a_143">affiche un tableau des outils et leurs versions</p></li><li class="list__item" id="z8ert3a_141"><p id="z8ert3a_144">indique clairement ce qui est install&eacute; et ce qui ne l'est pas</p></li><li class="list__item" id="z8ert3a_142"><p id="z8ert3a_145">affiche les actions manuelles restantes &agrave; effectuer (rechargement du shell, d&eacute;connexion pour le groupe docker, etc.)</p></li></ul><div class="code-block" data-lang="bash">
+print_report() {
+    section &quot;Rapport d'installation&quot;
+
+    echo &quot;&quot;
+    echo &quot;  Outil              Version&quot;
+    echo &quot;  ─────────────────────────────────────────&quot;
+
+    # Fonction interne pour afficher une ligne du rapport
+    report_tool() {
+        local name=&quot;$1&quot;
+        local cmd=&quot;$2&quot;
+        local version
+
+        if is_installed &quot;$cmd&quot;; then
+            version=$($cmd --version 2&gt;&amp;1 | head -1)
+            printf &quot;  %-18s %s\n&quot; &quot;[OK] $name&quot; &quot;$version&quot;
+        else
+            printf &quot;  %-18s %s\n&quot; &quot;[--] $name&quot; &quot;non installé&quot;
+        fi
+    }
+
+    report_tool &quot;Git&quot;        &quot;git&quot;
+    report_tool &quot;curl&quot;       &quot;curl&quot;
+    report_tool &quot;jq&quot;         &quot;jq&quot;
+    report_tool &quot;Docker&quot;     &quot;docker&quot;
+    report_tool &quot;GitHub CLI&quot; &quot;gh&quot;
+
+    # Node.js via nvm (chargement nécessaire)
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+    report_tool &quot;Node.js&quot; &quot;node&quot;
+    report_tool &quot;npm&quot;     &quot;npm&quot;
+
+    # Python via pyenv
+    export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+    export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+    eval &quot;$(pyenv init -)&quot; 2&gt;/dev/null || true
+    report_tool &quot;Python&quot; &quot;python&quot;
+
+    echo &quot;&quot;
+    echo &quot;  ─────────────────────────────────────────&quot;
+    echo &quot;&quot;
+    warn &quot;Actions manuelles requises :&quot;
+    echo &quot;  1. Rechargez votre shell : source ~/.bashrc&quot;
+    echo &quot;  2. Pour activer Docker sans sudo :&quot;
+    echo &quot;     déconnectez-vous et reconnectez-vous, ou tapez : newgrp docker&quot;
+    echo &quot;  3. Configurez Git si ce n'est pas fait :&quot;
+    echo &quot;     git config --global user.name 'Votre Nom'&quot;
+    echo &quot;     git config --global user.email 'votre@email.com'&quot;
+    echo &quot;  4. Authentifiez GitHub CLI : gh auth login&quot;
+    echo &quot;&quot;
+    success &quot;Script terminé avec succès.&quot;
+}
+</div></section><section class="chapter"><h3 id="4-2-assembler-le-script-principal" data-toc="4-2-assembler-le-script-principal">4.2 Assembler le script principal</h3><p id="z8ert3a_146">&Agrave; la fin de votre script, appelez les fonctions dans l'ordre logique :</p><div class="code-block" data-lang="bash">
+# ---- Programme principal ----
+install_base_tools
+install_docker
+install_nodejs
+install_python
+install_github_cli
+configure_shell
+print_report
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><p id="z8ert3a_149">Voici la version compl&egrave;te et comment&eacute;e du script <code class="code" id="z8ert3a_155">setup.sh</code>:</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# =============================================================================
+# setup.sh — Script de provisioning DevStack SARL
+# Système cible : Ubuntu 22.04 LTS
+# Usage  : bash setup.sh
+# =============================================================================
+
+set -euo pipefail
+
+# ---- Couleurs ----
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# ---- Fonctions utilitaires ----
+log()     { echo -e &quot;${BLUE}[INFO]${NC}  $1&quot;; }
+success() { echo -e &quot;${GREEN}[OK]${NC}    $1&quot;; }
+warn()    { echo -e &quot;${YELLOW}[WARN]${NC}  $1&quot;; }
+
+is_installed() { command -v &quot;$1&quot; &amp;&gt;/dev/null; }
+apt_installed() { dpkg -s &quot;$1&quot; &amp;&gt;/dev/null 2&gt;&amp;1; }
+
+section() {
+    echo &quot;&quot;
+    echo -e &quot;${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}&quot;
+    echo -e &quot;${BLUE}  $1${NC}&quot;
+    echo -e &quot;${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}&quot;
+}
+
+# ---- Vérification sudo ----
+log &quot;Vérification des droits sudo...&quot;
+sudo true
+success &quot;Droits sudo confirmés.&quot;
+
+# ============================================================
+# 1. Utilitaires système
+# ============================================================
+install_base_tools() {
+    section &quot;Utilitaires système&quot;
+    sudo apt update -q
+
+    local packages=(
+        build-essential ca-certificates curl git gnupg
+        htop jq less lsof net-tools openssh-client
+        tree unzip vim wget
+    )
+    local to_install=()
+
+    for pkg in &quot;${packages[@]}&quot;; do
+        if ! apt_installed &quot;$pkg&quot;; then
+            to_install+=(&quot;$pkg&quot;)
+        fi
+    done
+
+    if [ ${#to_install[@]} -eq 0 ]; then
+        success &quot;Tous les utilitaires de base sont déjà installés.&quot;
+    else
+        log &quot;Installation de : ${to_install[*]}&quot;
+        sudo apt install -y &quot;${to_install[@]}&quot;
+        success &quot;Utilitaires installés.&quot;
+    fi
+}
+
+# ============================================================
+# 2. Docker
+# ============================================================
+install_docker() {
+    section &quot;Docker Engine et Docker Compose&quot;
+
+    if is_installed docker; then
+        success &quot;Docker déjà installé : $(docker --version)&quot;
+        return
+    fi
+
+    log &quot;Ajout du dépôt officiel Docker...&quot;
+    sudo install -m 0755 -d /etc/apt/keyrings
+
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+        | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+    echo \
+        &quot;deb [arch=$(dpkg --print-architecture) \
+        signed-by=/etc/apt/keyrings/docker.gpg] \
+        https://download.docker.com/linux/ubuntu \
+        $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; \
+        | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+    sudo apt update -q
+    sudo apt install -y \
+        docker-ce \
+        docker-ce-cli \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-compose-plugin
+
+    sudo usermod -aG docker &quot;$USER&quot;
+    sudo systemctl enable docker --quiet
+    sudo systemctl start docker
+
+    success &quot;Docker installé : $(docker --version)&quot;
+    warn &quot;Déconnexion requise pour activer le groupe docker.&quot;
+}
+
+# ============================================================
+# 3. Node.js via nvm
+# ============================================================
+install_nodejs() {
+    section &quot;Node.js 20 via nvm&quot;
+
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+
+    if [ ! -d &quot;$NVM_DIR&quot; ]; then
+        log &quot;Installation de nvm...&quot;
+        curl -o- \
+            https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+            | bash
+    fi
+
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+    if nvm list 2&gt;/dev/null | grep -q &quot;v20&quot;; then
+        nvm use 20 --silent
+        success &quot;Node.js 20 déjà installé : $(node --version)&quot;
+    else
+        log &quot;Installation de Node.js 20...&quot;
+        nvm install 20
+        nvm alias default 20
+        success &quot;Node.js installé : $(node --version)&quot;
+    fi
+}
+
+# ============================================================
+# 4. Python via pyenv
+# ============================================================
+install_python() {
+    section &quot;Python 3.11 via pyenv&quot;
+
+    # Dépendances de compilation
+    local deps=(
+        build-essential libbz2-dev libffi-dev liblzma-dev
+        libreadline-dev libsqlite3-dev libssl-dev zlib1g-dev
+    )
+    sudo apt install -y &quot;${deps[@]}&quot;
+
+    export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+    export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+
+    if [ ! -d &quot;$PYENV_ROOT&quot; ]; then
+        log &quot;Installation de pyenv...&quot;
+        curl https://pyenv.run | bash
+        eval &quot;$(pyenv init -)&quot;
+    else
+        eval &quot;$(pyenv init -)&quot;
+        success &quot;pyenv déjà installé.&quot;
+    fi
+
+    if pyenv versions 2&gt;/dev/null | grep -q &quot;3.11&quot;; then
+        pyenv global 3.11.8 2&gt;/dev/null || true
+        success &quot;Python 3.11 déjà installé : $(python --version)&quot;
+    else
+        log &quot;Installation de Python 3.11...&quot;
+        pyenv install 3.11.8
+        pyenv global 3.11.8
+        success &quot;Python installé : $(python --version)&quot;
+    fi
+}
+
+# ============================================================
+# 5. GitHub CLI
+# ============================================================
+install_github_cli() {
+    section &quot;GitHub CLI&quot;
+
+    if is_installed gh; then
+        success &quot;GitHub CLI déjà installé : $(gh --version | head -1)&quot;
+        return
+    fi
+
+    log &quot;Ajout du dépôt GitHub CLI...&quot;
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+
+    sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+
+    echo &quot;deb [arch=$(dpkg --print-architecture) \
+signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] \
+https://cli.github.com/packages stable main&quot; \
+        | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
+
+    sudo apt update -q
+    sudo apt install -y gh
+
+    success &quot;GitHub CLI installé : $(gh --version | head -1)&quot;
+}
+
+# ============================================================
+# 6. Configuration du shell
+# ============================================================
+configure_shell() {
+    section &quot;Configuration du shell&quot;
+
+    local marker=&quot;# === DevStack SARL Setup ===&quot;
+
+    if grep -q &quot;$marker&quot; ~/.bashrc 2&gt;/dev/null; then
+        success &quot;Configuration shell déjà présente.&quot;
+        return
+    fi
+
+    cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === DevStack SARL Setup ===
+
+# nvm
+export NVM_DIR=&quot;$HOME/.nvm&quot;
+[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+[ -s &quot;$NVM_DIR/bash_completion&quot; ] &amp;&amp; \. &quot;$NVM_DIR/bash_completion&quot;
+
+# pyenv
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+
+# Alias DevStack
+alias ll='ls -lah'
+alias gs='git status'
+alias gp='git pull'
+alias dc='docker compose'
+alias dps='docker ps --format &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+
+# === Fin DevStack SARL Setup ===
+EOF
+
+    success &quot;Configuration shell ajoutée dans ~/.bashrc.&quot;
+}
+
+# ============================================================
+# 7. Rapport final
+# ============================================================
+print_report() {
+    section &quot;Rapport d'installation&quot;
+    echo &quot;&quot;
+
+    report_tool() {
+        local name=&quot;$1&quot;
+        local cmd=&quot;$2&quot;
+        if is_installed &quot;$cmd&quot;; then
+            local version
+            version=$($cmd --version 2&gt;&amp;1 | head -1)
+            printf &quot;  ${GREEN}[OK]${NC} %-14s %s\n&quot; &quot;$name&quot; &quot;$version&quot;
+        else
+            printf &quot;  ${YELLOW}[--]${NC} %-14s %s\n&quot; \
+                &quot;$name&quot; &quot;non installé&quot;
+        fi
+    }
+
+    report_tool &quot;git&quot;    &quot;git&quot;
+    report_tool &quot;curl&quot;   &quot;curl&quot;
+    report_tool &quot;jq&quot;     &quot;jq&quot;
+    report_tool &quot;docker&quot; &quot;docker&quot;
+    report_tool &quot;gh&quot;     &quot;gh&quot;
+
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+    report_tool &quot;node&quot; &quot;node&quot;
+    report_tool &quot;npm&quot;  &quot;npm&quot;
+
+    export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+    export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+    eval &quot;$(pyenv init -)&quot; 2&gt;/dev/null || true
+    report_tool &quot;python&quot; &quot;python&quot;
+
+    echo &quot;&quot;
+    warn &quot;Actions manuelles requises :&quot;
+    echo &quot;  source ~/.bashrc     # Recharger la configuration&quot;
+    echo &quot;  newgrp docker        # Activer Docker sans sudo (session courante)&quot;
+    echo &quot;  gh auth login        # Authentifier GitHub CLI&quot;
+    echo &quot;  git config --global user.name  'Votre Nom'&quot;
+    echo &quot;  git config --global user.email 'votre@email.com'&quot;
+    echo &quot;&quot;
+    success &quot;Script terminé avec succès !&quot;
+}
+
+# ============================================================
+# Programme principal
+# ============================================================
+install_base_tools
+install_docker
+install_nodejs
+install_python
+install_github_cli
+configure_shell
+print_report
+</div><p id="z8ert3a_151"><span class="control" id="z8ert3a_156">Points cl&eacute;s de ce script</span>:</p><p id="z8ert3a_152">L'idempotence est assur&eacute;e &agrave; chaque &eacute;tape : chaque fonction v&eacute;rifie si l'outil est d&eacute;j&agrave; install&eacute; avant de lancer l'installation. Cela permet de relancer le script en cours de route en cas d'erreur, ou de l'ex&eacute;cuter sur une machine d&eacute;j&agrave; partiellement configur&eacute;e.</p><p id="z8ert3a_153">Le marqueur dans <code class="code" id="z8ert3a_157">~/.bashrc</code> &eacute;vite les doublons de configuration. Sans cette pr&eacute;caution, chaque ex&eacute;cution du script ajouterait des lignes en double, rendant le fichier illisible.</p><p id="z8ert3a_154">Les fonctions <code class="code" id="z8ert3a_158">is_installed</code> et <code class="code" id="z8ert3a_159">apt_installed</code> sont deux m&eacute;thodes compl&eacute;mentaires : la premi&egrave;re v&eacute;rifie si une commande est dans le PATH, la seconde si un paquet APT est enregistr&eacute; dans la base dpkg. Certains outils install&eacute;s hors APT (comme Docker) n&eacute;cessitent la premi&egrave;re m&eacute;thode.</p></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-11-03.html" class="navigation-links__prev">&Eacute;quiper un environnement de d&eacute;veloppement</a><a href="module-11-conclusion.html" class="navigation-links__next">Conclusion</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

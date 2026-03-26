@@ -1,0 +1,261 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.709629"><title>TP : S&eacute;curiser le d&eacute;ploiement d'une application web | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-l-environnement","level":0,"title":"Étape 1 : Mise en place de l\u0027environnement","anchor":"#tape-1-mise-en-place-de-l-environnement"},{"id":"tape-2-correction-de-la-propri-t","level":0,"title":"Étape 2 : Correction de la propriété","anchor":"#tape-2-correction-de-la-propri-t"},{"id":"tape-3-configuration-des-permissions","level":0,"title":"Étape 3 : Configuration des permissions","anchor":"#tape-3-configuration-des-permissions"},{"id":"tape-4-r-pertoire-partag-avec-permissions-sp-ciales","level":0,"title":"Étape 4 : Répertoire partagé avec permissions spéciales","anchor":"#tape-4-r-pertoire-partag-avec-permissions-sp-ciales"},{"id":"tape-5-configurer-l-umask","level":0,"title":"Étape 5 : Configurer l\u0027umask","anchor":"#tape-5-configurer-l-umask"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : S&eacute;curiser le d&eacute;ploiement d'une application web | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-07-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : S&eacute;curiser le d&eacute;ploiement d'une application web | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-07-99-tp.html#webpage",
+    "url": "writerside-documentation/module-07-99-tp.html",
+    "name": "TP : S&eacute;curiser le d&eacute;ploiement d'une application web | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-07-99-TP" data-main-title="TP : Sécuriser le déploiement d'une application web" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-07-00.md|Module 7 — Permissions et propriété des fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-07-99-TP" id="module-07-99-TP.md">TP : Sécuriser le déploiement d'une application web</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="immwvz_14">Vous venez d'&ecirc;tre recrut&eacute; comme d&eacute;veloppeur back-end dans une startup qui g&egrave;re une plateforme de r&eacute;servation en ligne. L'&eacute;quipe technique est compos&eacute;e de trois d&eacute;veloppeurs back-end (groupe <code class="code" id="immwvz_17">backend</code>), deux d&eacute;veloppeurs front-end (groupe <code class="code" id="immwvz_18">frontend</code>), un DevOps (groupe <code class="code" id="immwvz_19">devops</code>), et un responsable technique qui appartient aux trois groupes.</p><p id="immwvz_15">La startup dispose d'un serveur Ubuntu 22.04 sur lequel tourne une application Node.js expos&eacute;e via Nginx. Jusqu'ici, le serveur a &eacute;t&eacute; mis en place rapidement et sans rigueur : tout appartient &agrave; <code class="code" id="immwvz_20">root</code>, les scripts sont &eacute;parpill&eacute;s, les permissions sont soit trop laxistes (<code class="code" id="immwvz_21">777</code> partout), soit trop restrictives (l'application plante car elle ne peut pas &eacute;crire ses logs).</p><p id="immwvz_16">Votre premi&egrave;re mission : auditer et corriger les permissions du serveur pour le rendre s&eacute;curis&eacute; et fonctionnel.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="immwvz_22"><li class="list__item" id="immwvz_23"><p id="immwvz_28">Analyser et diagnostiquer des probl&egrave;mes de permissions r&eacute;els</p></li><li class="list__item" id="immwvz_24"><p id="immwvz_29">Appliquer <code class="code" id="immwvz_30">chmod</code> et <code class="code" id="immwvz_31">chown</code> pour corriger une configuration d&eacute;faillante</p></li><li class="list__item" id="immwvz_25"><p id="immwvz_32">Mettre en place des permissions adapt&eacute;es &agrave; chaque type de fichier</p></li><li class="list__item" id="immwvz_26"><p id="immwvz_33">Configurer un r&eacute;pertoire partag&eacute; avec setgid et sticky bit</p></li><li class="list__item" id="immwvz_27"><p id="immwvz_34">Utiliser <code class="code" id="immwvz_35">umask</code> pour s&eacute;curiser les cr&eacute;ations de fichiers futures</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="immwvz_36">2 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="immwvz_37"><li class="list__item" id="immwvz_39"><p id="immwvz_43">Linux (Ubuntu 22.04 recommand&eacute;), accessible en local ou via WSL</p></li><li class="list__item" id="immwvz_40"><p id="immwvz_44">Droits <code class="code" id="immwvz_45">sudo</code> sur la machine de travail</p></li><li class="list__item" id="immwvz_41"><p id="immwvz_46">Modules 7.1 et 7.2 vus et compris</p></li><li class="list__item" id="immwvz_42"><p id="immwvz_47">Notions de base sur Nginx et Node.js (pas de configuration, juste la connaissance de leur existence)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-l-environnement" data-toc="tape-1-mise-en-place-de-l-environnement">&Eacute;tape 1 : Mise en place de l'environnement</h2><section class="chapter"><h3 id="1-1-cr-er-les-utilisateurs-et-groupes-de-test" data-toc="1-1-cr-er-les-utilisateurs-et-groupes-de-test">1.1 Cr&eacute;er les utilisateurs et groupes de test</h3><p id="immwvz_51">Pour simuler l'environnement de la startup, cr&eacute;ez les utilisateurs et groupes suivants sur votre machine :</p><div class="code-block" data-lang="bash">
+# Créer les groupes
+sudo groupadd backend
+sudo groupadd frontend
+sudo groupadd devops
+
+# Créer des utilisateurs de test
+sudo useradd -m -G backend sara
+sudo useradd -m -G frontend theo
+sudo useradd -m -G devops,backend,frontend alexis
+
+# Créer l'utilisateur applicatif (sans login interactif)
+sudo useradd --system --no-create-home --shell /sbin/nologin nodeapp
+sudo usermod -aG backend nodeapp
+</div><p id="immwvz_53">V&eacute;rifiez la cr&eacute;ation avec :</p><div class="code-block" data-lang="bash">
+getent group backend frontend devops
+id sara
+id theo
+id alexis
+</div></section><section class="chapter"><h3 id="1-2-cr-er-la-structure-de-fichiers-initiale-avec-les-mauvaises-permissions" data-toc="1-2-cr-er-la-structure-de-fichiers-initiale-avec-les-mauvaises-permissions">1.2 Cr&eacute;er la structure de fichiers initiale (avec les mauvaises permissions)</h3><p id="immwvz_55">Ex&eacute;cutez le script suivant pour reproduire la situation probl&eacute;matique du serveur :</p><div class="code-block" data-lang="bash">
+# Créer la structure du projet
+sudo mkdir -p /opt/reservation-app/{src,public,logs,scripts,config}
+sudo mkdir -p /opt/reservation-app/public/{css,js,images}
+
+# Créer des fichiers représentatifs
+sudo touch /opt/reservation-app/src/server.js
+sudo touch /opt/reservation-app/src/database.js
+sudo touch /opt/reservation-app/config/app.conf
+sudo touch /opt/reservation-app/config/.env
+sudo touch /opt/reservation-app/public/index.html
+sudo touch /opt/reservation-app/public/css/style.css
+sudo touch /opt/reservation-app/scripts/deploy.sh
+sudo touch /opt/reservation-app/scripts/backup.sh
+sudo touch /opt/reservation-app/scripts/healthcheck.sh
+sudo touch /opt/reservation-app/logs/app.log
+sudo touch /opt/reservation-app/logs/error.log
+
+# Appliquer les &quot;mauvaises&quot; permissions d'origine
+sudo chmod -R 777 /opt/reservation-app/
+sudo chown -R root:root /opt/reservation-app/
+</div></section><section class="chapter"><h3 id="1-3-auditer-la-situation-initiale" data-toc="1-3-auditer-la-situation-initiale">1.3 Auditer la situation initiale</h3><p id="immwvz_57">Avant de corriger quoi que ce soit, documentez l'&eacute;tat actuel :</p><div class="code-block" data-lang="bash">
+# Afficher toutes les permissions récursivement
+ls -laR /opt/reservation-app/
+
+# Ou de façon plus lisible avec tree (si installé)
+sudo apt install tree -y
+tree -p -u -g /opt/reservation-app/
+</div><p id="immwvz_59">R&eacute;pondez aux questions d'audit suivantes avant de passer &agrave; l'&eacute;tape 2 :</p><ol class="list _decimal" id="immwvz_60" type="1"><li class="list__item" id="immwvz_62"><p id="immwvz_66">Quel utilisateur peut modifier le fichier <code class="code" id="immwvz_67">.env</code>?</p></li><li class="list__item" id="immwvz_63"><p id="immwvz_68">Un utilisateur malveillant ext&eacute;rieur pourrait-il lire <code class="code" id="immwvz_69">.env</code>?</p></li><li class="list__item" id="immwvz_64"><p id="immwvz_70">Les scripts <code class="code" id="immwvz_71">.sh</code> ont-ils trop ou pas assez de permissions ?</p></li><li class="list__item" id="immwvz_65"><p id="immwvz_72">Nginx (qui tourne sous <code class="code" id="immwvz_73">www-data</code>) peut-il servir les fichiers de <code class="code" id="immwvz_74">public/</code>?</p></li></ol></section></section><section class="chapter"><h2 id="tape-2-correction-de-la-propri-t" data-toc="tape-2-correction-de-la-propri-t">&Eacute;tape 2 : Correction de la propri&eacute;t&eacute;</h2><section class="chapter"><h3 id="2-1-attribuer-la-propri-t-aux-bons-utilisateurs" data-toc="2-1-attribuer-la-propri-t-aux-bons-utilisateurs">2.1 Attribuer la propri&eacute;t&eacute; aux bons utilisateurs</h3><p id="immwvz_77">Voici les r&egrave;gles de propri&eacute;t&eacute; &agrave; appliquer :</p><ul class="list _bullet" id="immwvz_78"><li class="list__item" id="immwvz_81"><p id="immwvz_85">L'application tourne sous <code class="code" id="immwvz_86">nodeapp:backend</code></p></li><li class="list__item" id="immwvz_82"><p id="immwvz_87">Les scripts de d&eacute;ploiement appartiennent au groupe <code class="code" id="immwvz_88">devops</code></p></li><li class="list__item" id="immwvz_83"><p id="immwvz_89">Les fichiers publics sont lisibles par <code class="code" id="immwvz_90">www-data</code> (others)</p></li><li class="list__item" id="immwvz_84"><p id="immwvz_91">Les logs appartiennent &agrave; <code class="code" id="immwvz_92">nodeapp:backend</code></p></li></ul><div class="code-block" data-lang="bash">
+# Propriété générale du projet
+sudo chown -R nodeapp:backend /opt/reservation-app/
+
+# Les scripts de déploiement appartiennent au devops
+sudo chown root:devops /opt/reservation-app/scripts/deploy.sh
+sudo chown root:devops /opt/reservation-app/scripts/backup.sh
+
+# Le healthcheck est utilisé par nodeapp
+sudo chown nodeapp:backend /opt/reservation-app/scripts/healthcheck.sh
+</div><p id="immwvz_80">V&eacute;rifiez avec <code class="code" id="immwvz_93">ls -la /opt/reservation-app/scripts/</code>.</p></section><section class="chapter"><h3 id="2-2-configurer-la-propri-t-du-r-pertoire-de-logs" data-toc="2-2-configurer-la-propri-t-du-r-pertoire-de-logs">2.2 Configurer la propri&eacute;t&eacute; du r&eacute;pertoire de logs</h3><p id="immwvz_94">Le r&eacute;pertoire <code class="code" id="immwvz_97">logs/</code> doit permettre &agrave; <code class="code" id="immwvz_98">nodeapp</code> d'&eacute;crire, et aux membres de <code class="code" id="immwvz_99">backend</code> de lire (pour d&eacute;boguer). Les <code class="code" id="immwvz_100">devops</code> doivent aussi pouvoir acc&eacute;der aux logs :</p><div class="code-block" data-lang="bash">
+# nodeapp:backend possède les logs
+sudo chown -R nodeapp:backend /opt/reservation-app/logs/
+
+# Vérifier
+ls -la /opt/reservation-app/logs/
+</div></section></section><section class="chapter"><h2 id="tape-3-configuration-des-permissions" data-toc="tape-3-configuration-des-permissions">&Eacute;tape 3 : Configuration des permissions</h2><section class="chapter"><h3 id="3-1-permissions-des-fichiers-de-configuration" data-toc="3-1-permissions-des-fichiers-de-configuration">3.1 Permissions des fichiers de configuration</h3><p id="immwvz_105">Les fichiers de configuration contiennent des informations sensibles (mots de passe de base de donn&eacute;es, cl&eacute;s API). Appliquez les permissions appropri&eacute;es :</p><div class="code-block" data-lang="bash">
+# .env : lisible et modifiable uniquement par nodeapp
+sudo chmod 600 /opt/reservation-app/config/.env
+
+# app.conf : lisible par backend, modifiable par nodeapp
+sudo chmod 640 /opt/reservation-app/config/app.conf
+
+# Répertoire config : accessible uniquement par backend
+sudo chmod 750 /opt/reservation-app/config/
+</div><p id="immwvz_107">Testez que <code class="code" id="immwvz_109">theo</code> (frontend) ne peut pas lire <code class="code" id="immwvz_110">.env</code>:</p><div class="code-block" data-lang="bash">
+sudo -u theo cat /opt/reservation-app/config/.env
+# Doit afficher : Permission denied
+</div></section><section class="chapter"><h3 id="3-2-permissions-des-fichiers-sources" data-toc="3-2-permissions-des-fichiers-sources">3.2 Permissions des fichiers sources</h3><p id="immwvz_111">Le code source doit &ecirc;tre lisible par <code class="code" id="immwvz_113">backend</code> pour permettre le d&eacute;bogage, mais le serveur web ne doit pas exposer les sources :</p><div class="code-block" data-lang="bash">
+# Répertoire src : accessible par backend
+sudo chmod 750 /opt/reservation-app/src/
+# Fichiers sources
+sudo find /opt/reservation-app/src -type f -exec chmod 640 {} +
+</div></section><section class="chapter"><h3 id="3-3-permissions-des-fichiers-publics" data-toc="3-3-permissions-des-fichiers-publics">3.3 Permissions des fichiers publics</h3><p id="immwvz_114">Les fichiers dans <code class="code" id="immwvz_118">public/</code> doivent &ecirc;tre servis par Nginx (<code class="code" id="immwvz_119">www-data</code>). <code class="code" id="immwvz_120">www-data</code> n'est dans aucun groupe du projet, donc il acc&egrave;de via &quot;others&quot; :</p><div class="code-block" data-lang="bash">
+# Répertoire public : lisible par tous (pour www-data)
+sudo chmod 755 /opt/reservation-app/public/
+sudo find /opt/reservation-app/public -type d -exec chmod 755 {} +
+sudo find /opt/reservation-app/public -type f -exec chmod 644 {} +
+</div><p id="immwvz_116">Testez que <code class="code" id="immwvz_121">www-data</code> peut lire <code class="code" id="immwvz_122">index.html</code>:</p><div class="code-block" data-lang="bash">
+sudo -u www-data cat /opt/reservation-app/public/index.html
+# Doit fonctionner (fichier vide mais accessible)
+</div></section><section class="chapter"><h3 id="3-4-permissions-des-scripts" data-toc="3-4-permissions-des-scripts">3.4 Permissions des scripts</h3><p id="immwvz_123">Les scripts de d&eacute;ploiement doivent &ecirc;tre ex&eacute;cutables uniquement par les personnes autoris&eacute;es :</p><div class="code-block" data-lang="bash">
+# deploy.sh et backup.sh : exécutables par devops uniquement
+sudo chmod 750 /opt/reservation-app/scripts/deploy.sh
+sudo chmod 750 /opt/reservation-app/scripts/backup.sh
+
+# healthcheck.sh : exécutable par nodeapp et backend
+sudo chmod 750 /opt/reservation-app/scripts/healthcheck.sh
+
+# Vérifier que theo (frontend) ne peut pas exécuter deploy.sh
+sudo -u theo /opt/reservation-app/scripts/deploy.sh
+# Doit afficher : Permission denied
+</div></section></section><section class="chapter"><h2 id="tape-4-r-pertoire-partag-avec-permissions-sp-ciales" data-toc="tape-4-r-pertoire-partag-avec-permissions-sp-ciales">&Eacute;tape 4 : R&eacute;pertoire partag&eacute; avec permissions sp&eacute;ciales</h2><section class="chapter"><h3 id="4-1-cr-er-un-espace-de-travail-collaboratif" data-toc="4-1-cr-er-un-espace-de-travail-collaboratif">4.1 Cr&eacute;er un espace de travail collaboratif</h3><p id="immwvz_128">L'&eacute;quipe a besoin d'un r&eacute;pertoire <code class="code" id="immwvz_131">/srv/shared-assets</code> o&ugrave; front-end et back-end peuvent d&eacute;poser des fichiers partag&eacute;s (maquettes, contrats d'API, documentation). Les r&egrave;gles sont :</p><ul class="list _bullet" id="immwvz_129"><li class="list__item" id="immwvz_132"><p id="immwvz_135">Tous les membres de <code class="code" id="immwvz_136">frontend</code> et <code class="code" id="immwvz_137">backend</code> peuvent lire et &eacute;crire</p></li><li class="list__item" id="immwvz_133"><p id="immwvz_138">Les fichiers cr&eacute;&eacute;s appartiennent automatiquement au groupe <code class="code" id="immwvz_139">backend</code> (groupe de r&eacute;f&eacute;rence pour le projet)</p></li><li class="list__item" id="immwvz_134"><p id="immwvz_140">Un d&eacute;veloppeur ne peut pas supprimer les fichiers d'un autre</p></li></ul><div class="code-block" data-lang="bash">
+# Créer le groupe partagé
+sudo groupadd sharedteam
+sudo usermod -aG sharedteam sara
+sudo usermod -aG sharedteam theo
+sudo usermod -aG sharedteam alexis
+
+# Créer le répertoire
+sudo mkdir -p /srv/shared-assets
+
+# Propriété
+sudo chown root:sharedteam /srv/shared-assets
+
+# Permissions : 3770 = setgid + sticky + rwxrwx---
+# setgid (2) : héritage de groupe
+# sticky (1) : protection des fichiers individuels
+# 770 : rwx pour user et group, rien pour others
+sudo chmod 3770 /srv/shared-assets
+</div></section><section class="chapter"><h3 id="4-2-tester-le-comportement" data-toc="4-2-tester-le-comportement">4.2 Tester le comportement</h3><div class="code-block" data-lang="bash">
+# sara (backend) crée un fichier
+sudo -u sara touch /srv/shared-assets/api-spec.md
+ls -la /srv/shared-assets/api-spec.md
+# Le groupe doit être sharedteam (pas backend grâce au setgid)
+
+# theo (frontend) peut lire et écrire
+sudo -u theo echo &quot;contenu&quot; &gt;&gt; /srv/shared-assets/api-spec.md
+sudo -u theo cat /srv/shared-assets/api-spec.md
+
+# theo ne peut PAS supprimer le fichier de sara (sticky bit)
+sudo -u theo rm /srv/shared-assets/api-spec.md
+# Doit afficher : Operation not permitted
+
+# sara peut supprimer son propre fichier
+sudo -u sara rm /srv/shared-assets/api-spec.md
+# Doit fonctionner
+</div></section></section><section class="chapter"><h2 id="tape-5-configurer-l-umask" data-toc="tape-5-configurer-l-umask">&Eacute;tape 5 : Configurer l'umask</h2><section class="chapter"><h3 id="5-1-d-finir-un-umask-appropri" data-toc="5-1-d-finir-un-umask-appropri">5.1 D&eacute;finir un umask appropri&eacute;</h3><p id="immwvz_145">Pour l'utilisateur <code class="code" id="immwvz_147">nodeapp</code>, vous souhaitez que les fichiers cr&eacute;&eacute;s (notamment les logs) ne soient pas lisibles par les &quot;others&quot; :</p><div class="code-block" data-lang="bash">
+# Simuler la création de fichiers avec différents umask
+# Umask par défaut (022)
+umask 022
+touch /tmp/test-022.txt
+ls -la /tmp/test-022.txt
+# -rw-r--r-- : lisible par tous
+
+# Umask plus restrictif (027)
+umask 027
+touch /tmp/test-027.txt
+ls -la /tmp/test-027.txt
+# -rw-r----- : lisible uniquement par le groupe
+
+# Remettre le umask standard
+umask 022
+</div></section><section class="chapter"><h3 id="5-2-persister-la-configuration-pour-nodeapp" data-toc="5-2-persister-la-configuration-pour-nodeapp">5.2 Persister la configuration pour nodeapp</h3><p id="immwvz_148">Pour que <code class="code" id="immwvz_151">nodeapp</code> utilise toujours <code class="code" id="immwvz_152">umask 027</code>, ajoutez-le au profil syst&egrave;me :</p><div class="code-block" data-lang="bash">
+# Créer un fichier de configuration d'environnement pour nodeapp
+sudo bash -c 'cat &gt; /etc/profile.d/nodeapp-umask.sh &lt;&lt; EOF
+# Umask restrictif pour l application nodeapp
+if [ &quot;\$(id -un)&quot; = &quot;nodeapp&quot; ]; then
+    umask 027
+fi
+EOF'
+
+sudo chmod 644 /etc/profile.d/nodeapp-umask.sh
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-sum-des-commandes-compl-tes" data-toc="r-sum-des-commandes-compl-tes">R&eacute;sum&eacute; des commandes compl&egrave;tes</h3><p id="immwvz_156">Voici le script de configuration complet, comment&eacute; :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Script de sécurisation des permissions - Reservation App
+# Usage : sudo bash securise-permissions.sh
+
+set -euo pipefail
+
+APP_DIR=&quot;/opt/reservation-app&quot;
+
+echo &quot;=== Étape 1 : Propriété des fichiers ===&quot;
+
+# Propriété générale
+chown -R nodeapp:backend &quot;$APP_DIR&quot;
+
+# Scripts devops
+chown root:devops &quot;$APP_DIR/scripts/deploy.sh&quot;
+chown root:devops &quot;$APP_DIR/scripts/backup.sh&quot;
+chown nodeapp:backend &quot;$APP_DIR/scripts/healthcheck.sh&quot;
+
+echo &quot;=== Étape 2 : Permissions des fichiers sensibles ===&quot;
+
+# Fichiers de configuration
+chmod 750 &quot;$APP_DIR/config/&quot;
+chmod 600 &quot;$APP_DIR/config/.env&quot;
+chmod 640 &quot;$APP_DIR/config/app.conf&quot;
+
+echo &quot;=== Étape 3 : Permissions du code source ===&quot;
+
+chmod 750 &quot;$APP_DIR/src/&quot;
+find &quot;$APP_DIR/src&quot; -type f -exec chmod 640 {} +
+
+echo &quot;=== Étape 4 : Permissions des fichiers publics ===&quot;
+
+find &quot;$APP_DIR/public&quot; -type d -exec chmod 755 {} +
+find &quot;$APP_DIR/public&quot; -type f -exec chmod 644 {} +
+
+echo &quot;=== Étape 5 : Permissions des scripts ===&quot;
+
+chmod 750 &quot;$APP_DIR/scripts/deploy.sh&quot;
+chmod 750 &quot;$APP_DIR/scripts/backup.sh&quot;
+chmod 750 &quot;$APP_DIR/scripts/healthcheck.sh&quot;
+
+echo &quot;=== Étape 6 : Permissions des logs ===&quot;
+
+chmod 750 &quot;$APP_DIR/logs/&quot;
+find &quot;$APP_DIR/logs&quot; -type f -exec chmod 640 {} +
+
+echo &quot;=== Étape 7 : Répertoire partagé ===&quot;
+
+# Créer seulement si absent
+if [ ! -d /srv/shared-assets ]; then
+    mkdir -p /srv/shared-assets
+fi
+chown root:sharedteam /srv/shared-assets
+# 3770 = setgid(2) + sticky(1) + rwxrwx--- (770)
+chmod 3770 /srv/shared-assets
+
+echo &quot;&quot;
+echo &quot;=== Résultat final ===&quot;
+ls -laR &quot;$APP_DIR&quot;
+ls -ld /srv/shared-assets
+
+echo &quot;&quot;
+echo &quot;Configuration terminée.&quot;
+</div></section><section class="chapter"><h3 id="r-ponses-aux-questions-d-audit-tape-1-3" data-toc="r-ponses-aux-questions-d-audit-tape-1-3">R&eacute;ponses aux questions d'audit (&eacute;tape 1.3)</h3><p id="immwvz_158"><span class="control" id="immwvz_166">1. Qui peut modifier <code class="code" id="immwvz_167">.env</code>?</span></p><p id="immwvz_159">Avec <code class="code" id="immwvz_168">777</code> et propri&eacute;taire <code class="code" id="immwvz_169">root</code>, n'importe quel utilisateur du syst&egrave;me peut modifier le fichier. C'est une faille de s&eacute;curit&eacute; critique car <code class="code" id="immwvz_170">.env</code> contient les secrets de l'application.</p><p id="immwvz_160"><span class="control" id="immwvz_171">2. Un utilisateur ext&eacute;rieur peut-il lire <code class="code" id="immwvz_172">.env</code>?</span></p><p id="immwvz_161">Oui, avec <code class="code" id="immwvz_173">777</code>, le fichier est lisible, modifiable et ex&eacute;cutable par tous. Un utilisateur <code class="code" id="immwvz_174">charlie</code> sans aucun groupe du projet peut acc&eacute;der au fichier.</p><p id="immwvz_162"><span class="control" id="immwvz_175">3. Les scripts ont-ils trop ou pas assez de permissions ?</span></p><p id="immwvz_163">Trop : <code class="code" id="immwvz_176">777</code> permet &agrave; n'importe qui d'ex&eacute;cuter et de modifier les scripts. Un utilisateur malveillant pourrait modifier <code class="code" id="immwvz_177">deploy.sh</code> pour y injecter des commandes arbitraires, qui s'ex&eacute;cuteraient lors du prochain d&eacute;ploiement avec les droits du propri&eacute;taire.</p><p id="immwvz_164"><span class="control" id="immwvz_178">4. Nginx peut-il servir les fichiers ?</span></p><p id="immwvz_165">Oui, mais seulement parce que <code class="code" id="immwvz_179">777</code> donne acc&egrave;s &agrave; tous. C'est une co&iuml;ncidence dangereuse &mdash; les bons fichiers sont accessibles pour les mauvaises raisons. Apr&egrave;s correction, <code class="code" id="immwvz_180">www-data</code> acc&egrave;de via &quot;others&quot; avec les permissions <code class="code" id="immwvz_181">r--</code> (644), ce qui est &agrave; la fois suffisant et s&eacute;curis&eacute;.</p></section><section class="chapter"><h3 id="tableau-r-capitulatif-des-permissions-finales" data-toc="tableau-r-capitulatif-des-permissions-finales">Tableau r&eacute;capitulatif des permissions finales</h3><div class="code-block" data-lang="none">
+/opt/reservation-app/
+├── config/              drwxr-x---  nodeapp:backend  (750)
+│   ├── .env             -rw-------  nodeapp:backend  (600)
+│   └── app.conf         -rw-r-----  nodeapp:backend  (640)
+├── src/                 drwxr-x---  nodeapp:backend  (750)
+│   ├── server.js        -rw-r-----  nodeapp:backend  (640)
+│   └── database.js      -rw-r-----  nodeapp:backend  (640)
+├── public/              drwxr-xr-x  nodeapp:backend  (755)
+│   ├── index.html       -rw-r--r--  nodeapp:backend  (644)
+│   └── css/             drwxr-xr-x  nodeapp:backend  (755)
+│       └── style.css    -rw-r--r--  nodeapp:backend  (644)
+├── scripts/             drwxr-x---  nodeapp:backend  (750)
+│   ├── deploy.sh        -rwxr-x---  root:devops      (750)
+│   ├── backup.sh        -rwxr-x---  root:devops      (750)
+│   └── healthcheck.sh   -rwxr-x---  nodeapp:backend  (750)
+└── logs/                drwxr-x---  nodeapp:backend  (750)
+    ├── app.log          -rw-r-----  nodeapp:backend  (640)
+    └── error.log        -rw-r-----  nodeapp:backend  (640)
+
+/srv/shared-assets/      drwxrws--T  root:sharedteam  (3770)
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-07-02.html" class="navigation-links__prev">Propri&eacute;t&eacute; des fichiers et permissions sp&eacute;ciales</a><a href="module-07-conclusion.html" class="navigation-links__next">Conclusion du module 7</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

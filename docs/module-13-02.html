@@ -1,0 +1,312 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.471247"><title>Partie 2 &mdash; Transfert de fichiers | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final-de-partie","level":0,"title":"Exercice final de partie","anchor":"#exercice-final-de-partie"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Transfert de fichiers | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-13-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Transfert de fichiers | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-13-02.html#webpage",
+    "url": "writerside-documentation/module-13-02.html",
+    "name": "Partie 2 &mdash; Transfert de fichiers | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-13-02" data-main-title="Partie 2 — Transfert de fichiers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-13-00.md|Module 13 — Archivage, compression et transfert de fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-13-02" id="module-13-02.md">Partie 2 — Transfert de fichiers</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z6kgxsr_6">Vous venez de cr&eacute;er une archive de sauvegarde de votre application. Elle est sur votre machine locale. Elle doit se retrouver sur un serveur de production &agrave; Paris, une machine de staging &agrave; Amsterdam, et un serveur de backup en Allemagne. Comment proc&eacute;der de mani&egrave;re s&ucirc;re, rapide et automatisable ?</p><p id="z6kgxsr_7">Le transfert de fichiers entre machines est une op&eacute;ration centrale du travail de d&eacute;veloppeur ou d'administrateur. Que ce soit pour d&eacute;ployer du code, r&eacute;cup&eacute;rer des logs, synchroniser deux environnements ou t&eacute;l&eacute;charger une d&eacute;pendance, vous avez besoin d'outils fiables et s&eacute;curis&eacute;s.</p><p id="z6kgxsr_8">Linux vous offre trois approches compl&eacute;mentaires : <code class="code" id="z6kgxsr_13">scp</code> pour les transferts ponctuels simples via SSH, <code class="code" id="z6kgxsr_14">rsync</code> pour la synchronisation intelligente et incr&eacute;mentale de r&eacute;pertoires, et <code class="code" id="z6kgxsr_15">curl</code>/<code class="code" id="z6kgxsr_16">wget</code> pour t&eacute;l&eacute;charger des ressources depuis le web. Ces outils se combinent naturellement avec <code class="code" id="z6kgxsr_17">tar</code> pour former des workflows de d&eacute;ploiement complets.</p><section class="chapter"><h3 id="scp-copie-s-curis-e-via-ssh" data-toc="scp-copie-s-curis-e-via-ssh"><code class="code" id="z6kgxsr_27">scp</code> &mdash; Copie s&eacute;curis&eacute;e via SSH</h3><p id="z6kgxsr_19">Votre coll&egrave;gue vous demande d'envoyer un fichier de configuration sur le serveur de staging. Pas de FTP, pas d'interface web : une seule commande, et c'est fait. C'est la promesse de <code class="code" id="z6kgxsr_28">scp</code>.</p><p id="z6kgxsr_20"><code class="code" id="z6kgxsr_29">scp</code> (Secure Copy Protocol) transf&egrave;re des fichiers entre machines via le protocole SSH. Tout est chiffr&eacute;, et il utilise la m&ecirc;me authentification que SSH (mots de passe ou cl&eacute;s). C'est l'outil id&eacute;al pour les transferts ponctuels.</p><p id="z6kgxsr_21">La syntaxe de <code class="code" id="z6kgxsr_30">scp</code> ressemble &agrave; celle de <code class="code" id="z6kgxsr_31">cp</code>, avec en plus l'adresse distante au format <code class="code" id="z6kgxsr_32">user@host:chemin</code>:</p><div class="code-block" data-lang="bash">
+# Envoyer un fichier local vers un serveur distant
+scp fichier.tar.gz user@192.168.1.100:/home/user/
+
+# Envoyer vers un chemin absolu précis
+scp config.json deploy@mon-serveur.com:/etc/myapp/config.json
+
+# Récupérer un fichier depuis un serveur distant
+scp user@192.168.1.100:/var/log/nginx/error.log ./logs/
+
+# Copier un répertoire entier (-r = recursif)
+scp -r ./monprojet/ user@serveur:/home/deploy/
+
+# Utiliser un port SSH non standard (-P majuscule !)
+scp -P 2222 fichier.txt user@serveur:/destination/
+
+# Utiliser une clé SSH spécifique
+scp -i ~/.ssh/id_deploy app.tar.gz deploy@prod:/tmp/
+
+# Afficher la progression du transfert (-v = verbose)
+scp -v gros-fichier.tar.gz user@serveur:/backup/
+
+# Limiter la bande passante utilisée (en Kbit/s)
+scp -l 1024 backup.tar.gz user@serveur:/backup/
+</div><aside class="prompt" data-type="note" data-title="" id="z6kgxsr_23"><p>Attention &agrave; la majuscule pour le port : `scp -P 2222` (majuscule), alors que `ssh -p 2222` (minuscule). C'est une source fr&eacute;quente d'erreur.</p></aside><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-50 -10 600 412" style="max-width: 600px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g><rect class="actor actor-bottom" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="326" x="350"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="358.5" x="425"><tspan dy="0" x="425">Serveur distant</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="L" height="65" width="150" stroke="#666" fill="#eaeaea" y="326" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="358.5" x="75"><tspan dy="0" x="75">Machine locale</tspan></text></g><g><line name="S" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="326" x2="425" y1="5" x1="425" id="actor70"></line><g id="root-70"><rect class="actor actor-top" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="350"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="425"><tspan dy="0" x="425">Serveur distant</tspan></text></g></g><g><line name="L" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="326" x2="75" y1="5" x1="75" id="actor69"></line><g id="root-69"><rect class="actor actor-top" ry="3" rx="3" name="L" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="75"><tspan dy="0" x="75">Machine locale</tspan></text></g></g><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto-start-reverse" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" height="39" width="400" stroke="#666" fill="#EDF2AE" y="267" x="50"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="272" x="250"><tspan x="250">Transfert chiffré via SSH</tspan></text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="249">Connexion SSH (authentification)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="113" x2="421" y1="113" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="128" x="252">Connexion établie</text><line style="stroke-dasharray: 3, 3; fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine1" y2="161" x2="79" y1="161" x1="424"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="176" x="249">scp fichier.tar.gz user@serveur:/dest/</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="209" x2="421" y1="209" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="224" x="252">Confirmation de réception</text><line style="stroke-dasharray: 3, 3; fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine1" y2="257" x2="79" y1="257" x1="424"></line></svg><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique &mdash; D&eacute;ploiement d'une archive</h4><p id="z6kgxsr_33">Voici un workflow de d&eacute;ploiement typique utilisant <code class="code" id="z6kgxsr_36">tar</code> et <code class="code" id="z6kgxsr_37">scp</code>:</p><div class="code-block" data-lang="bash">
+# 1. Créer l'archive de l'application en local
+tar -czvf app-v2.1.tar.gz ./monapp/ \
+    --exclude=&quot;monapp/node_modules&quot; \
+    --exclude=&quot;monapp/.env&quot;
+
+# 2. Transférer l'archive sur le serveur
+scp app-v2.1.tar.gz deploy@prod.example.com:/tmp/
+
+# 3. Se connecter au serveur et extraire
+ssh deploy@prod.example.com &lt;&lt; 'EOF'
+    cd /var/www
+    # Sauvegarder la version précédente
+    mv monapp monapp-previous
+    # Extraire la nouvelle version
+    tar -xzvf /tmp/app-v2.1.tar.gz
+    # Nettoyer
+    rm /tmp/app-v2.1.tar.gz
+    echo &quot;Déploiement terminé&quot;
+EOF
+</div><p id="z6kgxsr_35">Ce pattern est robuste et tra&ccedil;able : vous savez exactement ce qui a &eacute;t&eacute; transf&eacute;r&eacute; et quand.</p></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="z6kgxsr_38">Vous devez r&eacute;cup&eacute;rer les fichiers de log du serveur de production pour les analyser en local. Les logs sont dans <code class="code" id="z6kgxsr_41">/var/log/nginx/</code> sur le serveur <code class="code" id="z6kgxsr_42">logs.example.com</code>, accessible avec l'utilisateur <code class="code" id="z6kgxsr_43">admin</code> et la cl&eacute; <code class="code" id="z6kgxsr_44">~/.ssh/id_prod</code> sur le port <code class="code" id="z6kgxsr_45">2222</code>.</p><p id="z6kgxsr_39">&Eacute;crivez la commande <code class="code" id="z6kgxsr_46">scp</code> pour r&eacute;cup&eacute;rer le r&eacute;pertoire complet des logs dans un sous-dossier <code class="code" id="z6kgxsr_47">./logs-prod/</code> sur votre machine.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer le répertoire de destination localement
+mkdir -p ./logs-prod
+
+# Copier le répertoire complet depuis le serveur
+scp -r -P 2222 -i ~/.ssh/id_prod \
+    admin@logs.example.com:/var/log/nginx/ \
+    ./logs-prod/
+</div><p id="z6kgxsr_49"><span class="control" id="z6kgxsr_55">Explications :</span></p><ul class="list _bullet" id="z6kgxsr_50"><li class="list__item" id="z6kgxsr_56"><p id="z6kgxsr_61"><code class="code" id="z6kgxsr_62">-r</code>: copie r&eacute;cursive (obligatoire pour un r&eacute;pertoire)</p></li><li class="list__item" id="z6kgxsr_57"><p id="z6kgxsr_63"><code class="code" id="z6kgxsr_64">-P 2222</code>: port SSH non standard (majuscule !)</p></li><li class="list__item" id="z6kgxsr_58"><p id="z6kgxsr_65"><code class="code" id="z6kgxsr_66">-i ~/.ssh/id_prod</code>: chemin vers la cl&eacute; priv&eacute;e &agrave; utiliser</p></li><li class="list__item" id="z6kgxsr_59"><p id="z6kgxsr_67"><code class="code" id="z6kgxsr_68">admin@logs.example.com:/var/log/nginx/</code>: source distante</p></li><li class="list__item" id="z6kgxsr_60"><p id="z6kgxsr_69"><code class="code" id="z6kgxsr_70">./logs-prod/</code>: destination locale</p></li></ul><p id="z6kgxsr_51">Si la cl&eacute; est d&eacute;j&agrave; configur&eacute;e dans <code class="code" id="z6kgxsr_71">~/.ssh/config</code> via un bloc <code class="code" id="z6kgxsr_72">Host</code>, vous pouvez simplifier :</p><div class="code-block" data-lang="none">
+# Dans ~/.ssh/config
+Host prod-logs
+    HostName logs.example.com
+    User admin
+    Port 2222
+    IdentityFile ~/.ssh/id_prod
+</div><div class="code-block" data-lang="bash">
+# Commande simplifiée grâce au fichier de config SSH
+scp -r prod-logs:/var/log/nginx/ ./logs-prod/
+</div></div></div></section></section></section><section class="chapter"><h3 id="rsync-synchronisation-intelligente" data-toc="rsync-synchronisation-intelligente"><code class="code" id="z6kgxsr_83">rsync</code> &mdash; Synchronisation intelligente</h3><p id="z6kgxsr_74"><code class="code" id="z6kgxsr_84">scp</code> envoie toujours l'int&eacute;gralit&eacute; des fichiers. Mais si vous devez synchroniser un r&eacute;pertoire de 10 Go qui change de 50 Mo chaque jour, retransf&eacute;rer 10 Go quotidiennement est g&acirc;chis. <code class="code" id="z6kgxsr_85">rsync</code> ne transf&egrave;re que ce qui a chang&eacute;.</p><p id="z6kgxsr_75"><code class="code" id="z6kgxsr_86">rsync</code> (Remote Sync) est un outil de synchronisation de fichiers qui analyse les diff&eacute;rences entre source et destination avant de transf&eacute;rer. Il ne transf&egrave;re que les blocs modifi&eacute;s, ce qui en fait un outil redoutablement efficace pour les sauvegardes incr&eacute;mentales et les d&eacute;ploiements r&eacute;p&eacute;t&eacute;s.</p><p id="z6kgxsr_76">Sa syntaxe est proche de <code class="code" id="z6kgxsr_87">scp</code>, avec quelques options incontournables :</p><ul class="list _bullet" id="z6kgxsr_77"><li class="list__item" id="z6kgxsr_88"><p id="z6kgxsr_95"><code class="code" id="z6kgxsr_96">-a</code> (archive) : pr&eacute;serve permissions, dates, liens symboliques, propri&eacute;taires &mdash; &agrave; utiliser presque syst&eacute;matiquement</p></li><li class="list__item" id="z6kgxsr_89"><p id="z6kgxsr_97"><code class="code" id="z6kgxsr_98">-v</code> (verbose) : affiche les fichiers transf&eacute;r&eacute;s</p></li><li class="list__item" id="z6kgxsr_90"><p id="z6kgxsr_99"><code class="code" id="z6kgxsr_100">-z</code>: compresse les donn&eacute;es pendant le transfert</p></li><li class="list__item" id="z6kgxsr_91"><p id="z6kgxsr_101"><code class="code" id="z6kgxsr_102">--progress</code>: affiche la progression pour chaque fichier</p></li><li class="list__item" id="z6kgxsr_92"><p id="z6kgxsr_103"><code class="code" id="z6kgxsr_104">--delete</code>: supprime &agrave; la destination les fichiers absents de la source (synchronisation miroir)</p></li><li class="list__item" id="z6kgxsr_93"><p id="z6kgxsr_105"><code class="code" id="z6kgxsr_106">--exclude</code>: exclure des fichiers ou patterns</p></li><li class="list__item" id="z6kgxsr_94"><p id="z6kgxsr_107"><code class="code" id="z6kgxsr_108">--dry-run</code>/<code class="code" id="z6kgxsr_109">-n</code>: simulation sans aucune modification</p></li></ul><div class="code-block" data-lang="bash">
+# Synchroniser un répertoire local vers un serveur distant
+rsync -avz ./monprojet/ deploy@serveur:/var/www/monprojet/
+
+# Simulation avant exécution (toujours recommandé la 1ère fois)
+rsync -avzn ./monprojet/ deploy@serveur:/var/www/monprojet/
+
+# Avec affichage de la progression
+rsync -avz --progress ./monprojet/ deploy@serveur:/var/www/
+
+# Synchronisation miroir : supprime les fichiers en trop
+# sur la destination
+rsync -avz --delete ./monprojet/ deploy@serveur:/var/www/monprojet/
+
+# Exclure des répertoires et patterns
+rsync -avz \
+    --exclude=&quot;node_modules/&quot; \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;*.log&quot; \
+    ./monprojet/ deploy@serveur:/var/www/monprojet/
+
+# Récupérer des fichiers depuis un serveur (sens inverse)
+rsync -avz deploy@serveur:/var/www/monprojet/ ./backup-local/
+
+# Utiliser un port SSH non standard
+rsync -avz -e &quot;ssh -p 2222&quot; ./source/ user@serveur:/destination/
+
+# Utiliser une clé SSH spécifique
+rsync -avz -e &quot;ssh -i ~/.ssh/id_deploy&quot; \
+    ./source/ deploy@serveur:/destination/
+</div><aside class="prompt" data-type="warning" data-title="" id="z6kgxsr_79"><p>Faites attention aux slashes finaux avec `rsync`. `rsync source/ dest/` synchronise le **contenu** de `source/` dans `dest/`. Mais `rsync source dest/` cr&eacute;e un sous-r&eacute;pertoire `source/` dans `dest/`. Ce comportement est intentionnel mais source de confusion fr&eacute;quente.</p></aside><section class="chapter"><h4 id="exemple-pratique-4" data-toc="exemple-pratique-4">Exemple pratique &mdash; Sauvegarde incr&eacute;mentale</h4><p id="z6kgxsr_110">Un usage courant de <code class="code" id="z6kgxsr_113">rsync</code>: une sauvegarde quotidienne intelligente qui conserve un historique horodat&eacute; gr&acirc;ce &agrave; <code class="code" id="z6kgxsr_114">--link-dest</code>. Cette technique cr&eacute;e des sauvegardes compl&egrave;tes apparentes, mais ne stocke que les diff&eacute;rences (via des liens physiques).</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Sauvegarde incrémentale avec historique
+
+SERVEUR=&quot;backup@backup.example.com&quot;
+SOURCE=&quot;/var/www/monapp/&quot;
+DEST=&quot;/backup/monapp&quot;
+DATE=$(date +%Y%m%d-%H%M%S)
+
+# Référence à la dernière sauvegarde (pour --link-dest)
+LAST=&quot;${DEST}/latest&quot;
+
+# Créer la nouvelle sauvegarde
+rsync -avz --progress \
+    --link-dest=&quot;${LAST}&quot; \
+    &quot;${SOURCE}&quot; \
+    &quot;${SERVEUR}:${DEST}/${DATE}/&quot;
+
+# Mettre à jour le lien symbolique 'latest'
+ssh &quot;${SERVEUR}&quot; \
+    &quot;ln -snf ${DEST}/${DATE} ${LAST}&quot;
+
+echo &quot;Sauvegarde ${DATE} terminée&quot;
+</div><p id="z6kgxsr_112">R&eacute;sultat : chaque jour, vous avez une sauvegarde compl&egrave;te apparente, mais l'espace disque utilis&eacute; ne correspond qu'aux fichiers modifi&eacute;s.</p></section><section class="chapter"><h4 id="exercice-4" data-toc="exercice-4">Exercice 4</h4><p id="z6kgxsr_115">Vous maintenez un site statique. Le r&eacute;pertoire local est <code class="code" id="z6kgxsr_120">./site/</code> et il doit &ecirc;tre synchronis&eacute; vers <code class="code" id="z6kgxsr_121">/var/www/html/</code> sur le serveur <code class="code" id="z6kgxsr_122">web.example.com</code> (utilisateur <code class="code" id="z6kgxsr_123">www-data</code>, port 22).</p><p id="z6kgxsr_116">Les conditions :</p><ul class="list _bullet" id="z6kgxsr_117"><li class="list__item" id="z6kgxsr_124"><p id="z6kgxsr_128">Exclure <code class="code" id="z6kgxsr_129">.git/</code>, <code class="code" id="z6kgxsr_130">.DS_Store</code> et les fichiers <code class="code" id="z6kgxsr_131">.tmp</code></p></li><li class="list__item" id="z6kgxsr_125"><p id="z6kgxsr_132">Supprimer du serveur les fichiers qui n'existent plus en local</p></li><li class="list__item" id="z6kgxsr_126"><p id="z6kgxsr_133">Faire d'abord une simulation avant le transfert r&eacute;el</p></li><li class="list__item" id="z6kgxsr_127"><p id="z6kgxsr_134">Afficher la progression pendant le transfert</p></li></ul><p id="z6kgxsr_118">&Eacute;crivez les deux commandes (simulation puis transfert r&eacute;el).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Simulation (--dry-run ou -n) : aucune modification effectuée
+rsync -avz --delete \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;.DS_Store&quot; \
+    --exclude=&quot;*.tmp&quot; \
+    --dry-run \
+    ./site/ www-data@web.example.com:/var/www/html/
+
+# 2. Transfert réel avec progression
+rsync -avz --delete --progress \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;.DS_Store&quot; \
+    --exclude=&quot;*.tmp&quot; \
+    ./site/ www-data@web.example.com:/var/www/html/
+</div><p id="z6kgxsr_136"><span class="control" id="z6kgxsr_141">Explications :</span></p><ul class="list _bullet" id="z6kgxsr_137"><li class="list__item" id="z6kgxsr_142"><p id="z6kgxsr_145"><code class="code" id="z6kgxsr_146">--delete</code>: essentiel pour avoir un miroir exact &mdash; sans cette option, les fichiers supprim&eacute;s localement resteraient sur le serveur</p></li><li class="list__item" id="z6kgxsr_143"><p id="z6kgxsr_147"><code class="code" id="z6kgxsr_148">--dry-run</code>: permet de valider visuellement ce qui sera fait avant de lancer le vrai transfert. Prenez l'habitude de toujours faire un dry-run sur un nouveau d&eacute;ploiement.</p></li><li class="list__item" id="z6kgxsr_144"><p id="z6kgxsr_149">L'ordre des options n'a pas d'importance, mais regrouper les <code class="code" id="z6kgxsr_150">--exclude</code> ensemble am&eacute;liore la lisibilit&eacute;</p></li></ul><p id="z6kgxsr_138">Pour automatiser ce d&eacute;ploiement dans un script, ajoutez la gestion d'erreur :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -euo pipefail
+
+rsync -avz --delete --progress \
+    --exclude=&quot;.git/&quot; \
+    --exclude=&quot;.DS_Store&quot; \
+    --exclude=&quot;*.tmp&quot; \
+    ./site/ www-data@web.example.com:/var/www/html/ \
+    &amp;&amp; echo &quot;Déploiement réussi&quot; \
+    || echo &quot;ERREUR lors du déploiement&quot;
+</div></div></div></section></section></section><section class="chapter"><h3 id="curl-et-wget-t-l-chargement-http-https" data-toc="curl-et-wget-t-l-chargement-http-https"><code class="code" id="z6kgxsr_160">curl</code> et <code class="code" id="z6kgxsr_161">wget</code> &mdash; T&eacute;l&eacute;chargement HTTP/HTTPS</h3><p id="z6kgxsr_152">Vous devez installer une version sp&eacute;cifique de Node.js sur un serveur sans acc&egrave;s au gestionnaire de paquets. Ou r&eacute;cup&eacute;rer le r&eacute;sultat d'une API REST dans un script de d&eacute;ploiement. <code class="code" id="z6kgxsr_162">curl</code> et <code class="code" id="z6kgxsr_163">wget</code> sont vos alli&eacute;s.</p><p id="z6kgxsr_153"><span class="control" id="z6kgxsr_164"><code class="code" id="z6kgxsr_166">curl</code></span> est un outil de transfert de donn&eacute;es supportant de nombreux protocoles (HTTP, HTTPS, FTP, SFTP...). Il est particuli&egrave;rement puissant pour interagir avec des APIs et r&eacute;cup&eacute;rer des ressources web. <span class="control" id="z6kgxsr_165"><code class="code" id="z6kgxsr_167">wget</code></span> est plus simple et orient&eacute; t&eacute;l&eacute;chargement de fichiers, avec un support natif des t&eacute;l&eacute;chargements r&eacute;cursifs.</p><div class="code-block" data-lang="bash">
+# --- curl ---
+# Télécharger un fichier
+curl -O https://example.com/fichier.tar.gz
+
+# Télécharger avec un nom personnalisé
+curl -o mon-nom.tar.gz https://example.com/fichier.tar.gz
+
+# Afficher seulement la progression
+curl --progress-bar -O https://example.com/gros-fichier.tar.gz
+
+# Requête GET silencieuse (pratique dans les scripts)
+curl -s https://api.example.com/status
+
+# Suivre les redirections HTTP
+curl -L https://short.url/abc
+
+# Télécharger et décompresser à la volée
+curl -sL https://example.com/archive.tar.gz | \
+    tar -xzf - -C /destination/
+
+# Reprendre un téléchargement interrompu
+curl -C - -O https://example.com/gros-fichier.iso
+
+# --- wget ---
+# Téléchargement simple
+wget https://example.com/fichier.tar.gz
+
+# Télécharger en arrière-plan
+wget -b https://example.com/gros-fichier.iso
+
+# Réessayer automatiquement en cas d'échec (utile en script)
+wget --tries=5 https://example.com/fichier.tar.gz
+
+# Téléchargement récursif d'un site (prudence !)
+wget -r -l 2 https://example.com/docs/
+
+# Télécharger une liste d'URLs depuis un fichier
+wget -i urls.txt
+</div><p id="z6kgxsr_155">Une technique particuli&egrave;rement utile en d&eacute;ploiement : t&eacute;l&eacute;charger et extraire une archive en une seule commande, sans cr&eacute;er de fichier interm&eacute;diaire :</p><div class="code-block" data-lang="bash">
+# Installer Node.js depuis les binaires officiels
+NODE_VERSION=&quot;20.11.0&quot;
+curl -sL \
+    &quot;https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz&quot; \
+    | tar -xz -C /usr/local \
+      --strip-components=1
+
+# Vérifier l'installation
+node --version
+</div><p id="z6kgxsr_157">L'option <code class="code" id="z6kgxsr_168">--strip-components=1</code> de <code class="code" id="z6kgxsr_169">tar</code> supprime le premier niveau de l'arborescence lors de l'extraction, ce qui est pratique quand les archives incluent un r&eacute;pertoire racine superflu.</p><section class="chapter"><h4 id="exemple-pratique-5" data-toc="exemple-pratique-5">Exemple pratique &mdash; Script d'installation</h4><p id="z6kgxsr_170">Voici un exemple de script qui t&eacute;l&eacute;charge et installe un outil binaire (ici <code class="code" id="z6kgxsr_173">jq</code>) de mani&egrave;re robuste :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Installer la dernière version de jq
+
+JQ_VERSION=&quot;1.7.1&quot;
+INSTALL_DIR=&quot;/usr/local/bin&quot;
+JQ_URL=&quot;https://github.com/jqlang/jq/releases/download&quot;
+JQ_URL=&quot;${JQ_URL}/jq-${JQ_VERSION}/jq-linux-amd64&quot;
+
+echo &quot;Téléchargement de jq ${JQ_VERSION}...&quot;
+
+# Télécharger avec gestion d'erreur
+if curl -fsSL -o &quot;${INSTALL_DIR}/jq&quot; &quot;${JQ_URL}&quot;; then
+    chmod +x &quot;${INSTALL_DIR}/jq&quot;
+    echo &quot;jq installé avec succès : $(jq --version)&quot;
+else
+    echo &quot;Erreur lors du téléchargement&quot; &gt;&amp;2
+    exit 1
+fi
+</div><p id="z6kgxsr_172">Les options <code class="code" id="z6kgxsr_174">-fsSL</code> de <code class="code" id="z6kgxsr_175">curl</code> sont tr&egrave;s courantes dans les scripts : <code class="code" id="z6kgxsr_176">-f</code> retourne un code d'erreur en cas d'&eacute;chec HTTP, <code class="code" id="z6kgxsr_177">-s</code> supprime la progression, <code class="code" id="z6kgxsr_178">-S</code> affiche quand m&ecirc;me les erreurs, <code class="code" id="z6kgxsr_179">-L</code> suit les redirections.</p></section><section class="chapter"><h4 id="exercice-5" data-toc="exercice-5">Exercice 5</h4><p id="z6kgxsr_180">Vous devez &eacute;crire un script qui v&eacute;rifie qu'une API est disponible avant de proc&eacute;der &agrave; un d&eacute;ploiement. L'API expose un endpoint de health check sur <code class="code" id="z6kgxsr_184">https://api.example.com/health</code> qui retourne <code class="code" id="z6kgxsr_185">{&quot;status&quot;:&quot;ok&quot;}</code> si tout va bien.</p><p id="z6kgxsr_181">&Eacute;crivez la commande <code class="code" id="z6kgxsr_186">curl</code> qui :</p><ol class="list _decimal" id="z6kgxsr_182" type="1"><li class="list__item" id="z6kgxsr_187"><p id="z6kgxsr_190">Interroge l'endpoint silencieusement</p></li><li class="list__item" id="z6kgxsr_188"><p id="z6kgxsr_191">Extrait la valeur du champ <code class="code" id="z6kgxsr_192">status</code> avec <code class="code" id="z6kgxsr_193">jq</code></p></li><li class="list__item" id="z6kgxsr_189"><p id="z6kgxsr_194">Retourne un code d'erreur si l'API n'est pas disponible</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-5" data-toc="correction-exercice-5">Correction exercice 5</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Commande complète avec gestion du code de retour
+STATUS=$(curl -sf https://api.example.com/health | jq -r '.status')
+
+if [ &quot;${STATUS}&quot; = &quot;ok&quot; ]; then
+    echo &quot;API disponible, déploiement autorisé&quot;
+else
+    echo &quot;API indisponible ou réponse inattendue : ${STATUS}&quot; &gt;&amp;2
+    exit 1
+fi
+</div><p id="z6kgxsr_196"><span class="control" id="z6kgxsr_201">Explications :</span></p><ul class="list _bullet" id="z6kgxsr_197"><li class="list__item" id="z6kgxsr_202"><p id="z6kgxsr_206"><code class="code" id="z6kgxsr_207">-s</code>: mode silencieux (pas de barre de progression)</p></li><li class="list__item" id="z6kgxsr_203"><p id="z6kgxsr_208"><code class="code" id="z6kgxsr_209">-f</code>: <code class="code" id="z6kgxsr_210">curl</code> retourne un code d'erreur si HTTP &gt;= 400 (sans <code class="code" id="z6kgxsr_211">-f</code>, <code class="code" id="z6kgxsr_212">curl</code> retourne 0 m&ecirc;me sur une erreur 404 ou 500)</p></li><li class="list__item" id="z6kgxsr_204"><p id="z6kgxsr_213"><code class="code" id="z6kgxsr_214">jq -r '.status'</code>: extrait la valeur de la cl&eacute; <code class="code" id="z6kgxsr_215">status</code> en texte brut (<code class="code" id="z6kgxsr_216">-r</code> = raw, sans guillemets)</p></li><li class="list__item" id="z6kgxsr_205"><p id="z6kgxsr_217">Le <code class="code" id="z6kgxsr_218">if</code> compare le r&eacute;sultat &agrave; <code class="code" id="z6kgxsr_219">&quot;ok&quot;</code> et agit en cons&eacute;quence</p></li></ul><p id="z6kgxsr_198">Pour un usage dans un pipeline CI/CD, vous pouvez aussi utiliser une approche plus compacte :</p><div class="code-block" data-lang="bash">
+# Version inline avec timeout
+curl -sf --max-time 5 https://api.example.com/health \
+    | jq -e '.status == &quot;ok&quot;' &gt; /dev/null \
+    || { echo &quot;API indisponible&quot; &gt;&amp;2; exit 1; }
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final-de-partie" data-toc="exercice-final-de-partie">Exercice final de partie</h2><section class="chapter"><h3 id="contexte" data-toc="contexte">Contexte</h3><p id="z6kgxsr_223">Vous &ecirc;tes d&eacute;veloppeur dans une agence web. Vous devez mettre en place un script de d&eacute;ploiement semi-automatis&eacute; pour une application Node.js. Le projet est sur votre machine locale, et il faut le d&eacute;ployer sur deux serveurs : un serveur de staging et un serveur de production.</p></section><section class="chapter"><h3 id="consigne" data-toc="consigne">Consigne</h3><p id="z6kgxsr_224">Votre architecture est la suivante :</p><ul class="list _bullet" id="z6kgxsr_225"><li class="list__item" id="z6kgxsr_229"><p id="z6kgxsr_234">R&eacute;pertoire local du projet : <code class="code" id="z6kgxsr_235">~/projects/webapp/</code></p></li><li class="list__item" id="z6kgxsr_230"><p id="z6kgxsr_236">Serveur staging : <code class="code" id="z6kgxsr_237">staging@staging.agence.fr</code> (port 22)</p></li><li class="list__item" id="z6kgxsr_231"><p id="z6kgxsr_238">Serveur production : <code class="code" id="z6kgxsr_239">deploy@prod.agence.fr</code> (cl&eacute; <code class="code" id="z6kgxsr_240">~/.ssh/id_prod</code>)</p></li><li class="list__item" id="z6kgxsr_232"><p id="z6kgxsr_241">R&eacute;pertoire distant : <code class="code" id="z6kgxsr_242">/var/www/webapp/</code></p></li><li class="list__item" id="z6kgxsr_233"><p id="z6kgxsr_243">Fichiers &agrave; exclure : <code class="code" id="z6kgxsr_244">.git/</code>, <code class="code" id="z6kgxsr_245">node_modules/</code>, <code class="code" id="z6kgxsr_246">.env</code>, <code class="code" id="z6kgxsr_247">*.test.js</code></p></li></ul><p id="z6kgxsr_226">&Eacute;crivez un script <code class="code" id="z6kgxsr_248">deploy.sh</code> qui :</p><ol class="list _decimal" id="z6kgxsr_227" type="1"><li class="list__item" id="z6kgxsr_249"><p id="z6kgxsr_254">Fait un dry-run de la synchronisation vers staging et demande confirmation avant de continuer</p></li><li class="list__item" id="z6kgxsr_250"><p id="z6kgxsr_255">D&eacute;ploie vers staging avec <code class="code" id="z6kgxsr_256">rsync</code> et affiche la progression</p></li><li class="list__item" id="z6kgxsr_251"><p id="z6kgxsr_257">V&eacute;rifie que l'application r&eacute;pond sur <code class="code" id="z6kgxsr_258">https://staging.agence.fr/health</code> avec <code class="code" id="z6kgxsr_259">curl</code> (format JSON <code class="code" id="z6kgxsr_260">{&quot;status&quot;:&quot;ok&quot;}</code>)</p></li><li class="list__item" id="z6kgxsr_252"><p id="z6kgxsr_261">Si le staging est OK, d&eacute;ploie vers production</p></li><li class="list__item" id="z6kgxsr_253"><p id="z6kgxsr_262">Affiche un message de succ&egrave;s ou d'&eacute;chec &agrave; chaque &eacute;tape</p></li></ol><p id="z6kgxsr_228">Votre script doit &ecirc;tre robuste (<code class="code" id="z6kgxsr_263">set -euo pipefail</code>) et lisible.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Script de déploiement webapp - staging puis production
+set -euo pipefail
+
+# --- Configuration ---
+LOCAL_SRC=&quot;${HOME}/projects/webapp/&quot;
+STAGING_HOST=&quot;staging@staging.agence.fr&quot;
+PROD_HOST=&quot;deploy@prod.agence.fr&quot;
+REMOTE_DEST=&quot;/var/www/webapp/&quot;
+STAGING_URL=&quot;https://staging.agence.fr/health&quot;
+PROD_KEY=&quot;${HOME}/.ssh/id_prod&quot;
+
+# Options rsync communes
+RSYNC_OPTS=&quot;-avz --progress --delete \
+    --exclude='.git/' \
+    --exclude='node_modules/' \
+    --exclude='.env' \
+    --exclude='*.test.js'&quot;
+
+# --- Fonctions ---
+log() {
+    echo &quot;[$(date '+%H:%M:%S')] $*&quot;
+}
+
+check_health() {
+    local url=&quot;$1&quot;
+    local env_name=&quot;$2&quot;
+    log &quot;Vérification de santé : ${url}&quot;
+    STATUS=$(curl -sf --max-time 10 &quot;${url}&quot; | jq -r '.status')
+    if [ &quot;${STATUS}&quot; = &quot;ok&quot; ]; then
+        log &quot;OK - ${env_name} répond correctement&quot;
+    else
+        log &quot;ERREUR - ${env_name} ne répond pas comme attendu&quot;
+        exit 1
+    fi
+}
+
+# --- Étape 1 : Dry-run staging ---
+log &quot;=== Simulation du déploiement sur staging ===&quot;
+# shellcheck disable=SC2086
+rsync ${RSYNC_OPTS} --dry-run \
+    &quot;${LOCAL_SRC}&quot; &quot;${STAGING_HOST}:${REMOTE_DEST}&quot;
+
+echo &quot;&quot;
+read -rp &quot;Confirmer le déploiement sur staging ? [o/N] &quot; CONFIRM
+if [ &quot;${CONFIRM}&quot; != &quot;o&quot; ]; then
+    log &quot;Déploiement annulé&quot;
+    exit 0
+fi
+
+# --- Étape 2 : Déploiement staging ---
+log &quot;=== Déploiement sur staging ===&quot;
+# shellcheck disable=SC2086
+rsync ${RSYNC_OPTS} \
+    &quot;${LOCAL_SRC}&quot; &quot;${STAGING_HOST}:${REMOTE_DEST}&quot;
+log &quot;Déploiement staging terminé&quot;
+
+# --- Étape 3 : Vérification staging ---
+log &quot;=== Vérification du staging ===&quot;
+sleep 5  # Laisser le temps à l'application de démarrer
+check_health &quot;${STAGING_URL}&quot; &quot;Staging&quot;
+
+# --- Étape 4 : Déploiement production ---
+log &quot;=== Déploiement sur production ===&quot;
+# shellcheck disable=SC2086
+rsync ${RSYNC_OPTS} \
+    -e &quot;ssh -i ${PROD_KEY}&quot; \
+    &quot;${LOCAL_SRC}&quot; &quot;${PROD_HOST}:${REMOTE_DEST}&quot;
+log &quot;Déploiement production terminé&quot;
+
+log &quot;=== Déploiement complet réussi ===&quot;
+</div><p id="z6kgxsr_265"><span class="control" id="z6kgxsr_268">Points d'attention :</span></p><ul class="list _bullet" id="z6kgxsr_266"><li class="list__item" id="z6kgxsr_269"><p id="z6kgxsr_272"><code class="code" id="z6kgxsr_273">set -euo pipefail</code> en d&eacute;but de script : <code class="code" id="z6kgxsr_274">-e</code> arr&ecirc;te sur erreur, <code class="code" id="z6kgxsr_275">-u</code> erreur sur variable non d&eacute;finie, <code class="code" id="z6kgxsr_276">-o pipefail</code> propage les erreurs dans les pipes.</p></li><li class="list__item" id="z6kgxsr_270"><p id="z6kgxsr_277">La variable <code class="code" id="z6kgxsr_278">RSYNC_OPTS</code> avec des options s&eacute;par&eacute;es peut poser des probl&egrave;mes de parsing avec les espaces. Pour un script de production, pr&eacute;f&eacute;rez un tableau bash : <code class="code" id="z6kgxsr_279">RSYNC_OPTS=(&quot;-avz&quot; &quot;--progress&quot; ...)</code> et invoquez avec <code class="code" id="z6kgxsr_280">rsync &quot;${RSYNC_OPTS[@]}&quot;</code>.</p></li><li class="list__item" id="z6kgxsr_271"><p id="z6kgxsr_281"><code class="code" id="z6kgxsr_282">sleep 5</code> apr&egrave;s le d&eacute;ploiement laisse le temps &agrave; l'application Node.js de red&eacute;marrer. En production, vous utiliseriez plut&ocirc;t une boucle de retry avec <code class="code" id="z6kgxsr_283">curl --retry</code>.</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="z6kgxsr_284">Vous disposez maintenant d'une bo&icirc;te &agrave; outils compl&egrave;te pour le transfert de fichiers. <code class="code" id="z6kgxsr_287">scp</code> pour les copies ponctuelles simples, <code class="code" id="z6kgxsr_288">rsync</code> pour les synchronisations intelligentes et r&eacute;p&eacute;t&eacute;es, <code class="code" id="z6kgxsr_289">curl</code> et <code class="code" id="z6kgxsr_290">wget</code> pour interagir avec le web et les APIs.</p><p id="z6kgxsr_285">Ces trois outils, combin&eacute;s avec <code class="code" id="z6kgxsr_291">tar</code> et les notions de scripting bash, vous permettent de construire des pipelines de d&eacute;ploiement solides et automatisables. Dans le monde professionnel, <code class="code" id="z6kgxsr_292">rsync</code> est souvent le coeur des scripts de d&eacute;ploiement, tandis que <code class="code" id="z6kgxsr_293">curl</code> est indispensable pour valider l'&eacute;tat des services apr&egrave;s chaque op&eacute;ration.</p><p id="z6kgxsr_286">La prochaine &eacute;tape logique est d'int&eacute;grer ces commandes dans des scripts bash complets avec gestion d'erreurs, logs et notifications &mdash; ce que vous mettrez en pratique dans le TP de ce module.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-13-01.html" class="navigation-links__prev">Partie 1 &mdash; Archivage et compression</a><a href="module-13-99-tp.html" class="navigation-links__next">TP : Syst&egrave;me de sauvegarde et d&eacute;ploiement automatis&eacute;</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.62311"><title>Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-03-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-03-03.html#webpage",
+    "url": "writerside-documentation/module-03-03.html",
+    "name": "Partie 3 &mdash; Le globbing : s&eacute;lectionner des fichiers par pattern | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-03-03" data-main-title="Partie 3 — Le globbing : sélectionner des fichiers par pattern" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-03-00.md|Module 3 — Gestion des fichiers et répertoires"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-03-03" id="module-03-03.md">Partie 3 — Le globbing : sélectionner des fichiers par pattern</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-m94w9x_6">Imaginez que vous devez distribuer des enveloppes dans un immeuble. Vous pourriez frapper &agrave; chaque porte et demander qui habite l&agrave;, ou bien utiliser la liste des bo&icirc;tes aux lettres pour cibler directement tous les appartements du 3e &eacute;tage, ou tous les noms commen&ccedil;ant par &quot;D&quot;. Le globbing, c'est cette capacit&eacute; &agrave; cibler des ensembles de fichiers en d&eacute;crivant leur forme plut&ocirc;t qu'en les nommant un par un.</p><p id="-m94w9x_7">Le terme &quot;globbing&quot; vient de &quot;global&quot; &mdash; l'id&eacute;e de s&eacute;lectionner globalement un ensemble de fichiers correspondant &agrave; un pattern. C'est le shell lui-m&ecirc;me qui effectue cette expansion, avant m&ecirc;me d'appeler la commande. Quand vous tapez <code class="code" id="-m94w9x_13">ls *.txt</code>, le shell remplace <code class="code" id="-m94w9x_14">*.txt</code> par la liste de tous les fichiers correspondants, puis passe cette liste &agrave; <code class="code" id="-m94w9x_15">ls</code>. La commande <code class="code" id="-m94w9x_16">ls</code> ne voit jamais le <code class="code" id="-m94w9x_17">*</code> &mdash; elle re&ccedil;oit directement la liste des fichiers.</p><p id="-m94w9x_8">Cette distinction est importante : le globbing s'applique &agrave; n'importe quelle commande sans configuration particuli&egrave;re. <code class="code" id="-m94w9x_18">cp *.json backup/</code>, <code class="code" id="-m94w9x_19">rm *.tmp</code>, <code class="code" id="-m94w9x_20">grep -l TODO src/**/*.py</code> &mdash; dans tous ces cas, c'est le shell qui fait le travail de s&eacute;lection.</p><section class="chapter"><h3 id="les-wildcards-de-base" data-toc="les-wildcards-de-base">Les wildcards de base</h3><section class="chapter"><h4 id="l-ast-risque" data-toc="l-ast-risque">L'ast&eacute;risque <code class="code" id="-m94w9x_29">*</code></h4><p id="-m94w9x_26">L'ast&eacute;risque correspond &agrave; n'importe quelle s&eacute;quence de caract&egrave;res (y compris une s&eacute;quence vide), sauf les fichiers cach&eacute;s et le s&eacute;parateur de chemin <code class="code" id="-m94w9x_30">/</code>.</p><div class="code-block" data-lang="bash">
+# Tous les fichiers .txt dans le répertoire courant
+ls *.txt
+
+# Tous les fichiers commençant par &quot;rapport&quot;
+ls rapport*
+
+# Tous les fichiers contenant &quot;config&quot; dans leur nom
+ls *config*
+
+# Tous les fichiers sans extension
+ls *.*    # avec extension
+ls !(*.*) # sans extension (avec extglob activé)
+
+# Dans des sous-répertoires
+cp src/*.js dist/       # tous les .js de src/ vers dist/
+rm logs/*.log           # tous les .log dans logs/
+</div><aside class="prompt" data-type="warning" data-title="" id="-m94w9x_28"><p>L'ast&eacute;risque ne d&eacute;veloppe PAS les fichiers cach&eacute;s (ceux dont le nom commence par `.`). Pour inclure les fichiers cach&eacute;s, utilisez `.*` ou activez l'option `dotglob` du shell (`shopt -s dotglob` sous bash). </p><div class="code-block" data-lang="bash">
+ls *           # ne liste PAS .env, .gitignore, etc.
+ls .* *        # liste tous les fichiers, cachés inclus
+ls -a          # option de ls pour voir les fichiers cachés
+</div></aside></section><section class="chapter"><h4 id="le-point-d-interrogation" data-toc="le-point-d-interrogation">Le point d'interrogation <code class="code" id="-m94w9x_35">?</code></h4><p id="-m94w9x_33">Le <code class="code" id="-m94w9x_36">?</code> correspond &agrave; exactement un caract&egrave;re quelconque.</p><div class="code-block" data-lang="bash">
+# Tous les fichiers dont le nom est exactement un caractère suivi de .txt
+ls ?.txt
+# Correspond à : a.txt, b.txt, 1.txt, mais pas ab.txt
+
+# Fichiers avec un numéro de version sur un seul chiffre
+ls app_v?.js
+# Correspond à : app_v1.js, app_v2.js, mais pas app_v10.js
+
+# Combinaison avec *
+ls test?.*.py
+# Correspond à : test1.unit.py, test2.integration.py, etc.
+</div></section><section class="chapter"><h4 id="les-classes-de-caract-res" data-toc="les-classes-de-caract-res">Les classes de caract&egrave;res <code class="code" id="-m94w9x_40">[...]</code></h4><p id="-m94w9x_38">Les crochets permettent de sp&eacute;cifier un ensemble de caract&egrave;res accept&eacute;s pour une position dans le nom.</p><div class="code-block" data-lang="bash">
+# Un caractère parmi a, b ou c
+ls [abc]*.txt
+# Correspond à : apple.txt, banana.txt, cat.txt
+
+# Une plage de caractères (ordre ASCII)
+ls [a-z]*.py     # commence par une lettre minuscule
+ls [A-Z]*.java   # commence par une majuscule
+ls [0-9]*.log    # commence par un chiffre
+
+# Combiner des plages
+ls [a-zA-Z]*.sh  # commence par n'importe quelle lettre
+
+# Négation avec ^ : tout SAUF les caractères listés
+ls [^0-9]*.txt   # ne commence PAS par un chiffre
+
+# Exemple pratique : fichiers de config numérotés
+ls config[0-9][0-9].yml
+# Correspond à : config01.yml, config42.yml, mais pas config.yml
+</div></section><section class="chapter"><h4 id="expansion-accolades" data-toc="expansion-accolades">L'expansion des accolades <code class="code" id="-m94w9x_44">{...}</code></h4><p id="-m94w9x_42">Les accolades ne sont pas &agrave; proprement parler du globbing (elles s'appliquent m&ecirc;me si les fichiers n'existent pas), mais elles font partie de l'arsenal de s&eacute;lection du shell. Elles g&eacute;n&egrave;rent des combinaisons de cha&icirc;nes.</p><div class="code-block" data-lang="bash">
+# Lister des alternatives séparées par des virgules
+echo file.{js,ts,jsx,tsx}
+# Affiche : file.js file.ts file.jsx file.tsx
+
+# Copier vers plusieurs destinations
+cp config.json {backup,archive}/
+
+# Créer plusieurs fichiers en une commande
+touch test_{unit,integration,e2e}.py
+
+# Créer une structure de répertoires
+mkdir -p projet/{src/{app,lib,test},docs,scripts}
+
+# Séquences numériques
+echo rapport_{01..12}.pdf
+# Affiche : rapport_01.pdf rapport_02.pdf ... rapport_12.pdf
+
+touch session_{001..100}.log
+
+# Séquences alphabétiques
+echo {a..z}.conf
+
+# Combinaison avec d'autres patterns
+cp src/{components,services}/**/*.{ts,tsx} dist/
+</div></section></section><section class="chapter"><h3 id="patterns-avanc-s-avec-extglob" data-toc="patterns-avanc-s-avec-extglob">Patterns avanc&eacute;s avec <code class="code" id="-m94w9x_48">extglob</code></h3><p id="-m94w9x_46">Bash supporte des patterns &eacute;tendus, activables avec <code class="code" id="-m94w9x_49">shopt -s extglob</code>. Ces patterns sont plus expressifs et proches des expressions r&eacute;guli&egrave;res.</p><div class="code-block" data-lang="bash">
+# Activer les patterns étendus
+shopt -s extglob
+
+# ?(pattern) : zéro ou une occurrence
+ls file?(s).txt       # file.txt ou files.txt
+
+# *(pattern) : zéro ou plusieurs occurrences
+ls *(backup).conf     # .conf, backup.conf, backupbackup.conf
+
+# +(pattern) : une ou plusieurs occurrences
+ls +(src|lib)*.js     # src.js, lib.js, srcsrc.js, srclib.js...
+
+# @(pattern) : exactement une occurrence (comme les alternatives)
+ls @(test|spec)_*.py  # test_xxx.py ou spec_xxx.py
+
+# !(pattern) : tout sauf ce pattern
+ls !(node_modules|.git)     # tout sauf ces deux
+ls !(*.min).js               # .js mais pas les .min.js
+</div></section><section class="chapter"><h3 id="le-globstar" data-toc="le-globstar">Le globstar <code class="code" id="-m94w9x_56">**</code></h3><p id="-m94w9x_51">Avec <code class="code" id="-m94w9x_57">shopt -s globstar</code> activ&eacute;, <code class="code" id="-m94w9x_58">**</code> correspond &agrave; n'importe quel chemin, y compris sur plusieurs niveaux de r&eacute;pertoires.</p><div class="code-block" data-lang="bash">
+# Activer le globstar
+shopt -s globstar
+
+# Tous les fichiers .js dans tous les sous-répertoires
+ls **/*.js
+
+# Tous les fichiers de test
+ls **/test_*.py
+ls **/*_test.go
+
+# Tous les fichiers README
+ls **/README.md
+
+# Copier tous les .ts dans un répertoire de destination
+cp **/*.ts dist/
+
+# Compter tous les fichiers Python du projet
+ls **/*.py | wc -l
+</div><aside class="prompt" data-type="note" data-title="" id="-m94w9x_53"><p>Le `**` de bash (`shopt -s globstar`) est diff&eacute;rent du `**` utilis&eacute; par `find`. Dans les scripts de production, `find` est souvent pr&eacute;f&eacute;rable car son comportement est plus pr&eacute;visible et contr&ocirc;lable (notamment pour &eacute;viter de suivre les liens symboliques ou traverser des fronti&egrave;res de syst&egrave;mes de fichiers).</p></aside><section class="chapter"><h4 id="exemple-pratique-globbing" data-toc="exemple-pratique-globbing">Exemple pratique</h4><p id="-m94w9x_59">Sc&eacute;nario : un projet front-end avec de nombreux types de fichiers &agrave; g&eacute;rer.</p><div class="code-block" data-lang="bash">
+# Activer les options utiles
+shopt -s globstar extglob
+
+# Lister tous les fichiers source (sans les minifiés et les maps)
+ls src/**/*.!(min.js|js.map)
+
+# Copier tous les assets (images, fonts) vers le dossier de build
+cp -r public/**/*.{png,jpg,svg,woff,woff2} build/assets/
+
+# Supprimer tous les fichiers générés automatiquement
+rm **/*.{pyc,pyo,pycache}
+rm -rf **/__pycache__/
+
+# Formatter tous les fichiers TypeScript (avec un formateur)
+prettier --write **/*.{ts,tsx}
+
+# Lancer les tests sur tous les fichiers de spec
+jest **/!(node_modules)/**/*.spec.ts
+
+# Chercher les TODO dans tous les fichiers source
+grep -rn &quot;TODO\|FIXME&quot; src/**/*.{ts,tsx,js,jsx}
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-m94w9x_61">Vous avez un r&eacute;pertoire de logs avec la structure suivante :</p><div class="code-block" data-lang="none">
+logs/
+├── app-2024-01-15.log
+├── app-2024-01-16.log
+├── app-2024-02-01.log
+├── error-2024-01-15.log
+├── error-2024-01-16.log
+├── access-2024-01-15.log
+├── debug.log
+└── app.log.gz
+</div><p id="-m94w9x_63">&Eacute;crivez les commandes globbing pour :</p><ol class="list _decimal" id="-m94w9x_64" type="1"><li class="list__item" id="-m94w9x_66"><p id="-m94w9x_69">Lister uniquement les fichiers de log d'application (commen&ccedil;ant par <code class="code" id="-m94w9x_70">app-</code>) avec une date dans leur nom</p></li><li class="list__item" id="-m94w9x_67"><p id="-m94w9x_71">Lister tous les fichiers de log de janvier 2024</p></li><li class="list__item" id="-m94w9x_68"><p id="-m94w9x_72">Lister tous les fichiers sauf le <code class="code" id="-m94w9x_73">.gz</code> et le <code class="code" id="-m94w9x_74">debug.log</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Simulation de l'environnement
+mkdir -p /tmp/logs
+touch /tmp/logs/app-2024-01-15.log   \
+      /tmp/logs/app-2024-01-16.log   \
+      /tmp/logs/app-2024-02-01.log   \
+      /tmp/logs/error-2024-01-15.log \
+      /tmp/logs/error-2024-01-16.log \
+      /tmp/logs/access-2024-01-15.log \
+      /tmp/logs/debug.log             \
+      /tmp/logs/app.log.gz
+cd /tmp/logs
+
+# 1. Fichiers app- avec une date (format app-YYYY-MM-DD.log)
+ls app-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log
+
+# 2. Tous les logs de janvier 2024 (pattern : *-2024-01-*.log)
+ls *-2024-01-*.log
+
+# 3. Tous sauf .gz et debug.log (avec extglob)
+shopt -s extglob
+ls !(*.gz|debug.log)
+
+# Alternative sans extglob : deux commandes find
+find . -name &quot;*.log&quot; \
+       -not -name &quot;*.gz&quot; \
+       -not -name &quot;debug.log&quot;
+</div></div></div></section></section></section><section class="chapter"><h3 id="bonnes-pratiques-et-pi-ges-courants" data-toc="bonnes-pratiques-et-pi-ges-courants">Bonnes pratiques et pi&egrave;ges courants</h3><section class="chapter"><h4 id="tester-avant-d-agir" data-toc="tester-avant-d-agir">Tester avant d'agir</h4><p id="-m94w9x_81">La r&egrave;gle d'or du globbing : toujours v&eacute;rifier ce que le pattern s&eacute;lectionne avant d'effectuer une op&eacute;ration destructrice.</p><div class="code-block" data-lang="bash">
+# Mauvaise approche : supprimer directement
+rm -rf *.bak          # Dangereux si vous êtes dans le mauvais répertoire
+
+# Bonne approche : lister d'abord
+ls *.bak              # Vérifier ce qui sera supprimé
+rm -rf *.bak          # Agir en connaissance de cause
+
+# Encore mieux : echo rm
+echo rm -rf *.bak     # Voir la commande sans l'exécuter
+rm -rf *.bak          # Exécuter seulement si correct
+</div></section><section class="chapter"><h4 id="le-cas-du-r-pertoire-vide-null-glob" data-toc="le-cas-du-r-pertoire-vide-null-glob">Le cas du r&eacute;pertoire vide (null glob)</h4><p id="-m94w9x_83">Par d&eacute;faut, si un pattern ne correspond &agrave; aucun fichier, bash passe le pattern litt&eacute;ral &agrave; la commande (ce qui peut provoquer des erreurs).</p><div class="code-block" data-lang="bash">
+# Si aucun .txt n'existe, bash passe &quot;*.txt&quot; littéralement à ls
+ls *.txt
+# ls: cannot access '*.txt': No such file or directory
+
+# Solution : activer nullglob pour ignorer les patterns sans correspondance
+shopt -s nullglob
+ls *.txt   # Ne produit aucune erreur si aucun fichier ne correspond
+
+# Pour vérifier avant d'agir
+files=(*.log)   # Tableau des fichiers correspondants
+if [ ${#files[@]} -gt 0 ]; then
+    rm &quot;${files[@]}&quot;
+fi
+</div></section><section class="chapter"><h4 id="prot-ger-les-patterns-pour-find-et-autres-commandes" data-toc="prot-ger-les-patterns-pour-find-et-autres-commandes">Prot&eacute;ger les patterns pour <code class="code" id="-m94w9x_87">find</code> et autres commandes</h4><div class="code-block" data-lang="bash">
+# MAUVAIS : le shell développe *.js avant de passer à find
+find . -name *.js
+
+# BON : les guillemets transmettent le pattern à find
+find . -name &quot;*.js&quot;
+
+# De même avec grep
+grep -r &quot;pattern&quot; *.txt        # OK : le shell liste les .txt du dossier courant
+grep -r &quot;pattern&quot; --include=&quot;*.txt&quot; .  # Différent : grep cherche dans tous les .txt
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-m94w9x_88">Vous avez un projet avec des fichiers &eacute;pars et devez organiser votre espace de travail. Effectuez les op&eacute;rations suivantes en utilisant le globbing :</p><ol class="list _decimal" id="-m94w9x_89" type="1"><li class="list__item" id="-m94w9x_91"><p id="-m94w9x_97">Cr&eacute;ez les fichiers de simulation suivants dans un r&eacute;pertoire temporaire : <code class="code" id="-m94w9x_98">main.py</code>, <code class="code" id="-m94w9x_99">utils.py</code>, <code class="code" id="-m94w9x_100">test_main.py</code>, <code class="code" id="-m94w9x_101">test_utils.py</code>, <code class="code" id="-m94w9x_102">config.json</code>, <code class="code" id="-m94w9x_103">config.dev.json</code>, <code class="code" id="-m94w9x_104">config.prod.json</code>, <code class="code" id="-m94w9x_105">README.md</code>, <code class="code" id="-m94w9x_106">.gitignore</code>, <code class="code" id="-m94w9x_107">requirements.txt</code></p></li><li class="list__item" id="-m94w9x_92"><p id="-m94w9x_108">Listez uniquement les fichiers de test (commen&ccedil;ant par <code class="code" id="-m94w9x_109">test_</code>)</p></li><li class="list__item" id="-m94w9x_93"><p id="-m94w9x_110">Listez tous les fichiers de configuration JSON</p></li><li class="list__item" id="-m94w9x_94"><p id="-m94w9x_111">Copiez tous les fichiers Python (<code class="code" id="-m94w9x_112">.py</code>) dans un sous-r&eacute;pertoire <code class="code" id="-m94w9x_113">src/</code></p></li><li class="list__item" id="-m94w9x_95"><p id="-m94w9x_114">Copiez tous les fichiers de config JSON dans un sous-r&eacute;pertoire <code class="code" id="-m94w9x_115">config/</code></p></li><li class="list__item" id="-m94w9x_96"><p id="-m94w9x_116">Affichez le nombre de fichiers Markdown dans le r&eacute;pertoire</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer l'environnement de simulation
+mkdir -p /tmp/projet-test
+cd /tmp/projet-test
+touch main.py utils.py test_main.py test_utils.py \
+      config.json config.dev.json config.prod.json \
+      README.md .gitignore requirements.txt
+
+# 2. Lister les fichiers de test
+ls test_*.py
+
+# 3. Lister les configs JSON
+ls *.json
+# ou plus précis :
+ls config*.json
+
+# 4. Copier les .py dans src/
+mkdir -p src
+cp *.py src/
+
+# 5. Copier les configs JSON dans config/
+mkdir -p config
+cp *.json config/
+
+# 6. Compter les fichiers Markdown
+ls *.md | wc -l
+# Résultat attendu : 1 (README.md)
+
+# Vérifier le résultat final
+echo &quot;=== Structure finale ===&quot;
+ls -la
+echo &quot;&quot;
+echo &quot;=== Contenu de src/ ===&quot;
+ls src/
+echo &quot;&quot;
+echo &quot;=== Contenu de config/ ===&quot;
+ls config/
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-m94w9x_119">Vous &ecirc;tes responsable du nettoyage et de la r&eacute;organisation d'un projet h&eacute;rit&eacute;. Le projet contient un m&eacute;lange de fichiers sources, de fichiers g&eacute;n&eacute;r&eacute;s automatiquement, de logs et de sauvegardes accumul&eacute;es au fil des mois.</p><p id="-m94w9x_120">Vous devez :</p><ol class="list _decimal" id="-m94w9x_121" type="1"><li class="list__item" id="-m94w9x_125"><p id="-m94w9x_130">Cr&eacute;er la simulation du projet avec la structure et les fichiers fournis ci-dessous</p></li><li class="list__item" id="-m94w9x_126"><p id="-m94w9x_131">Archiver tous les fichiers de sauvegarde (<code class="code" id="-m94w9x_132">*.bak</code>, <code class="code" id="-m94w9x_133">*~</code>, <code class="code" id="-m94w9x_134">*.old</code>) dans un r&eacute;pertoire <code class="code" id="-m94w9x_135">archive/</code></p></li><li class="list__item" id="-m94w9x_127"><p id="-m94w9x_136">Supprimer tous les fichiers temporaires et g&eacute;n&eacute;r&eacute;s (<code class="code" id="-m94w9x_137">*.pyc</code>, <code class="code" id="-m94w9x_138">*.tmp</code>, <code class="code" id="-m94w9x_139">__pycache__/</code>)</p></li><li class="list__item" id="-m94w9x_128"><p id="-m94w9x_140">Organiser les logs : copier les logs de janvier (<code class="code" id="-m94w9x_141">*-01-*.log</code>) dans <code class="code" id="-m94w9x_142">logs/janvier/</code> et les logs de f&eacute;vrier dans <code class="code" id="-m94w9x_143">logs/fevrier/</code></p></li><li class="list__item" id="-m94w9x_129"><p id="-m94w9x_144">Compter le nombre de fichiers source Python (<code class="code" id="-m94w9x_145">.py</code>, hors tests et hors <code class="code" id="-m94w9x_146">__pycache__</code>)</p></li></ol><p id="-m94w9x_122"><span class="control" id="-m94w9x_147">Fichiers &agrave; cr&eacute;er pour la simulation</span>:</p><div class="code-block" data-lang="none">
+app.py, utils.py, app.pyc, utils.pyc
+app.py.bak, utils.py~, config.old
+app.log, server-2024-01-10.log, server-2024-01-25.log
+server-2024-02-05.log, server-2024-02-18.log
+data.tmp, session.tmp
+test_app.py, test_utils.py
+__pycache__/  (répertoire)
+</div><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# === CRÉATION DE L'ENVIRONNEMENT ===
+mkdir -p /tmp/projet-herite/__pycache__
+cd /tmp/projet-herite
+
+touch app.py utils.py app.pyc utils.pyc   \
+      app.py.bak utils.py~ config.old     \
+      app.log                              \
+      server-2024-01-10.log               \
+      server-2024-01-25.log               \
+      server-2024-02-05.log               \
+      server-2024-02-18.log               \
+      data.tmp session.tmp                \
+      test_app.py test_utils.py
+
+echo &quot;Contenu initial :&quot;
+ls -la
+
+echo &quot;&quot;
+echo &quot;=== DÉBUT DU NETTOYAGE ===&quot;
+
+# 1. Archiver les sauvegardes
+mkdir -p archive
+
+# Fichiers .bak
+if ls *.bak 2&gt;/dev/null | grep -q .; then
+    cp *.bak archive/
+    rm *.bak
+fi
+
+# Fichiers se terminant par ~
+for f in *~; do
+    [ -f &quot;$f&quot; ] &amp;&amp; mv -v &quot;$f&quot; archive/
+done
+
+# Fichiers .old
+if ls *.old 2&gt;/dev/null | grep -q .; then
+    mv -v *.old archive/
+fi
+
+echo &quot;Archive créée :&quot;
+ls archive/
+
+# 2. Supprimer les fichiers temporaires et générés
+rm -v *.pyc *.tmp 2&gt;/dev/null || true
+rm -rf __pycache__/
+echo &quot;Fichiers temporaires supprimés.&quot;
+
+# 3. Organiser les logs
+mkdir -p logs/janvier logs/fevrier
+
+# Logs de janvier (pattern : *-2024-01-*.log)
+if ls *-2024-01-*.log 2&gt;/dev/null | grep -q .; then
+    cp *-2024-01-*.log logs/janvier/
+    rm *-2024-01-*.log
+fi
+
+# Logs de février (pattern : *-2024-02-*.log)
+if ls *-2024-02-*.log 2&gt;/dev/null | grep -q .; then
+    cp *-2024-02-*.log logs/fevrier/
+    rm *-2024-02-*.log
+fi
+
+echo &quot;Logs organisés :&quot;
+ls logs/janvier/ logs/fevrier/
+
+# 4. Compter les fichiers source Python (hors tests)
+echo &quot;&quot;
+echo &quot;=== Fichiers source Python (hors tests) ===&quot;
+python_count=$(ls [^t]*.py 2&gt;/dev/null | grep -v &quot;^test_&quot; | wc -l)
+echo &quot;Nombre : $python_count&quot;
+
+# Méthode plus robuste
+count=0
+for f in *.py; do
+    [[ &quot;$f&quot; == test_* ]] &amp;&amp; continue
+    [[ -f &quot;$f&quot; ]] &amp;&amp; ((count++))
+done
+echo &quot;Fichiers Python source : $count&quot;
+
+echo &quot;&quot;
+echo &quot;=== Structure finale ===&quot;
+ls -la
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-m94w9x_149">Le globbing est l'une des fonctionnalit&eacute;s les plus productives du shell. Ma&icirc;triser les wildcards (<code class="code" id="-m94w9x_152">*</code>, <code class="code" id="-m94w9x_153">?</code>, <code class="code" id="-m94w9x_154">[...]</code>) et l'expansion des accolades (<code class="code" id="-m94w9x_155">{}</code>) vous permet de travailler sur des dizaines ou des centaines de fichiers avec la m&ecirc;me facilit&eacute; que sur un seul. Les patterns avanc&eacute;s (<code class="code" id="-m94w9x_156">**</code>, <code class="code" id="-m94w9x_157">extglob</code>) offrent encore plus de pr&eacute;cision quand le besoin s'en fait sentir.</p><p id="-m94w9x_150">La r&egrave;gle d'or reste la m&ecirc;me : listez toujours avant d'agir. Un <code class="code" id="-m94w9x_158">ls *.tmp</code> avant un <code class="code" id="-m94w9x_159">rm *.tmp</code>, un <code class="code" id="-m94w9x_160">echo mv</code> avant un vrai <code class="code" id="-m94w9x_161">mv</code>. Cette prudence vous &eacute;vitera des catastrophes irr&eacute;versibles.</p><p id="-m94w9x_151">Vous avez maintenant en main tous les outils fondamentaux de la gestion de fichiers sous Linux. Dans le TP qui conclut ce module, vous mettrez en pratique l'ensemble de ces comp&eacute;tences dans un sc&eacute;nario r&eacute;aliste de pr&eacute;paration d'environnement de d&eacute;ploiement.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-03-02.html" class="navigation-links__prev">Partie 2 &mdash; Liens symboliques et recherche de fichiers</a><a href="module-03-99-tp.html" class="navigation-links__next">TP : Pr&eacute;parer l'environnement d'une application en production</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

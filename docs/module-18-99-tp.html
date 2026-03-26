@@ -1,0 +1,471 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.760986"><title>TP : S&eacute;curiser un serveur de d&eacute;ploiement | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-audit-initial-et-tat-des-lieux","level":0,"title":"Étape 1 : Audit initial et état des lieux","anchor":"#tape-1-audit-initial-et-tat-des-lieux"},{"id":"tape-2-cr-ation-des-comptes-et-gestion-des-droits","level":0,"title":"Étape 2 : Création des comptes et gestion des droits","anchor":"#tape-2-cr-ation-des-comptes-et-gestion-des-droits"},{"id":"tape-3-s-curisation-ssh","level":0,"title":"Étape 3 : Sécurisation SSH","anchor":"#tape-3-s-curisation-ssh"},{"id":"tape-4-pare-feu-ufw","level":0,"title":"Étape 4 : Pare-feu ufw","anchor":"#tape-4-pare-feu-ufw"},{"id":"tape-5-https-avec-certbot","level":0,"title":"Étape 5 : HTTPS avec Certbot","anchor":"#tape-5-https-avec-certbot"},{"id":"tape-6-script-de-v-rification-de-s-curit","level":0,"title":"Étape 6 : Script de vérification de sécurité","anchor":"#tape-6-script-de-v-rification-de-s-curit"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : S&eacute;curiser un serveur de d&eacute;ploiement | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-18-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : S&eacute;curiser un serveur de d&eacute;ploiement | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-18-99-tp.html#webpage",
+    "url": "writerside-documentation/module-18-99-tp.html",
+    "name": "TP : S&eacute;curiser un serveur de d&eacute;ploiement | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-18-99-TP" data-main-title="TP : Sécuriser un serveur de déploiement" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-18-00.md|Module 18 – Sécurité de base"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-18-99-TP" id="module-18-99-TP.md">TP : Sécuriser un serveur de déploiement</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-ec7yg1_15">Vous venez d'&ecirc;tre recrut&eacute; comme d&eacute;veloppeur junior dans une agence web. Votre premier client est une PME qui vient de vous confier le red&eacute;veloppement de son site e-commerce. L'ancien prestataire a livr&eacute; le code, mais le serveur de production est dans un &eacute;tat pr&eacute;occupant : la connexion SSH se fait encore en root avec un mot de passe, aucun certificat SSL n'est en place (le site est accessible en HTTP), le pare-feu n'est pas configur&eacute;, et les mises &agrave; jour syst&egrave;me n'ont pas &eacute;t&eacute; appliqu&eacute;es depuis plusieurs mois.</p><p id="-ec7yg1_16">Votre responsable technique vous demande de s&eacute;curiser ce serveur avant de reprendre le d&eacute;ploiement de la nouvelle version. Vous avez acc&egrave;s &agrave; un serveur Ubuntu 22.04 avec :</p><ul class="list _bullet" id="-ec7yg1_17"><li class="list__item" id="-ec7yg1_19"><p id="-ec7yg1_23">L'acc&egrave;s root initial (via SSH avec mot de passe)</p></li><li class="list__item" id="-ec7yg1_20"><p id="-ec7yg1_24">Nginx d&eacute;j&agrave; install&eacute;, servant l'ancienne version du site</p></li><li class="list__item" id="-ec7yg1_21"><p id="-ec7yg1_25">Une application Node.js sur le port 3000 (non expos&eacute;e publiquement pour l'instant)</p></li><li class="list__item" id="-ec7yg1_22"><p id="-ec7yg1_26">Le nom de domaine <code class="code" id="-ec7yg1_27">boutique-exemple.fr</code> pointant vers ce serveur</p></li></ul><p id="-ec7yg1_18">Ce TP vous guide &agrave; travers toutes les &eacute;tapes de s&eacute;curisation, de la cr&eacute;ation des comptes utilisateurs jusqu'&agrave; la mise en place du HTTPS.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="-ec7yg1_28"><li class="list__item" id="-ec7yg1_29"><p id="-ec7yg1_35">Appliquer le principe du moindre privil&egrave;ge en cr&eacute;ant un compte de d&eacute;ploiement d&eacute;di&eacute;.</p></li><li class="list__item" id="-ec7yg1_30"><p id="-ec7yg1_36">Configurer l'authentification SSH par cl&eacute; et d&eacute;sactiver les m&eacute;thodes d'authentification non s&eacute;curis&eacute;es.</p></li><li class="list__item" id="-ec7yg1_31"><p id="-ec7yg1_37">Mettre en place un pare-feu ufw adapt&eacute; &agrave; l'architecture de l'application.</p></li><li class="list__item" id="-ec7yg1_32"><p id="-ec7yg1_38">Obtenir et configurer un certificat SSL/TLS avec Certbot.</p></li><li class="list__item" id="-ec7yg1_33"><p id="-ec7yg1_39">Configurer Nginx comme reverse proxy HTTPS vers l'application Node.js.</p></li><li class="list__item" id="-ec7yg1_34"><p id="-ec7yg1_40">&Eacute;crire un script de v&eacute;rification de l'&eacute;tat de s&eacute;curit&eacute; du serveur.</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-ec7yg1_41">3 &agrave; 4 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-ec7yg1_42"><li class="list__item" id="-ec7yg1_44"><p id="-ec7yg1_48">Un serveur Ubuntu 22.04 accessible en SSH (VPS, VM locale ou Vagrant)</p></li><li class="list__item" id="-ec7yg1_45"><p id="-ec7yg1_49">Un nom de domaine pointant vers ce serveur (ou utilisation de l'adresse IP directement pour les parties sans SSL)</p></li><li class="list__item" id="-ec7yg1_46"><p id="-ec7yg1_50">OpenSSH install&eacute; sur votre machine locale</p></li><li class="list__item" id="-ec7yg1_47"><p id="-ec7yg1_51">Connaissances des modules 7 (permissions), 9 (utilisateurs), 10 (r&eacute;seau SSH), 15 (services systemd) et 18 parties 1 et 2</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-audit-initial-et-tat-des-lieux" data-toc="tape-1-audit-initial-et-tat-des-lieux">&Eacute;tape 1 : Audit initial et &eacute;tat des lieux</h2><p id="-ec7yg1_52">Avant de modifier quoi que ce soit, vous allez documenter l'&eacute;tat actuel du serveur. Cette bonne pratique permet de comprendre ce qui existe et d'&eacute;valuer les risques.</p><section class="chapter"><h3 id="1-1-connexion-initiale" data-toc="1-1-connexion-initiale">1.1 Connexion initiale</h3><div class="code-block" data-lang="bash">
+# Connexion SSH avec le compte root fourni par l'hébergeur
+ssh root@votre-serveur-ip
+</div><p id="-ec7yg1_56">Une fois connect&eacute;, prenez note de la version d'Ubuntu :</p><div class="code-block" data-lang="bash">
+lsb_release -a
+</div></section><section class="chapter"><h3 id="1-2-audit-de-s-curit-de-l-existant" data-toc="1-2-audit-de-s-curit-de-l-existant">1.2 Audit de s&eacute;curit&eacute; de l'existant</h3><p id="-ec7yg1_58">Ex&eacute;cutez et notez les r&eacute;sultats de chaque commande. Ces informations vous permettront de mesurer l'am&eacute;lioration &agrave; la fin du TP.</p><div class="code-block" data-lang="bash">
+# Utilisateurs avec un shell valide (potentiels comptes actifs)
+grep -v nologin /etc/passwd | grep -v false
+
+# Groupes et membres
+cat /etc/group | grep -v &quot;^#&quot;
+
+# Services actifs (surface d'attaque actuelle)
+systemctl list-units --type=service --state=active
+
+# Ports en écoute sur toutes les interfaces
+ss -tlnp
+
+# État du pare-feu
+ufw status
+
+# Dernières connexions SSH réussies
+last -n 20
+
+# Tentatives de connexion échouées (signe d'attaques en cours)
+grep &quot;Failed password&quot; /var/log/auth.log | tail -20
+
+# Vérifier si des mises à jour sont disponibles
+apt update -qq &amp;&amp; apt list --upgradable 2&gt;/dev/null | wc -l
+</div><p id="-ec7yg1_60"><span class="control" id="-ec7yg1_63">Questions de r&eacute;flexion :</span></p><ul class="list _bullet" id="-ec7yg1_61"><li class="list__item" id="-ec7yg1_64"><p id="-ec7yg1_67">Combien de ports sont expos&eacute;s sur l'interface publique (0.0.0.0) ?</p></li><li class="list__item" id="-ec7yg1_65"><p id="-ec7yg1_68">Y a-t-il des tentatives de connexion SSH en cours dans les logs ?</p></li><li class="list__item" id="-ec7yg1_66"><p id="-ec7yg1_69">Combien de mises &agrave; jour sont disponibles ?</p></li></ul></section></section><section class="chapter"><h2 id="tape-2-cr-ation-des-comptes-et-gestion-des-droits" data-toc="tape-2-cr-ation-des-comptes-et-gestion-des-droits">&Eacute;tape 2 : Cr&eacute;ation des comptes et gestion des droits</h2><p id="-ec7yg1_70">Dans cette &eacute;tape, vous allez cr&eacute;er le compte de d&eacute;ploiement qui sera utilis&eacute; au quotidien, puis configurer les droits sudo de fa&ccedil;on restrictive.</p><section class="chapter"><h3 id="2-1-cr-er-le-compte-de-d-ploiement" data-toc="2-1-cr-er-le-compte-de-d-ploiement">2.1 Cr&eacute;er le compte de d&eacute;ploiement</h3><div class="code-block" data-lang="bash">
+# Créer l'utilisateur deploy
+adduser deploy
+# Choisir un mot de passe fort (&gt;12 caractères, mixte)
+
+# Ajouter au groupe sudo
+usermod -aG sudo deploy
+
+# Vérifier
+id deploy
+</div></section><section class="chapter"><h3 id="2-2-configurer-sudo-de-fa-on-restrictive" data-toc="2-2-configurer-sudo-de-fa-on-restrictive">2.2 Configurer sudo de fa&ccedil;on restrictive</h3><p id="-ec7yg1_75">L'utilisateur deploy n'a besoin de sudo que pour des op&eacute;rations pr&eacute;cises. Cr&eacute;ez un fichier sudoers d&eacute;di&eacute; :</p><div class="code-block" data-lang="bash">
+visudo -f /etc/sudoers.d/deploy
+</div><p id="-ec7yg1_77">Saisissez les r&egrave;gles suivantes dans l'&eacute;diteur :</p><div class="code-block" data-lang="none">
+# deploy peut gérer nginx et les services app sans mot de passe
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl start nginx
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop nginx
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl reload nginx
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl start app
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop app
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart app
+</div><div class="code-block" data-lang="bash">
+# Vérifier que le fichier est syntaxiquement correct
+visudo -c -f /etc/sudoers.d/deploy
+</div></section><section class="chapter"><h3 id="2-3-tester-le-compte-deploy" data-toc="2-3-tester-le-compte-deploy">2.3 Tester le compte deploy</h3><p id="-ec7yg1_80">Depuis un <span class="control" id="-ec7yg1_83">nouveau terminal</span> (ne fermez pas la session root) :</p><div class="code-block" data-lang="bash">
+# Connexion avec le nouveau compte
+ssh deploy@votre-serveur-ip
+# Saisir le mot de passe
+
+# Tester sudo
+sudo systemctl status nginx
+# Doit fonctionner sans erreur d'autorisation
+
+# Tester qu'on ne peut pas tout faire
+sudo apt install vim
+# Doit demander le mot de passe ET échouer (non dans sudoers)
+</div></section></section><section class="chapter"><h2 id="tape-3-s-curisation-ssh" data-toc="tape-3-s-curisation-ssh">&Eacute;tape 3 : S&eacute;curisation SSH</h2><p id="-ec7yg1_84">Cette &eacute;tape est critique. Lisez-la enti&egrave;rement avant de commencer, et gardez votre session root ouverte jusqu'&agrave; la fin des tests.</p><section class="chapter"><h3 id="3-1-g-n-rer-et-d-ployer-une-cl-ssh" data-toc="3-1-g-n-rer-et-d-ployer-une-cl-ssh">3.1 G&eacute;n&eacute;rer et d&eacute;ployer une cl&eacute; SSH</h3><p id="-ec7yg1_88"><span class="control" id="-ec7yg1_92">Sur votre machine locale</span> (nouveau terminal, pas sur le serveur) :</p><div class="code-block" data-lang="bash">
+# Générer une paire de clés dédiée à ce serveur
+ssh-keygen -t ed25519 -C &quot;deploy-boutique&quot; \
+    -f ~/.ssh/id_ed25519_boutique
+
+# Copier la clé publique vers le compte deploy
+ssh-copy-id -i ~/.ssh/id_ed25519_boutique.pub \
+    deploy@votre-serveur-ip
+</div><p id="-ec7yg1_90"><span class="control" id="-ec7yg1_93">Tester la connexion par cl&eacute; :</span></p><div class="code-block" data-lang="bash">
+ssh -i ~/.ssh/id_ed25519_boutique deploy@votre-serveur-ip
+# La connexion doit s'établir SANS demander de mot de passe
+</div></section><section class="chapter"><h3 id="3-2-durcir-la-configuration-ssh" data-toc="3-2-durcir-la-configuration-ssh">3.2 Durcir la configuration SSH</h3><p id="-ec7yg1_94">Revenez sur le serveur (session root ou deploy) :</p><div class="code-block" data-lang="bash">
+# Sauvegarder la configuration originale
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.original
+
+# Modifier la configuration
+sudo nano /etc/ssh/sshd_config
+</div><p id="-ec7yg1_96">Modifiez ou ajoutez ces directives :</p><div class="code-block" data-lang="none">
+PermitRootLogin no
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+MaxAuthTries 3
+LoginGraceTime 20
+</div><div class="code-block" data-lang="bash">
+# Valider la syntaxe
+sudo sshd -t
+# Aucune sortie = configuration valide
+
+# Redémarrer SSH
+sudo systemctl restart sshd
+</div></section><section class="chapter"><h3 id="3-3-v-rification-finale-ssh" data-toc="3-3-v-rification-finale-ssh">3.3 V&eacute;rification finale SSH</h3><p id="-ec7yg1_99">Depuis votre machine locale, dans un <span class="control" id="-ec7yg1_106">nouveau terminal</span>:</p><div class="code-block" data-lang="bash">
+# Test 1 : connexion par clé (doit réussir)
+ssh -i ~/.ssh/id_ed25519_boutique deploy@votre-serveur-ip
+
+# Test 2 : connexion root (doit échouer)
+ssh root@votre-serveur-ip
+# Attendu : Permission denied (publickey)
+
+# Test 3 : connexion avec mot de passe (doit échouer)
+ssh -o PubkeyAuthentication=no deploy@votre-serveur-ip
+# Attendu : Permission denied (publickey)
+</div><p id="-ec7yg1_101">Configurez votre fichier SSH local pour simplifier les connexions :</p><div class="code-block" data-lang="bash">
+nano ~/.ssh/config
+</div><div class="code-block" data-lang="none">
+Host boutique-prod
+    HostName votre-serveur-ip
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519_boutique
+    ServerAliveInterval 60
+</div><div class="code-block" data-lang="bash">
+# Tester le raccourci
+ssh boutique-prod
+</div></section></section><section class="chapter"><h2 id="tape-4-pare-feu-ufw" data-toc="tape-4-pare-feu-ufw">&Eacute;tape 4 : Pare-feu ufw</h2><section class="chapter"><h3 id="4-1-configuration-du-pare-feu" data-toc="4-1-configuration-du-pare-feu">4.1 Configuration du pare-feu</h3><p id="-ec7yg1_109">Votre serveur h&eacute;berge :</p><ul class="list _bullet" id="-ec7yg1_110"><li class="list__item" id="-ec7yg1_112"><p id="-ec7yg1_115">Nginx (ports 80 et 443)</p></li><li class="list__item" id="-ec7yg1_113"><p id="-ec7yg1_116">L'application Node.js (port 3000 &mdash; interne uniquement)</p></li><li class="list__item" id="-ec7yg1_114"><p id="-ec7yg1_117">SSH (port 22)</p></li></ul><div class="code-block" data-lang="bash">
+# Réinitialiser ufw
+sudo ufw --force reset
+
+# Politiques par défaut
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# IMPORTANT : SSH en premier pour ne pas se couper la connexion
+sudo ufw allow 22/tcp
+
+# Trafic web
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# Activer
+sudo ufw enable
+
+# Vérifier
+sudo ufw status verbose
+</div></section><section class="chapter"><h3 id="4-2-v-rifier-l-isolation-du-port-3000" data-toc="4-2-v-rifier-l-isolation-du-port-3000">4.2 V&eacute;rifier l'isolation du port 3000</h3><div class="code-block" data-lang="bash">
+# Confirmer que le port 3000 n'est PAS dans les règles ufw
+sudo ufw status | grep 3000
+# Aucune sortie attendue
+
+# Vérifier que Node.js n'écoute que sur localhost
+sudo ss -tlnp | grep 3000
+# Attendu : 127.0.0.1:3000 (et non 0.0.0.0:3000)
+</div><p id="-ec7yg1_119">Si Node.js &eacute;coute sur <code class="code" id="-ec7yg1_121">0.0.0.0:3000</code>, c'est un probl&egrave;me de configuration applicative &agrave; corriger ind&eacute;pendamment d'ufw. L'application doit &ecirc;tre d&eacute;marr&eacute;e avec <code class="code" id="-ec7yg1_122">HOST=127.0.0.1</code> ou l'&eacute;quivalent dans son framework.</p></section></section><section class="chapter"><h2 id="tape-5-https-avec-certbot" data-toc="tape-5-https-avec-certbot">&Eacute;tape 5 : HTTPS avec Certbot</h2><section class="chapter"><h3 id="5-1-configuration-nginx-pr-liminaire" data-toc="5-1-configuration-nginx-pr-liminaire">5.1 Configuration Nginx pr&eacute;liminaire</h3><p id="-ec7yg1_127">Avant d'obtenir le certificat, Nginx doit reconna&icirc;tre votre domaine :</p><div class="code-block" data-lang="bash">
+sudo nano /etc/nginx/sites-available/boutique
+</div><div class="code-block" data-lang="nginx">
+server {
+    listen 80;
+    server_name boutique-exemple.fr www.boutique-exemple.fr;
+
+    root /var/www/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+</div><div class="code-block" data-lang="bash">
+# Activer et vérifier
+sudo ln -sf /etc/nginx/sites-available/boutique \
+    /etc/nginx/sites-enabled/boutique
+
+# Désactiver la config par défaut si elle existe
+sudo rm -f /etc/nginx/sites-enabled/default
+
+sudo nginx -t
+sudo systemctl reload nginx
+
+# Tester l'accès HTTP
+curl -I http://boutique-exemple.fr
+# Attendu : HTTP/1.1 200 OK
+</div></section><section class="chapter"><h3 id="5-2-obtenir-le-certificat-let-s-encrypt" data-toc="5-2-obtenir-le-certificat-let-s-encrypt">5.2 Obtenir le certificat Let's Encrypt</h3><div class="code-block" data-lang="bash">
+# Installer Certbot
+sudo snap install --classic certbot
+sudo ln -sf /snap/bin/certbot /usr/bin/certbot
+
+# Obtenir le certificat
+sudo certbot --nginx \
+    -d boutique-exemple.fr \
+    -d www.boutique-exemple.fr
+
+# Suivre les instructions interactives :
+# - Saisir votre e-mail
+# - Accepter les CGU
+</div></section><section class="chapter"><h3 id="5-3-configurer-nginx-comme-reverse-proxy-https" data-toc="5-3-configurer-nginx-comme-reverse-proxy-https">5.3 Configurer Nginx comme reverse proxy HTTPS</h3><p id="-ec7yg1_132">Une fois le certificat obtenu, modifiez la configuration pour faire pointer le trafic HTTPS vers l'application Node.js :</p><div class="code-block" data-lang="bash">
+sudo nano /etc/nginx/sites-available/boutique
+</div><p id="-ec7yg1_134">Remplacez le contenu par :</p><div class="code-block" data-lang="nginx">
+# Redirection HTTP → HTTPS
+server {
+    listen 80;
+    server_name boutique-exemple.fr www.boutique-exemple.fr;
+    return 301 https://$host$request_uri;
+}
+
+# Serveur HTTPS principal
+server {
+    listen 443 ssl;
+    server_name boutique-exemple.fr www.boutique-exemple.fr;
+
+    ssl_certificate
+        /etc/letsencrypt/live/boutique-exemple.fr/fullchain.pem;
+    ssl_certificate_key
+        /etc/letsencrypt/live/boutique-exemple.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # En-têtes de sécurité
+    add_header Strict-Transport-Security
+        &quot;max-age=31536000; includeSubDomains&quot; always;
+    add_header X-Frame-Options &quot;SAMEORIGIN&quot; always;
+    add_header X-Content-Type-Options &quot;nosniff&quot; always;
+
+    # Reverse proxy vers Node.js
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For
+            $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+    }
+}
+</div><div class="code-block" data-lang="bash">
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+# Vérifier le HTTPS
+curl -I https://boutique-exemple.fr
+# Attendu : HTTP/2 200
+</div></section><section class="chapter"><h3 id="5-4-v-rifier-le-renouvellement-automatique" data-toc="5-4-v-rifier-le-renouvellement-automatique">5.4 V&eacute;rifier le renouvellement automatique</h3><div class="code-block" data-lang="bash">
+# État du timer Certbot
+sudo systemctl status snap.certbot.renew.timer
+
+# Simulation de renouvellement
+sudo certbot renew --dry-run
+# Attendu : &quot;All simulated renewals succeeded&quot;
+</div></section></section><section class="chapter"><h2 id="tape-6-script-de-v-rification-de-s-curit" data-toc="tape-6-script-de-v-rification-de-s-curit">&Eacute;tape 6 : Script de v&eacute;rification de s&eacute;curit&eacute;</h2><p id="-ec7yg1_139">Cr&eacute;ez un script qui v&eacute;rifie l'&eacute;tat de s&eacute;curit&eacute; du serveur et peut &ecirc;tre utilis&eacute; comme outil de monitoring ou ex&eacute;cut&eacute; apr&egrave;s chaque modification.</p><div class="code-block" data-lang="bash">
+nano /home/deploy/scripts/security-check.sh
+</div><div class="code-block" data-lang="bash">
+#!/bin/bash
+# security-check.sh
+# Vérifie l'état de sécurité du serveur
+# Usage : bash security-check.sh
+
+set -uo pipefail
+
+ERREURS=0
+AVERTISSEMENTS=0
+
+ok()   { echo &quot;[OK]   $1&quot;; }
+warn() { echo &quot;[WARN] $1&quot;; AVERTISSEMENTS=$((AVERTISSEMENTS + 1)); }
+fail() { echo &quot;[FAIL] $1&quot;; ERREURS=$((ERREURS + 1)); }
+
+echo &quot;======================================&quot;
+echo &quot;  Vérification de sécurité du serveur&quot;
+echo &quot;  $(date '+%Y-%m-%d %H:%M:%S')&quot;
+echo &quot;======================================&quot;
+echo &quot;&quot;
+
+# --- SSH ---
+echo &quot;-- Configuration SSH --&quot;
+
+ROOT_LOGIN=$(grep &quot;^PermitRootLogin&quot; \
+    /etc/ssh/sshd_config | awk '{print $2}')
+if [[ &quot;$ROOT_LOGIN&quot; == &quot;no&quot; ]]; then
+    ok &quot;PermitRootLogin est désactivé&quot;
+else
+    fail &quot;PermitRootLogin = $ROOT_LOGIN (devrait être 'no')&quot;
+fi
+
+PASS_AUTH=$(grep &quot;^PasswordAuthentication&quot; \
+    /etc/ssh/sshd_config | awk '{print $2}')
+if [[ &quot;$PASS_AUTH&quot; == &quot;no&quot; ]]; then
+    ok &quot;Authentification par mot de passe SSH désactivée&quot;
+else
+    fail &quot;PasswordAuthentication = $PASS_AUTH (devrait être 'no')&quot;
+fi
+
+echo &quot;&quot;
+
+# --- Pare-feu ---
+echo &quot;-- Pare-feu ufw --&quot;
+
+UFW_STATUS=$(sudo ufw status | head -1)
+if echo &quot;$UFW_STATUS&quot; | grep -q &quot;active&quot;; then
+    ok &quot;ufw est actif&quot;
+else
+    fail &quot;ufw est inactif&quot;
+fi
+
+if sudo ufw status | grep -q &quot;22/tcp.*ALLOW&quot;; then
+    ok &quot;SSH (port 22) est autorisé&quot;
+else
+    warn &quot;Port SSH non trouvé dans les règles ufw&quot;
+fi
+
+if sudo ufw status | grep -q &quot;443/tcp.*ALLOW&quot;; then
+    ok &quot;HTTPS (port 443) est autorisé&quot;
+else
+    warn &quot;Port HTTPS non trouvé dans les règles ufw&quot;
+fi
+
+# Vérifier qu'aucun port de base de données n'est exposé
+for PORT in 3306 5432 6379 27017; do
+    if sudo ufw status | grep -q &quot;${PORT}.*ALLOW IN.*Anywhere$&quot;; then
+        fail &quot;Port $PORT exposé publiquement (base de données ?)&quot;
+    else
+        ok &quot;Port $PORT non exposé publiquement&quot;
+    fi
+done
+
+echo &quot;&quot;
+
+# --- Certificats SSL ---
+echo &quot;-- Certificats SSL --&quot;
+
+if command -v certbot &amp;&gt;/dev/null; then
+    ok &quot;Certbot est installé&quot;
+
+    CERT_INFO=$(sudo certbot certificates 2&gt;/dev/null)
+    if echo &quot;$CERT_INFO&quot; | grep -q &quot;VALID&quot;; then
+        ok &quot;Certificat(s) valide(s) trouvé(s)&quot;
+
+        # Vérifier l'expiration
+        JOURS=$(echo &quot;$CERT_INFO&quot; \
+            | grep &quot;VALID&quot; \
+            | grep -oP '\d+(?= day)' \
+            | head -1)
+        if [[ -n &quot;$JOURS&quot; &amp;&amp; &quot;$JOURS&quot; -gt 14 ]]; then
+            ok &quot;Certificat valide encore $JOURS jour(s)&quot;
+        else
+            warn &quot;Certificat expire bientôt : $JOURS jour(s)&quot;
+        fi
+    else
+        fail &quot;Aucun certificat valide trouvé&quot;
+    fi
+
+    if sudo systemctl is-active --quiet \
+            snap.certbot.renew.timer; then
+        ok &quot;Renouvellement automatique actif (timer systemd)&quot;
+    else
+        warn &quot;Timer de renouvellement Certbot inactif&quot;
+    fi
+else
+    warn &quot;Certbot non installé&quot;
+fi
+
+echo &quot;&quot;
+
+# --- Mises à jour ---
+echo &quot;-- Mises à jour système --&quot;
+
+MAJ=$(apt list --upgradable 2&gt;/dev/null | grep -c upgradable)
+if [[ &quot;$MAJ&quot; -eq 0 ]]; then
+    ok &quot;Système à jour&quot;
+elif [[ &quot;$MAJ&quot; -lt 10 ]]; then
+    warn &quot;$MAJ mise(s) à jour disponible(s)&quot;
+else
+    fail &quot;$MAJ mises à jour disponibles (dont potentiellement sécurité)&quot;
+fi
+
+echo &quot;&quot;
+
+# --- Résumé ---
+echo &quot;======================================&quot;
+echo &quot;  Résumé : $ERREURS erreur(s), $AVERTISSEMENTS avertissement(s)&quot;
+echo &quot;======================================&quot;
+
+if [[ $ERREURS -gt 0 ]]; then
+    exit 1
+else
+    exit 0
+fi
+</div><div class="code-block" data-lang="bash">
+chmod +x /home/deploy/scripts/security-check.sh
+
+# Exécuter
+bash /home/deploy/scripts/security-check.sh
+</div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-sultats-attendus-chaque-tape" data-toc="r-sultats-attendus-chaque-tape">R&eacute;sultats attendus &agrave; chaque &eacute;tape</h3><p id="-ec7yg1_146"><span class="control" id="-ec7yg1_160">&Eacute;tape 1 &mdash; Audit initial :</span></p><p id="-ec7yg1_147">Avant la s&eacute;curisation, vous devriez observer :</p><ul class="list _bullet" id="-ec7yg1_148"><li class="list__item" id="-ec7yg1_161"><p id="-ec7yg1_165"><code class="code" id="-ec7yg1_166">ss -tlnp</code> montre le port 22 sur <code class="code" id="-ec7yg1_167">0.0.0.0:22</code> (SSH accessible en mot de passe)</p></li><li class="list__item" id="-ec7yg1_162"><p id="-ec7yg1_168"><code class="code" id="-ec7yg1_169">ufw status</code> retourne &quot;Status: inactive&quot;</p></li><li class="list__item" id="-ec7yg1_163"><p id="-ec7yg1_170">La commande <code class="code" id="-ec7yg1_171">last</code> peut montrer des connexions root r&eacute;centes</p></li><li class="list__item" id="-ec7yg1_164"><p id="-ec7yg1_172"><code class="code" id="-ec7yg1_173">grep &quot;Failed password&quot; /var/log/auth.log</code> peut retourner des centaines de lignes (bots)</p></li></ul><p id="-ec7yg1_149"><span class="control" id="-ec7yg1_174">&Eacute;tape 2 &mdash; Comptes :</span></p><div class="code-block" data-lang="bash">
+# Vérification : deploy appartient bien au groupe sudo
+id deploy
+# Attendu : uid=1001(deploy) gid=1001(deploy) groups=...,27(sudo)
+
+# Vérification sudoers
+sudo -l -U deploy
+# Doit lister uniquement les commandes systemctl autorisées
+</div><p id="-ec7yg1_151"><span class="control" id="-ec7yg1_175">&Eacute;tape 3 &mdash; SSH :</span></p><div class="code-block" data-lang="bash">
+# Tentative de connexion root
+ssh root@votre-serveur
+# Attendu : &quot;Permission denied (publickey)&quot;
+# et non &quot;Permission denied (publickey,password)&quot;
+# La différence : avec (publickey) seul, les mots de passe sont désactivés
+
+# Vérification dans auth.log après une tentative
+grep &quot;authentication failure&quot; /var/log/auth.log | tail -5
+</div><p id="-ec7yg1_153"><span class="control" id="-ec7yg1_176">&Eacute;tape 4 &mdash; Pare-feu :</span></p><div class="code-block" data-lang="bash">
+# État final attendu
+sudo ufw status numbered
+# Status: active
+# [ 1] 22/tcp      ALLOW IN   Anywhere
+# [ 2] 80/tcp      ALLOW IN   Anywhere
+# [ 3] 443/tcp     ALLOW IN   Anywhere
+
+# Aucune règle pour 3000, 5432, 3306, 6379
+</div><p id="-ec7yg1_155"><span class="control" id="-ec7yg1_177">&Eacute;tape 5 &mdash; HTTPS :</span></p><div class="code-block" data-lang="bash">
+# Vérification du grade SSL (si domaine public)
+# Testez sur : https://www.ssllabs.com/ssltest/
+# Un grade A est attendu avec la config Certbot par défaut
+
+# Test local
+curl -vI https://boutique-exemple.fr 2&gt;&amp;1 | grep -E \
+    &quot;SSL connection|cipher|protocol|HTTP/&quot;
+</div><p id="-ec7yg1_157"><span class="control" id="-ec7yg1_178">&Eacute;tape 6 &mdash; Script de v&eacute;rification :</span></p><p id="-ec7yg1_158">Sur un serveur correctement configur&eacute;, le script doit retourner 0 erreur et 0 avertissement :</p><div class="code-block" data-lang="none">
+======================================
+  Vérification de sécurité du serveur
+  2025-03-15 14:30:00
+======================================
+
+-- Configuration SSH --
+[OK]   PermitRootLogin est désactivé
+[OK]   Authentification par mot de passe SSH désactivée
+
+-- Pare-feu ufw --
+[OK]   ufw est actif
+[OK]   SSH (port 22) est autorisé
+[OK]   HTTPS (port 443) est autorisé
+[OK]   Port 3306 non exposé publiquement
+[OK]   Port 5432 non exposé publiquement
+[OK]   Port 6379 non exposé publiquement
+[OK]   Port 27017 non exposé publiquement
+
+-- Certificats SSL --
+[OK]   Certbot est installé
+[OK]   Certificat(s) valide(s) trouvé(s)
+[OK]   Certificat valide encore 87 jour(s)
+[OK]   Renouvellement automatique actif (timer systemd)
+
+-- Mises à jour système --
+[OK]   Système à jour
+
+======================================
+  Résumé : 0 erreur(s), 0 avertissement(s)
+======================================
+</div></section><section class="chapter"><h3 id="points-communs-d-erreur" data-toc="points-communs-d-erreur">Points communs d'erreur</h3><p id="-ec7yg1_179"><span class="control" id="-ec7yg1_184">SSH ne r&eacute;pond plus apr&egrave;s la modification de sshd_config :</span> Restaurez la configuration originale depuis la session root ouverte :</p><div class="code-block" data-lang="bash">
+sudo cp /etc/ssh/sshd_config.original /etc/ssh/sshd_config
+sudo systemctl restart sshd
+</div><p id="-ec7yg1_181"><span class="control" id="-ec7yg1_185">Certbot &eacute;choue avec &quot;Connection refused&quot; :</span> Le port 80 n'est pas ouvert dans ufw. Ajoutez la r&egrave;gle et relancez :</p><div class="code-block" data-lang="bash">
+sudo ufw allow 80/tcp
+sudo certbot --nginx -d boutique-exemple.fr
+</div><p id="-ec7yg1_183"><span class="control" id="-ec7yg1_186">Node.js &eacute;coute sur 0.0.0.0:3000 malgr&eacute; ufw :</span> ufw bloque l'acc&egrave;s depuis l'ext&eacute;rieur, mais il est pr&eacute;f&eacute;rable de configurer l'application pour n'&eacute;couter que sur localhost. Dans Node.js : <code class="code" id="-ec7yg1_187">app.listen(3000, '127.0.0.1', ...)</code>. Avec une variable d'environnement : <code class="code" id="-ec7yg1_188">HOST=127.0.0.1 node server.js</code>.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-18-02.html" class="navigation-links__prev">Certificats SSL/TLS</a><a href="module-18-conclusion.html" class="navigation-links__next">Conclusion du module 18</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

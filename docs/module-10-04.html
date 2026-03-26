@@ -1,0 +1,275 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.497841"><title>Pare-feu avec ufw | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Pare-feu avec ufw | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-10-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Pare-feu avec ufw | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-10-04.html#webpage",
+    "url": "writerside-documentation/module-10-04.html",
+    "name": "Pare-feu avec ufw | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-10-04" data-main-title="Pare-feu avec ufw" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-10-00.md|Module 10 — Réseau"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-10-04" id="module-10-04.md">Pare-feu avec ufw</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="xkff2u_6">Vous venez de d&eacute;ployer votre application sur un serveur. Elle tourne, les services sont en place, tout fonctionne. Mais le serveur est accessible depuis n'importe o&ugrave; dans le monde, sur n'importe quel port. N'importe qui peut tenter de se connecter &agrave; votre base de donn&eacute;es, &agrave; vos services internes, ou de sonder votre serveur pour chercher des vuln&eacute;rabilit&eacute;s. Sans pare-feu, votre serveur est une maison sans portes.</p><p id="xkff2u_7">Imaginez un gardien &agrave; l'entr&eacute;e d'un b&acirc;timent. Sa r&egrave;gle est simple : laisser passer uniquement les personnes invit&eacute;es. Tout le monde d'autre est refus&eacute;. Un pare-feu fonctionne de la m&ecirc;me fa&ccedil;on : il examine chaque paquet r&eacute;seau qui arrive et d&eacute;cide, selon des r&egrave;gles que vous avez d&eacute;finies, si ce paquet est autoris&eacute; &agrave; passer ou doit &ecirc;tre rejet&eacute;.</p><p id="xkff2u_8"><code class="code" id="xkff2u_12">iptables</code> est l'outil de pare-feu natif de Linux, tr&egrave;s puissant mais avec une syntaxe complexe. <code class="code" id="xkff2u_13">ufw</code> (Uncomplicated Firewall) est une interface simplifi&eacute;e autour d' <code class="code" id="xkff2u_14">iptables</code>, sp&eacute;cialement con&ccedil;ue pour rendre la gestion du pare-feu accessible. C'est l'outil que vous utiliserez sur Ubuntu et Debian.</p><section class="chapter"><h3 id="principes-fondamentaux-du-pare-feu" data-toc="principes-fondamentaux-du-pare-feu">Principes fondamentaux du pare-feu</h3><p id="xkff2u_15">Avant de configurer <code class="code" id="xkff2u_21">ufw</code>, il est important de comprendre la philosophie qui doit guider la configuration d'un pare-feu de serveur.</p><p id="xkff2u_16"><span class="control" id="xkff2u_22">Principe du moindre privil&egrave;ge</span>: par d&eacute;faut, tout est bloqu&eacute;. On ouvre ensuite uniquement les ports n&eacute;cessaires au fonctionnement du serveur. Pas question d'ouvrir un port &quot;au cas o&ugrave;&quot; &mdash; chaque port ouvert est une surface d'attaque potentielle.</p><p id="xkff2u_17">Pour un serveur web typique, la r&egrave;gle est simple :</p><ul class="list _bullet" id="xkff2u_18"><li class="list__item" id="xkff2u_23"><p id="xkff2u_27">Port 22 (SSH) : ouvert pour l'administration</p></li><li class="list__item" id="xkff2u_24"><p id="xkff2u_28">Port 80 (HTTP) : ouvert pour le trafic web</p></li><li class="list__item" id="xkff2u_25"><p id="xkff2u_29">Port 443 (HTTPS) : ouvert pour le trafic web chiffr&eacute;</p></li><li class="list__item" id="xkff2u_26"><p id="xkff2u_30">Tout le reste : ferm&eacute;</p></li></ul><p id="xkff2u_19">Les services comme PostgreSQL, Redis, ou votre application Node.js n'ont pas besoin d'&ecirc;tre expos&eacute;s directement &mdash; Nginx joue le r&ocirc;le de point d'entr&eacute;e unique.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 620.7578125 698.8363647460938" height="698.8363647460938" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="620.7578125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Internet_Firewall_0" d="M408.648,62L395.857,68.167C383.066,74.333,357.484,86.667,352.971,99.37C348.457,112.073,365.012,125.147,381.044,137.807C397.076,150.467,412.584,162.714,420.338,168.838L428.093,174.961"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Internet_Firewall_1" d="M440.418,62L434.883,68.167C429.347,74.333,418.277,86.667,415.904,98.21C413.531,109.754,419.855,120.507,425.84,130.686C431.826,140.865,437.474,150.47,440.298,155.272L443.122,160.074"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Internet_Firewall_2" d="M470.41,62L471.725,68.167C473.04,74.333,475.671,86.667,476.821,96.304C477.972,105.942,477.642,112.885,477.345,119.161C477.047,125.437,476.781,131.048,476.648,133.853L476.515,136.658"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Internet_Firewall_3" d="M508.102,62L518.026,68.167C527.95,74.333,547.797,86.667,552.605,98.799C557.413,110.93,547.181,122.861,537.383,134.285C527.586,145.709,518.222,156.628,513.54,162.087L508.858,167.546"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Firewall_Nginx_4" d="M425.603,236.384L401.189,250.229C376.775,264.074,327.946,291.764,303.532,308.692C279.117,325.62,279.117,331.786,279.117,337.286C279.117,342.786,279.117,347.62,279.117,350.036L279.117,352.453"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Firewall_SSH_5" d="M472.172,282.953L472.089,289.036C472.005,295.12,471.839,307.286,471.755,316.453C471.672,325.62,471.672,331.786,471.672,337.286C471.672,342.786,471.672,347.62,471.672,350.036L471.672,352.453"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Firewall_Blocked_6" d="M509.82,245.305L522.902,257.663C535.984,270.021,562.148,294.737,575.23,311.469C588.313,328.2,588.313,336.947,588.313,345.028C588.313,353.108,588.313,360.522,588.313,364.228L588.313,367.935"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Nginx_App_7" d="M229.237,410.453L217.845,416.62C206.452,422.786,183.668,435.12,172.275,444.37C160.883,453.62,160.883,459.786,160.883,465.286C160.883,470.786,160.883,475.62,160.883,478.036L160.883,480.453"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Nginx_API_8" d="M328.997,410.453L340.39,416.62C351.782,422.786,374.567,435.12,385.959,444.37C397.352,453.62,397.352,459.786,397.352,465.286C397.352,470.786,397.352,475.62,397.352,478.036L397.352,480.453"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_App_DB_9" d="M125.541,538.453L117.469,544.62C109.397,550.786,93.253,563.12,85.181,572.37C77.109,581.62,77.109,587.786,77.109,593.286C77.109,598.786,77.109,603.62,77.109,606.036L77.109,608.453"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_App_Cache_10" d="M196.225,538.453L204.297,544.62C212.369,550.786,228.512,563.12,236.584,572.646C244.656,582.173,244.656,588.893,244.656,594.946C244.656,600.999,244.656,606.385,244.656,609.078L244.656,611.772"></path></g><g class="edgeLabels"><g transform="translate(331.90234375, 99)" class="edgeLabel"><g transform="translate(-29.7578125, -12)" class="label"><foreignObject height="24" width="59.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 443</p></span></div></foreignObject></g></g><g transform="translate(407.20703125, 99)" class="edgeLabel"><g transform="translate(-25.546875, -12)" class="label"><foreignObject height="24" width="51.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 80</p></span></div></foreignObject></g></g><g transform="translate(478.30078125, 99)" class="edgeLabel"><g transform="translate(-25.546875, -12)" class="label"><foreignObject height="24" width="51.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 22</p></span></div></foreignObject></g></g><g transform="translate(567.64453125, 99)" class="edgeLabel"><g transform="translate(-43.796875, -12)" class="label"><foreignObject height="24" width="87.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Autres ports</p></span></div></foreignObject></g></g><g transform="translate(279.1171875, 319.453125)" class="edgeLabel"><g transform="translate(-29.6484375, -12)" class="label"><foreignObject height="24" width="59.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Autorisé</p></span></div></foreignObject></g></g><g transform="translate(471.671875, 319.453125)" class="edgeLabel"><g transform="translate(-29.6484375, -12)" class="label"><foreignObject height="24" width="59.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Autorisé</p></span></div></foreignObject></g></g><g transform="translate(588.3125, 319.453125)" class="edgeLabel"><g transform="translate(-24.4453125, -12)" class="label"><foreignObject height="24" width="48.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Bloqué</p></span></div></foreignObject></g></g><g transform="translate(160.8828125, 447.453125)" class="edgeLabel"><g transform="translate(-26.0625, -12)" class="label"><foreignObject height="24" width="52.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Interne</p></span></div></foreignObject></g></g><g transform="translate(397.3515625, 447.453125)" class="edgeLabel"><g transform="translate(-26.0625, -12)" class="label"><foreignObject height="24" width="52.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Interne</p></span></div></foreignObject></g></g><g transform="translate(77.109375, 575.453125)" class="edgeLabel"><g transform="translate(-26.0625, -12)" class="label"><foreignObject height="24" width="52.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Interne</p></span></div></foreignObject></g></g><g transform="translate(244.65625, 575.453125)" class="edgeLabel"><g transform="translate(-26.0625, -12)" class="label"><foreignObject height="24" width="52.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Interne</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(464.65234375, 35)" id="flowchart-Internet-1408" class="node default"><rect height="54" width="118.5" y="-27" x="-59.25" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-29.25, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="58.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Internet</p></span></div></foreignObject></g></g><g transform="translate(471.671875, 209.2265625)" id="flowchart-Firewall-1409" class="node default"><polygon transform="translate(-73.2265625,73.2265625)" class="label-container" points="73.2265625,0 146.453125,-73.2265625 73.2265625,-146.453125 0,-73.2265625"></polygon><g transform="translate(-46.2265625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="92.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Pare-feu ufw</p></span></div></foreignObject></g></g><g transform="translate(279.1171875, 383.453125)" id="flowchart-Nginx-1417" class="node default"><rect height="54" width="166.828125" y="-27" x="-83.4140625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-53.4140625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="106.828125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Nginx :443/:80</p></span></div></foreignObject></g></g><g transform="translate(471.671875, 383.453125)" id="flowchart-SSH-1419" class="node default"><rect height="54" width="118.28125" y="-27" x="-59.140625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-29.140625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="58.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sshd :22</p></span></div></foreignObject></g></g><g transform="translate(588.3125, 383.453125)" id="flowchart-Blocked-1421" class="node default"><path transform="translate(-7.5, -11.517857142857144)" style="" class="basic label-container" d="M0,2.678571428571429 a7.5,2.678571428571429 0,0,0 15,0 a7.5,2.678571428571429 0,0,0 -15,0 l0,17.67857142857143 a7.5,2.678571428571429 0,0,0 15,0 l0,-17.67857142857143"></path><g transform="translate(0, 0)" style="" class="label"><rect></rect><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"></span></div></foreignObject></g></g><g transform="translate(160.8828125, 511.453125)" id="flowchart-App-1423" class="node default"><rect height="54" width="191.421875" y="-27" x="-95.7109375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-65.7109375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="131.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>App Node.js :3000</p></span></div></foreignObject></g></g><g transform="translate(397.3515625, 511.453125)" id="flowchart-API-1425" class="node default"><rect height="54" width="181.515625" y="-27" x="-90.7578125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.7578125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="121.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>API Python :8000</p></span></div></foreignObject></g></g><g transform="translate(77.109375, 651.6447448730469)" id="flowchart-DB-1427" class="node default"><path transform="translate(-69.109375, -39.19161818829396)" style="" class="basic label-container" d="M0,13.12774545886264 a69.109375,13.12774545886264 0,0,0 138.21875,0 a69.109375,13.12774545886264 0,0,0 -138.21875,0 l0,52.12774545886264 a69.109375,13.12774545886264 0,0,0 138.21875,0 l0,-52.12774545886264"></path><g transform="translate(-61.609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="123.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>PostgreSQL :5432</p></span></div></foreignObject></g></g><g transform="translate(244.65625, 651.6447448730469)" id="flowchart-Cache-1429" class="node default"><path transform="translate(-48.4375, -35.87323943661972)" style="" class="basic label-container" d="M0,10.915492957746478 a48.4375,10.915492957746478 0,0,0 96.875,0 a48.4375,10.915492957746478 0,0,0 -96.875,0 l0,49.91549295774648 a48.4375,10.915492957746478 0,0,0 96.875,0 l0,-49.91549295774648"></path><g transform="translate(-40.9375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="81.875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Redis :6379</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h3 id="configurer-ufw" data-toc="configurer-ufw">Configurer ufw</h3><div class="code-block" data-lang="bash">
+# Vérifier l'état du pare-feu
+sudo ufw status
+
+# Si inactif :
+Status: inactive
+
+# Si actif :
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+443/tcp                    ALLOW IN    Anywhere
+</div><aside class="prompt" data-type="tip" data-title="" id="xkff2u_32"><p id="xkff2u_39"><span class="control" id="xkff2u_40">Warning</span>: avant d'activer le pare-feu, assurez-vous d'autoriser SSH. Si vous activez <code class="code" id="xkff2u_41">ufw</code> sans r&egrave;gle pour le port 22, vous serez bloqu&eacute; hors du serveur !</p></aside><div class="code-block" data-lang="bash">
+# Séquence d'activation sécurisée
+
+# 1. Définir la politique par défaut (tout bloquer par défaut)
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# 2. Autoriser SSH AVANT d'activer (critique !)
+sudo ufw allow 22/tcp
+# Ou avec le nom du service :
+sudo ufw allow ssh
+
+# 3. Autoriser le trafic web
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# 4. Activer le pare-feu
+sudo ufw enable
+
+# Confirmer avec 'y' quand demandé
+
+# 5. Vérifier
+sudo ufw status verbose
+</div><div class="code-block" data-lang="bash">
+# Autres règles courantes
+# Autoriser depuis une IP spécifique uniquement
+sudo ufw allow from 10.0.0.0/24 to any port 5432
+
+# Autoriser un plage de ports
+sudo ufw allow 8000:8080/tcp
+
+# Refuser explicitement (utile pour documenter une décision)
+sudo ufw deny 3306
+
+# Supprimer une règle
+sudo ufw status numbered   # voir les règles numérotées
+sudo ufw delete 3           # supprimer la règle numéro 3
+
+# Ou par description
+sudo ufw delete allow 8080/tcp
+
+# Recharger après modification
+sudo ufw reload
+
+# Désactiver temporairement (pour du débogage)
+sudo ufw disable
+</div><p id="xkff2u_35">Profils d'application : <code class="code" id="xkff2u_42">ufw</code> conna&icirc;t certains services par nom :</p><div class="code-block" data-lang="bash">
+# Lister les profils disponibles
+sudo ufw app list
+
+# Afficher les détails d'un profil
+sudo ufw app info &quot;Nginx Full&quot;
+
+# Utiliser un profil
+sudo ufw allow &quot;Nginx Full&quot;   # HTTP + HTTPS
+sudo ufw allow &quot;Nginx HTTP&quot;   # HTTP seulement
+</div><section class="chapter"><h4 id="exemple-pratique-ufw" data-toc="exemple-pratique-ufw">Exemple pratique</h4><p id="xkff2u_43">Configuration compl&egrave;te d'un serveur web h&eacute;bergeant une application web avec SSH, HTTP, HTTPS, et acc&egrave;s restreint &agrave; PostgreSQL depuis un serveur de backup :</p><div class="code-block" data-lang="bash">
+# Réinitialiser ufw (environnement de travail propre)
+sudo ufw --force reset
+
+# Politique par défaut
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# SSH (avec restriction optionnelle par IP)
+# Restreindre SSH à l'IP de votre bureau est une bonne pratique
+# sudo ufw allow from 203.0.113.10 to any port 22
+sudo ufw allow 22/tcp
+
+# Trafic web public
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# PostgreSQL uniquement depuis le serveur de backup
+sudo ufw allow from 10.0.2.50 to any port 5432
+
+# Activer
+sudo ufw enable
+
+# Vérification finale
+sudo ufw status verbose
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="xkff2u_45">Votre serveur h&eacute;berge :</p><ul class="list _bullet" id="xkff2u_46"><li class="list__item" id="xkff2u_49"><p id="xkff2u_53">Une API REST (Nginx &rarr; port 443)</p></li><li class="list__item" id="xkff2u_50"><p id="xkff2u_54">Un service SSH pour l'administration</p></li><li class="list__item" id="xkff2u_51"><p id="xkff2u_55">Une interface d'administration interne sur le port <code class="code" id="xkff2u_56">8080</code>, accessible uniquement depuis le r&eacute;seau d'entreprise (<code class="code" id="xkff2u_57">192.168.10.0/24</code>)</p></li><li class="list__item" id="xkff2u_52"><p id="xkff2u_58">MySQL sur le port <code class="code" id="xkff2u_59">3306</code>, accessible uniquement depuis deux serveurs d'application (<code class="code" id="xkff2u_60">10.0.1.10</code> et <code class="code" id="xkff2u_61">10.0.1.11</code>)</p></li></ul><p id="xkff2u_47">&Eacute;crivez les commandes <code class="code" id="xkff2u_62">ufw</code> compl&egrave;tes pour configurer ce pare-feu, de la politique par d&eacute;faut &agrave; l'activation.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Politique par défaut
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# SSH (accessible publiquement pour l'administration distante)
+sudo ufw allow 22/tcp
+
+# API REST via Nginx
+sudo ufw allow 443/tcp
+sudo ufw allow 80/tcp   # redirection HTTP vers HTTPS
+
+# Interface d'administration : réseau interne uniquement
+sudo ufw allow from 192.168.10.0/24 to any port 8080
+
+# MySQL : uniquement les deux serveurs applicatifs
+sudo ufw allow from 10.0.1.10 to any port 3306
+sudo ufw allow from 10.0.1.11 to any port 3306
+
+# Activation
+sudo ufw enable
+
+# Vérification
+sudo ufw status numbered
+</div><p id="xkff2u_64">R&eacute;sultat attendu de <code class="code" id="xkff2u_68">sudo ufw status</code>:</p><div class="code-block" data-lang="none">
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere
+443/tcp                    ALLOW IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+8080                       ALLOW IN    192.168.10.0/24
+3306                       ALLOW IN    10.0.1.10
+3306                       ALLOW IN    10.0.1.11
+</div><p id="xkff2u_66">L'ordre des r&egrave;gles a de l'importance dans un pare-feu. <code class="code" id="xkff2u_69">ufw</code> les &eacute;value de haut en bas et s'arr&ecirc;te &agrave; la premi&egrave;re r&egrave;gle qui correspond. Dans notre cas, l'ordre n'est pas critique car les r&egrave;gles ne se chevauchent pas, mais c'est une bonne habitude d'en &ecirc;tre conscient.</p></div></div></section></section></section><section class="chapter"><h3 id="surveiller-les-tentatives-de-connexion" data-toc="surveiller-les-tentatives-de-connexion">Surveiller les tentatives de connexion</h3><p id="xkff2u_70">Un pare-feu bloque les connexions non autoris&eacute;es, mais il peut aussi les journaliser pour vous alerter en cas d'activit&eacute; suspecte.</p><div class="code-block" data-lang="bash">
+# Activer la journalisation
+sudo ufw logging on
+
+# Niveaux de journalisation : low, medium, high, full
+sudo ufw logging medium
+
+# Les logs apparaissent dans :
+sudo tail -f /var/log/ufw.log
+
+# Ou via journalctl
+sudo journalctl -f | grep UFW
+</div><p id="xkff2u_72">Un exemple de log typique quand une connexion est bloqu&eacute;e :</p><div class="code-block" data-lang="none">
+[UFW BLOCK] IN=eth0 OUT= MAC=... SRC=45.83.91.205 DST=10.0.1.5
+PROTO=TCP DPT=22 WINDOW=64240 ...
+</div><p id="xkff2u_74"><code class="code" id="xkff2u_76">SRC</code> est l'adresse IP source, <code class="code" id="xkff2u_77">DPT</code> est le port de destination. Si vous voyez beaucoup de tentatives bloqu&eacute;es sur le port 22, un bot essaie de se connecter par force brute. C'est parfaitement normal sur Internet &mdash; la bonne pratique est de configurer <code class="code" id="xkff2u_78">fail2ban</code> pour bannir automatiquement les IPs suspectes.</p><div class="code-block" data-lang="bash">
+# Installation de fail2ban (protection automatique contre le brute-force)
+sudo apt install fail2ban
+
+# Configuration basique (protège SSH par défaut)
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+
+# Voir les IPs bannies
+sudo fail2ban-client status sshd
+</div></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="xkff2u_79">Vous &ecirc;tes responsable de la s&eacute;curisation d'un nouveau serveur de production. Le serveur h&eacute;bergera une application web full-stack avec l'architecture suivante :</p><ul class="list _bullet" id="xkff2u_80"><li class="list__item" id="xkff2u_86"><p id="xkff2u_91">Nginx (reverse proxy) sur les ports <code class="code" id="xkff2u_92">80</code> et <code class="code" id="xkff2u_93">443</code></p></li><li class="list__item" id="xkff2u_87"><p id="xkff2u_94">API Node.js sur le port <code class="code" id="xkff2u_95">3000</code> (interne uniquement)</p></li><li class="list__item" id="xkff2u_88"><p id="xkff2u_96">PostgreSQL sur le port <code class="code" id="xkff2u_97">5432</code> (interne uniquement)</p></li><li class="list__item" id="xkff2u_89"><p id="xkff2u_98">Redis sur le port <code class="code" id="xkff2u_99">6379</code> (interne uniquement)</p></li><li class="list__item" id="xkff2u_90"><p id="xkff2u_100">SSH sur le port <code class="code" id="xkff2u_101">22</code></p></li></ul><p id="xkff2u_81">Contraintes suppl&eacute;mentaires :</p><ul class="list _bullet" id="xkff2u_82"><li class="list__item" id="xkff2u_102"><p id="xkff2u_105">L'&eacute;quipe DevOps acc&egrave;de au serveur depuis le r&eacute;seau VPN <code class="code" id="xkff2u_106">10.8.0.0/24</code></p></li><li class="list__item" id="xkff2u_103"><p id="xkff2u_107">Un second serveur de monitoring &agrave; l'IP <code class="code" id="xkff2u_108">10.0.5.20</code> doit pouvoir lire les m&eacute;triques via le port <code class="code" id="xkff2u_109">9090</code> (Prometheus)</p></li><li class="list__item" id="xkff2u_104"><p id="xkff2u_110">Tous les acc&egrave;s SSH depuis Internet (hors VPN) doivent &ecirc;tre bloqu&eacute;s</p></li></ul><p id="xkff2u_83">R&eacute;digez :</p><ol class="list _decimal" id="xkff2u_84" type="1"><li class="list__item" id="xkff2u_111"><p id="xkff2u_113">Le fichier de configuration <code class="code" id="xkff2u_114">ufw</code> complet (toutes les commandes)</p></li><li class="list__item" id="xkff2u_112"><p id="xkff2u_115">Un script <code class="code" id="xkff2u_116">audit-firewall.sh</code> qui v&eacute;rifie que les r&egrave;gles appliqu&eacute;es correspondent &agrave; la politique attendue et affiche une alerte si ce n'est pas le cas</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="xkff2u_117"><span class="control" id="xkff2u_122">1. Configuration ufw :</span></p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup-firewall.sh — Configuration initiale du pare-feu
+
+set -euo pipefail
+
+echo &quot;Configuration du pare-feu ufw...&quot;
+
+# Réinitialisation propre
+ufw --force reset
+
+# Politiques par défaut
+ufw default deny incoming
+ufw default allow outgoing
+
+# SSH : uniquement depuis le VPN DevOps
+ufw allow from 10.8.0.0/24 to any port 22 proto tcp
+
+# Trafic web public via Nginx
+ufw allow 80/tcp
+ufw allow 443/tcp
+
+# Métriques Prometheus : serveur de monitoring uniquement
+ufw allow from 10.0.5.20 to any port 9090 proto tcp
+
+# Activer
+ufw --force enable
+
+echo &quot;Pare-feu configuré.&quot;
+ufw status verbose
+</div><p id="xkff2u_119"><span class="control" id="xkff2u_123">2. Script d'audit :</span></p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# audit-firewall.sh — Audit de la configuration pare-feu
+
+FAILURES=0
+
+# Vérifier qu'une règle existe dans ufw
+check_rule() {
+    local description=&quot;$1&quot;
+    local rule_pattern=&quot;$2&quot;
+
+    if sudo ufw status | grep -q &quot;${rule_pattern}&quot;; then
+        echo &quot;[OK] ${description}&quot;
+    else
+        echo &quot;[ALERTE] Règle manquante : ${description}&quot;
+        FAILURES=$((FAILURES + 1))
+    fi
+}
+
+# Vérifier qu'un port public n'est PAS accessible
+check_not_public() {
+    local description=&quot;$1&quot;
+    local port=&quot;$2&quot;
+
+    # Si le port apparaît avec &quot;Anywhere&quot; dans ufw status, il est public
+    if sudo ufw status | grep &quot;^${port}&quot; | grep -q &quot;Anywhere$&quot;; then
+        echo &quot;[ALERTE] ${description} (port ${port}) exposé publiquement !&quot;
+        FAILURES=$((FAILURES + 1))
+    else
+        echo &quot;[OK] ${description} (port ${port}) non exposé publiquement&quot;
+    fi
+}
+
+echo &quot;=== Audit du pare-feu ===&quot;
+echo &quot;Date : $(date)&quot;
+echo &quot;&quot;
+
+# Vérifier que ufw est actif
+if ! sudo ufw status | grep -q &quot;Status: active&quot;; then
+    echo &quot;[ALERTE CRITIQUE] Le pare-feu ufw est INACTIF !&quot;
+    exit 1
+fi
+echo &quot;[OK] ufw est actif&quot;
+echo &quot;&quot;
+
+echo &quot;--- Règles d'accès autorisées ---&quot;
+check_rule &quot;HTTP public (port 80)&quot; &quot;80.*ALLOW IN.*Anywhere&quot;
+check_rule &quot;HTTPS public (port 443)&quot; &quot;443.*ALLOW IN.*Anywhere&quot;
+check_rule &quot;SSH depuis VPN&quot; &quot;22.*ALLOW IN.*10.8.0&quot;
+check_rule &quot;Prometheus depuis monitoring&quot; &quot;9090.*ALLOW IN.*10.0.5.20&quot;
+
+echo &quot;&quot;
+echo &quot;--- Ports internes non exposés ---&quot;
+check_not_public &quot;API Node.js&quot; &quot;3000&quot;
+check_not_public &quot;PostgreSQL&quot; &quot;5432&quot;
+check_not_public &quot;Redis&quot; &quot;6379&quot;
+
+echo &quot;&quot;
+echo &quot;--- SSH non exposé publiquement ---&quot;
+if sudo ufw status | grep &quot;^22&quot; | grep -q &quot;Anywhere$&quot;; then
+    echo &quot;[ALERTE] SSH est exposé publiquement (doit être VPN uniquement)&quot;
+    FAILURES=$((FAILURES + 1))
+else
+    echo &quot;[OK] SSH accessible uniquement depuis le VPN&quot;
+fi
+
+echo &quot;&quot;
+echo &quot;=== Résumé ===&quot;
+if [ &quot;${FAILURES}&quot; -eq 0 ]; then
+    echo &quot;Audit réussi. Configuration conforme à la politique.&quot;
+    exit 0
+else
+    echo &quot;${FAILURES} non-conformité(s) détectée(s).&quot;
+    exit 1
+fi
+</div><p id="xkff2u_121">Ce type de script d'audit peut &ecirc;tre ex&eacute;cut&eacute; via <code class="code" id="xkff2u_124">cron</code> ou dans un pipeline CI/CD pour d&eacute;tecter toute d&eacute;rive de configuration. C'est une pratique de s&eacute;curit&eacute; connue sous le nom de &quot;compliance as code&quot;.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="xkff2u_125">Le pare-feu est la derni&egrave;re couche de d&eacute;fense que nous couvrons dans ce module r&eacute;seau. <code class="code" id="xkff2u_127">ufw</code> rend la gestion du pare-feu accessible sans sacrifier la rigueur : politique de refus par d&eacute;faut, ouverture explicite des ports n&eacute;cessaires, restrictions par IP pour les services sensibles.</p><p id="xkff2u_126">La r&egrave;gle d'or reste la m&ecirc;me : exposez le minimum. Nginx est le gardien de votre application &mdash; c'est lui qui parle &agrave; Internet. Vos services internes (BDD, cache, API) ne doivent jamais &ecirc;tre directement joignables depuis l'ext&eacute;rieur. Cette architecture &quot;d&eacute;fense en profondeur&quot; signifie qu'un attaquant qui trouverait une faille dans votre application n'aurait pas directement acc&egrave;s &agrave; votre base de donn&eacute;es.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-10-03.html" class="navigation-links__prev">SSH &mdash; Secure Shell</a><a href="module-10-99-tp.html" class="navigation-links__next">TP : D&eacute;ploiement et diagnostic r&eacute;seau d'une API REST</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

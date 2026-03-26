@@ -1,0 +1,138 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.65201"><title>Partie 1 &mdash; Afficher le contenu des fichiers | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 1 &mdash; Afficher le contenu des fichiers | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-04-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 1 &mdash; Afficher le contenu des fichiers | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-04-01.html#webpage",
+    "url": "writerside-documentation/module-04-01.html",
+    "name": "Partie 1 &mdash; Afficher le contenu des fichiers | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-04-01" data-main-title="Partie 1 — Afficher le contenu des fichiers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-04-00.md|Module 4 — Visualiser et manipuler le contenu des fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-04-01" id="module-04-01.md">Partie 1 — Afficher le contenu des fichiers</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-7krw0y_6">Vous avez un fichier sous la main. Comment en lire le contenu ? La r&eacute;ponse d&eacute;pend de la situation : s'agit-il d'un fichier de deux lignes ou d'un fichier de journal de 2 millions de lignes ? Voulez- vous le lire en entier, seulement la fin, ou le surveiller en temps r&eacute;el pendant qu'il grandit ?</p><p id="-7krw0y_7">C'est un peu comme choisir comment consulter un livre : parfois on le lit de la premi&egrave;re &agrave; la derni&egrave;re page, parfois on va directement &agrave; la derni&egrave;re page pour voir comment &ccedil;a finit, et parfois on l'ouvre &agrave; la page marqu&eacute;e d'un signet. Linux propose exactement ces modes de lecture, avec les bons outils pour chaque situation.</p><p id="-7krw0y_8">Ma&icirc;triser ces commandes vous &eacute;vitera de charger en m&eacute;moire un fichier de 5 Go pour en lire les dix premi&egrave;res lignes &mdash; erreur classique du d&eacute;butant qui utilise <code class="code" id="-7krw0y_12">cat</code> sur tout.</p><section class="chapter"><h3 id="la-commande-cat" data-toc="la-commande-cat">La commande <code class="code" id="-7krw0y_21">cat</code></h3><p id="-7krw0y_14">Avez-vous d&eacute;j&agrave; voulu lire un fichier de configuration pour comprendre comment un service est configur&eacute; ? C'est le cas d'usage parfait pour <code class="code" id="-7krw0y_22">cat</code>.</p><p id="-7krw0y_15"><code class="code" id="-7krw0y_23">cat</code> (concatenate) affiche le contenu int&eacute;gral d'un ou plusieurs fichiers sur la sortie standard. Simple, directe, sans fioritures. C'est la commande &agrave; utiliser pour les <span class="control" id="-7krw0y_24">fichiers courts</span> dont vous voulez voir l'int&eacute;gralit&eacute; en un coup.</p><div class="code-block" data-lang="bash">
+# Afficher un fichier de configuration
+cat /etc/hosts
+
+# Afficher plusieurs fichiers à la suite
+cat fichier1.txt fichier2.txt
+
+# Afficher avec numéros de ligne
+cat -n script.sh
+
+# Afficher en rendant les caractères non imprimables visibles
+cat -A fichier.txt
+</div><p id="-7krw0y_17"><code class="code" id="-7krw0y_25">cat -A</code> est particuli&egrave;rement utile pour d&eacute;tecter les fins de ligne Windows (<code class="code" id="-7krw0y_26">\r\n</code>, affich&eacute;es comme <code class="code" id="-7krw0y_27">^M$</code>) dans des fichiers qui posent des probl&egrave;mes de compatibilit&eacute; &mdash; situation fr&eacute;quente quand on travaille en &eacute;quipe sur Windows et Linux.</p><aside class="prompt" data-type="warning" data-title="" id="-7krw0y_18"><p>Utiliser `cat` sur un fichier de logs de production (plusieurs centaines de m&eacute;gaoctets) va inonder votre terminal et bloquer votre shell pendant de longues secondes. Pr&eacute;f&eacute;rez `less` d&egrave;s que le fichier d&eacute;passe quelques dizaines de lignes.</p></aside><section class="chapter"><h4 id="exemple-pratique-1" data-toc="exemple-pratique-1">Exemple pratique</h4><p id="-7krw0y_28">Vous venez de cr&eacute;er un fichier <code class="code" id="-7krw0y_30">.env</code> pour votre application. Vous voulez v&eacute;rifier son contenu avant de d&eacute;marrer le serveur.</p><div class="code-block" data-lang="bash">
+# Vérifier rapidement un fichier .env
+cat .env
+
+# Sortie attendue :
+# NODE_ENV=development
+# PORT=3000
+# DB_HOST=localhost
+# DB_NAME=myapp
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-7krw0y_31">Vous travaillez sur un projet Node.js. Affichez le contenu du fichier <code class="code" id="-7krw0y_34">package.json</code> situ&eacute; &agrave; la racine de votre projet, en faisant appara&icirc;tre les num&eacute;ros de ligne. Quel est le num&eacute;ro de la ligne contenant la cl&eacute; <code class="code" id="-7krw0y_35">&quot;scripts&quot;</code>?</p><p id="-7krw0y_32">Cherchez &eacute;galement &agrave; afficher deux fichiers &agrave; la suite : <code class="code" id="-7krw0y_36">package.json</code> puis <code class="code" id="-7krw0y_37">README.md</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Afficher avec numéros de ligne
+cat -n package.json
+
+# Afficher deux fichiers à la suite
+cat package.json README.md
+</div><p id="-7krw0y_39">Le num&eacute;ro de ligne de <code class="code" id="-7krw0y_42">&quot;scripts&quot;</code> d&eacute;pend de votre fichier. L'option <code class="code" id="-7krw0y_43">-n</code> num&eacute;rote toutes les lignes &agrave; partir de 1, ce qui vous permet de localiser rapidement n'importe quelle section.</p><p id="-7krw0y_40">La concat&eacute;nation de fichiers (<code class="code" id="-7krw0y_44">cat fichier1 fichier2</code>) affiche leur contenu dans l'ordre indiqu&eacute;, s&eacute;par&eacute;s simplement par leur contenu respectif. C'est de l&agrave; que vient le nom de la commande.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-less" data-toc="la-commande-less">La commande <code class="code" id="-7krw0y_54">less</code></h3><p id="-7krw0y_46">Avez-vous d&eacute;j&agrave; eu &agrave; consulter un fichier de log de serveur web en production ? Ces fichiers font souvent plusieurs m&eacute;gaoctets. <code class="code" id="-7krw0y_55">less</code> est votre meilleur ami : il vous permet de naviguer dans un fichier volumineux <span class="control" id="-7krw0y_56">sans le charger enti&egrave;rement en m&eacute;moire</span>.</p><p id="-7krw0y_47">Son nom est un jeu de mots : <span class="emphasis" id="-7krw0y_57">less is more</span> (moins c'est plus), allusion &agrave; la commande <code class="code" id="-7krw0y_58">more</code> qu'il remplace avantageusement. <code class="code" id="-7krw0y_59">less</code> ne charge que la portion du fichier visible &agrave; l'&eacute;cran, ce qui le rend instantan&eacute; m&ecirc;me sur des fichiers gigantesques.</p><div class="code-block" data-lang="bash">
+# Ouvrir un fichier avec less
+less /var/log/syslog
+
+# Ouvrir plusieurs fichiers
+less fichier1.log fichier2.log
+</div><p id="-7krw0y_49">Une fois dans <code class="code" id="-7krw0y_60">less</code>, les raccourcis essentiels sont :</p><div class="code-block" data-lang="none">
+j ou Flèche bas  — Descendre d'une ligne
+k ou Flèche haut — Monter d'une ligne
+Espace           — Descendre d'une page
+b                — Monter d'une page
+g                — Aller au début du fichier
+G                — Aller à la fin du fichier
+/motif           — Rechercher en avant
+?motif           — Rechercher en arrière
+n                — Occurrence suivante
+N                — Occurrence précédente
+q                — Quitter
+</div><div class="code-block" data-lang="bash">
+# Ouvrir un fichier et aller directement à la fin
+less +G /var/log/nginx/access.log
+
+# Ouvrir un fichier en surlignant un motif de recherche
+less +/ERROR /var/log/app.log
+</div><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="-7krw0y_61">Un utilisateur vous signale une erreur 500 sur votre application. Vous voulez consulter les logs Nginx pour comprendre ce qui s'est pass&eacute;.</p><div class="code-block" data-lang="bash">
+# Ouvrir le log d'accès Nginx
+less /var/log/nginx/access.log
+
+# Une fois dans less, rechercher les erreurs 500
+/500
+
+# Naviguer entre les occurrences avec n et N
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-7krw0y_63">Ouvrez le fichier <code class="code" id="-7krw0y_65">/etc/passwd</code> avec <code class="code" id="-7krw0y_66">less</code>. Ce fichier contient la liste des utilisateurs du syst&egrave;me (un par ligne). Naviguez jusqu'&agrave; la fin du fichier, puis revenez au d&eacute;but. Cherchez la ligne correspondant &agrave; l'utilisateur <code class="code" id="-7krw0y_67">root</code>. Quelles informations y trouve-t-on ?</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+less /etc/passwd
+
+# Dans less :
+# G        → aller à la fin
+# g        → revenir au début
+# /root    → chercher &quot;root&quot;
+# Entrée   → valider la recherche
+</div><p id="-7krw0y_69">La ligne <code class="code" id="-7krw0y_73">root</code> ressemble &agrave; :</p><div class="code-block" data-lang="none">
+root:x:0:0:root:/root:/bin/bash
+</div><p id="-7krw0y_71">Les champs s&eacute;par&eacute;s par <code class="code" id="-7krw0y_74">:</code> sont dans l'ordre : nom d'utilisateur, mot de passe (x = stock&eacute; dans <code class="code" id="-7krw0y_75">/etc/shadow</code>), UID, GID, description, r&eacute;pertoire personnel, shell par d&eacute;faut.</p></div></div></section></section></section><section class="chapter"><h3 id="les-commandes-head-et-tail" data-toc="les-commandes-head-et-tail">Les commandes <code class="code" id="-7krw0y_84">head</code> et <code class="code" id="-7krw0y_85">tail</code></h3><p id="-7krw0y_77">Voici une situation courante : vous voulez simplement voir les premi&egrave;res ou les derni&egrave;res lignes d'un fichier. Peut-&ecirc;tre les en-t&ecirc;tes d'un CSV pour comprendre sa structure, ou les derniers messages d'un fichier de log.</p><p id="-7krw0y_78"><code class="code" id="-7krw0y_86">head</code> et <code class="code" id="-7krw0y_87">tail</code> sont faites pour &ccedil;a. Elles ne lisent que la portion demand&eacute;e &mdash; ce qui les rend extr&ecirc;mement rapides m&ecirc;me sur des fichiers volumineux.</p><div class="code-block" data-lang="bash">
+# Afficher les 10 premières lignes (par défaut)
+head fichier.csv
+
+# Afficher les 20 premières lignes
+head -n 20 fichier.csv
+
+# Afficher les 5 dernières lignes
+tail -n 5 /var/log/app.log
+
+# Afficher tout sauf les 5 premières lignes
+tail -n +6 fichier.csv
+</div><p id="-7krw0y_80">La syntaxe <code class="code" id="-7krw0y_88">tail -n +N</code> m&eacute;rite une attention particuli&egrave;re : elle signifie &quot;afficher &agrave; partir de la ligne N&quot;. C'est utile pour sauter l'en-t&ecirc;te d'un fichier CSV avant de le traiter.</p><section class="chapter"><h4 id="suivre-un-fichier-en-temps-r-el-avec-tail-f" data-toc="suivre-un-fichier-en-temps-r-el-avec-tail-f">Suivre un fichier en temps r&eacute;el avec <code class="code" id="-7krw0y_93">tail -f</code></h4><p id="-7krw0y_90"><code class="code" id="-7krw0y_94">tail -f</code> (follow) est peut-&ecirc;tre la variante la plus pr&eacute;cieuse en contexte professionnel. Elle maintient le fichier ouvert et affiche les nouvelles lignes au fur et &agrave; mesure qu'elles sont &eacute;crites. C'est l'outil de monitoring de logs par excellence.</p><div class="code-block" data-lang="bash">
+# Suivre les logs en temps réel
+tail -f /var/log/nginx/access.log
+
+# Suivre plusieurs fichiers simultanément
+tail -f /var/log/nginx/access.log /var/log/nginx/error.log
+
+# Suivre en filtrant (combiné avec grep)
+tail -f /var/log/app.log | grep &quot;ERROR&quot;
+</div><aside class="prompt" data-type="tip" data-title="" id="-7krw0y_92"><p>`tail -f` reste actif jusqu'&agrave; ce que vous appuyiez sur `Ctrl+C`. En combinaison avec `grep`, c'est un monitoring de logs en temps r&eacute;el basique mais tr&egrave;s efficace pour le d&eacute;bogage.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-7krw0y_95">Vous d&eacute;ployez une nouvelle version de votre application et voulez surveiller les logs en temps r&eacute;el pour d&eacute;tecter d'&eacute;ventuelles erreurs au d&eacute;marrage.</p><div class="code-block" data-lang="bash">
+# Ouvrir un premier terminal — suivre les logs
+tail -f /var/log/myapp/app.log
+
+# Dans ce même terminal, les nouvelles lignes apparaissent
+# automatiquement :
+# [2024-03-15 10:23:01] INFO  Server starting on port 3000
+# [2024-03-15 10:23:02] INFO  Database connected
+# [2024-03-15 10:23:02] INFO  Server ready
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-7krw0y_97">Vous recevez un fichier CSV de donn&eacute;es clients (<code class="code" id="-7krw0y_101">clients.csv</code>) avec une ligne d'en-t&ecirc;te. Vous voulez :</p><ol class="list _decimal" id="-7krw0y_98" type="1"><li class="list__item" id="-7krw0y_102"><p id="-7krw0y_105">Voir les 3 premi&egrave;res lignes pour comprendre la structure</p></li><li class="list__item" id="-7krw0y_103"><p id="-7krw0y_106">Voir les 5 derni&egrave;res lignes pour v&eacute;rifier les derni&egrave;res entr&eacute;es</p></li><li class="list__item" id="-7krw0y_104"><p id="-7krw0y_107">Afficher le fichier en sautant la ligne d'en-t&ecirc;te (&agrave; partir de la ligne 2)</p></li></ol><p id="-7krw0y_99">&Eacute;crivez les trois commandes correspondantes.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Les 3 premières lignes (en-tête + 2 lignes de données)
+head -n 3 clients.csv
+
+# 2. Les 5 dernières lignes
+tail -n 5 clients.csv
+
+# 3. Tout le fichier sauf la première ligne
+tail -n +2 clients.csv
+</div><p id="-7krw0y_109">La commande <code class="code" id="-7krw0y_111">tail -n +2</code> est particuli&egrave;rement pratique pour le traitement de fichiers CSV : elle vous permet de passer directement le contenu (sans en-t&ecirc;te) &agrave; d'autres commandes de traitement comme <code class="code" id="-7krw0y_112">awk</code> ou <code class="code" id="-7krw0y_113">sort</code>.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-7krw0y_114">Vous &ecirc;tes d&eacute;veloppeur sur une application web. Le fichier de log d'acc&egrave;s de votre serveur Nginx se trouve &agrave; <code class="code" id="-7krw0y_121">/var/log/nginx/access.log</code>. Un coll&egrave;gue vous signale des lenteurs depuis environ une heure.</p><p id="-7krw0y_115">Voici un extrait du format des lignes de ce log :</p><div class="code-block" data-lang="none">
+192.168.1.42 - - [15/Mar/2024:10:23:01 +0000] &quot;GET /api/users HTTP/1.1&quot; 200 1452
+192.168.1.13 - - [15/Mar/2024:10:23:05 +0000] &quot;POST /api/login HTTP/1.1&quot; 500 0
+</div><p id="-7krw0y_117">En utilisant uniquement les commandes vues dans cette partie (<code class="code" id="-7krw0y_122">cat</code>, <code class="code" id="-7krw0y_123">less</code>, <code class="code" id="-7krw0y_124">head</code>, <code class="code" id="-7krw0y_125">tail</code>), r&eacute;pondez aux questions suivantes :</p><ol class="list _decimal" id="-7krw0y_118" type="1"><li class="list__item" id="-7krw0y_126"><p id="-7krw0y_129">Comment consulteriez-vous les 50 derni&egrave;res lignes pour voir les requ&ecirc;tes r&eacute;centes ?</p></li><li class="list__item" id="-7krw0y_127"><p id="-7krw0y_130">Comment surveilleriez-vous les nouvelles requ&ecirc;tes en temps r&eacute;el sans bloquer votre terminal sur un fichier trop volumineux ?</p></li><li class="list__item" id="-7krw0y_128"><p id="-7krw0y_131">Comment ouvririez-vous le fichier complet de fa&ccedil;on &agrave; pouvoir le parcourir et rechercher le mot &quot;500&quot; ?</p></li></ol><p id="-7krw0y_119">&Eacute;crivez les trois commandes et expliquez bri&egrave;vement pourquoi vous avez choisi cette commande plut&ocirc;t qu'une autre pour chaque cas.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Les 50 dernières lignes
+tail -n 50 /var/log/nginx/access.log
+</div><p id="-7krw0y_133">Pourquoi <code class="code" id="-7krw0y_138">tail</code> et non <code class="code" id="-7krw0y_139">cat</code>? Parce que le fichier peut &ecirc;tre volumineux. <code class="code" id="-7krw0y_140">tail -n 50</code> est instantan&eacute; et ne lit que les derni&egrave;res lignes, quel que soit la taille du fichier.</p><div class="code-block" data-lang="bash">
+# 2. Surveillance en temps réel
+tail -f /var/log/nginx/access.log
+</div><p id="-7krw0y_135"><code class="code" id="-7krw0y_141">tail -f</code> est la seule commande qui maintient le fichier ouvert et affiche les nouvelles lignes au fur et &agrave; mesure. <code class="code" id="-7krw0y_142">cat</code> afficherait le fichier en entier une seule fois. <code class="code" id="-7krw0y_143">less</code> permet la navigation mais ne suit pas les nouvelles entr&eacute;es (sauf avec <code class="code" id="-7krw0y_144">less +F</code>).</p><div class="code-block" data-lang="bash">
+# 3. Parcourir et rechercher
+less /var/log/nginx/access.log
+# Puis dans less :
+# /500
+</div><p id="-7krw0y_137"><code class="code" id="-7krw0y_145">less</code> est le bon choix pour la navigation interactive dans un fichier volumineux. Une fois ouvert, la recherche <code class="code" id="-7krw0y_146">/500</code> met en surbrillance toutes les occurrences et permet de naviguer entre elles avec <code class="code" id="-7krw0y_147">n</code> et <code class="code" id="-7krw0y_148">N</code>. <code class="code" id="-7krw0y_149">cat</code> afficherait tout d'un coup sans possibilit&eacute; de navigation ni de recherche.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-7krw0y_150">Dans cette partie, vous avez d&eacute;couvert les quatre outils essentiels pour lire des fichiers en ligne de commande. La r&egrave;gle d'or est la suivante : choisissez l'outil adapt&eacute; &agrave; votre besoin.</p><p id="-7krw0y_151"><code class="code" id="-7krw0y_153">cat</code> pour les fichiers courts que vous voulez voir en entier, <code class="code" id="-7krw0y_154">less</code> pour naviguer dans des fichiers volumineux de fa&ccedil;on interactive, <code class="code" id="-7krw0y_155">head</code> pour voir le d&eacute;but (en-t&ecirc;tes de CSV, premi&egrave;res entr&eacute;es de log), et <code class="code" id="-7krw0y_156">tail</code> pour voir la fin &mdash; ou surveiller un fichier en temps r&eacute;el avec l'option <code class="code" id="-7krw0y_157">-f</code>, l'outil de d&eacute;bogage en production que vous utiliserez tr&egrave;s r&eacute;guli&egrave;rement.</p><p id="-7krw0y_152">Ces commandes sont rarement utilis&eacute;es seules : dans la partie suivante, vous apprendrez &agrave; les combiner avec des outils d'analyse pour extraire exactement l'information dont vous avez besoin.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04-00.html" class="navigation-links__prev">Module 4 &mdash; Visualiser et manipuler le contenu des fichiers</a><a href="module-04-02.html" class="navigation-links__next">Partie 2 &mdash; Compter et analyser le contenu</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

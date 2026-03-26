@@ -1,0 +1,280 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.337099"><title>Partie 1 &mdash; Variables d'environnement et la variable PATH | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 1 &mdash; Variables d'environnement et la variable PATH | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-12-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 1 &mdash; Variables d'environnement et la variable PATH | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-12-01.html#webpage",
+    "url": "writerside-documentation/module-12-01.html",
+    "name": "Partie 1 &mdash; Variables d'environnement et la variable PATH | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-12-01" data-main-title="Partie 1 — Variables d'environnement et la variable PATH" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-12-00.md|Module 12 — Variables d'environnement et configuration du shell"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-12-01" id="module-12-01.md">Partie 1 — Variables d'environnement et la variable PATH</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-83xzet_6">Avez-vous d&eacute;j&agrave; demand&eacute; &agrave; quelqu'un o&ugrave; se trouve la salle de r&eacute;union et obtenu comme r&eacute;ponse &quot;au bout du couloir &agrave; gauche, puis &agrave; droite&quot; ? Ces indications n'ont de sens que parce que vous connaissez votre point de d&eacute;part. Le shell fonctionne de mani&egrave;re identique : pour ex&eacute;cuter un programme, il a besoin de savoir o&ugrave; chercher. C'est le r&ocirc;le des variables d'environnement, et en particulier de <code class="code" id="-83xzet_11">PATH</code>.</p><p id="-83xzet_7">Dans cette partie, vous allez d&eacute;couvrir ce que sont les variables d'environnement, comment les manipuler, et ma&icirc;triser la variable <code class="code" id="-83xzet_12">PATH</code> qui est au c&oelig;ur du fonctionnement quotidien du shell. Vous comprendrez pourquoi un programme &quot;introuvable&quot; finit toujours par &ecirc;tre une question de configuration d'environnement.</p><section class="chapter"><h3 id="variables-d-environnement-les-fondamentaux" data-toc="variables-d-environnement-les-fondamentaux">Variables d'environnement : les fondamentaux</h3><p id="-83xzet_13">Chaque d&eacute;veloppeur a un jour tap&eacute; une commande pour obtenir en r&eacute;ponse <code class="code" id="-83xzet_21">command not found</code>, ou lanc&eacute; une application qui affichait &quot;Database connection failed&quot; alors que la base &eacute;tait pourtant d&eacute;marr&eacute;e. Dans neuf cas sur dix, la cause est une variable d'environnement mal configur&eacute;e ou absente.</p><p id="-83xzet_14">Une <span class="control" id="-83xzet_22">variable d'environnement</span> est une paire cl&eacute;-valeur stock&eacute;e dans la m&eacute;moire du processus shell. Elle est accessible par le shell lui-m&ecirc;me et par tous les processus qu'il lance. Pensez-y comme &agrave; un registre de post-it coll&eacute;s sur votre &eacute;cran : chaque post-it a un nom et une valeur, et tous les programmes que vous lancez depuis ce terminal peuvent les lire.</p><section class="chapter"><h4 id="afficher-les-variables-d-environnement" data-toc="afficher-les-variables-d-environnement">Afficher les variables d'environnement</h4><p id="-83xzet_23">Pour voir toutes les variables disponibles dans votre session actuelle, utilisez <code class="code" id="-83xzet_27">env</code> ou <code class="code" id="-83xzet_28">printenv</code>:</p><div class="code-block" data-lang="bash">
+# Afficher toutes les variables d'environnement
+env
+
+# Afficher toutes les variables (avec printenv)
+printenv
+
+# Afficher la valeur d'une variable précise
+echo $HOME
+echo $USER
+echo $SHELL
+
+# Afficher avec printenv (sans le $ devant le nom)
+printenv HOME
+printenv PATH
+</div><p id="-83xzet_25">Les variables les plus importantes que vous rencontrerez sont :</p><div class="code-block" data-lang="bash">
+# Répertoire personnel de l'utilisateur courant
+echo $HOME       # Ex : /home/alice
+
+# Nom de l'utilisateur courant
+echo $USER       # Ex : alice
+
+# Shell actif
+echo $SHELL      # Ex : /bin/bash
+
+# Langue et encodage du système
+echo $LANG       # Ex : fr_FR.UTF-8
+
+# Éditeur de texte par défaut
+echo $EDITOR     # Ex : vim ou nano
+
+# Terminal utilisé
+echo $TERM       # Ex : xterm-256color
+
+# Répertoire courant
+echo $PWD        # Ex : /home/alice/projet
+
+# Répertoire précédent
+echo $OLDPWD     # Ex : /home/alice
+</div></section><section class="chapter"><h4 id="cr-er-et-modifier-des-variables" data-toc="cr-er-et-modifier-des-variables">Cr&eacute;er et modifier des variables</h4><p id="-83xzet_29">Pour d&eacute;finir une variable disponible uniquement dans le shell courant, utilisez simplement le signe <code class="code" id="-83xzet_35">=</code>:</p><div class="code-block" data-lang="bash">
+# Définir une variable locale (non exportée)
+message=&quot;Bonjour le monde&quot;
+echo $message    # Affiche : Bonjour le monde
+
+# Attention : pas d'espaces autour du =
+# Ceci est incorrect :
+# message = &quot;Bonjour&quot;  → erreur : command not found
+</div><p id="-83xzet_31">Mais cette variable n'est visible que dans le shell courant. Si vous lancez un script ou un sous-processus, il ne la verra pas. Pour la rendre disponible aux processus enfants, vous devez l' <span class="control" id="-83xzet_36">exporter</span>:</p><div class="code-block" data-lang="bash">
+# Exporter une variable pour la rendre disponible
+# aux processus enfants
+export MA_VARIABLE=&quot;valeur&quot;
+
+# On peut aussi définir et exporter en une seule ligne
+export DATABASE_URL=&quot;postgresql://localhost/madb&quot;
+export NODE_ENV=&quot;development&quot;
+export PORT=&quot;3000&quot;
+
+# Vérifier qu'une variable est bien définie
+echo $DATABASE_URL
+printenv DATABASE_URL
+</div><p id="-83xzet_33">Voici un diagramme qui illustre la port&eacute;e des variables :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-35 0 556.46875 374"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="556.46875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Shell_Locale_0" d="M134.066,62L128.863,66.167C123.661,70.333,113.256,78.667,108.054,84.917C102.852,91.167,102.852,95.333,102.852,98.833C102.852,102.333,102.852,105.167,102.852,106.583L102.852,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Shell_Exportee_1" d="M239.777,51.347L265.949,57.289C292.12,63.232,344.462,75.116,370.633,84.141C396.805,93.167,396.805,99.333,396.805,104.833C396.805,110.333,396.805,115.167,396.805,117.583L396.805,120"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Shell_Script_2" d="M95.777,54.222L75.314,59.685C54.852,65.148,13.926,76.074,-6.537,94.204C-27,112.333,-27,137.667,-27,165C-27,192.333,-27,221.667,-21.732,239.417C-16.464,257.167,-5.928,263.333,4.033,269.163C13.994,274.993,23.38,280.486,28.072,283.233L32.765,285.979"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Shell_Sous_3" d="M201.489,62L206.691,66.167C211.894,70.333,222.298,78.667,227.501,95.5C232.703,112.333,232.703,137.667,232.703,165C232.703,192.333,232.703,221.667,236.39,239.417C240.076,257.167,247.449,263.333,254.311,269.072C261.172,274.811,267.523,280.122,270.698,282.778L273.873,285.434"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Locale_Script_4" d="M102.852,214L102.852,220.167C102.852,226.333,102.852,238.667,102.852,247.917C102.852,257.167,102.852,263.333,102.852,268.833C102.852,274.333,102.852,279.167,102.852,281.583L102.852,284"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Locale_Sous_5" d="M197.703,201.913L217.645,210.095C237.586,218.276,277.469,234.638,297.662,245.902C317.856,257.167,318.361,263.333,318.811,268.836C319.261,274.338,319.657,279.176,319.855,281.594L320.053,284.013"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Exportee_Script_6" d="M301.865,202L281.985,210.167C262.104,218.333,222.343,234.667,199.228,245.917C176.113,257.167,169.643,263.333,163.657,269.04C157.67,274.747,152.165,279.993,149.413,282.617L146.661,285.24"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Exportee_Sous_7" d="M396.805,202L396.805,210.167C396.805,218.333,396.805,234.667,393.834,245.917C390.862,257.167,384.92,263.333,379.44,269.02C373.961,274.707,368.944,279.913,366.435,282.516L363.927,285.12"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(102.8515625, 251)" class="edgeLabel"><g transform="translate(-29.609375, -12)" class="label"><foreignObject height="24" width="59.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Invisible</p></span></div></foreignObject></g></g><g transform="translate(317.3515625, 251)" class="edgeLabel"><g transform="translate(-29.609375, -12)" class="label"><foreignObject height="24" width="59.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Invisible</p></span></div></foreignObject></g></g><g transform="translate(182.58203125, 251)" class="edgeLabel"><g transform="translate(-23.625, -12)" class="label"><foreignObject height="24" width="47.25"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Visible</p></span></div></foreignObject></g></g><g transform="translate(396.8046875, 251)" class="edgeLabel"><g transform="translate(-23.625, -12)" class="label"><foreignObject height="24" width="47.25"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Visible</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(167.77734375, 35)" id="flowchart-Shell-1247" class="node default"><rect height="54" width="144" y="-27" x="-72" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-42, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="84"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell (bash)</p></span></div></foreignObject></g></g><g transform="translate(102.8515625, 163)" id="flowchart-Locale-1248" class="node default"><rect height="102" width="189.703125" y="-51" x="-94.8515625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-64.8515625, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="129.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Variable locale<br>message='bonjour'<br>(non exportée)</p></span></div></foreignObject></g></g><g transform="translate(396.8046875, 163)" id="flowchart-Exportee-1249" class="node default"><rect height="78" width="233.328125" y="-39" x="-116.6640625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-86.6640625, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="173.328125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Variable exportée<br>export API_KEY='abc123'</p></span></div></foreignObject></g></g><g transform="translate(102.8515625, 327)" id="flowchart-Script-1250" class="node default"><rect height="78" width="175.171875" y="-39" x="-87.5859375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-57.5859375, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="115.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Script lancé<br>./mon_script.sh</p></span></div></foreignObject></g></g><g transform="translate(323.5703125, 327)" id="flowchart-Sous-1251" class="node default"><rect height="78" width="166.265625" y="-39" x="-83.1328125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-53.1328125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="106.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Sous-processus<br>node app.js</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="d-finir-une-variable-pour-une-seule-commande" data-toc="d-finir-une-variable-pour-une-seule-commande">D&eacute;finir une variable pour une seule commande</h4><p id="-83xzet_37">Il est parfois utile de passer une variable uniquement le temps d'une commande, sans modifier l'environnement global :</p><div class="code-block" data-lang="bash">
+# Syntaxe : VARIABLE=valeur commande
+NODE_ENV=production node server.js
+
+# Plusieurs variables possibles
+DEBUG=true PORT=8080 node server.js
+
+# La variable n'existe plus après la commande
+echo $NODE_ENV   # Vide (si non défini avant)
+</div><p id="-83xzet_39">Cette technique est tr&egrave;s utilis&eacute;e dans les pipelines CI/CD et les scripts de d&eacute;ploiement pour basculer entre environnements.</p></section><section class="chapter"><h4 id="supprimer-une-variable" data-toc="supprimer-une-variable">Supprimer une variable</h4><div class="code-block" data-lang="bash">
+# Supprimer une variable de l'environnement
+unset MA_VARIABLE
+
+# Vérifier qu'elle est bien supprimée
+echo $MA_VARIABLE  # N'affiche rien
+</div></section><section class="chapter"><h4 id="exemple-pratique-1" data-toc="exemple-pratique-1">Exemple pratique</h4><p id="-83xzet_41">Voici un sc&eacute;nario typique : configurer l'environnement d'une application Node.js en d&eacute;veloppement.</p><div class="code-block" data-lang="bash">
+# Définir les variables pour une session de développement
+export NODE_ENV=&quot;development&quot;
+export PORT=&quot;3000&quot;
+export DATABASE_URL=&quot;postgresql://localhost:5432/dev_db&quot;
+export API_KEY=&quot;clé-de-test-non-sensible&quot;
+export LOG_LEVEL=&quot;debug&quot;
+
+# Vérifier la configuration
+echo &quot;Environnement : $NODE_ENV&quot;
+echo &quot;Port : $PORT&quot;
+echo &quot;Base de données : $DATABASE_URL&quot;
+
+# Lancer l'application (elle lira ces variables)
+node server.js
+</div><p id="-83xzet_43">Dans l'application Node.js, ces variables sont accessibles via <code class="code" id="-83xzet_45">process.env</code>:</p><div class="code-block" data-lang="javascript">
+// server.js
+const port = process.env.PORT || 3000;
+const env = process.env.NODE_ENV || 'development';
+const dbUrl = process.env.DATABASE_URL;
+
+console.log(`Démarrage en mode ${env} sur le port ${port}`);
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-83xzet_46">Vous devez pr&eacute;parer l'environnement pour lancer une application Python Flask. L'application attend les variables suivantes : <code class="code" id="-83xzet_49">FLASK_ENV</code> (valeur : <code class="code" id="-83xzet_50">development</code>), <code class="code" id="-83xzet_51">FLASK_PORT</code> (valeur : <code class="code" id="-83xzet_52">5000</code>), et <code class="code" id="-83xzet_53">SECRET_KEY</code> (une cha&icirc;ne de votre choix).</p><ol class="list _decimal" id="-83xzet_47" type="1"><li class="list__item" id="-83xzet_54"><p id="-83xzet_57">D&eacute;finissez ces trois variables en les exportant</p></li><li class="list__item" id="-83xzet_55"><p id="-83xzet_58">Affichez-les avec <code class="code" id="-83xzet_59">printenv</code> pour v&eacute;rifier</p></li><li class="list__item" id="-83xzet_56"><p id="-83xzet_60">D&eacute;finissez une quatri&egrave;me variable <code class="code" id="-83xzet_61">TEMP_VAR</code> sans l'exporter, puis v&eacute;rifiez qu'elle appara&icirc;t avec <code class="code" id="-83xzet_62">echo</code> mais pas avec <code class="code" id="-83xzet_63">printenv</code> pour un sous-shell</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : définir et exporter les variables
+export FLASK_ENV=&quot;development&quot;
+export FLASK_PORT=&quot;5000&quot;
+export SECRET_KEY=&quot;ma-cle-secrete-de-dev&quot;
+
+# Étape 2 : vérifier avec printenv
+printenv FLASK_ENV
+printenv FLASK_PORT
+printenv SECRET_KEY
+
+# On peut aussi tout voir d'un coup avec env et grep
+env | grep FLASK
+
+# Étape 3 : variable non exportée
+TEMP_VAR=&quot;je suis locale&quot;
+
+# Visible dans le shell courant
+echo $TEMP_VAR           # Affiche : je suis locale
+
+# Invisible via printenv (non dans l'environnement)
+printenv TEMP_VAR        # N'affiche rien
+
+# Pour prouver qu'elle n'est pas exportée, lancer un sous-shell
+bash -c 'echo $TEMP_VAR' # Affiche rien (le sous-shell ne la voit pas)
+bash -c 'echo $FLASK_ENV' # Affiche : development (exportée)
+</div><p id="-83xzet_65">La diff&eacute;rence cl&eacute; : <code class="code" id="-83xzet_67">export</code> copie la variable dans l'environnement transmis aux processus enfants. Sans <code class="code" id="-83xzet_68">export</code>, la variable reste locale au shell courant.</p></div></div></section></section></section><section class="chapter"><h3 id="la-variable-path-le-guide-du-shell" data-toc="la-variable-path-le-guide-du-shell">La variable PATH : le guide du shell</h3><p id="-83xzet_69">Si vous deviez expliquer une seule variable d'environnement &agrave; un d&eacute;veloppeur d&eacute;butant, ce serait <code class="code" id="-83xzet_76">PATH</code>. Comprendre <code class="code" id="-83xzet_77">PATH</code>, c'est comprendre pourquoi certaines commandes fonctionnent et d'autres non, et c'est savoir r&eacute;soudre la majorit&eacute; des probl&egrave;mes d'&quot;outil introuvable&quot;.</p><p id="-83xzet_70">Imaginez une biblioth&egrave;que avec des milliers de livres r&eacute;partis dans plusieurs salles. Quand vous cherchez un titre, la biblioth&eacute;caire v&eacute;rifie les salles dans un ordre pr&eacute;cis : salle A, puis salle B, puis salle C. Elle s'arr&ecirc;te &agrave; la premi&egrave;re salle o&ugrave; elle trouve le livre. Si le livre n'est dans aucune salle de sa liste, elle dit &quot;introuvable&quot;. <code class="code" id="-83xzet_78">PATH</code> fonctionne exactement ainsi.</p><section class="chapter"><h4 id="comprendre-path" data-toc="comprendre-path">Comprendre PATH</h4><p id="-83xzet_79"><code class="code" id="-83xzet_84">PATH</code> est une liste de r&eacute;pertoires s&eacute;par&eacute;s par des <code class="code" id="-83xzet_85">:</code>. Quand vous tapez une commande, le shell parcourt ces r&eacute;pertoires de gauche &agrave; droite et s'arr&ecirc;te au premier endroit o&ugrave; il trouve un fichier ex&eacute;cutable portant ce nom.</p><div class="code-block" data-lang="bash">
+# Afficher le PATH actuel
+echo $PATH
+
+# Exemple de sortie typique :
+# /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+</div><p id="-83xzet_81">Voici comment le shell r&eacute;sout une commande :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 506.109375 654"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="506.109375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Saisie_Check1_0" d="M246.324,62L246.324,66.167C246.324,70.333,246.324,78.667,246.324,84.917C246.324,91.167,246.324,95.333,246.324,98.833C246.324,102.333,246.324,105.167,246.324,106.583L246.324,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Check1_Check2_1" d="M246.324,190L246.324,196.167C246.324,202.333,246.324,214.667,246.324,223.917C246.324,233.167,246.324,239.333,246.324,244.833C246.324,250.333,246.324,255.167,246.324,257.583L246.324,260"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Check2_Check3_2" d="M246.324,342L246.324,348.167C246.324,354.333,246.324,366.667,246.324,375.917C246.324,385.167,246.324,391.333,246.324,396.833C246.324,402.333,246.324,407.167,246.324,409.583L246.324,412"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Check3_Found_3" d="M177.034,494L166.078,500.167C155.122,506.333,133.209,518.667,122.253,527.917C111.297,537.167,111.297,543.333,111.297,548.833C111.297,554.333,111.297,559.167,111.297,561.583L111.297,564"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_Check3_NotFound_4" d="M315.615,494L326.571,500.167C337.527,506.333,359.439,518.667,370.395,528.917C381.352,539.167,381.352,547.333,381.352,554.833C381.352,562.333,381.352,569.167,381.352,572.583L381.352,576"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(246.32421875, 227)" class="edgeLabel"><g transform="translate(-37.2890625, -12)" class="label"><foreignObject height="24" width="74.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pas trouvé</p></span></div></foreignObject></g></g><g transform="translate(246.32421875, 379)" class="edgeLabel"><g transform="translate(-37.2890625, -12)" class="label"><foreignObject height="24" width="74.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pas trouvé</p></span></div></foreignObject></g></g><g transform="translate(111.296875, 531)" class="edgeLabel"><g transform="translate(-29.265625, -12)" class="label"><foreignObject height="24" width="58.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Trouvé !</p></span></div></foreignObject></g></g><g transform="translate(381.3515625, 531)" class="edgeLabel"><g transform="translate(-86.3828125, -12)" class="label"><foreignObject height="24" width="172.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pas trouvé (fin de PATH)</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(246.32421875, 35)" id="flowchart-Saisie-1366" class="node default"><rect height="54" width="219.59375" y="-27" x="-109.796875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-79.796875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="159.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vous tapez : git status</p></span></div></foreignObject></g></g><g transform="translate(246.32421875, 151)" id="flowchart-Check1-1367" class="node default"><rect height="78" width="180.15625" y="-39" x="-90.078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.078125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="120.15625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cherche git dans<br>/usr/local/sbin</p></span></div></foreignObject></g></g><g transform="translate(246.32421875, 303)" id="flowchart-Check2-1368" class="node default"><rect height="78" width="180.15625" y="-39" x="-90.078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.078125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="120.15625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cherche git dans<br>/usr/local/bin</p></span></div></foreignObject></g></g><g transform="translate(246.32421875, 455)" id="flowchart-Check3-1369" class="node default"><rect height="78" width="180.15625" y="-39" x="-90.078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.078125, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="120.15625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cherche git dans<br>/usr/bin</p></span></div></foreignObject></g></g><g transform="translate(111.296875, 607)" id="flowchart-Found-1370" class="node default"><rect height="78" width="206.59375" y="-39" x="-103.296875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-73.296875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="146.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Trouvé !/usr/bin/git<br>Exécution</p></span></div></foreignObject></g></g><g transform="translate(381.3515625, 607)" id="flowchart-NotFound-1371" class="node default"><rect height="54" width="233.515625" y="-27" x="-116.7578125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-86.7578125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="173.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>command not found: git</p></span></div></foreignObject></g></g></g></g></g></svg><div class="code-block" data-lang="bash">
+# Vérifier où se trouve un exécutable
+which git
+# Résultat : /usr/bin/git
+
+which node
+# Résultat : /home/alice/.nvm/versions/node/v20/bin/node
+# (si nvm est configuré correctement dans PATH)
+
+# Si la commande est introuvable
+which mon-outil
+# Résultat : rien (ou &quot;mon-outil not found&quot;)
+</div></section><section class="chapter"><h4 id="ajouter-un-r-pertoire-au-path" data-toc="ajouter-un-r-pertoire-au-path">Ajouter un r&eacute;pertoire au PATH</h4><p id="-83xzet_86">Lorsque vous installez un outil dans un r&eacute;pertoire non standard, vous devez ajouter ce r&eacute;pertoire au <code class="code" id="-83xzet_89">PATH</code>:</p><div class="code-block" data-lang="bash">
+# Ajouter un répertoire à la fin du PATH
+# (vérifié en dernier — priorité basse)
+export PATH=&quot;$PATH:/nouveau/chemin&quot;
+
+# Ajouter un répertoire au début du PATH
+# (vérifié en premier — priorité haute)
+export PATH=&quot;/nouveau/chemin:$PATH&quot;
+
+# Exemples réels :
+# Ajouter les binaires Go
+export PATH=&quot;$PATH:/usr/local/go/bin&quot;
+
+# Ajouter les binaires NVM Node
+export PATH=&quot;$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# Ajouter les scripts locaux du projet
+export PATH=&quot;$PATH:./node_modules/.bin&quot;
+</div><aside class="prompt" data-type="warning" data-title="" id="-83xzet_88"><p>Attention &agrave; toujours inclure `$PATH` dans la nouvelle valeur. Si vous &eacute;crivez simplement `export PATH=&quot;/nouveau/chemin&quot;`, vous &eacute;crasez le PATH existant et perdez l'acc&egrave;s &agrave; toutes les commandes syst&egrave;me !</p></aside></section><section class="chapter"><h4 id="l-ordre-de-priorit-dans-path" data-toc="l-ordre-de-priorit-dans-path">L'ordre de priorit&eacute; dans PATH</h4><p id="-83xzet_90">L'ordre des r&eacute;pertoires dans <code class="code" id="-83xzet_92">PATH</code> a de l'importance. Si deux versions d'un m&ecirc;me programme existent dans des r&eacute;pertoires diff&eacute;rents, c'est la premi&egrave;re trouv&eacute;e qui est utilis&eacute;e.</p><div class="code-block" data-lang="bash">
+# Cas courant avec Python : plusieurs versions installées
+which python3
+# /usr/bin/python3 (version système)
+
+# Après avoir activé un environnement virtuel :
+source mon_venv/bin/activate
+which python3
+# /home/alice/mon_projet/mon_venv/bin/python3
+# (le venv s'est ajouté en tête de PATH)
+
+echo $PATH
+# /home/alice/mon_projet/mon_venv/bin:/usr/bin:/bin:...
+# ↑ venv en premier, donc prioritaire
+</div></section><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="-83xzet_93">Configuration d'un environnement de d&eacute;veloppement complet avec plusieurs outils install&eacute;s hors gestionnaire de paquets :</p><div class="code-block" data-lang="bash">
+# Situation : développeur qui a installé :
+# - Go dans /usr/local/go
+# - NVM avec Node 20
+# - Un dossier de scripts personnels dans ~/bin
+
+# Vérifier le PATH actuel
+echo $PATH
+
+# Ajouter Go
+export PATH=&quot;$PATH:/usr/local/go/bin&quot;
+
+# Ajouter Node via NVM
+export PATH=&quot;$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# Ajouter les scripts personnels
+export PATH=&quot;$HOME/bin:$PATH&quot;  # En tête pour priorité max
+
+# Vérifier que tout est accessible
+which go      # /usr/local/go/bin/go
+which node    # /home/alice/.nvm/versions/node/v20/bin/node
+which npm     # /home/alice/.nvm/versions/node/v20/bin/npm
+
+# Afficher le PATH résultant (formaté pour lisibilité)
+echo $PATH | tr ':' '\n'
+</div><p id="-83xzet_95">La commande <code class="code" id="-83xzet_96">tr ':' '\n'</code> remplace les <code class="code" id="-83xzet_97">:</code> par des retours &agrave; la ligne pour lire le PATH plus facilement.</p></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-83xzet_98">Vous venez d'installer Java SDK dans <code class="code" id="-83xzet_101">/opt/java/jdk-21/bin</code> et vous avez un dossier de scripts de d&eacute;ploiement dans <code class="code" id="-83xzet_102">~/deploy/bin</code>. Vous voulez que vos scripts aient priorit&eacute; sur les outils syst&egrave;me, mais que Java soit cherch&eacute; apr&egrave;s les outils syst&egrave;me habituels.</p><p id="-83xzet_99">&Eacute;crivez la commande pour configurer correctement votre PATH. V&eacute;rifiez ensuite que <code class="code" id="-83xzet_103">java</code> est accessible avec <code class="code" id="-83xzet_104">which</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Scripts de déploiement : en tête (priorité haute)
+# Java : à la fin (après les outils système)
+export PATH=&quot;$HOME/deploy/bin:$PATH:/opt/java/jdk-21/bin&quot;
+
+# Vérification
+which java
+# Résultat : /opt/java/jdk-21/bin/java
+
+# Vérifier l'ordre complet
+echo $PATH | tr ':' '\n'
+# Résultat attendu (ordre) :
+# /home/alice/deploy/bin    ← priorité haute (scripts perso)
+# /usr/local/sbin           ← outils système habituels
+# /usr/local/bin
+# /usr/sbin
+# /usr/bin
+# /sbin
+# /bin
+# /opt/java/jdk-21/bin      ← Java en dernier (priorité basse)
+
+# Note : ces modifications disparaissent à la fermeture
+# du terminal. Pour les rendre permanentes, il faut les
+# ajouter dans ~/.bashrc (module suivant).
+</div><p id="-83xzet_106"><span class="control" id="-83xzet_108">Point important</span>: les modifications apport&eacute;es avec <code class="code" id="-83xzet_109">export</code> dans un terminal sont <span class="control" id="-83xzet_110">temporaires</span>. Elles disparaissent quand vous fermez ce terminal. Pour les rendre permanentes, vous devrez les placer dans les fichiers de configuration du shell, que vous allez d&eacute;couvrir dans la partie suivante.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-83xzet_111">Vous travaillez sur un projet d'API REST d&eacute;velopp&eacute; en Node.js. L'application utilise les variables d'environnement suivantes pour sa configuration :</p><ul class="list _bullet" id="-83xzet_112"><li class="list__item" id="-83xzet_117"><p id="-83xzet_122"><code class="code" id="-83xzet_123">NODE_ENV</code>: environnement (<code class="code" id="-83xzet_124">development</code>)</p></li><li class="list__item" id="-83xzet_118"><p id="-83xzet_125"><code class="code" id="-83xzet_126">PORT</code>: port d'&eacute;coute (<code class="code" id="-83xzet_127">4000</code>)</p></li><li class="list__item" id="-83xzet_119"><p id="-83xzet_128"><code class="code" id="-83xzet_129">DATABASE_URL</code>: URL de connexion PostgreSQL (<code class="code" id="-83xzet_130">postgresql://localhost:5432/todoapi</code>)</p></li><li class="list__item" id="-83xzet_120"><p id="-83xzet_131"><code class="code" id="-83xzet_132">JWT_SECRET</code>: cl&eacute; de signature des tokens (<code class="code" id="-83xzet_133">dev-secret-key</code>)</p></li><li class="list__item" id="-83xzet_121"><p id="-83xzet_134"><code class="code" id="-83xzet_135">LOG_LEVEL</code>: niveau de verbosit&eacute; des logs (<code class="code" id="-83xzet_136">debug</code>)</p></li></ul><p id="-83xzet_113">Vous avez &eacute;galement install&eacute; Node.js 20 via nvm dans <code class="code" id="-83xzet_137">~/.nvm/versions/node/v20/bin</code> et vous avez des scripts utilitaires dans <code class="code" id="-83xzet_138">~/scripts/bin</code>.</p><p id="-83xzet_114"><span class="control" id="-83xzet_139">Travail demand&eacute; :</span></p><ol class="list _decimal" id="-83xzet_115" type="1"><li class="list__item" id="-83xzet_140"><p id="-83xzet_145">Configurez toutes les variables d'environnement n&eacute;cessaires</p></li><li class="list__item" id="-83xzet_141"><p id="-83xzet_146">V&eacute;rifiez leur pr&eacute;sence avec <code class="code" id="-83xzet_147">env | grep</code> de mani&egrave;re &agrave; voir uniquement les variables de votre application</p></li><li class="list__item" id="-83xzet_142"><p id="-83xzet_148">Ajustez le PATH pour acc&eacute;der &agrave; Node.js et &agrave; vos scripts, avec vos scripts en priorit&eacute; sur Node.js</p></li><li class="list__item" id="-83xzet_143"><p id="-83xzet_149">Affichez le PATH reformat&eacute; (un r&eacute;pertoire par ligne) et v&eacute;rifiez avec <code class="code" id="-83xzet_150">which node</code> et <code class="code" id="-83xzet_151">which npm</code></p></li><li class="list__item" id="-83xzet_144"><p id="-83xzet_152">Simulez le passage en environnement de production en red&eacute;finissant <code class="code" id="-83xzet_153">NODE_ENV</code> en <code class="code" id="-83xzet_154">production</code> et <code class="code" id="-83xzet_155">LOG_LEVEL</code> en <code class="code" id="-83xzet_156">warn</code> pour une seule commande (sans modifier l'environnement permanent)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# ── Étape 1 : variables de l'application ──────────────────────
+export NODE_ENV=&quot;development&quot;
+export PORT=&quot;4000&quot;
+export DATABASE_URL=&quot;postgresql://localhost:5432/todoapi&quot;
+export JWT_SECRET=&quot;dev-secret-key&quot;
+export LOG_LEVEL=&quot;debug&quot;
+
+# ── Étape 2 : vérifier les variables ──────────────────────────
+# Toutes les variables de l'appli contiennent un mot commun
+# On filtre sur les noms connus
+env | grep -E &quot;^(NODE_ENV|PORT|DATABASE_URL|JWT_SECRET|LOG_LEVEL)=&quot;
+
+# Résultat attendu :
+# NODE_ENV=development
+# PORT=4000
+# DATABASE_URL=postgresql://localhost:5432/todoapi
+# JWT_SECRET=dev-secret-key
+# LOG_LEVEL=debug
+
+# ── Étape 3 : configuration du PATH ───────────────────────────
+# Scripts perso en tête (priorité haute), Node.js à la fin
+export PATH=&quot;$HOME/scripts/bin:$PATH:$HOME/.nvm/versions/node/v20/bin&quot;
+
+# ── Étape 4 : vérification du PATH ────────────────────────────
+# Affichage lisible
+echo $PATH | tr ':' '\n'
+
+# Vérification des outils
+which node
+# /home/alice/.nvm/versions/node/v20/bin/node
+which npm
+# /home/alice/.nvm/versions/node/v20/bin/npm
+
+# ── Étape 5 : override pour une seule commande ────────────────
+# Les variables en préfixe écrasent temporairement les exportées
+NODE_ENV=production LOG_LEVEL=warn node server.js
+
+# Après cette commande, les variables sont revenues à leurs
+# valeurs d'origine
+echo $NODE_ENV    # development (inchangé)
+echo $LOG_LEVEL   # debug (inchangé)
+</div><p id="-83xzet_158"><span class="control" id="-83xzet_161">Ce qu'il faut retenir :</span></p><ul class="list _bullet" id="-83xzet_159"><li class="list__item" id="-83xzet_162"><p id="-83xzet_166"><code class="code" id="-83xzet_167">export</code> rend une variable visible aux processus enfants</p></li><li class="list__item" id="-83xzet_163"><p id="-83xzet_168"><code class="code" id="-83xzet_169">VAR=val commande</code> est un override ponctuel, non permanent</p></li><li class="list__item" id="-83xzet_164"><p id="-83xzet_170">Le PATH est parcouru de gauche &agrave; droite : premier trouv&eacute; gagne</p></li><li class="list__item" id="-83xzet_165"><p id="-83xzet_171">Ces modifications sont temporaires et disparaissent &agrave; la fermeture du terminal</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-83xzet_172">Dans cette partie, vous avez d&eacute;couvert les fondements du syst&egrave;me de variables d'environnement sous Linux. Vous savez d&eacute;sormais distinguer une variable locale d'une variable export&eacute;e, lire et modifier les variables existantes, et comprendre le r&ocirc;le crucial de <code class="code" id="-83xzet_175">PATH</code> dans la r&eacute;solution des commandes.</p><p id="-83xzet_173">La variable <code class="code" id="-83xzet_176">PATH</code> est sans doute la plus importante de toutes : elle conditionne l'acc&egrave;s &agrave; tous les outils que vous utilisez au quotidien. Savoir la lire et la modifier correctement vous permettra de configurer de nouveaux environnements de d&eacute;veloppement sans jamais &ecirc;tre bloqu&eacute; par un &quot;command not found&quot; inexpliqu&eacute;.</p><p id="-83xzet_174">Ces modifications restent cependant temporaires. Dans la partie suivante, vous allez apprendre &agrave; les rendre permanentes en les inscrivant dans les fichiers de configuration du shell.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-12-00.html" class="navigation-links__prev">Module 12 &mdash; Variables d'environnement et configuration du shell</a><a href="module-12-02.html" class="navigation-links__next">Partie 2 &mdash; Fichiers de configuration et personnalisation du shell</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

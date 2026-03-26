@@ -1,0 +1,405 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.121389"><title>Atelier 6 &mdash; Administration serveur | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-configurer-nginx-comme-reverse-proxy","level":0,"title":"Étape 1 : Configurer Nginx comme reverse proxy","anchor":"#tape-1-configurer-nginx-comme-reverse-proxy"},{"id":"tape-2-cr-er-un-service-systemd","level":0,"title":"Étape 2 : Créer un service systemd","anchor":"#tape-2-cr-er-un-service-systemd"},{"id":"tape-3-diagnostiquer-un-espace-disque-satur","level":0,"title":"Étape 3 : Diagnostiquer un espace disque saturé","anchor":"#tape-3-diagnostiquer-un-espace-disque-satur"},{"id":"tape-4-planifier-des-t-ches-cron","level":0,"title":"Étape 4 : Planifier des tâches cron","anchor":"#tape-4-planifier-des-t-ches-cron"},{"id":"tape-5-bilan-de-sant-du-serveur","level":0,"title":"Étape 5 : Bilan de santé du serveur","anchor":"#tape-5-bilan-de-sant-du-serveur"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 6 &mdash; Administration serveur | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-06.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 6 &mdash; Administration serveur | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-06.html#webpage",
+    "url": "writerside-documentation/module-20-06.html",
+    "name": "Atelier 6 &mdash; Administration serveur | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-06" data-main-title="Atelier 6 — Administration serveur" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-06" id="module-20-06.md">Atelier 6 — Administration serveur</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n0vv1_11">Votre application Node.js vient d'&ecirc;tre d&eacute;ploy&eacute;e sur un serveur Ubuntu. Mais ce soir, plusieurs alertes arrivent en m&ecirc;me temps : la page d'accueil met dix secondes &agrave; charger, le disque affiche 94% d'utilisation, et un service vient de tomber sans raison apparente.</p><p id="-8n0vv1_12">Vous devez diagnostiquer et r&eacute;soudre ces probl&egrave;mes, puis prendre les mesures pr&eacute;ventives pour que cela ne se reproduise pas. C'est le quotidien de l'administration d'un serveur : rien ne tombe pile quand c'est pratique, et la r&eacute;solution rapide passe par une m&eacute;thode et des outils bien connus.</p><p id="-8n0vv1_13">Cet atelier vous guide &agrave; travers la configuration de Nginx comme reverse proxy, la gestion des services systemd, le diagnostic de ressources, et la mise en place d'une t&acirc;che cron.</p><aside class="prompt" data-type="warning" data-title="" id="-8n0vv1_14"><p>Cet atelier n&eacute;cessite les droits `sudo` et un acc&egrave;s &agrave; un serveur Linux (ou une VM). Les manipulations sur Nginx et systemd ne peuvent pas &ecirc;tre simul&eacute;es enti&egrave;rement sans ces droits.</p></aside><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n0vv1_18"><li class="list__item" id="-8n0vv1_19"><p id="-8n0vv1_24">Configurer Nginx comme reverse proxy vers une application Node.js</p></li><li class="list__item" id="-8n0vv1_20"><p id="-8n0vv1_25">G&eacute;rer les services avec systemctl : d&eacute;marrer, arr&ecirc;ter, inspecter</p></li><li class="list__item" id="-8n0vv1_21"><p id="-8n0vv1_26">Cr&eacute;er un service systemd pour une application personnalis&eacute;e</p></li><li class="list__item" id="-8n0vv1_22"><p id="-8n0vv1_27">Diagnostiquer et r&eacute;soudre un probl&egrave;me d'espace disque</p></li><li class="list__item" id="-8n0vv1_23"><p id="-8n0vv1_28">Planifier une t&acirc;che cron de maintenance</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n0vv1_29">2h30</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n0vv1_30"><li class="list__item" id="-8n0vv1_32"><p id="-8n0vv1_35">Droits <code class="code" id="-8n0vv1_36">sudo</code> et connexion &agrave; un serveur Ubuntu</p></li><li class="list__item" id="-8n0vv1_33"><p id="-8n0vv1_37">Ma&icirc;trise des modules 8, 15, 16 et 17</p></li><li class="list__item" id="-8n0vv1_34"><p id="-8n0vv1_38">Nginx install&eacute; (<code class="code" id="-8n0vv1_39">sudo apt install nginx</code>)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-configurer-nginx-comme-reverse-proxy" data-toc="tape-1-configurer-nginx-comme-reverse-proxy">&Eacute;tape 1 : Configurer Nginx comme reverse proxy</h2><section class="chapter"><h3 id="1-1-cr-er-une-application-node-js-simple" data-toc="1-1-cr-er-une-application-node-js-simple">1.1 Cr&eacute;er une application Node.js simple</h3><p id="-8n0vv1_44">Nous allons cr&eacute;er une application minimale qui &eacute;coute sur le port 3000, puis la rendre accessible via Nginx sur le port 80.</p><div class="code-block" data-lang="bash">
+# Créer le répertoire de l'application
+sudo mkdir -p /srv/monapp
+sudo chown $USER:$USER /srv/monapp
+
+# Créer l'application Node.js
+cat &gt; /srv/monapp/app.js &lt;&lt; 'EOF'
+const http = require('http');
+
+const server = http.createServer((req, res) =&gt; {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end(`Bonjour depuis Node.js !
+URL    : ${req.url}
+Methode: ${req.method}
+Serveur: ${require('os').hostname()}
+Heure  : ${new Date().toISOString()}
+`);
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () =&gt; {
+    console.log(`Serveur démarré sur le port ${PORT}`);
+});
+EOF
+
+# Tester l'application
+node /srv/monapp/app.js &amp;
+APP_PID=$!
+sleep 1
+curl http://localhost:3000
+kill $APP_PID
+</div></section><section class="chapter"><h3 id="1-2-cr-er-la-configuration-nginx" data-toc="1-2-cr-er-la-configuration-nginx">1.2 Cr&eacute;er la configuration Nginx</h3><div class="code-block" data-lang="bash">
+# Créer le fichier de configuration du virtual host
+sudo nano /etc/nginx/sites-available/monapp
+</div><p id="-8n0vv1_47">Contenu du fichier :</p><div class="code-block" data-lang="nginx">
+# Configuration Nginx pour monapp
+server {
+    listen 80;
+    server_name _;
+
+    # Logs spécifiques à cette application
+    access_log /var/log/nginx/monapp_access.log;
+    error_log  /var/log/nginx/monapp_error.log;
+
+    location / {
+        # Proxy vers l'application Node.js
+        proxy_pass http://localhost:3000;
+
+        # En-têtes nécessaires pour que l'app connaisse
+        # l'IP réelle du client
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Timeouts
+        proxy_connect_timeout 10s;
+        proxy_read_timeout    30s;
+    }
+
+    # Servir les fichiers statiques directement par Nginx
+    location /static/ {
+        alias /srv/monapp/public/;
+        expires 1d;
+        add_header Cache-Control &quot;public&quot;;
+    }
+}
+</div></section><section class="chapter"><h3 id="1-3-activer-et-tester-la-configuration" data-toc="1-3-activer-et-tester-la-configuration">1.3 Activer et tester la configuration</h3><div class="code-block" data-lang="bash">
+# Activer le site en créant un lien symbolique
+sudo ln -s /etc/nginx/sites-available/monapp \
+    /etc/nginx/sites-enabled/monapp
+
+# Désactiver le site par défaut si nécessaire
+sudo rm -f /etc/nginx/sites-enabled/default
+
+# Vérifier la syntaxe de la configuration
+sudo nginx -t
+
+# Recharger Nginx
+sudo systemctl reload nginx
+
+# Vérifier l'état
+sudo systemctl status nginx
+</div></section><section class="chapter"><h3 id="1-4-tester-le-reverse-proxy" data-toc="1-4-tester-le-reverse-proxy">1.4 Tester le reverse proxy</h3><div class="code-block" data-lang="bash">
+# Lancer l'application Node.js en arrière-plan
+node /srv/monapp/app.js &amp;
+
+# Tester via Nginx (port 80)
+curl http://localhost
+
+# Observer les logs en temps réel
+sudo tail -f /var/log/nginx/monapp_access.log
+</div></section></section><section class="chapter"><h2 id="tape-2-cr-er-un-service-systemd" data-toc="tape-2-cr-er-un-service-systemd">&Eacute;tape 2 : Cr&eacute;er un service systemd</h2><p id="-8n0vv1_52">Lancer <code class="code" id="-8n0vv1_57">node app.js &amp;</code> n'est pas fiable : l'application s'arr&ecirc;te si le terminal se ferme et ne red&eacute;marre pas en cas de crash. Un service systemd r&eacute;sout ces probl&egrave;mes.</p><section class="chapter"><h3 id="2-1-cr-er-le-fichier-de-service" data-toc="2-1-cr-er-le-fichier-de-service">2.1 Cr&eacute;er le fichier de service</h3><div class="code-block" data-lang="bash">
+sudo nano /etc/systemd/system/monapp.service
+</div><p id="-8n0vv1_59">Contenu du fichier :</p><div class="code-block" data-lang="ini">
+[Unit]
+Description=Mon application Node.js
+Documentation=https://github.com/exemple/monapp
+After=network.target
+
+[Service]
+# Utilisateur et groupe avec lequel tourne le processus
+User=www-data
+Group=www-data
+
+# Répertoire de travail
+WorkingDirectory=/srv/monapp
+
+# Variables d'environnement
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+# Commande de démarrage
+ExecStart=/usr/bin/node /srv/monapp/app.js
+
+# Redémarrage automatique en cas de crash
+Restart=on-failure
+RestartSec=5s
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+# Logs : journald gère la sortie standard
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=monapp
+
+[Install]
+WantedBy=multi-user.target
+</div></section><section class="chapter"><h3 id="2-2-activer-et-d-marrer-le-service" data-toc="2-2-activer-et-d-marrer-le-service">2.2 Activer et d&eacute;marrer le service</h3><div class="code-block" data-lang="bash">
+# S'assurer que l'application n'est plus en arrière-plan
+pkill node 2&gt;/dev/null || true
+
+# Donner les droits à www-data sur le répertoire
+sudo chown -R www-data:www-data /srv/monapp
+
+# Recharger systemd après création du fichier
+sudo systemctl daemon-reload
+
+# Activer le service au démarrage
+sudo systemctl enable monapp
+
+# Démarrer le service
+sudo systemctl start monapp
+
+# Vérifier l'état
+sudo systemctl status monapp
+</div></section><section class="chapter"><h3 id="2-3-inspecter-les-logs-du-service" data-toc="2-3-inspecter-les-logs-du-service">2.3 Inspecter les logs du service</h3><div class="code-block" data-lang="bash">
+# Tous les logs du service
+sudo journalctl -u monapp
+
+# Les 50 dernières lignes
+sudo journalctl -u monapp -n 50
+
+# Suivre en temps réel
+sudo journalctl -u monapp -f
+
+# Logs depuis le dernier démarrage du service
+sudo journalctl -u monapp -b
+
+# Logs des erreurs uniquement
+sudo journalctl -u monapp -p err
+</div></section><section class="chapter"><h3 id="2-4-simuler-un-crash-et-observer-le-red-marrage" data-toc="2-4-simuler-un-crash-et-observer-le-red-marrage">2.4 Simuler un crash et observer le red&eacute;marrage</h3><div class="code-block" data-lang="bash">
+# Trouver le PID du processus Node
+sudo systemctl status monapp | grep &quot;Main PID&quot;
+# ou :
+pgrep -f &quot;node /srv/monapp/app.js&quot;
+
+# Tuer brutalement le processus
+sudo kill -9 $(pgrep -f &quot;node /srv/monapp/app.js&quot;)
+
+# Observer : systemd doit redémarrer le service automatiquement
+sleep 3
+sudo systemctl status monapp
+# L'état doit être &quot;active (running)&quot;
+</div></section></section><section class="chapter"><h2 id="tape-3-diagnostiquer-un-espace-disque-satur" data-toc="tape-3-diagnostiquer-un-espace-disque-satur">&Eacute;tape 3 : Diagnostiquer un espace disque satur&eacute;</h2><section class="chapter"><h3 id="3-1-identifier-le-probl-me" data-toc="3-1-identifier-le-probl-me">3.1 Identifier le probl&egrave;me</h3><div class="code-block" data-lang="bash">
+# Vue d'ensemble des partitions
+df -h
+
+# Si une partition est proche de 100%, identifier les coupables
+df -h | sort -k5 -rn | head -5
+</div></section><section class="chapter"><h3 id="3-2-localiser-les-fichiers-volumineux" data-toc="3-2-localiser-les-fichiers-volumineux">3.2 Localiser les fichiers volumineux</h3><div class="code-block" data-lang="bash">
+# Top 20 des plus gros répertoires dans /var
+sudo du -sh /var/* 2&gt;/dev/null | sort -rh | head -20
+
+# Approfondir sur le répertoire le plus volumineux
+sudo du -sh /var/log/* 2&gt;/dev/null | sort -rh | head -10
+
+# Trouver les fichiers de plus de 100 Mo
+sudo find / -type f -size +100M \
+    -not -path &quot;/proc/*&quot; \
+    -not -path &quot;/sys/*&quot; \
+    2&gt;/dev/null \
+    | sort
+
+# Utiliser ncdu pour une navigation interactive (si installé)
+sudo apt install ncdu -y
+sudo ncdu /var
+</div></section><section class="chapter"><h3 id="3-3-nettoyer-les-logs-applicatifs-anciens" data-toc="3-3-nettoyer-les-logs-applicatifs-anciens">3.3 Nettoyer les logs applicatifs anciens</h3><div class="code-block" data-lang="bash">
+# Simuler des logs volumineux
+mkdir -p /tmp/fake-logs
+for i in $(seq 1 10); do
+    dd if=/dev/urandom bs=1M count=5 2&gt;/dev/null \
+        | base64 &gt; /tmp/fake-logs/app_$(date +%Y%m%d -d &quot;$i days ago&quot;).log
+done
+
+du -sh /tmp/fake-logs/
+
+# Supprimer les logs de plus de 7 jours
+find /tmp/fake-logs -name &quot;*.log&quot; -mtime +7 -delete
+
+# Compresser les logs entre 3 et 7 jours
+find /tmp/fake-logs -name &quot;*.log&quot; -mtime +3 -mtime -7 \
+    -exec gzip {} \;
+
+du -sh /tmp/fake-logs/
+</div></section><section class="chapter"><h3 id="3-4-nettoyer-les-paquets-syst-me-inutiles" data-toc="3-4-nettoyer-les-paquets-syst-me-inutiles">3.4 Nettoyer les paquets syst&egrave;me inutiles</h3><div class="code-block" data-lang="bash">
+# Nettoyer le cache APT
+sudo apt clean
+
+# Supprimer les paquets orphelins
+sudo apt autoremove -y
+
+# Vérifier l'espace récupéré
+df -h /
+</div></section><section class="chapter"><h3 id="3-5-g-rer-les-logs-systemd" data-toc="3-5-g-rer-les-logs-systemd">3.5 G&eacute;rer les logs systemd</h3><div class="code-block" data-lang="bash">
+# Taille actuelle des logs journald
+sudo journalctl --disk-usage
+
+# Supprimer les logs de plus de 7 jours
+sudo journalctl --vacuum-time=7d
+
+# Limiter à 500 Mo maximum
+sudo journalctl --vacuum-size=500M
+</div></section></section><section class="chapter"><h2 id="tape-4-planifier-des-t-ches-cron" data-toc="tape-4-planifier-des-t-ches-cron">&Eacute;tape 4 : Planifier des t&acirc;ches cron</h2><section class="chapter"><h3 id="4-1-cr-er-un-script-de-maintenance" data-toc="4-1-cr-er-un-script-de-maintenance">4.1 Cr&eacute;er un script de maintenance</h3><div class="code-block" data-lang="bash">
+cat &gt; /srv/monapp/maintenance.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+LOG_FILE=&quot;/var/log/monapp/maintenance.log&quot;
+mkdir -p &quot;$(dirname &quot;$LOG_FILE&quot;)&quot;
+
+log() {
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] $1&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+}
+
+log &quot;=== Maintenance démarrée ===&quot;
+
+# Nettoyer les logs applicatifs de plus de 30 jours
+log &quot;Nettoyage des logs &gt; 30 jours...&quot;
+find /var/log/nginx -name &quot;*.log.*&quot; -mtime +30 -delete
+log &quot;Nettoyage terminé.&quot;
+
+# Vérifier l'espace disque
+DISK_USAGE=$(df / | tail -1 | awk '{print $5}' | tr -d '%')
+log &quot;Utilisation disque : ${DISK_USAGE}%&quot;
+
+if [ &quot;$DISK_USAGE&quot; -gt 80 ]; then
+    log &quot;ALERTE : Disque utilisé à plus de 80%&quot;
+    # Dans un vrai cas : envoyer une alerte par email ou Slack
+fi
+
+log &quot;=== Maintenance terminée ===&quot;
+EOF
+
+sudo chmod +x /srv/monapp/maintenance.sh
+sudo chown root:root /srv/monapp/maintenance.sh
+</div></section><section class="chapter"><h3 id="4-2-configurer-les-t-ches-cron" data-toc="4-2-configurer-les-t-ches-cron">4.2 Configurer les t&acirc;ches cron</h3><div class="code-block" data-lang="bash">
+# Éditer la crontab système
+sudo crontab -e
+</div><p id="-8n0vv1_81">Ajoutez ces lignes :</p><div class="code-block" data-lang="none">
+# Maintenance quotidienne à 2h30
+30 2 * * * /srv/monapp/maintenance.sh
+
+# Backup hebdomadaire le dimanche à 3h00
+0 3 * * 0 tar -czf /backup/app_$(date +\%Y\%m\%d).tar.gz /srv/monapp
+
+# Nettoyage APT mensuel (1er du mois à 4h00)
+0 4 1 * * apt-get autoremove -y &amp;&amp; apt-get clean
+</div><div class="code-block" data-lang="bash">
+# Vérifier la crontab
+sudo crontab -l
+
+# Vérifier la syntaxe sur crontab.guru avant de sauvegarder
+# https://crontab.guru/
+</div></section><section class="chapter"><h3 id="4-3-cr-er-un-timer-systemd-alternative-moderne" data-toc="4-3-cr-er-un-timer-systemd-alternative-moderne">4.3 Cr&eacute;er un timer systemd (alternative moderne)</h3><div class="code-block" data-lang="bash">
+# Créer le service de maintenance
+sudo bash -c 'cat &gt; /etc/systemd/system/monapp-maintenance.service &lt;&lt; EOF
+[Unit]
+Description=Maintenance de monapp
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/monapp/maintenance.sh
+EOF'
+
+# Créer le timer associé
+sudo bash -c 'cat &gt; /etc/systemd/system/monapp-maintenance.timer &lt;&lt; EOF
+[Unit]
+Description=Timer de maintenance quotidienne de monapp
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF'
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now monapp-maintenance.timer
+
+# Vérifier les timers actifs
+systemctl list-timers
+</div></section></section><section class="chapter"><h2 id="tape-5-bilan-de-sant-du-serveur" data-toc="tape-5-bilan-de-sant-du-serveur">&Eacute;tape 5 : Bilan de sant&eacute; du serveur</h2><p id="-8n0vv1_86">Cr&eacute;ez un script de diagnostic rapide que vous pouvez lancer &agrave; tout moment pour avoir une vue d'ensemble de l'&eacute;tat du serveur.</p><div class="code-block" data-lang="bash">
+cat &gt; ~/check_server.sh &lt;&lt; 'EOF'
+#!/bin/bash
+
+echo &quot;======================================&quot;
+echo &quot; Bilan de santé - $(hostname)&quot;
+echo &quot; $(date '+%Y-%m-%d %H:%M:%S')&quot;
+echo &quot;======================================&quot;
+
+echo &quot;&quot;
+echo &quot;--- CHARGE SYSTÈME ---&quot;
+uptime
+
+echo &quot;&quot;
+echo &quot;--- MÉMOIRE ---&quot;
+free -h | grep -E 'Mem|Swap'
+
+echo &quot;&quot;
+echo &quot;--- DISQUE ---&quot;
+df -h | grep -v tmpfs | grep -v udev
+
+echo &quot;&quot;
+echo &quot;--- PROCESSUS TOP 5 (CPU) ---&quot;
+ps aux --sort=-%cpu | head -6 | \
+    awk 'NR==1{print} NR&gt;1{printf &quot;%-12s %5s%% %5s%%  %s\n&quot;, \
+    $1, $3, $4, $11}'
+
+echo &quot;&quot;
+echo &quot;--- SERVICES CRITIQUES ---&quot;
+for service in nginx monapp postgresql mysql redis; do
+    if systemctl is-active --quiet &quot;$service&quot; 2&gt;/dev/null; then
+        echo &quot;  [OK] $service&quot;
+    elif systemctl list-unit-files --quiet \
+            &quot;$service.service&quot; &amp;&gt;/dev/null; then
+        echo &quot;  [KO] $service (inactif)&quot;
+    fi
+done
+
+echo &quot;&quot;
+echo &quot;--- PORTS EN ÉCOUTE ---&quot;
+ss -tlnp | grep -v '127.0.0.1'
+
+echo &quot;&quot;
+echo &quot;======================================&quot;
+EOF
+
+chmod +x ~/check_server.sh
+bash ~/check_server.sh
+</div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="rappels-sur-les-commandes-systemd" data-toc="rappels-sur-les-commandes-systemd">Rappels sur les commandes systemd</h3><div class="code-block" data-lang="bash">
+# Cycle de vie d'un service
+sudo systemctl start service     # Démarrer
+sudo systemctl stop service      # Arrêter
+sudo systemctl restart service   # Redémarrer
+sudo systemctl reload service    # Recharger config (sans coupure)
+sudo systemctl status service    # État détaillé
+sudo systemctl enable service    # Activer au boot
+sudo systemctl disable service   # Désactiver au boot
+sudo systemctl is-active service # Tester si actif (0=oui, 1=non)
+
+# Après modification d'un fichier .service
+sudo systemctl daemon-reload
+
+# Diagnostiquer un service qui ne démarre pas
+sudo journalctl -u service -n 50 --no-pager
+</div></section><section class="chapter"><h3 id="configuration-nginx-minimale-valide" data-toc="configuration-nginx-minimale-valide">Configuration Nginx minimale valide</h3><div class="code-block" data-lang="nginx">
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+</div><p id="-8n0vv1_92">L'essentiel est : le <code class="code" id="-8n0vv1_93">server_name</code>, le <code class="code" id="-8n0vv1_94">listen</code>, et les <code class="code" id="-8n0vv1_95">proxy_set_header</code> pour transmettre l'IP r&eacute;elle du client. Tester toujours avec <code class="code" id="-8n0vv1_96">nginx -t</code> avant de recharger.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n0vv1_97">Vous avez couvert les quatre piliers de l'administration serveur courante : configurer un proxy, g&eacute;rer des services, diagnostiquer les ressources, et planifier des t&acirc;ches automatiques. Ces comp&eacute;tences vous permettent de maintenir une application en production, de r&eacute;agir rapidement aux incidents, et de mettre en place les bases d'une infrastructure fiable.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-05.html" class="navigation-links__prev">Atelier 5 &mdash; &Eacute;crire des scripts Bash</a><a href="module-20-99-tp.html" class="navigation-links__next">TP : Projet int&eacute;grateur &mdash; D&eacute;ployer une application web sur Linux</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.494103"><title>TP : Analyser et transformer des donn&eacute;es de production | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-pr-paration-de-l-environnement","level":0,"title":"Étape 1 : Préparation de l\u0027environnement","anchor":"#tape-1-pr-paration-de-l-environnement"},{"id":"tape-2-analyse-des-logs-d-acc-s","level":0,"title":"Étape 2 : Analyse des logs d\u0027accès","anchor":"#tape-2-analyse-des-logs-d-acc-s"},{"id":"tape-3-analyse-des-logs-applicatifs","level":0,"title":"Étape 3 : Analyse des logs applicatifs","anchor":"#tape-3-analyse-des-logs-applicatifs"},{"id":"tape-4-croisement-avec-les-donn-es-utilisateurs","level":0,"title":"Étape 4 : Croisement avec les données utilisateurs","anchor":"#tape-4-croisement-avec-les-donn-es-utilisateurs"},{"id":"tape-5-pr-paration-de-la-configuration-staging","level":0,"title":"Étape 5 : Préparation de la configuration staging","anchor":"#tape-5-pr-paration-de-la-configuration-staging"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Analyser et transformer des donn&eacute;es de production | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-04-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Analyser et transformer des donn&eacute;es de production | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-04-99-tp.html#webpage",
+    "url": "writerside-documentation/module-04-99-tp.html",
+    "name": "TP : Analyser et transformer des donn&eacute;es de production | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-04-99-TP" data-main-title="TP : Analyser et transformer des données de production" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-04-00.md|Module 4 — Visualiser et manipuler le contenu des fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-04-99-TP" id="module-04-99-TP.md">TP : Analyser et transformer des données de production</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="sdmt9e_14">Vous &ecirc;tes d&eacute;veloppeur junior dans une startup qui exploite une plateforme e-commerce. Votre responsable technique vous confie une mission d'analyse et de nettoyage de donn&eacute;es suite &agrave; un incident de production survenu la nuit pr&eacute;c&eacute;dente.</p><p id="sdmt9e_15">L'incident a provoqu&eacute; des erreurs intermittentes sur l'API de paiement entre 02h15 et 03h42. Vous disposez des fichiers suivants :</p><ul class="list _bullet" id="sdmt9e_16"><li class="list__item" id="sdmt9e_18"><p id="sdmt9e_22"><code class="code" id="sdmt9e_23">access.log</code>: le log d'acc&egrave;s du serveur Nginx (format Apache)</p></li><li class="list__item" id="sdmt9e_19"><p id="sdmt9e_24"><code class="code" id="sdmt9e_25">app.log</code>: le log applicatif de l'API (format structur&eacute;)</p></li><li class="list__item" id="sdmt9e_20"><p id="sdmt9e_26"><code class="code" id="sdmt9e_27">users_export.csv</code>: un export de la base utilisateurs</p></li><li class="list__item" id="sdmt9e_21"><p id="sdmt9e_28"><code class="code" id="sdmt9e_29">config.json</code>: la configuration actuelle de l'application</p></li></ul><p id="sdmt9e_17">Votre mission se d&eacute;roule en quatre &eacute;tapes : analyser les logs pour comprendre l'incident, extraire des statistiques utiles, identifier les utilisateurs affect&eacute;s et pr&eacute;parer un fichier de configuration pour l'environnement de staging.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="sdmt9e_30"><li class="list__item" id="sdmt9e_31"><p id="sdmt9e_36">Utiliser <code class="code" id="sdmt9e_37">tail</code>, <code class="code" id="sdmt9e_38">head</code> et <code class="code" id="sdmt9e_39">less</code> pour explorer des fichiers de log volumineux de fa&ccedil;on efficace</p></li><li class="list__item" id="sdmt9e_32"><p id="sdmt9e_40">Construire des pipelines avec <code class="code" id="sdmt9e_41">grep</code>, <code class="code" id="sdmt9e_42">cut</code>, <code class="code" id="sdmt9e_43">sort</code> et <code class="code" id="sdmt9e_44">uniq</code> pour analyser des donn&eacute;es r&eacute;elles</p></li><li class="list__item" id="sdmt9e_33"><p id="sdmt9e_45">Utiliser <code class="code" id="sdmt9e_46">awk</code> pour des agr&eacute;gations et calculs sur fichiers tabulaires</p></li><li class="list__item" id="sdmt9e_34"><p id="sdmt9e_47">Transformer des fichiers avec <code class="code" id="sdmt9e_48">sed</code> pour adapter des configurations</p></li><li class="list__item" id="sdmt9e_35"><p id="sdmt9e_49">Manipuler du JSON avec <code class="code" id="sdmt9e_50">jq</code> pour interagir avec une configuration</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="sdmt9e_51">2h30 &agrave; 3h</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="sdmt9e_52"><li class="list__item" id="sdmt9e_54"><p id="sdmt9e_57">Linux (Ubuntu 20.04+ ou Debian 11+) ou WSL 2</p></li><li class="list__item" id="sdmt9e_55"><p id="sdmt9e_58">Commandes disponibles : <code class="code" id="sdmt9e_59">bash</code>, <code class="code" id="sdmt9e_60">grep</code>, <code class="code" id="sdmt9e_61">cut</code>, <code class="code" id="sdmt9e_62">sort</code>, <code class="code" id="sdmt9e_63">uniq</code>, <code class="code" id="sdmt9e_64">awk</code>, <code class="code" id="sdmt9e_65">sed</code>, <code class="code" id="sdmt9e_66">wc</code>, <code class="code" id="sdmt9e_67">tail</code>, <code class="code" id="sdmt9e_68">head</code></p></li><li class="list__item" id="sdmt9e_56"><p id="sdmt9e_69">Installer <code class="code" id="sdmt9e_70">jq</code> si absent : <code class="code" id="sdmt9e_71">sudo apt install jq</code></p></li></ul></section></section><section class="chapter"><h2 id="tape-1-pr-paration-de-l-environnement" data-toc="tape-1-pr-paration-de-l-environnement">&Eacute;tape 1 : Pr&eacute;paration de l'environnement</h2><section class="chapter"><h3 id="1-1-cr-er-les-fichiers-de-donn-es-du-tp" data-toc="1-1-cr-er-les-fichiers-de-donn-es-du-tp">1.1 Cr&eacute;er les fichiers de donn&eacute;es du TP</h3><p id="sdmt9e_74">Commencez par cr&eacute;er le r&eacute;pertoire de travail et g&eacute;n&eacute;rer les fichiers de donn&eacute;es simul&eacute;es.</p><div class="code-block" data-lang="bash">
+# Créer le répertoire de travail
+mkdir -p ~/tp-module4 &amp;&amp; cd ~/tp-module4
+</div><p id="sdmt9e_76">Cr&eacute;ez le fichier <code class="code" id="sdmt9e_84">access.log</code> avec le contenu suivant :</p><div class="code-block" data-lang="bash">
+cat &gt; access.log &lt;&lt; 'EOF'
+192.168.1.42 - - [15/Mar/2024:02:00:01] &quot;GET /api/products HTTP/1.1&quot; 200 1452
+192.168.1.13 - - [15/Mar/2024:02:05:33] &quot;POST /api/payment HTTP/1.1&quot; 200 342
+10.0.0.5 - - [15/Mar/2024:02:10:47] &quot;GET /api/users HTTP/1.1&quot; 200 8921
+192.168.1.42 - - [15/Mar/2024:02:15:02] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+172.16.0.1 - - [15/Mar/2024:02:15:18] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+192.168.1.100 - - [15/Mar/2024:02:16:04] &quot;GET /api/products HTTP/1.1&quot; 200 1452
+10.0.0.5 - - [15/Mar/2024:02:20:11] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+192.168.1.42 - - [15/Mar/2024:02:25:55] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+172.16.0.1 - - [15/Mar/2024:02:30:01] &quot;GET /api/orders HTTP/1.1&quot; 200 2341
+192.168.1.13 - - [15/Mar/2024:02:35:22] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+10.0.0.8 - - [15/Mar/2024:02:40:07] &quot;GET /api/products HTTP/1.1&quot; 200 1452
+192.168.1.42 - - [15/Mar/2024:03:00:14] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+172.16.0.1 - - [15/Mar/2024:03:15:33] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+192.168.1.13 - - [15/Mar/2024:03:40:01] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+192.168.1.42 - - [15/Mar/2024:03:42:58] &quot;POST /api/payment HTTP/1.1&quot; 500 0
+10.0.0.5 - - [15/Mar/2024:03:43:30] &quot;POST /api/payment HTTP/1.1&quot; 200 342
+192.168.1.100 - - [15/Mar/2024:04:00:12] &quot;GET /api/products HTTP/1.1&quot; 200 1452
+172.16.0.1 - - [15/Mar/2024:04:05:44] &quot;POST /api/payment HTTP/1.1&quot; 200 342
+EOF
+</div><p id="sdmt9e_78">Cr&eacute;ez le fichier <code class="code" id="sdmt9e_85">app.log</code>:</p><div class="code-block" data-lang="bash">
+cat &gt; app.log &lt;&lt; 'EOF'
+[2024-03-15 02:00:01] [INFO]  GET /api/products - 200 - 45ms
+[2024-03-15 02:05:33] [INFO]  POST /api/payment - user_id=1042 - 200 - 87ms
+[2024-03-15 02:10:47] [INFO]  GET /api/users - 200 - 122ms
+[2024-03-15 02:15:02] [ERROR] POST /api/payment - user_id=1042 - 500 - PaymentGateway timeout after 5000ms
+[2024-03-15 02:15:18] [ERROR] POST /api/payment - user_id=2391 - 500 - PaymentGateway timeout after 5000ms
+[2024-03-15 02:16:04] [INFO]  GET /api/products - 200 - 43ms
+[2024-03-15 02:20:11] [ERROR] POST /api/payment - user_id=3017 - 500 - PaymentGateway timeout after 5000ms
+[2024-03-15 02:25:55] [ERROR] POST /api/payment - user_id=1042 - 500 - PaymentGateway timeout after 5000ms
+[2024-03-15 02:30:01] [INFO]  GET /api/orders - 200 - 89ms
+[2024-03-15 02:35:22] [ERROR] POST /api/payment - user_id=2391 - 500 - PaymentGateway connection refused
+[2024-03-15 02:40:07] [INFO]  GET /api/products - 200 - 41ms
+[2024-03-15 03:00:14] [ERROR] POST /api/payment - user_id=1042 - 500 - PaymentGateway connection refused
+[2024-03-15 03:15:33] [ERROR] POST /api/payment - user_id=2391 - 500 - PaymentGateway connection refused
+[2024-03-15 03:40:01] [ERROR] POST /api/payment - user_id=2391 - 500 - PaymentGateway connection refused
+[2024-03-15 03:42:58] [ERROR] POST /api/payment - user_id=1042 - 500 - PaymentGateway connection refused
+[2024-03-15 03:43:30] [INFO]  POST /api/payment - user_id=3017 - 200 - 91ms
+[2024-03-15 04:00:12] [INFO]  GET /api/products - 200 - 44ms
+[2024-03-15 04:05:44] [INFO]  POST /api/payment - user_id=2391 - 200 - 93ms
+EOF
+</div><p id="sdmt9e_80">Cr&eacute;ez le fichier <code class="code" id="sdmt9e_86">users_export.csv</code>:</p><div class="code-block" data-lang="bash">
+cat &gt; users_export.csv &lt;&lt; 'EOF'
+id,nom,email,plan,date_inscription
+1042,Alice Martin,alice.martin@example.com,premium,2023-01-15
+2391,Bob Dupont,bob.dupont@example.com,standard,2023-06-20
+3017,Charlie Legrand,charlie.l@example.com,premium,2023-09-01
+4128,Diana Prince,diana.p@example.com,standard,2024-01-10
+5890,Eve Moreau,eve.moreau@example.com,premium,2024-02-28
+EOF
+</div><p id="sdmt9e_82">Cr&eacute;ez le fichier <code class="code" id="sdmt9e_87">config.json</code>:</p><div class="code-block" data-lang="bash">
+cat &gt; config.json &lt;&lt; 'EOF'
+{
+  &quot;app&quot;: {
+    &quot;name&quot;: &quot;ecommerce-api&quot;,
+    &quot;version&quot;: &quot;1.4.2&quot;,
+    &quot;env&quot;: &quot;production&quot;,
+    &quot;debug&quot;: false
+  },
+  &quot;server&quot;: {
+    &quot;host&quot;: &quot;api.production.com&quot;,
+    &quot;port&quot;: 8080
+  },
+  &quot;database&quot;: {
+    &quot;host&quot;: &quot;db.production.com&quot;,
+    &quot;port&quot;: 5432,
+    &quot;name&quot;: &quot;ecommerce_prod&quot;
+  },
+  &quot;payment&quot;: {
+    &quot;gateway_url&quot;: &quot;https://pay.production.com&quot;,
+    &quot;timeout_ms&quot;: 5000,
+    &quot;retry_max&quot;: 3
+  }
+}
+EOF
+</div></section><section class="chapter"><h3 id="1-2-v-rifier-les-fichiers-cr-s" data-toc="1-2-v-rifier-les-fichiers-cr-s">1.2 V&eacute;rifier les fichiers cr&eacute;&eacute;s</h3><div class="code-block" data-lang="bash">
+# Vérifier que les fichiers existent et leur taille
+wc -l access.log app.log users_export.csv
+
+# Vérifier le contenu de config.json
+jq '.' config.json
+</div></section></section><section class="chapter"><h2 id="tape-2-analyse-des-logs-d-acc-s" data-toc="tape-2-analyse-des-logs-d-acc-s">&Eacute;tape 2 : Analyse des logs d'acc&egrave;s</h2><section class="chapter"><h3 id="2-1-explorer-le-fichier-de-log" data-toc="2-1-explorer-le-fichier-de-log">2.1 Explorer le fichier de log</h3><p id="sdmt9e_93">Avant de lancer des analyses, prenez le temps d'explorer la structure du fichier.</p><p id="sdmt9e_94">R&eacute;pondez aux questions suivantes &agrave; l'aide des commandes appropri&eacute;es :</p><ol class="list _decimal" id="sdmt9e_95" type="1"><li class="list__item" id="sdmt9e_96"><p id="sdmt9e_99">Combien de lignes contient <code class="code" id="sdmt9e_100">access.log</code>?</p></li><li class="list__item" id="sdmt9e_97"><p id="sdmt9e_101">Affichez les 5 premi&egrave;res lignes pour comprendre le format</p></li><li class="list__item" id="sdmt9e_98"><p id="sdmt9e_102">Affichez les 5 derni&egrave;res lignes (p&eacute;riode post-incident)</p></li></ol></section><section class="chapter"><h3 id="2-2-isoler-les-erreurs" data-toc="2-2-isoler-les-erreurs">2.2 Isoler les erreurs</h3><p id="sdmt9e_103">L'incident a provoqu&eacute; des erreurs HTTP 500. Extrayez ces informations :</p><ol class="list _decimal" id="sdmt9e_104" type="1"><li class="list__item" id="sdmt9e_105"><p id="sdmt9e_109">Affichez toutes les lignes correspondant &agrave; des r&eacute;ponses 500</p></li><li class="list__item" id="sdmt9e_106"><p id="sdmt9e_110">Comptez le nombre total d'erreurs 500</p></li><li class="list__item" id="sdmt9e_107"><p id="sdmt9e_111">Identifiez les adresses IP qui ont re&ccedil;u des erreurs 500 (liste sans doublons, tri&eacute;e)</p></li><li class="list__item" id="sdmt9e_108"><p id="sdmt9e_112">Quelle IP a re&ccedil;u le plus d'erreurs 500 ? (avec le compte)</p></li></ol></section><section class="chapter"><h3 id="2-3-analyse-des-endpoints" data-toc="2-3-analyse-des-endpoints">2.3 Analyse des endpoints</h3><ol class="list _decimal" id="sdmt9e_113" type="1" start="5"><li class="list__item" id="sdmt9e_115"><p id="sdmt9e_118">Quels endpoints ont &eacute;t&eacute; appel&eacute;s ? (liste sans doublons)</p></li><li class="list__item" id="sdmt9e_116"><p id="sdmt9e_119">Quel endpoint a &eacute;t&eacute; le plus appel&eacute;, toutes r&eacute;ponses confondues ?</p></li><li class="list__item" id="sdmt9e_117"><p id="sdmt9e_120">Sur l'endpoint <code class="code" id="sdmt9e_121">/api/payment</code>, quel est le ratio succ&egrave;s (200) / erreurs (500) ?</p></li></ol></section></section><section class="chapter"><h2 id="tape-3-analyse-des-logs-applicatifs" data-toc="tape-3-analyse-des-logs-applicatifs">&Eacute;tape 3 : Analyse des logs applicatifs</h2><section class="chapter"><h3 id="3-1-identifier-les-patterns-d-erreurs" data-toc="3-1-identifier-les-patterns-d-erreurs">3.1 Identifier les patterns d'erreurs</h3><p id="sdmt9e_124">Le fichier <code class="code" id="sdmt9e_126">app.log</code> contient des messages d'erreur plus d&eacute;taill&eacute;s.</p><ol class="list _decimal" id="sdmt9e_125" type="1"><li class="list__item" id="sdmt9e_127"><p id="sdmt9e_130">Affichez toutes les lignes <code class="code" id="sdmt9e_131">[ERROR]</code></p></li><li class="list__item" id="sdmt9e_128"><p id="sdmt9e_132">Les erreurs mentionnent deux types de probl&egrave;mes : &quot;timeout&quot; et &quot;connection refused&quot;. Comptez les occurrences de chaque type.</p></li><li class="list__item" id="sdmt9e_129"><p id="sdmt9e_133">Extrayez les identifiants utilisateurs (<code class="code" id="sdmt9e_134">user_id=XXXX</code>) pr&eacute;sents dans les lignes d'erreur. Obtenez une liste tri&eacute;e sans doublons.</p></li></ol></section><section class="chapter"><h3 id="3-2-chronologie-de-l-incident" data-toc="3-2-chronologie-de-l-incident">3.2 Chronologie de l'incident</h3><ol class="list _decimal" id="sdmt9e_135" type="1" start="4"><li class="list__item" id="sdmt9e_137"><p id="sdmt9e_139">Affichez uniquement les lignes entre 02h15 et 03h42 (plage horaire de l'incident). Indice : filtrez sur les heures avec <code class="code" id="sdmt9e_140">grep -E</code>.</p></li><li class="list__item" id="sdmt9e_138"><p id="sdmt9e_141">&Agrave; quelle heure exacte la premi&egrave;re erreur est-elle apparue ? &Agrave; quelle heure la derni&egrave;re erreur a-t-elle eu lieu ?</p></li></ol></section></section><section class="chapter"><h2 id="tape-4-croisement-avec-les-donn-es-utilisateurs" data-toc="tape-4-croisement-avec-les-donn-es-utilisateurs">&Eacute;tape 4 : Croisement avec les donn&eacute;es utilisateurs</h2><section class="chapter"><h3 id="4-1-identifier-les-utilisateurs-affect-s" data-toc="4-1-identifier-les-utilisateurs-affect-s">4.1 Identifier les utilisateurs affect&eacute;s</h3><p id="sdmt9e_144">Vous avez extrait les IDs utilisateurs affect&eacute;s &agrave; l'&eacute;tape pr&eacute;c&eacute;dente : <code class="code" id="sdmt9e_146">1042</code>, <code class="code" id="sdmt9e_147">2391</code>, <code class="code" id="sdmt9e_148">3017</code>.</p><ol class="list _decimal" id="sdmt9e_145" type="1"><li class="list__item" id="sdmt9e_149"><p id="sdmt9e_152">Dans <code class="code" id="sdmt9e_153">users_export.csv</code>, affichez uniquement les lignes des utilisateurs affect&eacute;s. Vous pouvez utiliser <code class="code" id="sdmt9e_154">grep -E</code>.</p></li><li class="list__item" id="sdmt9e_150"><p id="sdmt9e_155">Extrayez les emails de ces utilisateurs (pour les pr&eacute;venir). Utilisez un pipeline <code class="code" id="sdmt9e_156">grep | cut</code>.</p></li><li class="list__item" id="sdmt9e_151"><p id="sdmt9e_157">Parmi les utilisateurs affect&eacute;s, combien sont sur le plan <code class="code" id="sdmt9e_158">premium</code>?</p></li></ol></section><section class="chapter"><h3 id="4-2-statistiques-sur-les-utilisateurs" data-toc="4-2-statistiques-sur-les-utilisateurs">4.2 Statistiques sur les utilisateurs</h3><ol class="list _decimal" id="sdmt9e_159" type="1" start="4"><li class="list__item" id="sdmt9e_161"><p id="sdmt9e_164">Combien d'utilisateurs au total dans le fichier ? (hors en-t&ecirc;te)</p></li><li class="list__item" id="sdmt9e_162"><p id="sdmt9e_165">Combien sont sur le plan <code class="code" id="sdmt9e_166">premium</code>? Combien sur <code class="code" id="sdmt9e_167">standard</code>?</p></li><li class="list__item" id="sdmt9e_163"><p id="sdmt9e_168">Affichez les utilisateurs tri&eacute;s par date d'inscription (du plus ancien au plus r&eacute;cent).</p></li></ol></section></section><section class="chapter"><h2 id="tape-5-pr-paration-de-la-configuration-staging" data-toc="tape-5-pr-paration-de-la-configuration-staging">&Eacute;tape 5 : Pr&eacute;paration de la configuration staging</h2><section class="chapter"><h3 id="5-1-adapter-la-configuration-pour-le-staging" data-toc="5-1-adapter-la-configuration-pour-le-staging">5.1 Adapter la configuration pour le staging</h3><p id="sdmt9e_171">Votre &eacute;quipe veut d&eacute;ployer un environnement de staging pour tester le correctif. Cr&eacute;ez un fichier <code class="code" id="sdmt9e_174">config.staging.json</code> &agrave; partir de <code class="code" id="sdmt9e_175">config.json</code> en effectuant les changements suivants avec <code class="code" id="sdmt9e_176">sed</code>:</p><ol class="list _decimal" id="sdmt9e_172" type="1"><li class="list__item" id="sdmt9e_177"><p id="sdmt9e_181">Remplacer <code class="code" id="sdmt9e_182">production</code> par <code class="code" id="sdmt9e_183">staging</code> dans les valeurs</p></li><li class="list__item" id="sdmt9e_178"><p id="sdmt9e_184">Remplacer <code class="code" id="sdmt9e_185">api.production.com</code> par <code class="code" id="sdmt9e_186">api.staging.internal</code></p></li><li class="list__item" id="sdmt9e_179"><p id="sdmt9e_187">Remplacer <code class="code" id="sdmt9e_188">db.production.com</code> par <code class="code" id="sdmt9e_189">db.staging.internal</code></p></li><li class="list__item" id="sdmt9e_180"><p id="sdmt9e_190">Remplacer <code class="code" id="sdmt9e_191">pay.production.com</code> par <code class="code" id="sdmt9e_192">pay.sandbox.com</code></p></li></ol><p id="sdmt9e_173">Proc&eacute;dez en deux temps : simulez d'abord (sans <code class="code" id="sdmt9e_193">-i</code>), puis redirigez vers le fichier de sortie.</p></section><section class="chapter"><h3 id="5-2-v-rifier-avec-jq" data-toc="5-2-v-rifier-avec-jq">5.2 V&eacute;rifier avec <code class="code" id="sdmt9e_198">jq</code></h3><p id="sdmt9e_195">Une fois <code class="code" id="sdmt9e_199">config.staging.json</code> cr&eacute;&eacute;, utilisez <code class="code" id="sdmt9e_200">jq</code> pour v&eacute;rifier :</p><ol class="list _decimal" id="sdmt9e_196" type="1"><li class="list__item" id="sdmt9e_201"><p id="sdmt9e_205">Quel est l'environnement (<code class="code" id="sdmt9e_206">app.env</code>) ?</p></li><li class="list__item" id="sdmt9e_202"><p id="sdmt9e_207">Quelle est l'URL du serveur (<code class="code" id="sdmt9e_208">server.host</code>) ?</p></li><li class="list__item" id="sdmt9e_203"><p id="sdmt9e_209">Quelle est l'URL de la gateway de paiement (<code class="code" id="sdmt9e_210">payment.gateway_url</code>) ?</p></li><li class="list__item" id="sdmt9e_204"><p id="sdmt9e_211">Affichez uniquement le bloc <code class="code" id="sdmt9e_212">database</code> du fichier de staging</p></li></ol></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="tape-2-analyse-des-logs-d-acc-s" data-toc="tape-2-analyse-des-logs-d-acc-s">&Eacute;tape 2 &mdash; Analyse des logs d'acc&egrave;s</h3><div class="code-block" data-lang="bash">
+# 2.1 — Exploration
+# 1. Nombre de lignes
+wc -l access.log
+
+# 2. Premières lignes
+head -n 5 access.log
+
+# 3. Dernières lignes
+tail -n 5 access.log
+
+# 2.2 — Isoler les erreurs
+# 1. Lignes avec erreur 500
+grep &quot; 500 &quot; access.log
+
+# 2. Nombre d'erreurs 500
+grep -c &quot; 500 &quot; access.log
+
+# 3. IPs ayant reçu des 500 (sans doublons)
+grep &quot; 500 &quot; access.log | cut -d' ' -f1 | sort -u
+
+# 4. IP avec le plus d'erreurs 500
+grep &quot; 500 &quot; access.log | cut -d' ' -f1 | \
+    sort | uniq -c | sort -rn | head -1
+
+# 2.3 — Endpoints
+# 5. Liste des endpoints appelés
+cut -d'&quot;' -f2 access.log | cut -d' ' -f2 | sort -u
+
+# 6. Endpoint le plus appelé
+cut -d'&quot;' -f2 access.log | cut -d' ' -f2 | \
+    sort | uniq -c | sort -rn | head -1
+
+# 7. Ratio succès/erreurs sur /api/payment
+grep &quot;/api/payment&quot; access.log | grep -c &quot; 200 &quot;
+grep &quot;/api/payment&quot; access.log | grep -c &quot; 500 &quot;
+</div></section><section class="chapter"><h3 id="tape-3-logs-applicatifs" data-toc="tape-3-logs-applicatifs">&Eacute;tape 3 &mdash; Logs applicatifs</h3><div class="code-block" data-lang="bash">
+# 3.1
+# 1. Lignes ERROR
+grep &quot;\[ERROR\]&quot; app.log
+
+# 2. Types d'erreurs
+grep -c &quot;timeout&quot; app.log
+grep -c &quot;connection refused&quot; app.log
+
+# 3. user_id dans les erreurs (liste sans doublons)
+grep &quot;\[ERROR\]&quot; app.log | \
+    grep -oE &quot;user_id=[0-9]+&quot; | \
+    sort -u
+
+# 3.2
+# 4. Lignes entre 02h15 et 03h42
+grep -E &quot;0[23]:[0-4][0-9]:[0-9]+&quot; app.log | \
+    grep -v &quot;04:[0-9]&quot;
+# Alternative plus précise :
+grep -E &quot;02:1[5-9]|02:[2-9][0-9]|03:[0-3][0-9]|03:4[012]&quot; \
+    app.log
+
+# 5. Première et dernière erreur
+grep &quot;\[ERROR\]&quot; app.log | head -1
+grep &quot;\[ERROR\]&quot; app.log | tail -1
+</div></section><section class="chapter"><h3 id="tape-4-donn-es-utilisateurs" data-toc="tape-4-donn-es-utilisateurs">&Eacute;tape 4 &mdash; Donn&eacute;es utilisateurs</h3><div class="code-block" data-lang="bash">
+# 4.1
+# 1. Lignes des utilisateurs affectés
+grep -E &quot;^(1042|2391|3017),&quot; users_export.csv
+
+# 2. Emails des utilisateurs affectés
+grep -E &quot;^(1042|2391|3017),&quot; users_export.csv | \
+    cut -d',' -f3
+
+# 3. Utilisateurs affectés sur plan premium
+grep -E &quot;^(1042|2391|3017),&quot; users_export.csv | \
+    grep -c &quot;premium&quot;
+
+# 4.2
+# 4. Nombre total d'utilisateurs
+tail -n +2 users_export.csv | wc -l
+
+# 5. Répartition par plan
+grep -c &quot;premium&quot; users_export.csv
+grep -c &quot;standard&quot; users_export.csv
+
+# 6. Triés par date d'inscription (5e champ)
+tail -n +2 users_export.csv | sort -t',' -k5
+</div></section><section class="chapter"><h3 id="tape-5-configuration-staging" data-toc="tape-5-configuration-staging">&Eacute;tape 5 &mdash; Configuration staging</h3><div class="code-block" data-lang="bash">
+# 5.1 — Simulation puis création du fichier
+sed 's/production/staging/g
+     s/api\.production\.com/api.staging.internal/g
+     s/db\.production\.com/db.staging.internal/g
+     s/pay\.production\.com/pay.sandbox.com/' \
+    config.json
+
+# Même commande redirigée vers le fichier de sortie
+sed 's/production/staging/g
+     s/api\.production\.com/api.staging.internal/g
+     s/db\.production\.com/db.staging.internal/g
+     s/pay\.production\.com/pay.sandbox.com/' \
+    config.json &gt; config.staging.json
+
+# 5.2 — Vérifications avec jq
+# 1. Environnement
+jq -r '.app.env' config.staging.json
+
+# 2. Host serveur
+jq -r '.server.host' config.staging.json
+
+# 3. Gateway paiement
+jq -r '.payment.gateway_url' config.staging.json
+
+# 4. Bloc database
+jq '.database' config.staging.json
+</div><p id="sdmt9e_221"><span class="control" id="sdmt9e_222">Note sur la question 5.1</span>: dans la substitution <code class="code" id="sdmt9e_223">sed</code>, les points (<code class="code" id="sdmt9e_224">.</code>) dans les noms de domaine sont &eacute;chapp&eacute;s avec <code class="code" id="sdmt9e_225">\.</code> car le point est un m&eacute;tacaract&egrave;re regex signifiant &quot;n'importe quel caract&egrave;re&quot;. Sans l'&eacute;chappement, <code class="code" id="sdmt9e_226">api.production.com</code> pourrait correspondre &agrave; <code class="code" id="sdmt9e_227">apiXproductionYcom</code>.</p></section></div></div></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04-04.html" class="navigation-links__prev">Partie 4 &mdash; Transformer le contenu</a><a href="module-04-conclusion.html" class="navigation-links__next">Conclusion du module 4</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

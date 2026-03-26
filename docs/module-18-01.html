@@ -1,0 +1,534 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.13452"><title>Bonnes pratiques de s&eacute;curit&eacute; | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Bonnes pratiques de s&eacute;curit&eacute; | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-18-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Bonnes pratiques de s&eacute;curit&eacute; | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-18-01.html#webpage",
+    "url": "writerside-documentation/module-18-01.html",
+    "name": "Bonnes pratiques de s&eacute;curit&eacute; | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-18-01" data-main-title="Bonnes pratiques de sécurité" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-18-00.md|Module 18 – Sécurité de base"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-18-01" id="module-18-01.md">Bonnes pratiques de sécurité</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z8xbny9_6">Avez-vous d&eacute;j&agrave; laiss&eacute; votre voiture d&eacute;marr&eacute;e devant une boulangerie &quot;juste deux minutes&quot; ? Ou utilis&eacute; le m&ecirc;me mot de passe sur dix sites diff&eacute;rents parce que c'&eacute;tait plus pratique ? Ces d&eacute;cisions semblent anodines jusqu'au moment o&ugrave; elles ne le sont plus. La s&eacute;curit&eacute; d'un serveur repose sur les m&ecirc;mes arbitrages : chaque raccourci pris au nom de la commodit&eacute; est une porte entrouverte pour un attaquant.</p><p id="z8xbny9_7">Cette partie couvre les pratiques fondamentales que tout d&eacute;veloppeur doit ma&icirc;triser avant de mettre un serveur en production. Elles sont simples &agrave; appliquer, mais leur impact est consid&eacute;rable : la grande majorit&eacute; des intrusions r&eacute;ussies exploitent non pas des vuln&eacute;rabilit&eacute;s techniques sophistiqu&eacute;es, mais des n&eacute;gligences de configuration que vous allez apprendre &agrave; &eacute;liminer.</p><section class="chapter"><h3 id="travailler-sans-root-le-principe-du-moindre-privil-ge" data-toc="travailler-sans-root-le-principe-du-moindre-privil-ge">Travailler sans root : le principe du moindre privil&egrave;ge</h3><p id="z8xbny9_13">Pourquoi votre compte utilisateur au bureau n'a-t-il pas les droits pour installer des logiciels sur les postes de vos coll&egrave;gues ? Parce que votre entreprise applique le principe du moindre privil&egrave;ge : chaque personne (ou programme) ne dispose que des droits strictement n&eacute;cessaires &agrave; sa t&acirc;che. Sur un serveur Linux, ce principe s'applique avec la m&ecirc;me rigueur.</p><p id="z8xbny9_14">Le compte <code class="code" id="z8xbny9_26">root</code> est le seul utilisateur qui peut tout faire sur un syst&egrave;me Linux : modifier n'importe quel fichier, tuer n'importe quel processus, supprimer le syst&egrave;me entier d'une seule commande. Travailler en root au quotidien signifie qu'une erreur de frappe, un script mal &eacute;crit ou une commande ex&eacute;cut&eacute;e dans le mauvais r&eacute;pertoire peut avoir des cons&eacute;quences irr&eacute;versibles. Pire encore, si un attaquant prend le contr&ocirc;le de votre session, il obtient imm&eacute;diatement tous les droits.</p><p id="z8xbny9_15">La bonne pratique est de cr&eacute;er un utilisateur normal pour les t&acirc;ches courantes, et d'utiliser <code class="code" id="z8xbny9_27">sudo</code> uniquement pour les op&eacute;rations qui n&eacute;cessitent r&eacute;ellement des droits administrateur.</p><p id="z8xbny9_16"><span class="control" id="z8xbny9_28">Cr&eacute;er un utilisateur avec droits sudo :</span></p><div class="code-block" data-lang="bash">
+# Créer un nouvel utilisateur
+adduser deploy
+
+# Ajouter l'utilisateur au groupe sudo
+usermod -aG sudo deploy
+
+# Vérifier les groupes de l'utilisateur
+id deploy
+# Résultat attendu : uid=1001(deploy) gid=1001(deploy)
+#   groupes=1001(deploy),27(sudo)
+
+# Tester que sudo fonctionne
+su - deploy
+sudo whoami
+# Résultat attendu : root
+</div><p id="z8xbny9_18"><span class="control" id="z8xbny9_29">Diagramme : principe du moindre privil&egrave;ge</span></p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 648.859375 586.234375" height="586.234375" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="648.859375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_U_S_0" d="M241.734,61.867L220.026,68.056C198.318,74.245,154.901,86.622,133.193,100.404C111.484,114.186,111.484,129.372,111.484,143.892C111.484,158.411,111.484,172.264,111.484,179.191L111.484,186.117"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_S_P_1" d="M111.484,244.117L111.484,259.303C111.484,274.49,111.484,304.862,111.484,323.132C111.484,341.401,111.484,347.568,111.484,353.068C111.484,358.568,111.484,363.401,111.484,365.818L111.484,368.234"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_U_V_2" d="M385.766,62L397.138,68.167C408.509,74.333,431.253,86.667,442.666,95.958C454.079,105.25,454.163,111.5,454.237,117.083C454.312,122.667,454.377,127.584,454.41,130.042L454.443,132.5"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_V_R_3" d="M416.04,260.279L404.621,272.771C393.201,285.264,370.362,310.249,358.943,325.825C347.523,341.401,347.523,347.568,347.523,353.068C347.523,358.568,347.523,363.401,347.523,365.818L347.523,368.234"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_V_E_4" d="M492.952,260.279L504.205,272.771C515.457,285.264,537.963,310.249,549.216,325.825C560.469,341.401,560.469,347.568,560.469,353.068C560.469,358.568,560.469,363.401,560.469,365.818L560.469,368.234"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_R_J_5" d="M347.523,426.234L347.523,434.401C347.523,442.568,347.523,458.901,347.523,471.151C347.523,483.401,347.523,491.568,347.523,499.068C347.523,506.568,347.523,513.401,347.523,516.818L347.523,520.234"></path></g><g class="edgeLabels"><g transform="translate(111.484375, 99)" class="edgeLabel"><g transform="translate(-70.875, -12)" class="label"><foreignObject height="24" width="141.75"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>commande normale</p></span></div></foreignObject></g></g><g transform="translate(111.484375, 335.234375)" class="edgeLabel"><g transform="translate(-63.5078125, -12)" class="label"><foreignObject height="24" width="127.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>exécution directe</p></span></div></foreignObject></g></g><g transform="translate(453.99609375, 99)" class="edgeLabel"><g transform="translate(-57.859375, -12)" class="label"><foreignObject height="24" width="115.71875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>sudo commande</p></span></div></foreignObject></g></g><g transform="translate(347.5234375, 335.234375)" class="edgeLabel"><g transform="translate(-29.1328125, -12)" class="label"><foreignObject height="24" width="58.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>autorisé</p></span></div></foreignObject></g></g><g transform="translate(560.46875, 335.234375)" class="edgeLabel"><g transform="translate(-22.4765625, -12)" class="label"><foreignObject height="24" width="44.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>refusé</p></span></div></foreignObject></g></g><g transform="translate(347.5234375, 475.234375)" class="edgeLabel"><g transform="translate(-64.4140625, -24)" class="label"><foreignObject height="48" width="128.828125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>journalisé dans<br>/var/log/auth.log</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(335.9765625, 35)" id="flowchart-U-1155" class="node default"><rect height="54" width="188.484375" y="-27" x="-94.2421875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-64.2421875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="128.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Utilisateur deploy</p></span></div></foreignObject></g></g><g transform="translate(111.484375, 217.1171875)" id="flowchart-S-1156" class="node default"><rect height="54" width="132.203125" y="-27" x="-66.1015625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-36.1015625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="72.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell bash</p></span></div></foreignObject></g></g><g transform="translate(111.484375, 399.234375)" id="flowchart-P-1158" class="node default"><rect height="54" width="206.96875" y="-27" x="-103.484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-73.484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="146.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Processus utilisateur</p></span></div></foreignObject></g></g><g transform="translate(453.99609375, 217.1171875)" id="flowchart-V-1160" class="node default"><polygon transform="translate(-81.1171875,81.1171875)" class="label-container" points="81.1171875,0 162.234375,-81.1171875 81.1171875,-162.234375 0,-81.1171875"></polygon><g transform="translate(-42.1171875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="84.234375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vérification<br>sudoers</p></span></div></foreignObject></g></g><g transform="translate(347.5234375, 399.234375)" id="flowchart-R-1162" class="node default"><rect height="54" width="165.109375" y="-27" x="-82.5546875" data-et="node" data-id="abc" style="fill:#f96 !important;stroke:#c33 !important" class="basic label-container"></rect><g transform="translate(-52.5546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="105.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Exécution root</p></span></div></foreignObject></g></g><g transform="translate(560.46875, 399.234375)" id="flowchart-E-1164" class="node default"><rect height="54" width="160.78125" y="-27" x="-80.390625" data-et="node" data-id="abc" style="fill:#f66 !important;stroke:#c00 !important" class="basic label-container"></rect><g transform="translate(-50.390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="100.78125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Erreur d'accès</p></span></div></foreignObject></g></g><g transform="translate(347.5234375, 551.234375)" id="flowchart-J-1166" class="node default"><rect height="54" width="166.671875" y="-27" x="-83.3359375" data-et="node" data-id="abc" style="fill:#9cf !important;stroke:#369 !important" class="basic label-container"></rect><g transform="translate(-53.3359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="106.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Journal d'audit</p></span></div></foreignObject></g></g></g></g></g></svg><p id="z8xbny9_20"><span class="control" id="z8xbny9_30">Limiter sudo &agrave; certaines commandes :</span></p><p id="z8xbny9_21">Dans certains contextes de d&eacute;ploiement, vous pouvez restreindre un utilisateur &agrave; n'ex&eacute;cuter que des commandes pr&eacute;cises avec sudo. Cela se configure dans <code class="code" id="z8xbny9_31">/etc/sudoers</code> avec <code class="code" id="z8xbny9_32">visudo</code>:</p><div class="code-block" data-lang="bash">
+# Ouvrir le fichier sudoers de façon sécurisée
+visudo
+
+# Ajouter à la fin du fichier :
+# L'utilisateur deploy peut redémarrer nginx sans mot de passe
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl reload nginx
+</div><aside class="prompt" data-type="warning" data-title="" id="z8xbny9_23"><p>Ne modifiez jamais /etc/sudoers directement avec un &eacute;diteur classique. Utilisez toujours visudo, qui valide la syntaxe avant d'enregistrer. Un fichier sudoers corrompu peut vous emp&ecirc;cher d'obtenir des droits administrateur sur votre propre serveur.</p></aside><section class="chapter"><h4 id="exemple-pratique-root" data-toc="exemple-pratique-root">Exemple pratique</h4><p id="z8xbny9_33">Vous venez de louer un VPS chez un h&eacute;bergeur. Par d&eacute;faut, la connexion SSH se fait en root. Voici la proc&eacute;dure compl&egrave;te pour cr&eacute;er un compte s&eacute;curis&eacute; et d&eacute;sactiver root.</p><div class="code-block" data-lang="bash">
+# Connecté en root sur le nouveau serveur
+ssh root@votre-serveur
+
+# 1. Créer l'utilisateur de déploiement
+adduser deploy
+# Entrer un mot de passe fort quand demandé
+
+# 2. Lui donner les droits sudo
+usermod -aG sudo deploy
+
+# 3. Tester la connexion avec le nouvel utilisateur
+# Depuis votre machine locale (dans un autre terminal) :
+ssh deploy@votre-serveur
+sudo apt update
+# Si cette commande fonctionne, la configuration est correcte
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="z8xbny9_35">Vous travaillez sur un serveur Ubuntu partag&eacute; entre trois d&eacute;veloppeurs : <code class="code" id="z8xbny9_38">alice</code>, <code class="code" id="z8xbny9_39">bob</code> et <code class="code" id="z8xbny9_40">charlie</code>. Alice est responsable des d&eacute;ploiements, Bob peut red&eacute;marrer les services mais pas installer de paquets, Charlie n'a besoin d'aucun droit particulier.</p><p id="z8xbny9_36">D&eacute;crivez les commandes &agrave; ex&eacute;cuter pour cr&eacute;er ces trois utilisateurs avec les bons groupes, et proposez une entr&eacute;e sudoers pour Bob qui lui permette uniquement de g&eacute;rer les services systemctl (start, stop, restart) sans mot de passe.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="z8xbny9_41">Voici la solution compl&egrave;te :</p><div class="code-block" data-lang="bash">
+# Créer les trois utilisateurs
+adduser alice
+adduser bob
+adduser charlie
+
+# Alice a les droits sudo complets
+usermod -aG sudo alice
+
+# Bob et Charlie n'ont pas de droits particuliers
+# (aucune action supplémentaire nécessaire)
+
+# Configurer sudo pour Bob
+visudo
+</div><p id="z8xbny9_43">Entrez la r&egrave;gle suivante dans visudo :</p><div class="code-block" data-lang="bash">
+# Bob peut gérer les services systemctl sans mot de passe
+bob ALL=(ALL) NOPASSWD: /usr/bin/systemctl start *
+bob ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop *
+bob ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart *
+</div><p id="z8xbny9_45"><span class="control" id="z8xbny9_48">Explication :</span> L'ast&eacute;risque <code class="code" id="z8xbny9_49">*</code> apr&egrave;s le nom de la commande est un wildcard qui accepte n'importe quel nom de service. Cela couvre <code class="code" id="z8xbny9_50">systemctl restart nginx</code>, <code class="code" id="z8xbny9_51">systemctl stop postgresql</code>, etc. Bob ne peut pas utiliser <code class="code" id="z8xbny9_52">apt install</code> ni modifier des fichiers syst&egrave;me car ces commandes ne sont pas list&eacute;es.</p><p id="z8xbny9_46"><span class="control" id="z8xbny9_53">Point d'attention :</span> La syntaxe <code class="code" id="z8xbny9_54">NOPASSWD</code> est pratique pour l'automatisation (scripts de d&eacute;ploiement), mais elle signifie qu'un attaquant qui prend le contr&ocirc;le de la session de Bob peut ex&eacute;cuter ces commandes sans conna&icirc;tre son mot de passe.</p></div></div></section></section></section><section class="chapter"><h3 id="s-curiser-ssh-la-porte-d-entr-e-de-votre-serveur" data-toc="s-curiser-ssh-la-porte-d-entr-e-de-votre-serveur">S&eacute;curiser SSH : la porte d'entr&eacute;e de votre serveur</h3><p id="z8xbny9_55">SSH est le protocole qui vous permet de vous connecter &agrave; votre serveur depuis n'importe o&ugrave;. C'est aussi l'une des cibles favorites des attaquants automatis&eacute;s. Des milliers de robots parcourent l'internet en permanence, essayant des combinaisons login/mot de passe sur les serveurs qui exposent le port 22. On appelle ces attaques des &quot;attaques par force brute&quot;.</p><p id="z8xbny9_56">Il y a deux grandes strat&eacute;gies pour se prot&eacute;ger : utiliser des cl&eacute;s SSH (qui rendent la force brute inutile) et durcir la configuration du d&eacute;mon SSH pour &eacute;liminer les options risqu&eacute;es.</p><p id="z8xbny9_57"><span class="control" id="z8xbny9_73">L'authentification par cl&eacute; SSH</span></p><p id="z8xbny9_58">Une cl&eacute; SSH fonctionne comme un badge &eacute;lectronique : vous poss&eacute;dez la partie priv&eacute;e (votre badge), et le serveur conserve la partie publique (le lecteur de badge). Seul quelqu'un qui poss&egrave;de la cl&eacute; priv&eacute;e peut s'authentifier, et il est math&eacute;matiquement impossible de retrouver la cl&eacute; priv&eacute;e &agrave; partir de la cl&eacute; publique.</p><div class="code-block" data-lang="bash">
+# Sur votre machine locale : générer une paire de clés
+# Ed25519 est l'algorithme recommandé en 2024
+ssh-keygen -t ed25519 -C &quot;deploy@mon-projet&quot;
+# Accepter le chemin par défaut (~/.ssh/id_ed25519)
+# Saisir une passphrase (fortement recommandé)
+
+# Résultat : deux fichiers créés
+# ~/.ssh/id_ed25519     → clé privée (NE JAMAIS partager)
+# ~/.ssh/id_ed25519.pub → clé publique (à copier sur le serveur)
+
+# Copier la clé publique sur le serveur
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@votre-serveur
+
+# Tester la connexion par clé
+ssh deploy@votre-serveur
+# La connexion doit s'établir sans demander de mot de passe
+# (sauf si vous avez configuré une passphrase sur la clé)
+</div><p id="z8xbny9_60"><span class="control" id="z8xbny9_74">V&eacute;rifier manuellement (sans ssh-copy-id) :</span></p><div class="code-block" data-lang="bash">
+# Sur le serveur, vérifier que la clé est bien présente
+cat ~/.ssh/authorized_keys
+# Vous devriez voir votre clé publique (commence par &quot;ssh-ed25519&quot;)
+
+# Permissions correctes obligatoires
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+</div><p id="z8xbny9_62"><span class="control" id="z8xbny9_75">Durcir la configuration SSH</span></p><p id="z8xbny9_63">Le fichier de configuration du d&eacute;mon SSH est <code class="code" id="z8xbny9_76">/etc/ssh/sshd_config</code>. Voici les directives les plus importantes &agrave; modifier :</p><div class="code-block" data-lang="bash">
+# Éditer la configuration SSH
+sudo nano /etc/ssh/sshd_config
+</div><p id="z8xbny9_65">Les param&egrave;tres &agrave; v&eacute;rifier et modifier :</p><div class="code-block" data-lang="bash">
+# Désactiver la connexion root directe en SSH
+PermitRootLogin no
+
+# Désactiver l'authentification par mot de passe
+# (uniquement APRÈS avoir configuré les clés SSH !)
+PasswordAuthentication no
+
+# Désactiver l'authentification par challenge-response
+ChallengeResponseAuthentication no
+
+# Optionnel : changer le port par défaut (obscurcissement)
+# Réduit le bruit des robots automatisés
+Port 2222
+
+# Optionnel : limiter SSH à certains utilisateurs
+AllowUsers deploy alice
+</div><div class="code-block" data-lang="bash">
+# Après modification, vérifier la syntaxe
+sudo sshd -t
+# Aucune sortie = configuration valide
+
+# Redémarrer le service SSH
+sudo systemctl restart sshd
+
+# IMPORTANT : tester dans un nouveau terminal AVANT de fermer
+# la session actuelle
+ssh deploy@votre-serveur
+</div><aside class="prompt" data-type="warning" data-title="" id="z8xbny9_68"><p>Ne fermez pas votre session SSH actuelle avant d'avoir v&eacute;rifi&eacute; que vous pouvez ouvrir une nouvelle connexion avec la nouvelle configuration. Si vous vous trompez et que SSH ne r&eacute;pond plus, vous n'aurez plus acc&egrave;s &agrave; votre serveur &agrave; distance. Gardez toujours une session ouverte pendant les tests.</p></aside><p id="z8xbny9_69"><span class="control" id="z8xbny9_77">Diagramme : comparaison authentification mot de passe vs cl&eacute;</span></p><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-87 -10 784.5 751" style="max-width: 784.5px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g><rect class="actor actor-bottom" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="665" x="463"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="697.5" x="538"><tspan dy="0" x="538">Serveur SSH</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="C" height="65" width="150" stroke="#666" fill="#eaeaea" y="665" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="697.5" x="75"><tspan dy="0" x="75">Client</tspan></text></g><g><line name="S" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="665" x2="538" y1="5" x1="538" id="actor68"></line><g id="root-68"><rect class="actor actor-top" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="463"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="538"><tspan dy="0" x="538">Serveur SSH</tspan></text></g></g><g><line name="C" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="665" x2="75" y1="5" x1="75" id="actor67"></line><g id="root-67"><rect class="actor actor-top" ry="3" rx="3" name="C" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="75"><tspan dy="0" x="75">Client</tspan></text></g></g><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto-start-reverse" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" height="39" width="513" stroke="#666" fill="#EDF2AE" y="75" x="50"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="307"><tspan x="307">Authentification par mot de passe (risquée)</tspan></text></g><g><rect class="note" height="39" width="219" stroke="#666" fill="#EDF2AE" y="268" x="428.5"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="273" x="538"><tspan x="538">Vérification en base locale</tspan></text></g><g><rect class="note" height="39" width="513" stroke="#666" fill="#EDF2AE" y="365" x="50"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="370" x="307"><tspan x="307">Authentification par clé (recommandée)</tspan></text></g><g><rect class="note" height="39" width="224" stroke="#666" fill="#EDF2AE" y="510" x="-37"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="515" x="75"><tspan x="75">Déchiffre avec la clé privée</tspan></text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="129" x="305">Je veux me connecter en tant que deploy</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="162" x2="534" y1="162" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="177" x="308">Entrez votre mot de passe</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="210" x2="79" y1="210" x1="537"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="225" x="305">"MonMotDePasse123"</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="258" x2="534" y1="258" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="322" x="308">Connexion acceptée</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="355" x2="79" y1="355" x1="537"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="419" x="305">Je veux me connecter (voici ma clé publique)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="452" x2="534" y1="452" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="467" x="308">Défi chiffré avec ta clé publique</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="500" x2="79" y1="500" x1="537"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="564" x="305">Réponse prouvant la possession de la clé privée</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="597" x2="534" y1="597" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="612" x="308">Connexion acceptée (aucun mot de passe transmis)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="645" x2="79" y1="645" x1="537"></line></svg><section class="chapter"><h4 id="exemple-pratique-ssh" data-toc="exemple-pratique-ssh">Exemple pratique</h4><p id="z8xbny9_78">Configurer le fichier <code class="code" id="z8xbny9_82">~/.ssh/config</code> sur votre machine locale pour simplifier les connexions &agrave; plusieurs serveurs :</p><div class="code-block" data-lang="bash">
+# Éditer ou créer ~/.ssh/config
+nano ~/.ssh/config
+</div><div class="code-block" data-lang="bash">
+# Serveur de production
+Host prod
+    HostName 203.0.113.10
+    User deploy
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_prod
+
+# Serveur de staging
+Host staging
+    HostName 203.0.113.20
+    User deploy
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_staging
+
+# Valeurs par défaut pour tous les serveurs
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+</div><div class="code-block" data-lang="bash">
+# Avec cette configuration, au lieu de :
+ssh -i ~/.ssh/id_ed25519_prod -p 2222 deploy@203.0.113.10
+
+# Vous pouvez simplement taper :
+ssh prod
+
+# Et pour transférer des fichiers :
+scp mon-fichier.tar.gz prod:/var/www/app/
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="z8xbny9_83">Votre &eacute;quipe utilise un serveur de staging accessible en SSH. Actuellement, l'authentification par mot de passe est activ&eacute;e et le compte root peut se connecter. Vous avez d&eacute;couvert dans les logs que le serveur subit des centaines de tentatives de connexion par force brute chaque heure.</p><p id="z8xbny9_84">Listez dans l'ordre les &eacute;tapes &agrave; suivre pour s&eacute;curiser cet acc&egrave;s SSH, en pr&eacute;cisant pour chaque &eacute;tape les risques si elle est omise ou r&eacute;alis&eacute;e dans le mauvais ordre.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><p id="z8xbny9_86">L'ordre des &eacute;tapes est crucial : une erreur de s&eacute;quen&ccedil;age peut vous emp&ecirc;cher d&eacute;finitivement d'acc&eacute;der au serveur.</p><p id="z8xbny9_87"><span class="control" id="z8xbny9_101">&Eacute;tape 1 &mdash; G&eacute;n&eacute;rer et d&eacute;ployer les cl&eacute;s SSH (avant toute modification)</span></p><div class="code-block" data-lang="bash">
+# Sur votre machine locale
+ssh-keygen -t ed25519 -C &quot;staging-acces&quot;
+ssh-copy-id deploy@staging-server
+</div><p id="z8xbny9_89">Risque si omis : si vous d&eacute;sactivez les mots de passe avant d'avoir les cl&eacute;s en place, vous ne pouvez plus vous connecter.</p><p id="z8xbny9_90"><span class="control" id="z8xbny9_102">&Eacute;tape 2 &mdash; V&eacute;rifier que la connexion par cl&eacute; fonctionne</span></p><div class="code-block" data-lang="bash">
+# Depuis un nouveau terminal (sans fermer le précédent)
+ssh deploy@staging-server
+# Doit fonctionner sans mot de passe
+</div><p id="z8xbny9_92">Risque si omis : vous pensez avoir configur&eacute; les cl&eacute;s correctement, mais peut-&ecirc;tre un probl&egrave;me de permissions ou de chemin emp&ecirc;che la connexion.</p><p id="z8xbny9_93"><span class="control" id="z8xbny9_103">&Eacute;tape 3 &mdash; Modifier sshd_config</span></p><div class="code-block" data-lang="bash">
+sudo nano /etc/ssh/sshd_config
+# PermitRootLogin no
+# PasswordAuthentication no
+</div><p id="z8xbny9_95"><span class="control" id="z8xbny9_104">&Eacute;tape 4 &mdash; Valider et red&eacute;marrer SSH</span></p><div class="code-block" data-lang="bash">
+sudo sshd -t
+sudo systemctl restart sshd
+</div><p id="z8xbny9_97"><span class="control" id="z8xbny9_105">&Eacute;tape 5 &mdash; Tester depuis un troisi&egrave;me terminal</span></p><div class="code-block" data-lang="bash">
+# Nouvelle connexion pour s'assurer que tout fonctionne
+ssh deploy@staging-server
+# Tenter une connexion root (doit échouer)
+ssh root@staging-server
+</div><p id="z8xbny9_99"><span class="control" id="z8xbny9_106">R&eacute;sultat attendu :</span> les tentatives de force brute continuent d'arriver (les robots ne savent pas que vous avez chang&eacute; la configuration), mais elles &eacute;chouent toutes car l'authentification par mot de passe est d&eacute;sactiv&eacute;e.</p></div></div></section></section></section><section class="chapter"><h3 id="pare-feu-avec-ufw" data-toc="pare-feu-avec-ufw">Pare-feu avec ufw</h3><p id="z8xbny9_107">Un serveur Linux sans pare-feu expose tous ses ports &agrave; l'internet entier. C'est comme installer une porte blind&eacute;e &agrave; votre appartement mais laisser toutes les fen&ecirc;tres grandes ouvertes. Le pare-feu d&eacute;cide quels ports sont accessibles depuis l'ext&eacute;rieur.</p><p id="z8xbny9_108"><code class="code" id="z8xbny9_123">ufw</code> (Uncomplicated Firewall) est l'interface simplifi&eacute;e d'iptables, le pare-feu du noyau Linux. Son nom r&eacute;sume bien sa philosophie : rendre la configuration du pare-feu accessible sans formation approfondie.</p><p id="z8xbny9_109"><span class="control" id="z8xbny9_124">Commandes essentielles :</span></p><div class="code-block" data-lang="bash">
+# Vérifier l'état du pare-feu
+sudo ufw status
+# Résultat possible : &quot;Status: inactive&quot; ou &quot;Status: active&quot;
+
+sudo ufw status verbose
+# Affiche les règles détaillées
+
+# Activer ufw
+# ATTENTION : faites cela après avoir autorisé SSH !
+sudo ufw enable
+
+# Désactiver ufw (temporairement, pour des tests)
+sudo ufw disable
+</div><p id="z8xbny9_111"><span class="control" id="z8xbny9_125">R&egrave;gles fondamentales :</span></p><div class="code-block" data-lang="bash">
+# Autoriser SSH (indispensable AVANT d'activer ufw)
+sudo ufw allow ssh
+# Équivalent à : sudo ufw allow 22/tcp
+
+# Si vous avez changé le port SSH
+sudo ufw allow 2222/tcp
+
+# Autoriser HTTP et HTTPS
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+# Ou plus court :
+sudo ufw allow 'Nginx Full'   # si nginx est installé
+
+# Autoriser un port spécifique pour une application
+sudo ufw allow 3000/tcp   # application Node.js en dev
+
+# Refuser un port
+sudo ufw deny 8080/tcp
+
+# Supprimer une règle
+sudo ufw delete allow 3000/tcp
+</div><p id="z8xbny9_113"><span class="control" id="z8xbny9_126">Configuration typique pour un serveur web :</span></p><div class="code-block" data-lang="bash">
+# Réinitialiser ufw à une configuration vierge
+sudo ufw --force reset
+
+# Politique par défaut : tout refuser en entrée, autoriser en sortie
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Autoriser SSH (TOUJOURS en premier)
+sudo ufw allow ssh
+
+# Autoriser le trafic web
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# Activer le pare-feu
+sudo ufw enable
+
+# Vérifier le résultat
+sudo ufw status numbered
+</div><p id="z8xbny9_115">Le r&eacute;sultat de <code class="code" id="z8xbny9_127">sudo ufw status numbered</code> devrait ressembler &agrave; :</p><div class="code-block" data-lang="none">
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere
+[ 2] 80/tcp                     ALLOW IN    Anywhere
+[ 3] 443/tcp                    ALLOW IN    Anywhere
+[ 4] 22/tcp (v6)                ALLOW IN    Anywhere (v6)
+[ 5] 80/tcp (v6)                ALLOW IN    Anywhere (v6)
+[ 6] 443/tcp (v6)               ALLOW IN    Anywhere (v6)
+</div><p id="z8xbny9_117"><span class="control" id="z8xbny9_128">Restreindre par adresse IP source :</span></p><div class="code-block" data-lang="bash">
+# Autoriser l'accès à la base de données uniquement
+# depuis l'IP du serveur applicatif
+sudo ufw allow from 10.0.0.5 to any port 5432
+
+# Autoriser SSH uniquement depuis votre bureau
+sudo ufw allow from 203.0.113.50 to any port 22
+sudo ufw deny 22/tcp   # refuser SSH depuis partout ailleurs
+</div><p id="z8xbny9_119"><span class="control" id="z8xbny9_129">Diagramme : pare-feu ufw en action</span></p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 616.46875 486"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="616.46875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_F_0" d="M103.519,216L117.176,205.833C130.833,195.667,158.147,175.333,178.338,170.963C198.529,166.592,211.597,178.185,224.166,189.335C236.735,200.485,248.805,211.192,254.84,216.546L260.875,221.9"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_F_1" d="M126.5,220.946L136.327,217.289C146.154,213.631,165.807,206.315,181.621,205.334C197.435,204.353,209.409,209.706,220.774,214.787C232.139,219.868,242.896,224.677,248.274,227.081L253.652,229.486"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_F_2" d="M126.5,243L136.327,243C146.154,243,165.807,243,180.589,243.042C195.371,243.083,205.281,243.167,214.525,243.244C223.768,243.322,232.345,243.394,236.634,243.43L240.922,243.466"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_F_3" d="M126.5,265.054L136.327,268.711C146.154,272.369,165.807,279.685,181.621,280.749C197.435,281.814,209.409,276.627,220.771,271.706C232.133,266.785,242.883,262.128,248.258,259.8L253.633,257.472"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_F_4" d="M103.519,270L117.176,280.167C130.833,290.333,158.147,310.667,178.338,315.12C198.529,319.574,211.597,308.149,224.162,297.162C236.728,286.175,248.792,275.627,254.824,270.353L260.856,265.079"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_SSH_5" d="M297.459,215.396L310.408,185.33C323.358,155.264,349.257,95.132,366.923,65.066C384.589,35,394.021,35,402.786,35C411.552,35,419.651,35,423.701,35L427.75,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_HTTP_6" d="M303.994,221.931L315.854,208.109C327.714,194.287,351.435,166.644,369.802,152.822C388.168,139,401.18,139,413.525,139C425.87,139,437.548,139,443.387,139L449.227,139"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_HTTPS_7" d="M325.563,243.5L333.828,243.417C342.094,243.333,358.625,243.167,373.046,243.083C387.467,243,399.779,243,411.423,243C423.068,243,434.046,243,439.535,243L445.023,243"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_DB1_8" d="M303.994,265.069L315.854,278.724C327.714,292.379,351.435,319.69,368.864,333.345C386.292,347,397.427,347,407.896,347C418.365,347,428.167,347,433.068,347L437.969,347"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_DB2_9" d="M297.459,271.604L310.408,301.503C323.358,331.403,349.257,391.201,366.381,421.101C383.505,451,391.854,451,399.536,451C407.219,451,414.234,451,417.742,451L421.25,451"></path></g><g class="edgeLabels"><g transform="translate(185.4609375, 155)" class="edgeLabel"><g transform="translate(-25.546875, -12)" class="label"><foreignObject height="24" width="51.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 22</p></span></div></foreignObject></g></g><g transform="translate(185.4609375, 199)" class="edgeLabel"><g transform="translate(-25.546875, -12)" class="label"><foreignObject height="24" width="51.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 80</p></span></div></foreignObject></g></g><g transform="translate(185.4609375, 243)" class="edgeLabel"><g transform="translate(-29.7578125, -12)" class="label"><foreignObject height="24" width="59.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 443</p></span></div></foreignObject></g></g><g transform="translate(185.4609375, 287)" class="edgeLabel"><g transform="translate(-33.9609375, -12)" class="label"><foreignObject height="24" width="67.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 3306</p></span></div></foreignObject></g></g><g transform="translate(185.4609375, 331)" class="edgeLabel"><g transform="translate(-33.9609375, -12)" class="label"><foreignObject height="24" width="67.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Port 5432</p></span></div></foreignObject></g></g><g transform="translate(375.15625, 35)" class="edgeLabel"><g transform="translate(-25.09375, -12)" class="label"><foreignObject height="24" width="50.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>ALLOW</p></span></div></foreignObject></g></g><g transform="translate(375.15625, 139)" class="edgeLabel"><g transform="translate(-25.09375, -12)" class="label"><foreignObject height="24" width="50.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>ALLOW</p></span></div></foreignObject></g></g><g transform="translate(375.15625, 243)" class="edgeLabel"><g transform="translate(-25.09375, -12)" class="label"><foreignObject height="24" width="50.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>ALLOW</p></span></div></foreignObject></g></g><g transform="translate(375.15625, 347)" class="edgeLabel"><g transform="translate(-18.9140625, -12)" class="label"><foreignObject height="24" width="37.828125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>DENY</p></span></div></foreignObject></g></g><g transform="translate(375.15625, 451)" class="edgeLabel"><g transform="translate(-18.9140625, -12)" class="label"><foreignObject height="24" width="37.828125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>DENY</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(67.25, 243)" id="flowchart-I-1382" class="node default"><rect height="54" width="118.5" y="-27" x="-59.25" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-29.25, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="58.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Internet</p></span></div></foreignObject></g></g><g transform="translate(284.7421875, 243)" id="flowchart-F-1383" class="node default"><polygon style="fill:#ffd !important;stroke:#aa0 !important" transform="translate(-40.3203125,40.3203125)" class="label-container" points="40.3203125,0 80.640625,-40.3203125 40.3203125,-80.640625 0,-40.3203125"></polygon><g transform="translate(-13.3203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="26.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>ufw</p></span></div></foreignObject></g></g><g transform="translate(516.859375, 35)" id="flowchart-SSH-1393" class="node default"><rect height="54" width="170.21875" y="-27" x="-85.109375" data-et="node" data-id="abc" style="fill:#dfd !important;stroke:#0a0 !important" class="basic label-container"></rect><g transform="translate(-55.109375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="110.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Service SSH :22</p></span></div></foreignObject></g></g><g transform="translate(516.859375, 139)" id="flowchart-HTTP-1395" class="node default"><rect height="54" width="127.265625" y="-27" x="-63.6328125" data-et="node" data-id="abc" style="fill:#dfd !important;stroke:#0a0 !important" class="basic label-container"></rect><g transform="translate(-33.6328125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="67.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Nginx :80</p></span></div></foreignObject></g></g><g transform="translate(516.859375, 243)" id="flowchart-HTTPS-1397" class="node default"><rect height="54" width="135.671875" y="-27" x="-67.8359375" data-et="node" data-id="abc" style="fill:#dfd !important;stroke:#0a0 !important" class="basic label-container"></rect><g transform="translate(-37.8359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="75.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Nginx :443</p></span></div></foreignObject></g></g><g transform="translate(516.859375, 347)" id="flowchart-DB1-1399" class="node default"><rect height="54" width="149.78125" y="-27" x="-74.890625" data-et="node" data-id="abc" style="fill:#fdd !important;stroke:#a00 !important" class="basic label-container"></rect><g transform="translate(-44.890625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="89.78125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>MySQL :3306</p></span></div></foreignObject></g></g><g transform="translate(516.859375, 451)" id="flowchart-DB2-1401" class="node default"><rect height="54" width="183.21875" y="-27" x="-91.609375" data-et="node" data-id="abc" style="fill:#fdd !important;stroke:#a00 !important" class="basic label-container"></rect><g transform="translate(-61.609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="123.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>PostgreSQL :5432</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="exemple-pratique-ufw" data-toc="exemple-pratique-ufw">Exemple pratique</h4><p id="z8xbny9_130">Configuration compl&egrave;te pour un serveur h&eacute;bergeant une application Node.js avec Nginx comme reverse proxy et PostgreSQL :</p><div class="code-block" data-lang="bash">
+# Partir d'une config propre
+sudo ufw --force reset
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# SSH : toujours en premier !
+sudo ufw allow 2222/tcp    # port SSH personnalisé
+
+# Trafic web public
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# PostgreSQL : uniquement depuis le localhost
+# (pas besoin de règle ufw, pg écoute sur 127.0.0.1 par défaut)
+
+# Node.js : uniquement accessible via Nginx (pas depuis l'extérieur)
+# Le port 3000 n'est pas ouvert dans ufw
+
+# Activer
+sudo ufw enable
+sudo ufw status verbose
+</div><p id="z8xbny9_132">Dans cette configuration, Node.js &eacute;coute sur <code class="code" id="z8xbny9_133">localhost:3000</code> et n'est pas accessible directement depuis l'internet. Nginx re&ccedil;oit les requ&ecirc;tes sur le port 443, puis les transmet en interne &agrave; Node.js.</p></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="z8xbny9_134">Votre serveur h&eacute;berge les services suivants :</p><ul class="list _bullet" id="z8xbny9_135"><li class="list__item" id="z8xbny9_138"><p id="z8xbny9_143">Nginx (reverse proxy sur les ports 80 et 443)</p></li><li class="list__item" id="z8xbny9_139"><p id="z8xbny9_144">Une API Java Spring Boot sur le port 8080 (acc&egrave;s interne uniquement)</p></li><li class="list__item" id="z8xbny9_140"><p id="z8xbny9_145">PostgreSQL sur le port 5432 (acc&egrave;s depuis le serveur de BDD distant <code class="code" id="z8xbny9_146">10.0.1.50</code> uniquement)</p></li><li class="list__item" id="z8xbny9_141"><p id="z8xbny9_147">Un serveur Redis sur le port 6379 (acc&egrave;s interne uniquement)</p></li><li class="list__item" id="z8xbny9_142"><p id="z8xbny9_148">SSH sur le port 22</p></li></ul><p id="z8xbny9_136">&Eacute;crivez la s&eacute;quence compl&egrave;te de commandes ufw pour configurer le pare-feu de ce serveur.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Réinitialiser et définir les politiques par défaut
+sudo ufw --force reset
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# 2. SSH en premier (indispensable !)
+sudo ufw allow 22/tcp
+
+# 3. Trafic web public via Nginx
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# 4. PostgreSQL depuis le serveur de BDD uniquement
+sudo ufw allow from 10.0.1.50 to any port 5432
+
+# 5. Spring Boot (port 8080) et Redis (port 6379) : PAS de règle ufw
+# Ces services écoutent sur localhost et ne sont jamais
+# exposés directement à l'extérieur.
+
+# 6. Activer le pare-feu
+sudo ufw enable
+
+# 7. Vérifier
+sudo ufw status numbered
+</div><p id="z8xbny9_150"><span class="control" id="z8xbny9_154">R&eacute;sultat attendu :</span></p><div class="code-block" data-lang="none">
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere
+[ 2] 80/tcp                     ALLOW IN    Anywhere
+[ 3] 443/tcp                    ALLOW IN    Anywhere
+[ 4] 5432/tcp                   ALLOW IN    10.0.1.50
+</div><p id="z8xbny9_152"><span class="control" id="z8xbny9_155">Explication :</span> Les ports 8080 et 6379 ne sont pas dans la liste des r&egrave;gles. Cela signifie que toute tentative de connexion depuis l'ext&eacute;rieur sur ces ports sera silencieusement rejet&eacute;e par la r&egrave;gle <code class="code" id="z8xbny9_156">default deny incoming</code>. En revanche, les processus qui tournent sur le serveur lui-m&ecirc;me peuvent communiquer sur ces ports via <code class="code" id="z8xbny9_157">localhost</code> sans passer par ufw.</p></div></div></section></section></section><section class="chapter"><h3 id="maintenir-le-syst-me-jour" data-toc="maintenir-le-syst-me-jour">Maintenir le syst&egrave;me &agrave; jour</h3><p id="z8xbny9_158">Les mises &agrave; jour de s&eacute;curit&eacute; corrigent des failles d&eacute;couvertes dans les logiciels. Un syst&egrave;me non mis &agrave; jour est un syst&egrave;me dont toutes les failles connues restent exploitables. La bonne pratique est de mettre &agrave; jour r&eacute;guli&egrave;rement, id&eacute;alement de fa&ccedil;on automatique pour les correctifs de s&eacute;curit&eacute;.</p><p id="z8xbny9_159"><span class="control" id="z8xbny9_169">Mises &agrave; jour manuelles :</span></p><div class="code-block" data-lang="bash">
+# Mettre à jour la liste des paquets disponibles
+sudo apt update
+
+# Appliquer les mises à jour disponibles
+sudo apt upgrade -y
+
+# Mettre à jour un paquet spécifique
+sudo apt install --only-upgrade nginx
+
+# Voir les mises à jour de sécurité disponibles
+apt list --upgradable 2&gt;/dev/null | grep -i security
+
+# Supprimer les paquets inutiles (libèrent de l'espace et réduisent
+# la surface d'attaque)
+sudo apt autoremove -y
+</div><p id="z8xbny9_161"><span class="control" id="z8xbny9_170">Mises &agrave; jour automatiques de s&eacute;curit&eacute; :</span></p><div class="code-block" data-lang="bash">
+# Installer le paquet de mises à jour automatiques
+sudo apt install unattended-upgrades -y
+
+# Configurer les mises à jour automatiques
+sudo dpkg-reconfigure -plow unattended-upgrades
+
+# Vérifier la configuration
+cat /etc/apt/apt.conf.d/20auto-upgrades
+</div><p id="z8xbny9_163">Le fichier <code class="code" id="z8xbny9_171">/etc/apt/apt.conf.d/20auto-upgrades</code> devrait contenir :</p><div class="code-block" data-lang="none">
+APT::Periodic::Update-Package-Lists &quot;1&quot;;
+APT::Periodic::Unattended-Upgrade &quot;1&quot;;
+</div><p id="z8xbny9_165"><span class="control" id="z8xbny9_172">V&eacute;rifier les red&eacute;marrages requis :</span></p><p id="z8xbny9_166">Certaines mises &agrave; jour (notamment du noyau Linux) n&eacute;cessitent un red&eacute;marrage pour &ecirc;tre effectives.</p><div class="code-block" data-lang="bash">
+# Vérifier si un redémarrage est nécessaire
+ls /var/run/reboot-required 2&gt;/dev/null &amp;&amp; echo &quot;Redémarrage requis&quot;
+
+# Voir quels paquets nécessitent le redémarrage
+cat /var/run/reboot-required.pkgs 2&gt;/dev/null
+</div></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="z8xbny9_173">Vous venez d'obtenir un nouveau VPS Ubuntu 22.04 pour h&eacute;berger l'application web de votre client. Vous recevez les acc&egrave;s root par e-mail depuis l'h&eacute;bergeur. L'application est une API Node.js (port 3000) servie par Nginx (ports 80 et 443), avec une base PostgreSQL (port 5432) accessible uniquement depuis le serveur applicatif lui-m&ecirc;me.</p><p id="z8xbny9_174">R&eacute;digez un script Bash <code class="code" id="z8xbny9_177">secure-server.sh</code> qui automatise la s&eacute;curisation initiale du serveur. Le script doit :</p><ol class="list _decimal" id="z8xbny9_175" type="1"><li class="list__item" id="z8xbny9_178"><p id="z8xbny9_184">Cr&eacute;er un utilisateur <code class="code" id="z8xbny9_185">deploy</code> avec les droits sudo.</p></li><li class="list__item" id="z8xbny9_179"><p id="z8xbny9_186">Copier une cl&eacute; SSH publique (pass&eacute;e en argument du script) dans les <code class="code" id="z8xbny9_187">authorized_keys</code> de cet utilisateur.</p></li><li class="list__item" id="z8xbny9_180"><p id="z8xbny9_188">Configurer SSH (d&eacute;sactiver root et authentification par mot de passe).</p></li><li class="list__item" id="z8xbny9_181"><p id="z8xbny9_189">Configurer ufw avec les r&egrave;gles adapt&eacute;es &agrave; ce serveur.</p></li><li class="list__item" id="z8xbny9_182"><p id="z8xbny9_190">Lancer les mises &agrave; jour de s&eacute;curit&eacute;.</p></li><li class="list__item" id="z8xbny9_183"><p id="z8xbny9_191">Afficher un r&eacute;capitulatif des actions effectu&eacute;es.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# secure-server.sh
+# Sécurisation initiale d'un serveur Ubuntu
+# Usage : sudo ./secure-server.sh &lt;chemin-cle-publique&gt;
+# Exemple : sudo ./secure-server.sh /root/.ssh/deploy.pub
+
+set -euo pipefail
+
+# --- Variables ---
+NEW_USER=&quot;deploy&quot;
+SSH_KEY_FILE=&quot;${1:-}&quot;
+SSH_PORT=22
+
+# --- Fonctions utilitaires ---
+log() {
+    echo &quot;[$(date '+%H:%M:%S')] $1&quot;
+}
+
+check_root() {
+    if [[ $EUID -ne 0 ]]; then
+        echo &quot;Ce script doit être exécuté en root.&quot;
+        exit 1
+    fi
+}
+
+check_arg() {
+    if [[ -z &quot;$SSH_KEY_FILE&quot; ]]; then
+        echo &quot;Usage : $0 &lt;chemin-vers-cle-publique&gt;&quot;
+        echo &quot;Exemple : $0 /root/.ssh/id_ed25519.pub&quot;
+        exit 1
+    fi
+
+    if [[ ! -f &quot;$SSH_KEY_FILE&quot; ]]; then
+        echo &quot;Fichier de clé introuvable : $SSH_KEY_FILE&quot;
+        exit 1
+    fi
+}
+
+# --- Étape 1 : Créer l'utilisateur deploy ---
+setup_user() {
+    log &quot;Création de l'utilisateur $NEW_USER...&quot;
+
+    if id &quot;$NEW_USER&quot; &amp;&gt;/dev/null; then
+        log &quot;L'utilisateur $NEW_USER existe déjà.&quot;
+    else
+        adduser --disabled-password --gecos &quot;&quot; &quot;$NEW_USER&quot;
+        log &quot;Utilisateur $NEW_USER créé.&quot;
+    fi
+
+    # Ajouter au groupe sudo
+    usermod -aG sudo &quot;$NEW_USER&quot;
+
+    # Permettre sudo sans mot de passe pour les déploiements
+    echo &quot;$NEW_USER ALL=(ALL) NOPASSWD: /usr/bin/systemctl&quot; \
+        &gt; /etc/sudoers.d/&quot;$NEW_USER&quot;
+    chmod 440 /etc/sudoers.d/&quot;$NEW_USER&quot;
+
+    log &quot;Droits sudo configurés pour $NEW_USER.&quot;
+}
+
+# --- Étape 2 : Configurer la clé SSH ---
+setup_ssh_key() {
+    log &quot;Installation de la clé SSH...&quot;
+
+    local ssh_dir=&quot;/home/$NEW_USER/.ssh&quot;
+    local auth_keys=&quot;$ssh_dir/authorized_keys&quot;
+
+    mkdir -p &quot;$ssh_dir&quot;
+    cp &quot;$SSH_KEY_FILE&quot; &quot;$auth_keys&quot;
+    chmod 700 &quot;$ssh_dir&quot;
+    chmod 600 &quot;$auth_keys&quot;
+    chown -R &quot;$NEW_USER:$NEW_USER&quot; &quot;$ssh_dir&quot;
+
+    log &quot;Clé SSH installée dans $auth_keys.&quot;
+}
+
+# --- Étape 3 : Durcir SSH ---
+harden_ssh() {
+    log &quot;Configuration de SSH...&quot;
+
+    # Sauvegarder la configuration originale
+    cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+
+    # Modifier les directives importantes
+    sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' \
+        /etc/ssh/sshd_config
+    sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' \
+        /etc/ssh/sshd_config
+    sed -i \
+        's/^#\?ChallengeResponseAuthentication.*/\
+ChallengeResponseAuthentication no/' \
+        /etc/ssh/sshd_config
+
+    # Valider la configuration avant de redémarrer
+    if sshd -t; then
+        systemctl restart sshd
+        log &quot;SSH sécurisé et redémarré.&quot;
+    else
+        log &quot;Erreur dans la configuration SSH. Restauration...&quot;
+        cp /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
+        exit 1
+    fi
+}
+
+# --- Étape 4 : Configurer ufw ---
+setup_firewall() {
+    log &quot;Configuration du pare-feu ufw...&quot;
+
+    # S'assurer que ufw est installé
+    apt-get install -y ufw -qq
+
+    # Réinitialiser et définir les politiques
+    ufw --force reset
+    ufw default deny incoming
+    ufw default allow outgoing
+
+    # SSH en premier
+    ufw allow &quot;$SSH_PORT&quot;/tcp
+
+    # Trafic web
+    ufw allow 80/tcp
+    ufw allow 443/tcp
+
+    # Activer sans confirmation interactive
+    ufw --force enable
+
+    log &quot;Pare-feu activé.&quot;
+}
+
+# --- Étape 5 : Mises à jour de sécurité ---
+update_system() {
+    log &quot;Mise à jour du système...&quot;
+
+    apt-get update -qq
+    apt-get upgrade -y -qq
+    apt-get install -y unattended-upgrades -qq
+    dpkg-reconfigure -plow unattended-upgrades &lt;&lt;&lt; &quot;yes&quot;
+    apt-get autoremove -y -qq
+
+    log &quot;Système mis à jour.&quot;
+}
+
+# --- Récapitulatif ---
+print_summary() {
+    echo &quot;&quot;
+    echo &quot;=============================================&quot;
+    echo &quot;  Sécurisation initiale terminée&quot;
+    echo &quot;=============================================&quot;
+    echo &quot;  Utilisateur créé  : $NEW_USER (groupe sudo)&quot;
+    echo &quot;  Clé SSH           : installée&quot;
+    echo &quot;  SSH root          : désactivé&quot;
+    echo &quot;  Auth. mot de passe: désactivée&quot;
+    echo &quot;  Pare-feu ufw      : actif (SSH, 80, 443)&quot;
+    echo &quot;  Mises à jour      : appliquées&quot;
+    echo &quot;&quot;
+    echo &quot;  PROCHAINE ETAPE : testez la connexion SSH&quot;
+    echo &quot;  depuis un autre terminal AVANT de fermer&quot;
+    echo &quot;  cette session :&quot;
+    echo &quot;  ssh $NEW_USER@\$(hostname -I | awk '{print \$1}')&quot;
+    echo &quot;=============================================&quot;
+}
+
+# --- Point d'entrée ---
+check_root
+check_arg
+setup_user
+setup_ssh_key
+harden_ssh
+setup_firewall
+update_system
+print_summary
+</div><p id="z8xbny9_193"><span class="control" id="z8xbny9_196">Pour l'utiliser :</span></p><div class="code-block" data-lang="bash">
+# Générer une clé SSH sur votre machine locale
+ssh-keygen -t ed25519 -C &quot;deploy-prod&quot;
+
+# Copier la clé publique sur le serveur root
+scp ~/.ssh/id_ed25519.pub root@votre-serveur:/root/deploy.pub
+
+# Exécuter le script
+ssh root@votre-serveur
+chmod +x secure-server.sh
+sudo ./secure-server.sh /root/deploy.pub
+
+# Tester dans un autre terminal AVANT de fermer la session root
+ssh -i ~/.ssh/id_ed25519 deploy@votre-serveur
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="z8xbny9_197">Cette partie a pos&eacute; les fondations de la s&eacute;curit&eacute; d'un serveur Linux. Le principe directeur est simple : r&eacute;duire la surface d'attaque. Moins il y a de portes d'entr&eacute;e possibles, moins un attaquant a de chances de trouver une faille exploitable.</p><p id="z8xbny9_198">Les trois couches que vous venez de configurer &mdash; gestion des utilisateurs, durcissement SSH, pare-feu &mdash; constituent le minimum absolu avant de mettre un serveur en production. Dans la partie suivante, vous allez compl&eacute;ter ce dispositif en ajoutant la derni&egrave;re couche essentielle : le chiffrement des communications entre vos utilisateurs et votre application gr&acirc;ce aux certificats SSL/TLS.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-18-00.html" class="navigation-links__prev">Module 18 &ndash; S&eacute;curit&eacute; de base</a><a href="module-18-02.html" class="navigation-links__next">Certificats SSL/TLS</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

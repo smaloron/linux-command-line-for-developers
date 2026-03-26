@@ -1,0 +1,447 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.172983"><title>TP : Atelier productivit&eacute; terminal &mdash; optimiser son environnement de travail | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-audit-de-l-environnement-existant","level":0,"title":"Étape 1 : Audit de l\u0027environnement existant","anchor":"#tape-1-audit-de-l-environnement-existant"},{"id":"tape-2-installation-des-outils","level":0,"title":"Étape 2 : Installation des outils","anchor":"#tape-2-installation-des-outils"},{"id":"tape-3-configuration-de-l-environnement","level":0,"title":"Étape 3 : Configuration de l\u0027environnement","anchor":"#tape-3-configuration-de-l-environnement"},{"id":"tape-4-v-rification-et-test-de-la-configuration","level":0,"title":"Étape 4 : Vérification et test de la configuration","anchor":"#tape-4-v-rification-et-test-de-la-configuration"},{"id":"tape-5-script-de-setup-automatis","level":0,"title":"Étape 5 : Script de setup automatisé","anchor":"#tape-5-script-de-setup-automatis"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Atelier productivit&eacute; terminal &mdash; optimiser son environnement de travail | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-19-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Atelier productivit&eacute; terminal &mdash; optimiser son environnement de travail | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-19-99-tp.html#webpage",
+    "url": "writerside-documentation/module-19-99-tp.html",
+    "name": "TP : Atelier productivit&eacute; terminal &mdash; optimiser son environnement de travail | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-19-99-TP" data-main-title="TP : Atelier productivité terminal — optimiser son environnement de travail" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-19-00.md|Module 19 — Outils et productivité"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-19-99-TP" id="module-19-99-TP.md">TP : Atelier productivité terminal — optimiser son environnement de travail</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-hl7x8i_14">Vous venez d'int&eacute;grer une startup en tant que d&eacute;veloppeur full-stack. Votre premier jour commence par une mauvaise nouvelle : le d&eacute;veloppeur que vous remplacez a laiss&eacute; son poste de travail dans un &eacute;tat minimum &mdash; aucune configuration personnalis&eacute;e, historique non configur&eacute;, aucun outil de productivit&eacute; install&eacute;.</p><p id="-hl7x8i_15">Votre responsable technique vous donne deux heures pour prendre en main votre environnement de travail et montrer que vous &ecirc;tes op&eacute;rationnel. La bonne nouvelle : vous avez les droits <code class="code" id="-hl7x8i_17">sudo</code> sur la machine de d&eacute;veloppement.</p><p id="-hl7x8i_16">&Agrave; la fin de ce TP, votre terminal sera configur&eacute; de mani&egrave;re professionnelle, avec les outils modernes install&eacute;s, un <code class="code" id="-hl7x8i_18">tmux</code> op&eacute;rationnel, et un script de configuration qui vous permettra de reproduire ce setup sur n'importe quelle machine en moins de dix minutes.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ol class="list _decimal" id="-hl7x8i_19" type="1"><li class="list__item" id="-hl7x8i_20"><p id="-hl7x8i_25">Configurer l'historique Bash de mani&egrave;re professionnelle</p></li><li class="list__item" id="-hl7x8i_21"><p id="-hl7x8i_26">Installer et configurer <code class="code" id="-hl7x8i_27">tmux</code> pour un usage quotidien</p></li><li class="list__item" id="-hl7x8i_22"><p id="-hl7x8i_28">Installer les outils modernes (<code class="code" id="-hl7x8i_29">bat</code>, <code class="code" id="-hl7x8i_30">ripgrep</code>, <code class="code" id="-hl7x8i_31">fd</code>, <code class="code" id="-hl7x8i_32">fzf</code>)</p></li><li class="list__item" id="-hl7x8i_23"><p id="-hl7x8i_33">&Eacute;crire des alias et fonctions utiles dans <code class="code" id="-hl7x8i_34">~/.bashrc</code></p></li><li class="list__item" id="-hl7x8i_24"><p id="-hl7x8i_35">Cr&eacute;er un script de setup automatis&eacute; et r&eacute;utilisable</p></li></ol></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-hl7x8i_36">2h30 &agrave; 3h</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-hl7x8i_37"><li class="list__item" id="-hl7x8i_39"><p id="-hl7x8i_43">Machine Linux avec Ubuntu 22.04 ou sup&eacute;rieur (ou WSL 2)</p></li><li class="list__item" id="-hl7x8i_40"><p id="-hl7x8i_44">Droits <code class="code" id="-hl7x8i_45">sudo</code></p></li><li class="list__item" id="-hl7x8i_41"><p id="-hl7x8i_46">Connexion internet</p></li><li class="list__item" id="-hl7x8i_42"><p id="-hl7x8i_47">Connaissances des modules pr&eacute;c&eacute;dents (shell, scripting Bash)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-audit-de-l-environnement-existant" data-toc="tape-1-audit-de-l-environnement-existant">&Eacute;tape 1 : Audit de l'environnement existant</h2><p id="-hl7x8i_48">Avant de modifier quoi que ce soit, vous allez faire un &eacute;tat des lieux. Cette habitude professionnelle vous &eacute;vitera de casser ce qui fonctionnait.</p><section class="chapter"><h3 id="1-1-audit-du-shell-et-de-l-historique" data-toc="1-1-audit-du-shell-et-de-l-historique">1.1 Audit du shell et de l'historique</h3><div class="code-block" data-lang="bash">
+# Vérifier le shell actif
+echo $SHELL
+
+# Vérifier la version de Bash
+bash --version
+
+# Consulter la configuration actuelle de l'historique
+echo &quot;HISTSIZE=$HISTSIZE&quot;
+echo &quot;HISTFILESIZE=$HISTFILESIZE&quot;
+echo &quot;HISTCONTROL=$HISTCONTROL&quot;
+
+# Combien d'entrées dans l'historique actuel ?
+history | wc -l
+
+# Voir les 10 dernières commandes
+history 10
+</div></section><section class="chapter"><h3 id="1-2-audit-des-outils-disponibles" data-toc="1-2-audit-des-outils-disponibles">1.2 Audit des outils disponibles</h3><div class="code-block" data-lang="bash">
+# Vérifier quels outils modernes sont déjà installés
+for tool in bat batcat rg fd fdfind fzf tmux zoxide eza exa; do
+    if command -v &quot;$tool&quot; &amp;&gt;/dev/null; then
+        echo &quot;[OK] $tool : $(command -v $tool)&quot;
+    else
+        echo &quot;[--] $tool : non installé&quot;
+    fi
+done
+</div><p id="-hl7x8i_54">Notez les outils manquants. Vous les installerez &agrave; l'&eacute;tape 2.</p></section><section class="chapter"><h3 id="1-3-audit-de-la-configuration-shell" data-toc="1-3-audit-de-la-configuration-shell">1.3 Audit de la configuration shell</h3><div class="code-block" data-lang="bash">
+# Afficher le contenu actuel de ~/.bashrc
+cat ~/.bashrc
+
+# Y a-t-il des alias définis ?
+alias
+
+# Y a-t-il un ~/.tmux.conf ?
+ls -la ~/.tmux.conf 2&gt;/dev/null || echo &quot;Pas de .tmux.conf&quot;
+</div></section></section><section class="chapter"><h2 id="tape-2-installation-des-outils" data-toc="tape-2-installation-des-outils">&Eacute;tape 2 : Installation des outils</h2><p id="-hl7x8i_57">Vous allez installer les outils manquants identifi&eacute;s &agrave; l'&eacute;tape 1.</p><section class="chapter"><h3 id="2-1-outils-modernes-via-apt" data-toc="2-1-outils-modernes-via-apt">2.1 Outils modernes via apt</h3><div class="code-block" data-lang="bash">
+# Mettre à jour la liste des paquets
+sudo apt update
+
+# Installer les outils disponibles dans les dépôts Ubuntu
+sudo apt install -y \
+    bat \
+    ripgrep \
+    fd-find \
+    fzf \
+    tmux \
+    tree \
+    htop \
+    jq
+</div></section><section class="chapter"><h3 id="2-2-v-rification-post-installation" data-toc="2-2-v-rification-post-installation">2.2 V&eacute;rification post-installation</h3><div class="code-block" data-lang="bash">
+# bat s'appelle parfois batcat sur Ubuntu 22.04
+which batcat || which bat
+
+# fd s'appelle fdfind sur Ubuntu 22.04
+which fdfind || which fd
+
+# Tester rg
+rg --version
+
+# Tester fzf
+fzf --version
+</div></section><section class="chapter"><h3 id="2-3-r-soudre-les-probl-mes-de-noms" data-toc="2-3-r-soudre-les-probl-mes-de-noms">2.3 R&eacute;soudre les probl&egrave;mes de noms</h3><p id="-hl7x8i_63">Sur Ubuntu, certains paquets ont des noms de commandes diff&eacute;rents pour &eacute;viter les conflits. Vous allez cr&eacute;er des liens symboliques :</p><div class="code-block" data-lang="bash">
+# Créer le répertoire ~/bin si inexistant
+mkdir -p ~/bin
+
+# Créer des liens symboliques pour les commandes renommées
+[ -f &quot;$(which batcat)&quot; ] &amp;&amp; ln -sf &quot;$(which batcat)&quot; ~/bin/bat
+[ -f &quot;$(which fdfind)&quot; ] &amp;&amp; ln -sf &quot;$(which fdfind)&quot; ~/bin/fd
+
+# Vérifier que ~/bin est dans le PATH
+echo $PATH | grep -q &quot;$HOME/bin&quot; || \
+    echo &quot;Ajouter ~/bin au PATH dans ~/.bashrc&quot;
+</div></section></section><section class="chapter"><h2 id="tape-3-configuration-de-l-environnement" data-toc="tape-3-configuration-de-l-environnement">&Eacute;tape 3 : Configuration de l'environnement</h2><p id="-hl7x8i_66">C'est l'&eacute;tape centrale. Vous allez construire votre configuration personnelle. Cr&eacute;ez d'abord une sauvegarde :</p><div class="code-block" data-lang="bash">
+# Sauvegarder la configuration existante
+cp ~/.bashrc ~/.bashrc.backup.$(date +%Y%m%d)
+</div><section class="chapter"><h3 id="3-1-configuration-de-l-historique" data-toc="3-1-configuration-de-l-historique">3.1 Configuration de l'historique</h3><p id="-hl7x8i_73">Ajoutez ces lignes dans votre <code class="code" id="-hl7x8i_76">~/.bashrc</code>:</p><div class="code-block" data-lang="bash">
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === Configuration de l'historique ===
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth
+export HISTTIMEFORMAT=&quot;%Y-%m-%d %H:%M:%S &quot;
+shopt -s histappend
+PROMPT_COMMAND=&quot;history -a; $PROMPT_COMMAND&quot;
+
+EOF
+</div><p id="-hl7x8i_75">L'option <code class="code" id="-hl7x8i_77">PROMPT_COMMAND=&quot;history -a&quot;</code> force la sauvegarde de l'historique apr&egrave;s chaque commande. Ainsi, si vous avez plusieurs terminaux ouverts, les commandes de chacun sont imm&eacute;diatement disponibles dans les autres.</p></section><section class="chapter"><h3 id="3-2-configuration-du-path-et-des-alias" data-toc="3-2-configuration-du-path-et-des-alias">3.2 Configuration du PATH et des alias</h3><div class="code-block" data-lang="bash">
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === PATH ===
+export PATH=&quot;$HOME/bin:$PATH&quot;
+
+# === Alias essentiels ===
+# Navigation
+alias ll='ls -lah'
+alias la='ls -A'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Outils modernes (si disponibles)
+command -v bat   &amp;&gt;/dev/null &amp;&amp; alias cat='bat --pager=never'
+command -v eza   &amp;&gt;/dev/null &amp;&amp; alias ls='eza'
+command -v fd    &amp;&gt;/dev/null || \
+command -v fdfind &amp;&gt;/dev/null &amp;&amp; alias fd='fdfind'
+
+# Git
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph --all'
+
+# Docker
+alias dc='docker compose'
+alias dps='docker ps --format \
+    &quot;table {{.Names}}\t{{.Status}}\t{{.Ports}}&quot;'
+alias dlog='docker logs -f'
+
+# Sécurité
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+
+EOF
+</div></section><section class="chapter"><h3 id="3-3-fonctions-utiles" data-toc="3-3-fonctions-utiles">3.3 Fonctions utiles</h3><div class="code-block" data-lang="bash">
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === Fonctions ===
+
+# Créer un répertoire et y naviguer
+mkcd() {
+    mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;
+}
+
+# Chercher dans l'historique
+hgrep() {
+    history | grep &quot;$1&quot;
+}
+
+# Extraire n'importe quelle archive
+extract() {
+    case &quot;$1&quot; in
+        *.tar.gz|*.tgz)  tar -xzf &quot;$1&quot;  ;;
+        *.tar.bz2|*.tbz) tar -xjf &quot;$1&quot;  ;;
+        *.tar.xz)        tar -xJf &quot;$1&quot;  ;;
+        *.tar)           tar -xf  &quot;$1&quot;  ;;
+        *.zip)           unzip    &quot;$1&quot;  ;;
+        *.gz)            gunzip   &quot;$1&quot;  ;;
+        *.bz2)           bunzip2  &quot;$1&quot;  ;;
+        *.xz)            unxz     &quot;$1&quot;  ;;
+        *)
+            echo &quot;Format non supporté : $1&quot; &gt;&amp;2
+            return 1
+            ;;
+    esac
+}
+
+# Résumé rapide de l'état du système
+sysinfo() {
+    echo &quot;=== Charge ===&quot;
+    uptime
+    echo &quot;&quot;
+    echo &quot;=== Mémoire ===&quot;
+    free -h
+    echo &quot;&quot;
+    echo &quot;=== Disque ===&quot;
+    df -h /
+}
+
+EOF
+</div></section><section class="chapter"><h3 id="3-4-int-gration-de-fzf" data-toc="3-4-int-gration-de-fzf">3.4 Int&eacute;gration de fzf</h3><div class="code-block" data-lang="bash">
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# === Intégration fzf ===
+if [ -f /usr/share/doc/fzf/examples/key-bindings.bash ]; then
+    source /usr/share/doc/fzf/examples/key-bindings.bash
+fi
+if [ -f /usr/share/bash-completion/completions/fzf ]; then
+    source /usr/share/bash-completion/completions/fzf
+fi
+
+# Configuration fzf : aperçu avec bat
+export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+if command -v bat &amp;&gt;/dev/null; then
+    export FZF_CTRL_T_OPTS=&quot;--preview 'bat --color=always {}'&quot;
+fi
+
+EOF
+</div></section><section class="chapter"><h3 id="3-5-configuration-de-tmux" data-toc="3-5-configuration-de-tmux">3.5 Configuration de tmux</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/.tmux.conf &lt;&lt; 'EOF'
+# Touche préfixe : Ctrl+A
+unbind C-b
+set-option -g prefix C-a
+bind-key C-a send-prefix
+
+# Activer la souris
+set -g mouse on
+
+# Numérotation à partir de 1
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Historique étendu
+set -g history-limit 50000
+
+# Recharger la configuration
+bind r source-file ~/.tmux.conf \; \
+    display-message &quot;Config rechargée !&quot;
+
+# Barre de statut
+set -g status-left &quot;[#S] &quot;
+set -g status-right &quot; %H:%M %d/%m &quot;
+set -g status-style bg=colour235,fg=colour250
+
+# Navigation entre les panneaux avec Alt+flèches
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D
+
+EOF
+</div></section></section><section class="chapter"><h2 id="tape-4-v-rification-et-test-de-la-configuration" data-toc="tape-4-v-rification-et-test-de-la-configuration">&Eacute;tape 4 : V&eacute;rification et test de la configuration</h2><section class="chapter"><h3 id="4-1-recharger-la-configuration" data-toc="4-1-recharger-la-configuration">4.1 Recharger la configuration</h3><div class="code-block" data-lang="bash">
+source ~/.bashrc
+</div></section><section class="chapter"><h3 id="4-2-tester-les-alias-et-fonctions" data-toc="4-2-tester-les-alias-et-fonctions">4.2 Tester les alias et fonctions</h3><div class="code-block" data-lang="bash">
+# Tester les alias de navigation
+ll
+gs      # doit retourner &quot;not a git repository&quot; ou l'état git
+
+# Tester mkcd
+mkcd /tmp/test-tp-module19
+pwd     # doit afficher /tmp/test-tp-module19
+cd ~
+
+# Tester extract (créer une archive de test d'abord)
+tar -czf /tmp/test.tar.gz /etc/hosts
+extract /tmp/test.tar.gz   # doit extraire dans le répertoire courant
+
+# Tester sysinfo
+sysinfo
+
+# Tester hgrep
+hgrep &quot;tar&quot;
+</div></section><section class="chapter"><h3 id="4-3-tester-fzf" data-toc="4-3-tester-fzf">4.3 Tester fzf</h3><div class="code-block" data-lang="bash">
+# Ctrl+R : recherche dans l'historique (doit être interactive)
+
+# Ctrl+T : sélection de fichier interactive
+
+# Tester directement
+ls /etc | fzf
+</div></section><section class="chapter"><h3 id="4-4-tester-tmux" data-toc="4-4-tester-tmux">4.4 Tester tmux</h3><div class="code-block" data-lang="bash">
+# Créer une session de test
+tmux new -s test
+
+# Dans la session :
+# Ctrl+A, % pour diviser verticalement
+# Ctrl+A, &quot; pour diviser horizontalement
+# Alt+flèches pour naviguer
+# Ctrl+A, d pour se détacher
+
+# Vérifier que la session persiste
+tmux ls
+
+# Se rattacher
+tmux attach -t test
+</div></section></section><section class="chapter"><h2 id="tape-5-script-de-setup-automatis" data-toc="tape-5-script-de-setup-automatis">&Eacute;tape 5 : Script de setup automatis&eacute;</h2><p id="-hl7x8i_92">La derni&egrave;re &eacute;tape consiste &agrave; packager tout ce travail dans un script r&eacute;utilisable. Ainsi, si vous changez de machine ou configurez un nouveau serveur, vous pouvez reproduire votre environnement en une commande.</p><p id="-hl7x8i_93">Cr&eacute;ez le fichier <code class="code" id="-hl7x8i_97">~/setup-env.sh</code>:</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+set -euo pipefail
+
+# ============================================================
+# Script de configuration de l'environnement de développement
+# Usage : bash setup-env.sh
+# ============================================================
+
+readonly BASHRC=&quot;$HOME/.bashrc&quot;
+readonly TMUX_CONF=&quot;$HOME/.tmux.conf&quot;
+readonly BIN_DIR=&quot;$HOME/bin&quot;
+
+info() { echo &quot;[INFO] $*&quot;; }
+success() { echo &quot;[OK]   $*&quot;; }
+warning() { echo &quot;[WARN] $*&quot;; }
+
+# --- Installation des paquets ---
+install_packages() {
+    info &quot;Mise à jour des paquets...&quot;
+    sudo apt update -q
+
+    local packages=(
+        bat ripgrep fd-find fzf tmux tree htop jq
+    )
+
+    info &quot;Installation des outils...&quot;
+    sudo apt install -y &quot;${packages[@]}&quot;
+    success &quot;Paquets installés&quot;
+}
+
+# --- Création des liens symboliques ---
+create_symlinks() {
+    mkdir -p &quot;$BIN_DIR&quot;
+
+    if command -v batcat &amp;&gt;/dev/null &amp;&amp; ! command -v bat &amp;&gt;/dev/null; then
+        ln -sf &quot;$(which batcat)&quot; &quot;$BIN_DIR/bat&quot;
+        success &quot;Lien bat créé&quot;
+    fi
+
+    if command -v fdfind &amp;&gt;/dev/null &amp;&amp; ! command -v fd &amp;&gt;/dev/null; then
+        ln -sf &quot;$(which fdfind)&quot; &quot;$BIN_DIR/fd&quot;
+        success &quot;Lien fd créé&quot;
+    fi
+}
+
+# --- Configuration de .bashrc ---
+configure_bashrc() {
+    # Sauvegarde
+    cp &quot;$BASHRC&quot; &quot;$BASHRC.backup.$(date +%Y%m%d)&quot; 2&gt;/dev/null || true
+
+    # Vérifier si déjà configuré
+    if grep -q &quot;=== Configuration de l'historique ===&quot; &quot;$BASHRC&quot; 2&gt;/dev/null
+    then
+        warning &quot;.bashrc déjà configuré, ignoré&quot;
+        return
+    fi
+
+    cat &gt;&gt; &quot;$BASHRC&quot; &lt;&lt; 'BASHRC_EOF'
+
+# === Configuration de l'historique ===
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth
+shopt -s histappend
+
+# === PATH ===
+export PATH=&quot;$HOME/bin:$PATH&quot;
+
+# === Alias essentiels ===
+alias ll='ls -lah'
+alias ..='cd ..'
+alias gs='git status'
+alias dc='docker compose'
+command -v bat &amp;&gt;/dev/null &amp;&amp; alias cat='bat --pager=never'
+
+# === Fonctions ===
+mkcd() { mkdir -p &quot;$1&quot; &amp;&amp; cd &quot;$1&quot;; }
+
+BASHRC_EOF
+
+    success &quot;.bashrc configuré&quot;
+}
+
+# --- Configuration de tmux ---
+configure_tmux() {
+    if [ -f &quot;$TMUX_CONF&quot; ]; then
+        warning &quot;~/.tmux.conf existe déjà, ignoré&quot;
+        return
+    fi
+
+    cat &gt; &quot;$TMUX_CONF&quot; &lt;&lt; 'TMUX_EOF'
+unbind C-b
+set-option -g prefix C-a
+bind-key C-a send-prefix
+set -g mouse on
+set -g base-index 1
+set -g history-limit 50000
+bind r source-file ~/.tmux.conf \; display-message &quot;Rechargé !&quot;
+TMUX_EOF
+
+    success &quot;~/.tmux.conf créé&quot;
+}
+
+# --- Main ---
+main() {
+    info &quot;Démarrage de la configuration...&quot;
+    install_packages
+    create_symlinks
+    configure_bashrc
+    configure_tmux
+    info &quot;Rechargez votre shell : source ~/.bashrc&quot;
+    success &quot;Configuration terminée !&quot;
+}
+
+main &quot;$@&quot;
+</div><div class="code-block" data-lang="bash">
+# Rendre le script exécutable
+chmod +x ~/setup-env.sh
+
+# Vérifier sa syntaxe
+bash -n ~/setup-env.sh &amp;&amp; echo &quot;Syntaxe OK&quot;
+</div></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="points-de-validation" data-toc="points-de-validation">Points de validation</h3><p id="-hl7x8i_100">L'objectif de ce TP est autant le r&eacute;sultat que le processus. Voici les points de v&eacute;rification pour valider votre travail.</p><p id="-hl7x8i_101"><span class="control" id="-hl7x8i_109">&Eacute;tape 1 &mdash; Audit</span>:</p><div class="code-block" data-lang="bash">
+# Vérification de l'audit des outils
+for tool in bat rg fd fzf tmux; do
+    command -v &quot;$tool&quot; &amp;&gt;/dev/null &amp;&amp; \
+        echo &quot;[OK] $tool&quot; || echo &quot;[KO] $tool&quot;
+done
+</div><p id="-hl7x8i_103"><span class="control" id="-hl7x8i_110">&Eacute;tape 2 &mdash; Installation</span>:</p><div class="code-block" data-lang="bash">
+# Tous ces outils doivent répondre sans erreur
+bat --version
+rg --version
+fd --version
+fzf --version
+tmux -V
+</div><p id="-hl7x8i_105"><span class="control" id="-hl7x8i_111">&Eacute;tape 3 &mdash; Configuration</span>: les sections suivantes doivent &ecirc;tre pr&eacute;sentes dans <code class="code" id="-hl7x8i_112">~/.bashrc</code>:</p><div class="code-block" data-lang="bash">
+grep -c &quot;HISTSIZE&quot; ~/.bashrc
+grep -c &quot;mkcd&quot; ~/.bashrc
+grep -c &quot;fzf&quot; ~/.bashrc
+# Chaque grep doit retourner au moins 1
+</div><p id="-hl7x8i_107"><span class="control" id="-hl7x8i_113">&Eacute;tape 5 &mdash; Script de setup</span>:</p><div class="code-block" data-lang="bash">
+# Tester la syntaxe
+bash -n ~/setup-env.sh
+echo &quot;Code de retour : $?&quot;
+# Doit retourner 0
+
+# Vérifier les droits
+ls -l ~/setup-env.sh
+# Doit afficher -rwxr-xr-x ou similaire (x présent)
+</div></section><section class="chapter"><h3 id="conseils-pour-am-liorer-le-script" data-toc="conseils-pour-am-liorer-le-script">Conseils pour am&eacute;liorer le script</h3><p id="-hl7x8i_114">Le script fourni est un point de d&eacute;part. Voici des am&eacute;liorations possibles pour aller plus loin :</p><div class="code-block" data-lang="bash">
+# Vérifier que le script tourne sur Debian/Ubuntu
+if ! command -v apt &amp;&gt;/dev/null; then
+    echo &quot;Erreur : ce script nécessite apt (Debian/Ubuntu)&quot; &gt;&amp;2
+    exit 1
+fi
+
+# Ajouter une option --dry-run pour simuler sans modifier
+if [ &quot;${1:-}&quot; = &quot;--dry-run&quot; ]; then
+    echo &quot;Mode simulation : aucune modification effectuée&quot;
+    exit 0
+fi
+
+# Journaliser l'exécution
+exec &gt; &gt;(tee -a ~/setup-env.log) 2&gt;&amp;1
+echo &quot;=== $(date) ===&quot;
+</div><p id="-hl7x8i_116">Ces am&eacute;liorations font de votre script un outil robuste, utilisable en confiance sur n'importe quelle machine.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-19-04.html" class="navigation-links__prev">Outils modernes &mdash; alternatives aux classiques</a><a href="module-19-conclusion.html" class="navigation-links__next">Conclusion</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

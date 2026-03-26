@@ -1,0 +1,664 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.173719"><title>TP : Projet int&eacute;grateur &mdash; D&eacute;ployer une application web sur Linux | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-s-curiser-le-serveur","level":0,"title":"Étape 1 : Sécuriser le serveur","anchor":"#tape-1-s-curiser-le-serveur"},{"id":"tape-2-installer-les-d-pendances","level":0,"title":"Étape 2 : Installer les dépendances","anchor":"#tape-2-installer-les-d-pendances"},{"id":"tape-3-d-ployer-l-application","level":0,"title":"Étape 3 : Déployer l\u0027application","anchor":"#tape-3-d-ployer-l-application"},{"id":"tape-4-configurer-systemd-et-nginx","level":0,"title":"Étape 4 : Configurer systemd et Nginx","anchor":"#tape-4-configurer-systemd-et-nginx"},{"id":"tape-5-configurer-https","level":0,"title":"Étape 5 : Configurer HTTPS","anchor":"#tape-5-configurer-https"},{"id":"tape-6-backup-automatique-et-script-de-d-ploiement","level":0,"title":"Étape 6 : Backup automatique et script de déploiement","anchor":"#tape-6-backup-automatique-et-script-de-d-ploiement"},{"id":"tape-7-surveillance-et-v-rification-finale","level":0,"title":"Étape 7 : Surveillance et vérification finale","anchor":"#tape-7-surveillance-et-v-rification-finale"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Projet int&eacute;grateur &mdash; D&eacute;ployer une application web sur Linux | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Projet int&eacute;grateur &mdash; D&eacute;ployer une application web sur Linux | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-99-tp.html#webpage",
+    "url": "writerside-documentation/module-20-99-tp.html",
+    "name": "TP : Projet int&eacute;grateur &mdash; D&eacute;ployer une application web sur Linux | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-99-TP" data-main-title="TP : Projet intégrateur — Déployer une application web sur Linux" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-99-TP" id="module-20-99-TP.md">TP : Projet intégrateur — Déployer une application web sur Linux</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="-i234ns_17">Vous venez de rejoindre l'&eacute;quipe technique d'une startup qui d&eacute;veloppe une application de gestion de projets appel&eacute;e &quot;TaskFlow&quot;. Le CTO vous confie votre premi&egrave;re mission en autonomie : d&eacute;ployer la version 1.0 de l'application sur un nouveau serveur VPS Ubuntu 22.04.</p><p id="-i234ns_18">L'application est une API REST Node.js avec une base de donn&eacute;es PostgreSQL. Elle doit &ecirc;tre accessible en HTTPS, maintenue en vie par systemd, proxifi&eacute;e par Nginx, et sauvegard&eacute;e automatiquement chaque nuit. Un script de d&eacute;ploiement r&eacute;utilisable doit permettre aux futures mises &agrave; jour de se faire en une seule commande.</p><p id="-i234ns_19">Ce projet int&eacute;grateur combine toutes les comp&eacute;tences acquises dans les modules et les ateliers pr&eacute;c&eacute;dents. Vous travaillez ici comme vous le feriez dans un contexte professionnel r&eacute;el.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="-i234ns_20"><li class="list__item" id="-i234ns_21"><p id="-i234ns_27">Provisionner un serveur Linux depuis z&eacute;ro (s&eacute;curit&eacute;, utilisateurs, paquets)</p></li><li class="list__item" id="-i234ns_22"><p id="-i234ns_28">D&eacute;ployer une application Node.js avec Nginx et systemd</p></li><li class="list__item" id="-i234ns_23"><p id="-i234ns_29">Configurer HTTPS avec Certbot (ou certificat auto-sign&eacute; en environnement de test)</p></li><li class="list__item" id="-i234ns_24"><p id="-i234ns_30">Mettre en place une sauvegarde automatique de la base de donn&eacute;es</p></li><li class="list__item" id="-i234ns_25"><p id="-i234ns_31">&Eacute;crire un script de d&eacute;ploiement complet et r&eacute;utilisable</p></li><li class="list__item" id="-i234ns_26"><p id="-i234ns_32">Diagnostiquer et corriger des probl&egrave;mes courants lors du d&eacute;ploiement</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-i234ns_33">4 &agrave; 6 heures (peut &ecirc;tre r&eacute;parti sur deux sessions)</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-i234ns_34"><li class="list__item" id="-i234ns_36"><p id="-i234ns_42">Un serveur Ubuntu 22.04 avec acc&egrave;s <code class="code" id="-i234ns_43">sudo</code> (VPS, VM, ou Vagrant)</p></li><li class="list__item" id="-i234ns_37"><p id="-i234ns_44">Cl&eacute; SSH g&eacute;n&eacute;r&eacute;e sur votre poste de travail</p></li><li class="list__item" id="-i234ns_38"><p id="-i234ns_45">Node.js 20+ install&eacute; sur le serveur (ou &agrave; installer lors du TP)</p></li><li class="list__item" id="-i234ns_39"><p id="-i234ns_46">PostgreSQL 15+ (ou &agrave; installer lors du TP)</p></li><li class="list__item" id="-i234ns_40"><p id="-i234ns_47">Nginx (ou &agrave; installer lors du TP)</p></li><li class="list__item" id="-i234ns_41"><p id="-i234ns_48">Certbot (pour HTTPS en environnement avec nom de domaine r&eacute;el)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-s-curiser-le-serveur" data-toc="tape-1-s-curiser-le-serveur">&Eacute;tape 1 : S&eacute;curiser le serveur</h2><section class="chapter"><h3 id="1-1-connexion-initiale-et-premi-re-s-curisation" data-toc="1-1-connexion-initiale-et-premi-re-s-curisation">1.1 Connexion initiale et premi&egrave;re s&eacute;curisation</h3><div class="code-block" data-lang="bash">
+# Connexion au serveur en tant que root (première connexion)
+ssh root@adresse-ip-serveur
+
+# Mettre à jour le système en priorité
+apt update &amp;&amp; apt upgrade -y
+
+# Installer les outils essentiels
+apt install -y \
+    curl \
+    git \
+    tree \
+    htop \
+    jq \
+    fail2ban \
+    ufw \
+    unattended-upgrades
+</div></section><section class="chapter"><h3 id="1-2-cr-er-un-utilisateur-de-d-ploiement" data-toc="1-2-cr-er-un-utilisateur-de-d-ploiement">1.2 Cr&eacute;er un utilisateur de d&eacute;ploiement</h3><p id="-i234ns_54">Ne travaillez jamais en root. Cr&eacute;ez un utilisateur d&eacute;di&eacute; qui aura les droits <code class="code" id="-i234ns_56">sudo</code> pour les op&eacute;rations ponctuelles et les droits n&eacute;cessaires pour le d&eacute;ploiement.</p><div class="code-block" data-lang="bash">
+# Créer l'utilisateur deploy
+useradd -m -s /bin/bash -G sudo deploy
+
+# Définir un mot de passe robuste
+passwd deploy
+
+# Copier votre clé SSH pour cet utilisateur
+mkdir -p /home/deploy/.ssh
+cp ~/.ssh/authorized_keys /home/deploy/.ssh/
+chown -R deploy:deploy /home/deploy/.ssh
+chmod 700 /home/deploy/.ssh
+chmod 600 /home/deploy/.ssh/authorized_keys
+
+# Tester la connexion depuis votre poste (nouveau terminal)
+# ssh deploy@adresse-ip-serveur
+</div></section><section class="chapter"><h3 id="1-3-s-curiser-ssh" data-toc="1-3-s-curiser-ssh">1.3 S&eacute;curiser SSH</h3><div class="code-block" data-lang="bash">
+# Éditer la configuration SSH
+nano /etc/ssh/sshd_config
+</div><p id="-i234ns_58">Modifiez ou ajoutez ces directives :</p><div class="code-block" data-lang="none">
+# Désactiver la connexion root
+PermitRootLogin no
+
+# Désactiver l'authentification par mot de passe
+PasswordAuthentication no
+
+# Limiter à l'authentification par clé
+PubkeyAuthentication yes
+
+# Port SSH (optionnel : changer pour réduire les scans automatiques)
+# Port 2222
+
+# Timeout de session inactive (10 minutes)
+ClientAliveInterval 600
+ClientAliveCountMax 0
+</div><div class="code-block" data-lang="bash">
+# Redémarrer SSH après modification
+systemctl restart sshd
+
+# IMPORTANT : testez la connexion dans un nouveau terminal AVANT
+# de fermer le terminal courant, pour éviter d'être bloqué dehors
+</div></section><section class="chapter"><h3 id="1-4-configurer-le-pare-feu" data-toc="1-4-configurer-le-pare-feu">1.4 Configurer le pare-feu</h3><div class="code-block" data-lang="bash">
+# Activer ufw
+ufw default deny incoming
+ufw default allow outgoing
+
+# Autoriser SSH (ajustez si vous avez changé le port)
+ufw allow 22/tcp
+
+# Autoriser HTTP et HTTPS
+ufw allow 80/tcp
+ufw allow 443/tcp
+
+# Activer le pare-feu
+ufw enable
+
+# Vérifier l'état
+ufw status verbose
+</div></section></section><section class="chapter"><h2 id="tape-2-installer-les-d-pendances" data-toc="tape-2-installer-les-d-pendances">&Eacute;tape 2 : Installer les d&eacute;pendances</h2><p id="-i234ns_63">Toutes les commandes de cette &eacute;tape sont ex&eacute;cut&eacute;es en tant que <code class="code" id="-i234ns_68">deploy</code> (connectez-vous avec <code class="code" id="-i234ns_69">ssh deploy@adresse-ip-serveur</code>).</p><section class="chapter"><h3 id="2-1-installer-node-js" data-toc="2-1-installer-node-js">2.1 Installer Node.js</h3><div class="code-block" data-lang="bash">
+# Télécharger et exécuter le script d'installation NodeSource
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+
+# Installer Node.js
+sudo apt install -y nodejs
+
+# Vérifier
+node --version
+npm --version
+</div></section><section class="chapter"><h3 id="2-2-installer-postgresql" data-toc="2-2-installer-postgresql">2.2 Installer PostgreSQL</h3><div class="code-block" data-lang="bash">
+# Installer PostgreSQL
+sudo apt install -y postgresql postgresql-contrib
+
+# Démarrer et activer le service
+sudo systemctl enable --now postgresql
+
+# Vérifier l'état
+sudo systemctl status postgresql
+</div></section><section class="chapter"><h3 id="2-3-configurer-la-base-de-donn-es" data-toc="2-3-configurer-la-base-de-donn-es">2.3 Configurer la base de donn&eacute;es</h3><div class="code-block" data-lang="bash">
+# Se connecter en tant que l'utilisateur postgres
+sudo -u postgres psql
+
+-- Dans le prompt psql :
+CREATE USER taskflow WITH PASSWORD 'MotDePasseRobuste123!';
+CREATE DATABASE taskflow_db OWNER taskflow;
+GRANT ALL PRIVILEGES ON DATABASE taskflow_db TO taskflow;
+\q
+</div></section><section class="chapter"><h3 id="2-4-installer-nginx" data-toc="2-4-installer-nginx">2.4 Installer Nginx</h3><div class="code-block" data-lang="bash">
+sudo apt install -y nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx
+</div></section></section><section class="chapter"><h2 id="tape-3-d-ployer-l-application" data-toc="tape-3-d-ployer-l-application">&Eacute;tape 3 : D&eacute;ployer l'application</h2><section class="chapter"><h3 id="3-1-cr-er-la-structure-de-l-application" data-toc="3-1-cr-er-la-structure-de-l-application">3.1 Cr&eacute;er la structure de l'application</h3><div class="code-block" data-lang="bash">
+# Créer les répertoires applicatifs
+sudo mkdir -p /srv/taskflow/{releases,shared,logs}
+sudo chown -R deploy:deploy /srv/taskflow
+</div></section><section class="chapter"><h3 id="3-2-cr-er-l-application-simul-e" data-toc="3-2-cr-er-l-application-simul-e">3.2 Cr&eacute;er l'application simul&eacute;e</h3><p id="-i234ns_79">Pour ce TP, nous simulons le clonage d'un d&eacute;p&ocirc;t Git en cr&eacute;ant directement les fichiers de l'application.</p><div class="code-block" data-lang="bash">
+# Simuler un dépôt Git de l'application
+mkdir -p /srv/taskflow/releases/v1.0.0
+cd /srv/taskflow/releases/v1.0.0
+
+# Créer l'application Node.js
+cat &gt; app.js &lt;&lt; 'EOF'
+const http = require('http');
+const os = require('os');
+
+const app = http.createServer((req, res) =&gt; {
+    if (req.url === '/health') {
+        res.writeHead(200, {'Content-Type': 'application/json'});
+        res.end(JSON.stringify({
+            status: 'ok',
+            version: '1.0.0',
+            host: os.hostname(),
+            uptime: process.uptime()
+        }));
+        return;
+    }
+
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    res.end(JSON.stringify({
+        message: 'TaskFlow API v1.0.0',
+        timestamp: new Date().toISOString()
+    }));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () =&gt; {
+    console.log(`TaskFlow démarré sur le port ${PORT}`);
+});
+EOF
+
+# Initialiser le projet Node
+cat &gt; package.json &lt;&lt; 'EOF'
+{
+  &quot;name&quot;: &quot;taskflow&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;API de gestion de projets&quot;,
+  &quot;main&quot;: &quot;app.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node app.js&quot;
+  }
+}
+EOF
+
+# Créer un lien symbolique &quot;current&quot; vers la release active
+ln -sfn /srv/taskflow/releases/v1.0.0 /srv/taskflow/current
+
+# Vérifier
+ls -la /srv/taskflow/
+ls -la /srv/taskflow/current
+</div></section><section class="chapter"><h3 id="3-3-cr-er-le-fichier-d-environnement" data-toc="3-3-cr-er-le-fichier-d-environnement">3.3 Cr&eacute;er le fichier d'environnement</h3><div class="code-block" data-lang="bash">
+# Créer le fichier .env partagé (hors du dépôt Git)
+cat &gt; /srv/taskflow/shared/.env &lt;&lt; 'EOF'
+NODE_ENV=production
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=taskflow_db
+DB_USER=taskflow
+DB_PASSWORD=MotDePasseRobuste123!
+EOF
+
+chmod 600 /srv/taskflow/shared/.env
+
+# Lier le .env dans la release courante
+ln -s /srv/taskflow/shared/.env \
+    /srv/taskflow/current/.env
+</div></section></section><section class="chapter"><h2 id="tape-4-configurer-systemd-et-nginx" data-toc="tape-4-configurer-systemd-et-nginx">&Eacute;tape 4 : Configurer systemd et Nginx</h2><section class="chapter"><h3 id="4-1-cr-er-le-service-systemd" data-toc="4-1-cr-er-le-service-systemd">4.1 Cr&eacute;er le service systemd</h3><div class="code-block" data-lang="bash">
+sudo nano /etc/systemd/system/taskflow.service
+</div><div class="code-block" data-lang="ini">
+[Unit]
+Description=TaskFlow API
+Documentation=https://github.com/exemple/taskflow
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/srv/taskflow/current
+
+# Charger les variables d'environnement
+EnvironmentFile=/srv/taskflow/shared/.env
+
+# Commande de démarrage
+ExecStart=/usr/bin/node /srv/taskflow/current/app.js
+
+# Redémarrage automatique
+Restart=on-failure
+RestartSec=5s
+StartLimitIntervalSec=120s
+StartLimitBurst=5
+
+# Logs
+StandardOutput=append:/srv/taskflow/logs/app.log
+StandardError=append:/srv/taskflow/logs/error.log
+SyslogIdentifier=taskflow
+
+[Install]
+WantedBy=multi-user.target
+</div><div class="code-block" data-lang="bash">
+# Créer le répertoire de logs
+mkdir -p /srv/taskflow/logs
+chown deploy:deploy /srv/taskflow/logs
+
+# Recharger et démarrer
+sudo systemctl daemon-reload
+sudo systemctl enable taskflow
+sudo systemctl start taskflow
+sudo systemctl status taskflow
+
+# Tester directement
+curl http://localhost:3000/health | jq '.'
+</div></section><section class="chapter"><h3 id="4-2-configurer-nginx" data-toc="4-2-configurer-nginx">4.2 Configurer Nginx</h3><div class="code-block" data-lang="bash">
+sudo nano /etc/nginx/sites-available/taskflow
+</div><div class="code-block" data-lang="nginx">
+# Upstream : l'application Node.js
+upstream taskflow_app {
+    server 127.0.0.1:3000;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name votre-domaine.fr;  # ou _ pour toutes les adresses
+
+    # Logs
+    access_log /var/log/nginx/taskflow_access.log;
+    error_log  /var/log/nginx/taskflow_error.log;
+
+    # Limiter la taille des requêtes (protection)
+    client_max_body_size 10M;
+
+    # Endpoint de santé Nginx
+    location /nginx-status {
+        stub_status on;
+        allow 127.0.0.1;
+        deny all;
+    }
+
+    location / {
+        proxy_pass http://taskflow_app;
+
+        proxy_http_version 1.1;
+        proxy_set_header Connection &quot;&quot;;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_connect_timeout 10s;
+        proxy_read_timeout    30s;
+        proxy_send_timeout    30s;
+    }
+}
+</div><div class="code-block" data-lang="bash">
+# Activer le site
+sudo ln -s /etc/nginx/sites-available/taskflow \
+    /etc/nginx/sites-enabled/
+
+# Supprimer le site par défaut
+sudo rm -f /etc/nginx/sites-enabled/default
+
+# Tester la configuration
+sudo nginx -t
+
+# Recharger Nginx
+sudo systemctl reload nginx
+
+# Tester via Nginx
+curl http://localhost/health | jq '.'
+</div></section></section><section class="chapter"><h2 id="tape-5-configurer-https" data-toc="tape-5-configurer-https">&Eacute;tape 5 : Configurer HTTPS</h2><section class="chapter"><h3 id="5-1-avec-certbot-si-vous-avez-un-nom-de-domaine" data-toc="5-1-avec-certbot-si-vous-avez-un-nom-de-domaine">5.1 Avec Certbot (si vous avez un nom de domaine)</h3><div class="code-block" data-lang="bash">
+# Installer Certbot
+sudo apt install -y certbot python3-certbot-nginx
+
+# Obtenir un certificat Let's Encrypt
+# (remplacez votre-domaine.fr par votre vrai domaine)
+sudo certbot --nginx -d votre-domaine.fr \
+    --non-interactive \
+    --agree-tos \
+    --email votre@email.fr
+
+# Certbot modifie automatiquement la config Nginx
+# et configure le renouvellement automatique
+
+# Vérifier le timer de renouvellement
+systemctl list-timers | grep certbot
+</div></section><section class="chapter"><h3 id="5-2-avec-un-certificat-auto-sign-environnement-de-test" data-toc="5-2-avec-un-certificat-auto-sign-environnement-de-test">5.2 Avec un certificat auto-sign&eacute; (environnement de test)</h3><div class="code-block" data-lang="bash">
+# Générer un certificat auto-signé pour les tests
+sudo openssl req -x509 -nodes -days 365 \
+    -newkey rsa:2048 \
+    -keyout /etc/ssl/private/taskflow-selfsigned.key \
+    -out /etc/ssl/certs/taskflow-selfsigned.crt \
+    -subj &quot;/CN=localhost/O=TaskFlow/C=FR&quot;
+
+# Modifier la config Nginx pour HTTPS
+sudo nano /etc/nginx/sites-available/taskflow
+</div><p id="-i234ns_96">Ajoutez un bloc serveur HTTPS :</p><div class="code-block" data-lang="nginx">
+server {
+    listen 443 ssl;
+    server_name localhost;
+
+    ssl_certificate /etc/ssl/certs/taskflow-selfsigned.crt;
+    ssl_certificate_key /etc/ssl/private/taskflow-selfsigned.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    location / {
+        proxy_pass http://taskflow_app;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+# Redirection HTTP -&gt; HTTPS
+server {
+    listen 80;
+    server_name localhost;
+    return 301 https://$host$request_uri;
+}
+</div><div class="code-block" data-lang="bash">
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+# Tester HTTPS (avec -k pour ignorer le certificat auto-signé)
+curl -k https://localhost/health | jq '.'
+</div></section></section><section class="chapter"><h2 id="tape-6-backup-automatique-et-script-de-d-ploiement" data-toc="tape-6-backup-automatique-et-script-de-d-ploiement">&Eacute;tape 6 : Backup automatique et script de d&eacute;ploiement</h2><section class="chapter"><h3 id="6-1-script-de-backup-postgresql" data-toc="6-1-script-de-backup-postgresql">6.1 Script de backup PostgreSQL</h3><div class="code-block" data-lang="bash">
+cat &gt; /srv/taskflow/scripts/backup_db.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+# Charger la configuration
+source /srv/taskflow/shared/.env
+
+BACKUP_DIR=&quot;/srv/taskflow/backups/db&quot;
+TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
+BACKUP_FILE=&quot;$BACKUP_DIR/taskflow_${TIMESTAMP}.sql.gz&quot;
+MAX_BACKUPS=7
+LOG_FILE=&quot;/srv/taskflow/logs/backup.log&quot;
+
+mkdir -p &quot;$BACKUP_DIR&quot;
+
+log() { echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] $1&quot; \
+    | tee -a &quot;$LOG_FILE&quot;; }
+
+log &quot;Démarrage du backup...&quot;
+
+# Dump de la base de données
+PGPASSWORD=&quot;$DB_PASSWORD&quot; pg_dump \
+    -h &quot;$DB_HOST&quot; \
+    -p &quot;$DB_PORT&quot; \
+    -U &quot;$DB_USER&quot; \
+    &quot;$DB_NAME&quot; \
+    | gzip &gt; &quot;$BACKUP_FILE&quot;
+
+SIZE=$(du -sh &quot;$BACKUP_FILE&quot; | cut -f1)
+log &quot;Backup créé : $(basename $BACKUP_FILE) ($SIZE)&quot;
+
+# Rotation : garder MAX_BACKUPS fichiers
+BACKUPS=($(ls -t &quot;$BACKUP_DIR&quot;/*.sql.gz 2&gt;/dev/null))
+COUNT=&quot;${#BACKUPS[@]}&quot;
+
+if [ &quot;$COUNT&quot; -gt &quot;$MAX_BACKUPS&quot; ]; then
+    for ((i=MAX_BACKUPS; i&lt;COUNT; i++)); do
+        log &quot;Suppression : $(basename ${BACKUPS[$i]})&quot;
+        rm -f &quot;${BACKUPS[$i]}&quot;
+    done
+fi
+
+log &quot;Backup terminé. $(ls &quot;$BACKUP_DIR&quot;/*.sql.gz | wc -l)\
+ backup(s) conservé(s).&quot;
+EOF
+
+chmod +x /srv/taskflow/scripts/backup_db.sh
+mkdir -p /srv/taskflow/scripts
+chmod +x /srv/taskflow/scripts/backup_db.sh
+</div></section><section class="chapter"><h3 id="6-2-script-de-d-ploiement-complet" data-toc="6-2-script-de-d-ploiement-complet">6.2 Script de d&eacute;ploiement complet</h3><div class="code-block" data-lang="bash">
+cat &gt; /srv/taskflow/scripts/deploy.sh &lt;&lt; 'EOF'
+#!/bin/bash
+set -euo pipefail
+
+# ==========================================================
+# deploy.sh — Déploiement de TaskFlow
+# Usage : ./deploy.sh &lt;version&gt;
+# Exemple : ./deploy.sh v1.1.0
+# ==========================================================
+
+DEPLOY_USER=&quot;deploy&quot;
+APP_DIR=&quot;/srv/taskflow&quot;
+RELEASES_DIR=&quot;$APP_DIR/releases&quot;
+SHARED_DIR=&quot;$APP_DIR/shared&quot;
+LOG_FILE=&quot;$APP_DIR/logs/deploy.log&quot;
+VERSION=&quot;${1:-}&quot;
+TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+
+log()     { echo &quot;[$TIMESTAMP] [INFO]  $1&quot; | tee -a &quot;$LOG_FILE&quot;; }
+success() { echo &quot;[$TIMESTAMP] [OK]    $1&quot; | tee -a &quot;$LOG_FILE&quot;; }
+error()   {
+    echo &quot;[$TIMESTAMP] [ERROR] $1&quot; | tee -a &quot;$LOG_FILE&quot; &gt;&amp;2
+}
+
+# -- Validation ---------------------------------------------
+if [ -z &quot;$VERSION&quot; ]; then
+    error &quot;Version manquante. Usage : $0 &lt;version&gt;&quot;
+    exit 1
+fi
+
+if [ &quot;$(id -u -n)&quot; != &quot;$DEPLOY_USER&quot; ]; then
+    error &quot;Ce script doit être lancé par l'utilisateur $DEPLOY_USER&quot;
+    exit 1
+fi
+
+RELEASE_DIR=&quot;$RELEASES_DIR/$VERSION&quot;
+
+if [ ! -d &quot;$RELEASE_DIR&quot; ]; then
+    error &quot;La release '$VERSION' n'existe pas dans $RELEASES_DIR&quot;
+    exit 1
+fi
+
+# -- Backup avant déploiement -------------------------------
+pre_deploy_backup() {
+    log &quot;Backup pré-déploiement...&quot;
+    bash &quot;$APP_DIR/scripts/backup_db.sh&quot; \
+        &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1
+    success &quot;Backup terminé.&quot;
+}
+
+# -- Lien de la release courante ----------------------------
+switch_release() {
+    log &quot;Activation de la release $VERSION...&quot;
+    ln -sfn &quot;$RELEASE_DIR&quot; &quot;$APP_DIR/current&quot;
+
+    # S'assurer que le .env partagé est lié
+    if [ ! -L &quot;$RELEASE_DIR/.env&quot; ]; then
+        ln -s &quot;$SHARED_DIR/.env&quot; &quot;$RELEASE_DIR/.env&quot;
+    fi
+
+    success &quot;Release $VERSION activée.&quot;
+}
+
+# -- Redémarrage du service ---------------------------------
+restart_service() {
+    log &quot;Redémarrage de taskflow...&quot;
+    sudo systemctl restart taskflow
+    sleep 3
+
+    if systemctl is-active --quiet taskflow; then
+        success &quot;Service taskflow démarré.&quot;
+    else
+        error &quot;Le service taskflow n'a pas démarré !&quot;
+        sudo journalctl -u taskflow -n 20 --no-pager \
+            | tee -a &quot;$LOG_FILE&quot;
+        exit 1
+    fi
+}
+
+# -- Health check -------------------------------------------
+health_check() {
+    log &quot;Vérification de l'application...&quot;
+    local retries=5
+    local delay=2
+
+    for ((i=1; i&lt;=retries; i++)); do
+        if curl -sf http://localhost:3000/health \
+                &gt; /dev/null 2&gt;&amp;1; then
+            success &quot;Health check OK après $i tentative(s).&quot;
+            return 0
+        fi
+        log &quot;Tentative $i/$retries...&quot;
+        sleep $delay
+    done
+
+    error &quot;Health check échoué après $retries tentatives.&quot;
+    exit 1
+}
+
+# -- Rollback -----------------------------------------------
+rollback() {
+    error &quot;Déploiement échoué ! Rollback en cours...&quot;
+    local previous
+    previous=$(ls -t &quot;$RELEASES_DIR&quot; \
+        | grep -v &quot;^$VERSION$&quot; | head -1)
+
+    if [ -n &quot;$previous&quot; ]; then
+        ln -sfn &quot;$RELEASES_DIR/$previous&quot; &quot;$APP_DIR/current&quot;
+        sudo systemctl restart taskflow
+        error &quot;Rollback vers $previous effectué.&quot;
+    else
+        error &quot;Pas de version précédente disponible.&quot;
+    fi
+}
+
+trap 'rollback' ERR
+
+# -- Point d'entrée -----------------------------------------
+main() {
+    log &quot;=== Déploiement TaskFlow $VERSION ===&quot;
+    pre_deploy_backup
+    switch_release
+    restart_service
+    health_check
+    success &quot;=== Déploiement $VERSION réussi ===&quot;
+}
+
+main
+EOF
+
+chmod +x /srv/taskflow/scripts/deploy.sh
+</div></section><section class="chapter"><h3 id="6-3-configurer-la-crontab" data-toc="6-3-configurer-la-crontab">6.3 Configurer la crontab</h3><div class="code-block" data-lang="bash">
+# Éditer la crontab de l'utilisateur deploy
+crontab -e
+</div><div class="code-block" data-lang="none">
+# Backup de la base de données tous les jours à 2h00
+0 2 * * * /srv/taskflow/scripts/backup_db.sh
+
+# Rotation des logs Nginx tous les dimanches à 3h30
+30 3 * * 0 sudo logrotate /etc/logrotate.d/nginx
+
+# Vérification de santé toutes les 5 minutes
+*/5 * * * * curl -sf http://localhost:3000/health &gt; /dev/null \
+    || echo &quot;TaskFlow KO&quot; | mail -s &quot;ALERTE TaskFlow&quot; admin@exemple.fr
+</div></section></section><section class="chapter"><h2 id="tape-7-surveillance-et-v-rification-finale" data-toc="tape-7-surveillance-et-v-rification-finale">&Eacute;tape 7 : Surveillance et v&eacute;rification finale</h2><section class="chapter"><h3 id="7-1-v-rification-compl-te-de-l-installation" data-toc="7-1-v-rification-compl-te-de-l-installation">7.1 V&eacute;rification compl&egrave;te de l'installation</h3><div class="code-block" data-lang="bash">
+cat &gt; /srv/taskflow/scripts/check_deployment.sh &lt;&lt; 'EOF'
+#!/bin/bash
+
+echo &quot;======================================&quot;
+echo &quot; Vérification du déploiement TaskFlow&quot;
+echo &quot; $(date '+%Y-%m-%d %H:%M:%S')&quot;
+echo &quot;======================================&quot;
+
+ERRORS=0
+
+check() {
+    local label=&quot;$1&quot;
+    local cmd=&quot;$2&quot;
+    if eval &quot;$cmd&quot; &gt; /dev/null 2&gt;&amp;1; then
+        echo &quot;  [OK] $label&quot;
+    else
+        echo &quot;  [KO] $label&quot;
+        ((ERRORS++))
+    fi
+}
+
+echo &quot;&quot;
+echo &quot;--- Services ---&quot;
+check &quot;Nginx actif&quot; &quot;systemctl is-active nginx&quot;
+check &quot;PostgreSQL actif&quot; &quot;systemctl is-active postgresql&quot;
+check &quot;TaskFlow actif&quot; &quot;systemctl is-active taskflow&quot;
+
+echo &quot;&quot;
+echo &quot;--- Réseau ---&quot;
+check &quot;Port 80 en écoute&quot; &quot;ss -tlnp | grep -q ':80 '&quot;
+check &quot;Port 443 en écoute&quot; &quot;ss -tlnp | grep -q ':443 '&quot;
+check &quot;Port 3000 en écoute&quot; &quot;ss -tlnp | grep -q ':3000 '&quot;
+
+echo &quot;&quot;
+echo &quot;--- Application ---&quot;
+check &quot;Health check HTTP&quot; \
+    &quot;curl -sf http://localhost/health&quot;
+check &quot;Health check HTTPS&quot; \
+    &quot;curl -sfk https://localhost/health&quot;
+
+echo &quot;&quot;
+echo &quot;--- Sécurité ---&quot;
+check &quot;Pare-feu actif&quot; &quot;ufw status | grep -q 'active'&quot;
+check &quot;Connexion root SSH désactivée&quot; \
+    &quot;grep -q 'PermitRootLogin no' /etc/ssh/sshd_config&quot;
+
+echo &quot;&quot;
+echo &quot;--- Disque ---&quot;
+DISK=$(df / | tail -1 | awk '{print $5}' | tr -d '%')
+if [ &quot;$DISK&quot; -lt 80 ]; then
+    echo &quot;  [OK] Disque : ${DISK}% utilisé&quot;
+else
+    echo &quot;  [KO] Disque : ${DISK}% utilisé (&gt; 80%)&quot;
+    ((ERRORS++))
+fi
+
+echo &quot;&quot;
+echo &quot;======================================&quot;
+if [ &quot;$ERRORS&quot; -eq 0 ]; then
+    echo &quot; Déploiement VALIDE - Aucune erreur&quot;
+else
+    echo &quot; $ERRORS ERREUR(S) DÉTECTÉE(S)&quot;
+fi
+echo &quot;======================================&quot;
+
+exit &quot;$ERRORS&quot;
+EOF
+
+chmod +x /srv/taskflow/scripts/check_deployment.sh
+bash /srv/taskflow/scripts/check_deployment.sh
+</div></section><section class="chapter"><h3 id="7-2-surveiller-les-logs-en-temps-r-el" data-toc="7-2-surveiller-les-logs-en-temps-r-el">7.2 Surveiller les logs en temps r&eacute;el</h3><div class="code-block" data-lang="bash">
+# Suivre plusieurs logs simultanément avec tail
+tail -f /srv/taskflow/logs/app.log \
+    /var/log/nginx/taskflow_access.log
+
+# Ou avec journalctl pour le service systemd
+sudo journalctl -u taskflow -f
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="architecture-de-la-solution" data-toc="architecture-de-la-solution">Architecture de la solution</h3><div class="code-block" data-lang="none">
+Internet
+    |
+    | (HTTPS port 443 / HTTP port 80)
+    |
+[ Nginx - Reverse Proxy ]
+    |
+    | (proxy_pass localhost:3000)
+    |
+[ Node.js - TaskFlow API ]
+    |
+    | (connexion locale)
+    |
+[ PostgreSQL - Base de données ]
+</div></section><section class="chapter"><h3 id="r-capitulatif-des-fichiers-cr-s" data-toc="r-capitulatif-des-fichiers-cr-s">R&eacute;capitulatif des fichiers cr&eacute;&eacute;s</h3><div class="table-wrapper"><table class="wide" id="-i234ns_117"><thead><tr class="ijRowHead" id="-i234ns_118"><th id="-i234ns_126"><p>Fichier</p></th><th id="-i234ns_127"><p>R&ocirc;le</p></th></tr></thead><tbody><tr id="-i234ns_119"><td id="-i234ns_128"><p><code class="code" id="-i234ns_130">/etc/ssh/sshd_config</code></p></td><td id="-i234ns_129"><p>S&eacute;curisation SSH</p></td></tr><tr id="-i234ns_120"><td id="-i234ns_131"><p><code class="code" id="-i234ns_133">/etc/nginx/sites-available/taskflow</code></p></td><td id="-i234ns_132"><p>Configuration Nginx</p></td></tr><tr id="-i234ns_121"><td id="-i234ns_134"><p><code class="code" id="-i234ns_136">/etc/systemd/system/taskflow.service</code></p></td><td id="-i234ns_135"><p>Service systemd</p></td></tr><tr id="-i234ns_122"><td id="-i234ns_137"><p><code class="code" id="-i234ns_139">/srv/taskflow/shared/.env</code></p></td><td id="-i234ns_138"><p>Variables d'environnement</p></td></tr><tr id="-i234ns_123"><td id="-i234ns_140"><p><code class="code" id="-i234ns_142">/srv/taskflow/scripts/deploy.sh</code></p></td><td id="-i234ns_141"><p>Script de d&eacute;ploiement</p></td></tr><tr id="-i234ns_124"><td id="-i234ns_143"><p><code class="code" id="-i234ns_145">/srv/taskflow/scripts/backup_db.sh</code></p></td><td id="-i234ns_144"><p>Script de backup</p></td></tr><tr id="-i234ns_125"><td id="-i234ns_146"><p><code class="code" id="-i234ns_148">/srv/taskflow/scripts/check_deployment.sh</code></p></td><td id="-i234ns_147"><p>Script de v&eacute;rification</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="points-d-attention-classiques" data-toc="points-d-attention-classiques">Points d'attention classiques</h3><p id="-i234ns_149"><span class="control" id="-i234ns_157">Probl&egrave;me : le service ne d&eacute;marre pas</span></p><div class="code-block" data-lang="bash">
+# Toujours commencer par lire les logs
+sudo journalctl -u taskflow -n 50 --no-pager
+# Causes fréquentes : port déjà utilisé, permissions incorrectes,
+# fichier .env manquant, chemin Node.js incorrect
+</div><p id="-i234ns_151"><span class="control" id="-i234ns_158">Probl&egrave;me : Nginx retourne 502 Bad Gateway</span></p><div class="code-block" data-lang="bash">
+# L'application Node.js ne tourne pas ou n'écoute pas sur le bon port
+curl http://localhost:3000/health
+sudo systemctl status taskflow
+</div><p id="-i234ns_153"><span class="control" id="-i234ns_159">Probl&egrave;me : permissions refus&eacute;es sur /srv/taskflow</span></p><div class="code-block" data-lang="bash">
+ls -la /srv/taskflow/
+# Vérifier que l'utilisateur deploy est propriétaire
+sudo chown -R deploy:deploy /srv/taskflow
+</div><p id="-i234ns_155"><span class="control" id="-i234ns_160">Probl&egrave;me : le backup PostgreSQL &eacute;choue</span></p><div class="code-block" data-lang="bash">
+# Tester la connexion manuellement
+PGPASSWORD=&quot;votre_mdp&quot; pg_dump \
+    -h localhost -U taskflow taskflow_db \
+    | head -5
+# Vérifier que pg_dump est installé : which pg_dump
+# Vérifier les droits de l'utilisateur DB
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-06.html" class="navigation-links__prev">Atelier 6 &mdash; Administration serveur</a><a href="module-20-conclusion.html" class="navigation-links__next">Conclusion du module 20</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

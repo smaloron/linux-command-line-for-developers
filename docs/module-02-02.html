@@ -1,0 +1,336 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.699972"><title>Se d&eacute;placer dans l'arborescence | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Se d&eacute;placer dans l'arborescence | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-02-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Se d&eacute;placer dans l'arborescence | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-02-02.html#webpage",
+    "url": "writerside-documentation/module-02-02.html",
+    "name": "Se d&eacute;placer dans l'arborescence | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-02-02" data-main-title="Se déplacer dans l'arborescence" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-02-00.md|Navigation dans le système de fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-02-02" id="module-02-02.md">Se déplacer dans l'arborescence</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="y3k8hn_6">Vous connaissez maintenant la carte du territoire Linux. Il est temps d'apprendre &agrave; vous y d&eacute;placer. Quatre commandes constituent le socle de toute navigation en ligne de commande : <code class="code" id="y3k8hn_13">pwd</code>, <code class="code" id="y3k8hn_14">cd</code>, <code class="code" id="y3k8hn_15">ls</code> et <code class="code" id="y3k8hn_16">tree</code>. Elles semblent simples &mdash; et elles le sont dans leur usage de base. Mais leurs options et leurs combinaisons font la diff&eacute;rence entre un d&eacute;veloppeur qui t&acirc;tonne et un professionnel qui se d&eacute;place avec aisance et efficacit&eacute;.</p><p id="y3k8hn_7">Pensez &agrave; un pilote de ligne. Il n'a pas besoin de r&eacute;fl&eacute;chir pour lire ses instruments de bord : la lecture est automatique, instantan&eacute;e. De m&ecirc;me, un d&eacute;veloppeur exp&eacute;riment&eacute; utilise <code class="code" id="y3k8hn_17">pwd</code>, <code class="code" id="y3k8hn_18">cd</code> et <code class="code" id="y3k8hn_19">ls</code> sans m&ecirc;me y penser. L'objectif de cette partie est de vous amener &agrave; ce niveau d'automatisme.</p><p id="y3k8hn_8">Ces commandes sont celles que vous utiliserez des milliers de fois. Autant les ma&icirc;triser compl&egrave;tement d&egrave;s maintenant.</p><section class="chapter"><h3 id="pwd-se-rep-rer-dans-l-arborescence" data-toc="pwd-se-rep-rer-dans-l-arborescence"><code class="code" id="y3k8hn_29">pwd</code>: se rep&eacute;rer dans l'arborescence</h3><p id="y3k8hn_21">Avez-vous d&eacute;j&agrave; perdu le fil dans une longue session de terminal, au point de ne plus savoir dans quel r&eacute;pertoire vous vous trouviez ? <code class="code" id="y3k8hn_30">pwd</code> r&eacute;sout ce probl&egrave;me en une fraction de seconde.</p><p id="y3k8hn_22"><code class="code" id="y3k8hn_31">pwd</code> signifie <span class="control" id="y3k8hn_32">P</span>rint <span class="control" id="y3k8hn_33">W</span>orking <span class="control" id="y3k8hn_34">D</span>irectory. C'est la commande la plus simple de Linux : elle affiche le chemin absolu du r&eacute;pertoire courant. Rien de plus, mais c'est souvent exactement ce dont on a besoin.</p><div class="code-block" data-lang="bash">
+# Afficher le répertoire courant
+pwd
+# Exemple de sortie :
+# /home/alice/projets/webapp
+</div><p id="y3k8hn_24"><code class="code" id="y3k8hn_35">pwd</code> est particuli&egrave;rement utile dans deux situations :</p><p id="y3k8hn_25">Quand vous avez navigu&eacute; dans plusieurs r&eacute;pertoires et perdu le fil. Quand vous &eacute;crivez un script et que vous voulez capturer le r&eacute;pertoire de travail pour l'utiliser plus tard.</p><div class="code-block" data-lang="bash">
+# Capturer le répertoire courant dans une variable
+REPERTOIRE_PROJET=$(pwd)
+echo &quot;Je travaille dans : $REPERTOIRE_PROJET&quot;
+
+# Revenir à ce répertoire après l'avoir quitté
+cd /tmp
+# ... opérations diverses ...
+cd &quot;$REPERTOIRE_PROJET&quot;
+</div><aside class="prompt" data-type="note" data-title="" id="y3k8hn_27"><p>Dans la grande majorit&eacute; des terminaux modernes, le r&eacute;pertoire courant est affich&eacute; dans le prompt. `pwd` reste utile dans les scripts et quand le prompt est personnalis&eacute; de fa&ccedil;on &agrave; ne pas afficher le chemin complet.</p></aside><section class="chapter"><h4 id="exemple-pratique-12" data-toc="exemple-pratique-12">Exemple pratique</h4><div class="code-block" data-lang="bash">
+# Séquence de navigation avec pwd pour se repérer
+pwd
+# /home/alice
+
+cd /etc/nginx
+pwd
+# /etc/nginx
+
+cd sites-enabled
+pwd
+# /etc/nginx/sites-enabled
+
+cd ~
+pwd
+# /home/alice
+</div></section></section><section class="chapter"><h3 id="cd-se-d-placer-dans-l-arborescence" data-toc="cd-se-d-placer-dans-l-arborescence"><code class="code" id="y3k8hn_44">cd</code>: se d&eacute;placer dans l'arborescence</h3><p id="y3k8hn_39"><code class="code" id="y3k8hn_45">cd</code> (<span class="control" id="y3k8hn_46">C</span>hange <span class="control" id="y3k8hn_47">D</span>irectory) est la commande de d&eacute;placement de Linux. Elle semble triviale, mais ses variantes et raccourcis sont essentiels &agrave; l'efficacit&eacute; quotidienne. Consid&eacute;rez <code class="code" id="y3k8hn_48">cd</code> comme votre syst&egrave;me de transport : vous pouvez marcher &agrave; pied (taper tout le chemin), mais il y a des raccourcis bien plus rapides.</p><section class="chapter"><h4 id="syntaxe-de-base" data-toc="syntaxe-de-base">Syntaxe de base</h4><div class="code-block" data-lang="bash">
+# Aller dans un répertoire par chemin absolu
+cd /var/log
+
+# Aller dans un sous-répertoire (chemin relatif)
+cd nginx
+
+# Remonter d'un niveau
+cd ..
+
+# Remonter de deux niveaux
+cd ../..
+
+# Aller dans son répertoire personnel (trois façons équivalentes)
+cd
+cd ~
+cd $HOME
+</div></section><section class="chapter"><h4 id="les-raccourcis-de-cd-conna-tre-absolument" data-toc="les-raccourcis-de-cd-conna-tre-absolument">Les raccourcis de <code class="code" id="y3k8hn_65">cd</code> &agrave; conna&icirc;tre absolument</h4><p id="y3k8hn_51">Au-del&agrave; de la syntaxe de base, quatre raccourcis transforment votre efficacit&eacute; :</p><p id="y3k8hn_52"><span class="control" id="y3k8hn_66"><code class="code" id="y3k8hn_67">cd -</code>: revenir au r&eacute;pertoire pr&eacute;c&eacute;dent</span></p><p id="y3k8hn_53">C'est l'un des raccourcis les plus utiles et les moins connus des d&eacute;butants. Il permet de basculer rapidement entre deux r&eacute;pertoires, comme un bouton &quot;retour&quot; dans un navigateur.</p><div class="code-block" data-lang="bash">
+cd /var/log
+cd /etc/nginx
+cd -        # retourne dans /var/log
+cd -        # retourne dans /etc/nginx
+</div><p id="y3k8hn_55"><span class="control" id="y3k8hn_68"><code class="code" id="y3k8hn_69">cd ~</code>: toujours &agrave; port&eacute;e de main</span></p><p id="y3k8hn_56">Quel que soit l'endroit o&ugrave; vous vous trouvez dans l'arborescence, <code class="code" id="y3k8hn_70">cd ~</code> ou simplement <code class="code" id="y3k8hn_71">cd</code> vous ram&egrave;ne instantan&eacute;ment &agrave; votre r&eacute;pertoire personnel.</p><div class="code-block" data-lang="bash">
+# Depuis n'importe où
+cd /proc/sys/kernel
+cd ~
+pwd
+# /home/alice
+</div><p id="y3k8hn_58"><span class="control" id="y3k8hn_72"><code class="code" id="y3k8hn_73">cd ..</code> et <code class="code" id="y3k8hn_74">cd ../..</code>: remonter l'arborescence</span></p><p id="y3k8hn_59">La navigation vers les r&eacute;pertoires parents est fr&eacute;quente. Habituez- vous &agrave; encha&icirc;ner les <code class="code" id="y3k8hn_75">..</code> pour remonter de plusieurs niveaux.</p><div class="code-block" data-lang="bash">
+# Depuis /home/alice/projets/webapp/src
+cd ..       # → /home/alice/projets/webapp
+cd ../..    # → /home/alice/projets
+</div><p id="y3k8hn_61"><span class="control" id="y3k8hn_76">La compl&eacute;tion par tabulation</span></p><p id="y3k8hn_62">Ce n'est pas une option de <code class="code" id="y3k8hn_77">cd</code>, mais un comportement du shell. Appuyez sur <code class="code" id="y3k8hn_78">Tab</code> apr&egrave;s avoir commenc&eacute; &agrave; taper un nom de r&eacute;pertoire : le shell compl&egrave;te automatiquement. Deux <code class="code" id="y3k8hn_79">Tab</code> successifs affichent toutes les possibilit&eacute;s.</p><div class="code-block" data-lang="bash">
+cd /etc/ng&lt;Tab&gt;         # complète en /etc/nginx/
+cd /home/ali&lt;Tab&gt;       # complète en /home/alice/
+</div><aside class="prompt" data-type="tip" data-title="" id="y3k8hn_64"><p>La compl&eacute;tion par tabulation fonctionne pour toutes les commandes, pas seulement `cd`. C'est l'une des fonctionnalit&eacute;s les plus pr&eacute;cieuses du terminal : prenez l'habitude de l'utiliser syst&eacute;matiquement.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-13" data-toc="exemple-pratique-13">Exemple pratique</h4><p id="y3k8hn_80">Voici une s&eacute;quence de navigation typique lors de la maintenance d'un serveur web :</p><div class="code-block" data-lang="bash">
+# Départ depuis le répertoire personnel
+pwd
+# /home/deploy
+
+# Aller voir la configuration Nginx
+cd /etc/nginx/sites-enabled
+ls
+
+# Aller voir les logs correspondants
+cd /var/log/nginx
+ls -lt          # trier par date pour voir les plus récents
+
+# Revenir rapidement à la configuration
+cd -
+# /etc/nginx/sites-enabled
+
+# Rentrer à la maison
+cd ~
+pwd
+# /home/deploy
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="y3k8hn_82">Partant du r&eacute;pertoire <code class="code" id="y3k8hn_85">/home/alice/projets/webapp</code>, &eacute;crivez la s&eacute;quence de commandes <code class="code" id="y3k8hn_86">cd</code> pour atteindre chacune des destinations suivantes en utilisant des chemins relatifs chaque fois que c'est pertinent :</p><ol class="list _decimal" id="y3k8hn_83" type="1"><li class="list__item" id="y3k8hn_87"><p id="y3k8hn_91"><code class="code" id="y3k8hn_92">/home/alice/projets/api</code></p></li><li class="list__item" id="y3k8hn_88"><p id="y3k8hn_93"><code class="code" id="y3k8hn_94">/home/alice</code></p></li><li class="list__item" id="y3k8hn_89"><p id="y3k8hn_95"><code class="code" id="y3k8hn_96">/etc/nginx</code></p></li><li class="list__item" id="y3k8hn_90"><p id="y3k8hn_97">Revenir &agrave; <code class="code" id="y3k8hn_98">/home/alice/projets/webapp</code> depuis <code class="code" id="y3k8hn_99">/etc/nginx</code> en une seule commande</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="y3k8hn_100">Point de d&eacute;part : <code class="code" id="y3k8hn_104">/home/alice/projets/webapp</code></p><div class="code-block" data-lang="bash">
+# 1. Aller dans /home/alice/projets/api
+cd ../api
+# Explication : .. remonte vers /home/alice/projets,
+# puis on descend dans api/
+
+# 2. Aller dans /home/alice
+cd ~/
+# ou
+cd ../..
+# ../.. depuis /home/alice/projets/webapp :
+#   ..  → /home/alice/projets
+#   ../.. → /home/alice
+
+# 3. Aller dans /etc/nginx
+# Ici, un chemin relatif serait peu pratique (trop de .. nécessaires
+# pour remonter jusqu'à la racine). Le chemin absolu est le bon choix.
+cd /etc/nginx
+
+# 4. Revenir dans /home/alice/projets/webapp depuis /etc/nginx
+# Si c'était le dernier répertoire visité, cd - est la solution :
+cd -
+# Sinon, chemin absolu :
+cd /home/alice/projets/webapp
+</div><p id="y3k8hn_102">Le point cl&eacute; de la question 3 : quand un chemin relatif serait plus long et moins lisible qu'un chemin absolu, le chemin absolu est le bon choix. <code class="code" id="y3k8hn_105">cd /etc/nginx</code> est bien plus clair que <code class="code" id="y3k8hn_106">cd ../../../../etc/nginx</code>.</p></div></div></section></section></section><section class="chapter"><h3 id="ls-explorer-le-contenu-d-un-r-pertoire" data-toc="ls-explorer-le-contenu-d-un-r-pertoire"><code class="code" id="y3k8hn_114">ls</code>: explorer le contenu d'un r&eacute;pertoire</h3><p id="y3k8hn_108"><code class="code" id="y3k8hn_115">ls</code> (<span class="control" id="y3k8hn_116">l</span>i<span class="control" id="y3k8hn_117">s</span>t) est la commande que vous taperez le plus souvent dans votre vie de d&eacute;veloppeur Linux. Elle liste le contenu d'un r&eacute;pertoire. Sa syntaxe de base est triviale, mais ses options la transforment en un outil de diagnostic puissant.</p><section class="chapter"><h4 id="ls-sans-options-le-minimum" data-toc="ls-sans-options-le-minimum"><code class="code" id="y3k8hn_121">ls</code> sans options : le minimum</h4><div class="code-block" data-lang="bash">
+# Lister le répertoire courant
+ls
+
+# Lister un répertoire spécifique
+ls /etc
+
+# Lister plusieurs répertoires
+ls /etc /var/log
+</div><p id="y3k8hn_120">Sans options, <code class="code" id="y3k8hn_122">ls</code> affiche les noms des fichiers et r&eacute;pertoires, tri&eacute;s alphab&eacute;tiquement, en colonnes. Les fichiers cach&eacute;s (dont le nom commence par <code class="code" id="y3k8hn_123">.</code>) ne sont pas affich&eacute;s.</p></section><section class="chapter"><h4 id="les-options-essentielles" data-toc="les-options-essentielles">Les options essentielles</h4><p id="y3k8hn_124"><span class="control" id="y3k8hn_144"><code class="code" id="y3k8hn_145">-l</code>: format long (le plus utilis&eacute;)</span></p><p id="y3k8hn_125">Affiche les d&eacute;tails complets de chaque entr&eacute;e sur une ligne : permissions, nombre de liens, propri&eacute;taire, groupe, taille, date de modification et nom.</p><div class="code-block" data-lang="bash">
+ls -l /etc/nginx
+# -rw-r--r-- 1 root root 1490 nov  8 14:32 nginx.conf
+# drwxr-xr-x 2 root root 4096 nov  8 14:32 sites-available
+</div><p id="y3k8hn_127">Lecture d'une ligne en format long :</p><div class="code-block" data-lang="none">
+-rw-r--r--  1  root  root  1490  nov 8 14:32  nginx.conf
+     |       |   |     |     |       |             |
+permissions liens proprio. groupe taille   date     nom
+</div><p id="y3k8hn_129"><span class="control" id="y3k8hn_146"><code class="code" id="y3k8hn_147">-a</code>: afficher les fichiers cach&eacute;s</span></p><p id="y3k8hn_130">Sous Linux, tout fichier ou r&eacute;pertoire dont le nom commence par <code class="code" id="y3k8hn_148">.</code> est consid&eacute;r&eacute; comme cach&eacute;. Ces fichiers contiennent souvent des configurations importantes (<code class="code" id="y3k8hn_149">.bashrc</code>, <code class="code" id="y3k8hn_150">.gitignore</code>, <code class="code" id="y3k8hn_151">.env</code>).</p><div class="code-block" data-lang="bash">
+ls -a ~
+# .  ..  .bash_history  .bashrc  .profile  .ssh  projets
+</div><p id="y3k8hn_132"><span class="control" id="y3k8hn_152"><code class="code" id="y3k8hn_153">-h</code>: tailles lisibles</span></p><p id="y3k8hn_133">Par d&eacute;faut, <code class="code" id="y3k8hn_154">-l</code> affiche les tailles en octets. <code class="code" id="y3k8hn_155">-h</code> (human-readable) les convertit en Ko, Mo, Go selon les cas.</p><div class="code-block" data-lang="bash">
+ls -lh /var/log
+# -rw-r--r-- 1 root root 4,2M nov  8 14:32 syslog
+# -rw-r--r-- 1 root root 120K nov  8 12:00 auth.log
+</div><p id="y3k8hn_135"><span class="control" id="y3k8hn_156"><code class="code" id="y3k8hn_157">-t</code>: trier par date de modification</span></p><p id="y3k8hn_136">Affiche les fichiers du plus r&eacute;cent au plus ancien. Pr&eacute;cieux pour identifier les derniers fichiers modifi&eacute;s dans un r&eacute;pertoire de logs ou de d&eacute;ploiement.</p><div class="code-block" data-lang="bash">
+ls -lt /var/log
+# Affiche les logs les plus récents en premier
+</div><p id="y3k8hn_138"><span class="control" id="y3k8hn_158"><code class="code" id="y3k8hn_159">-S</code>: trier par taille</span></p><p id="y3k8hn_139">Affiche les fichiers du plus grand au plus petit. Utile pour identifier rapidement les fichiers volumineux qui saturent un disque.</p><div class="code-block" data-lang="bash">
+ls -lhS /var/log
+# Affiche les logs les plus volumineux en premier
+</div><p id="y3k8hn_141"><span class="control" id="y3k8hn_160"><code class="code" id="y3k8hn_161">-R</code>: r&eacute;cursif</span></p><p id="y3k8hn_142">Liste le contenu du r&eacute;pertoire et de tous ses sous-r&eacute;pertoires. Utile pour avoir une vue d'ensemble, bien que <code class="code" id="y3k8hn_162">tree</code> (vu plus loin) soit souvent plus lisible pour cet usage.</p><div class="code-block" data-lang="bash">
+ls -R /etc/nginx
+</div></section><section class="chapter"><h4 id="combinaisons-courantes" data-toc="combinaisons-courantes">Combinaisons courantes</h4><p id="y3k8hn_163">Les options se combinent librement. Voici les combinaisons que tout d&eacute;veloppeur Linux utilise r&eacute;guli&egrave;rement :</p><div class="code-block" data-lang="bash">
+# Le couteau suisse : détails + cachés + tailles lisibles
+ls -lah
+
+# Détails + tailles lisibles (sans les cachés)
+ls -lh
+
+# Les plus récents en premier avec tailles lisibles
+ls -lht /var/log
+
+# Les plus volumineux en premier
+ls -lhS /var/log
+
+# Tout voir, même les cachés, trié par date
+ls -laht ~
+</div><aside class="prompt" data-type="note" data-title="" id="y3k8hn_165"><p>Sur Ubuntu, `ls` est configur&eacute; pour afficher les couleurs par d&eacute;faut (via l'alias `ls --color=auto`). Les r&eacute;pertoires apparaissent en bleu, les fichiers ex&eacute;cutables en vert, les liens symboliques en cyan. Ces couleurs facilitent la lecture mais n'apparaissent pas dans les scripts ou les pipes.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-14" data-toc="exemple-pratique-14">Exemple pratique</h4><p id="y3k8hn_166">Voici comment utiliser <code class="code" id="y3k8hn_168">ls</code> pour diagnostiquer rapidement un serveur :</p><div class="code-block" data-lang="bash">
+# Voir l'état d'un répertoire de déploiement
+ls -lah /var/www/mon-app/
+
+# Trouver les logs les plus récents
+ls -lt /var/log | head -10
+
+# Trouver les fichiers les plus volumineux dans /var/log
+ls -lhS /var/log | head -10
+
+# Vérifier les fichiers de configuration actifs de Nginx
+ls -la /etc/nginx/sites-enabled/
+# Les liens symboliques (l en début de ligne) pointent vers
+# sites-available/
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="y3k8hn_169">Vous avez acc&egrave;s &agrave; un serveur de production et votre responsable vous demande de r&eacute;pondre rapidement &agrave; ces questions en une seule commande chacune :</p><ol class="list _decimal" id="y3k8hn_170" type="1"><li class="list__item" id="y3k8hn_172"><p id="y3k8hn_176">Quels fichiers se trouvent dans <code class="code" id="y3k8hn_177">/etc/ssh</code> (avec les d&eacute;tails et les tailles lisibles) ?</p></li><li class="list__item" id="y3k8hn_173"><p id="y3k8hn_178">Quels sont les 5 fichiers de log les plus r&eacute;cents dans <code class="code" id="y3k8hn_179">/var/log</code> (avec les d&eacute;tails) ?</p></li><li class="list__item" id="y3k8hn_174"><p id="y3k8hn_180">Y a-t-il des fichiers cach&eacute;s dans <code class="code" id="y3k8hn_181">/home/deploy</code>?</p></li><li class="list__item" id="y3k8hn_175"><p id="y3k8hn_182">Quels sont les fichiers les plus volumineux dans <code class="code" id="y3k8hn_183">/var/log</code> (avec tailles lisibles) ?</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Contenu de /etc/ssh avec détails et tailles lisibles
+ls -lh /etc/ssh
+# Attendu : les clés du serveur (ssh_host_*), sshd_config, etc.
+
+# 2. Les 5 fichiers de log les plus récents
+ls -lt /var/log | head -6
+# head -6 : la première ligne est l'en-tête &quot;total X&quot;,
+# les 5 suivantes sont les fichiers.
+# Ou sans la ligne d'en-tête :
+ls -lt /var/log | tail -n +2 | head -5
+
+# 3. Fichiers cachés dans /home/deploy
+ls -la /home/deploy
+# Les entrées commençant par . sont les fichiers cachés.
+# Chercher notamment : .ssh, .bashrc, .bash_history, .profile
+
+# 4. Les fichiers les plus volumineux dans /var/log
+ls -lhS /var/log
+# Le premier fichier listé est le plus volumineux.
+# Combiner avec head pour limiter l'affichage :
+ls -lhS /var/log | head -10
+</div></div></div></section></section></section><section class="chapter"><h3 id="tree-visualiser-l-arborescence" data-toc="tree-visualiser-l-arborescence"><code class="code" id="y3k8hn_194">tree</code>: visualiser l'arborescence</h3><p id="y3k8hn_187"><code class="code" id="y3k8hn_195">ls</code> est excellent pour inspecter un r&eacute;pertoire &agrave; la fois, mais que faire quand vous avez besoin de comprendre l'organisation compl&egrave;te d'un projet ou d'un r&eacute;pertoire avec plusieurs niveaux de sous-r&eacute;pertoires ? C'est le r&ocirc;le de <code class="code" id="y3k8hn_196">tree</code>.</p><p id="y3k8hn_188"><code class="code" id="y3k8hn_197">tree</code> affiche l'arborescence compl&egrave;te d'un r&eacute;pertoire sous forme d'un diagramme arborescent, imm&eacute;diatement lisible.</p><aside class="prompt" data-type="note" data-title="" id="y3k8hn_189"><p>`tree` n'est pas install&eacute; par d&eacute;faut sur toutes les distributions. Sur Ubuntu/Debian : </p><div class="code-block" data-lang="bash">
+sudo apt install tree
+</div></aside><section class="chapter"><h4 id="utilisation-de-base" data-toc="utilisation-de-base">Utilisation de base</h4><div class="code-block" data-lang="bash">
+# Afficher l'arborescence du répertoire courant
+tree
+
+# Afficher l'arborescence d'un répertoire spécifique
+tree /etc/nginx
+</div><p id="y3k8hn_200">Exemple de sortie pour un projet web :</p><div class="code-block" data-lang="none">
+/home/alice/projets/webapp
+├── package.json
+├── README.md
+├── src
+│   ├── index.js
+│   ├── routes
+│   │   ├── auth.js
+│   │   └── api.js
+│   └── models
+│       └── user.js
+├── tests
+│   └── auth.test.js
+└── docs
+    └── api.md
+
+5 directories, 8 files
+</div></section><section class="chapter"><h4 id="options-utiles-de-tree" data-toc="options-utiles-de-tree">Options utiles de <code class="code" id="y3k8hn_216">tree</code></h4><p id="y3k8hn_203"><span class="control" id="y3k8hn_217"><code class="code" id="y3k8hn_218">-L n</code>: limiter la profondeur</span></p><p id="y3k8hn_204">Sur un grand projet, <code class="code" id="y3k8hn_219">tree</code> sans limite peut afficher des milliers de lignes. <code class="code" id="y3k8hn_220">-L n</code> limite l'affichage &agrave; <code class="code" id="y3k8hn_221">n</code> niveaux de profondeur.</p><div class="code-block" data-lang="bash">
+# Afficher seulement 2 niveaux de profondeur
+tree -L 2 /etc
+
+# Premier niveau uniquement (équivalent à ls pour les répertoires)
+tree -L 1 /
+</div><p id="y3k8hn_206"><span class="control" id="y3k8hn_222"><code class="code" id="y3k8hn_223">-a</code>: inclure les fichiers cach&eacute;s</span></p><div class="code-block" data-lang="bash">
+tree -a ~
+# Affiche également les .bashrc, .ssh, .gitignore, etc.
+</div><p id="y3k8hn_208"><span class="control" id="y3k8hn_224"><code class="code" id="y3k8hn_225">-d</code>: afficher uniquement les r&eacute;pertoires</span></p><p id="y3k8hn_209">Utile pour comprendre l'organisation g&eacute;n&eacute;rale sans &ecirc;tre noy&eacute; dans les fichiers.</p><div class="code-block" data-lang="bash">
+tree -d /etc/nginx
+</div><p id="y3k8hn_211"><span class="control" id="y3k8hn_226"><code class="code" id="y3k8hn_227">-h</code>: tailles lisibles</span></p><p id="y3k8hn_212">Affiche la taille de chaque fichier en format humain.</p><div class="code-block" data-lang="bash">
+tree -h /var/log
+</div><p id="y3k8hn_214"><span class="control" id="y3k8hn_228"><code class="code" id="y3k8hn_229">--prune</code> et <code class="code" id="y3k8hn_230">-I</code>: filtrer l'affichage</span></p><div class="code-block" data-lang="bash">
+# Ignorer le répertoire node_modules (utile sur les projets Node.js)
+tree -I node_modules
+
+# Ignorer plusieurs patterns
+tree -I &quot;node_modules|*.log|.git&quot;
+</div></section><section class="chapter"><h4 id="exemple-pratique-15" data-toc="exemple-pratique-15">Exemple pratique</h4><p id="y3k8hn_231"><code class="code" id="y3k8hn_233">tree</code> est particuli&egrave;rement utile pour comprendre la structure d'un projet ou d'une configuration :</p><div class="code-block" data-lang="bash">
+# Structure d'un projet Node.js (sans node_modules)
+tree -I node_modules -L 3 /home/alice/mon-projet
+
+# Structure de configuration Nginx
+tree /etc/nginx
+
+# Répertoires de premier niveau du système
+tree -L 1 -d /
+
+# Aperçu d'un répertoire de déploiement
+tree -h -L 2 /var/www/
+
+# Arborescence avec fichiers cachés pour auditer le home
+tree -a -L 2 ~
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="y3k8hn_234">Vous &ecirc;tes en charge de documenter la structure d'un serveur pour un audit. Votre responsable vous demande :</p><ol class="list _decimal" id="y3k8hn_235" type="1"><li class="list__item" id="y3k8hn_237"><p id="y3k8hn_240">La structure des r&eacute;pertoires de <code class="code" id="y3k8hn_241">/etc/nginx</code> sur 2 niveaux, en n'affichant que les r&eacute;pertoires</p></li><li class="list__item" id="y3k8hn_238"><p id="y3k8hn_242">La liste de tous les fichiers (y compris cach&eacute;s) du r&eacute;pertoire personnel de l'utilisateur courant, sur 1 niveau de profondeur</p></li><li class="list__item" id="y3k8hn_239"><p id="y3k8hn_243">La structure compl&egrave;te du r&eacute;pertoire <code class="code" id="y3k8hn_244">/var/www</code> avec les tailles de fichiers</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Structure répertoires /etc/nginx sur 2 niveaux
+tree -d -L 2 /etc/nginx
+# Exemple de sortie :
+# /etc/nginx
+# ├── conf.d
+# ├── modules-available
+# ├── modules-enabled
+# ├── sites-available
+# └── sites-enabled
+
+# 2. Fichiers et cachés du home sur 1 niveau
+tree -a -L 1 ~
+# Exemple de sortie :
+# /home/alice
+# ├── .bash_history
+# ├── .bashrc
+# ├── .profile
+# ├── .ssh
+# └── projets
+
+# 3. Structure /var/www avec tailles
+tree -h /var/www
+# Affiche les fichiers avec leurs tailles en Ko/Mo
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="y3k8hn_247">Vous avez pris en charge l'administration d'un nouveau serveur Linux. Votre premi&egrave;re mission est de produire un rapport d'exploration du syst&egrave;me pour votre &eacute;quipe. Pour chaque point, r&eacute;digez la commande exacte et expliquez le r&eacute;sultat attendu.</p><ol class="list _decimal" id="y3k8hn_248" type="1"><li class="list__item" id="y3k8hn_250"><p id="y3k8hn_256">Affichez o&ugrave; vous vous trouvez au d&eacute;marrage de votre session.</p></li><li class="list__item" id="y3k8hn_251"><p id="y3k8hn_257">Naviguez vers <code class="code" id="y3k8hn_258">/etc/nginx</code> et listez son contenu avec tous les d&eacute;tails et les tailles lisibles.</p></li><li class="list__item" id="y3k8hn_252"><p id="y3k8hn_259">Sans quitter <code class="code" id="y3k8hn_260">/etc/nginx</code>, affichez le contenu du r&eacute;pertoire <code class="code" id="y3k8hn_261">/var/log</code> tri&eacute; du plus r&eacute;cent au plus ancien, en ne montrant que les 5 premiers r&eacute;sultats.</p></li><li class="list__item" id="y3k8hn_253"><p id="y3k8hn_262">Revenez instantan&eacute;ment l&agrave; o&ugrave; vous &eacute;tiez avant d'aller dans <code class="code" id="y3k8hn_263">/etc/nginx</code>.</p></li><li class="list__item" id="y3k8hn_254"><p id="y3k8hn_264">Affichez la structure compl&egrave;te du r&eacute;pertoire <code class="code" id="y3k8hn_265">/etc/nginx</code> sur 2 niveaux avec <code class="code" id="y3k8hn_266">tree</code>.</p></li><li class="list__item" id="y3k8hn_255"><p id="y3k8hn_267">Depuis n'importe o&ugrave;, revenez en une commande dans votre r&eacute;pertoire personnel et affichez les fichiers cach&eacute;s qu'il contient.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Afficher le répertoire de démarrage
+pwd
+# Attendu : /home/alice (ou le home de l'utilisateur courant)
+
+# 2. Aller dans /etc/nginx et lister avec détails et tailles
+cd /etc/nginx
+ls -lh
+# Attendu : liste avec permissions, propriétaires, tailles (K/M)
+# et noms des fichiers (nginx.conf, mime.types, sites-available/, etc.)
+
+# 3. Lister /var/log trié par date sans quitter /etc/nginx
+ls -lt /var/log | head -6
+# Explication :
+#   -l : format long
+#   -t : tri par date de modification (plus récent en premier)
+#   head -6 : 1 ligne d'en-tête + 5 fichiers
+# La commande est lancée depuis /etc/nginx mais liste /var/log
+# grâce au chemin absolu en argument de ls.
+
+# 4. Revenir au répertoire précédent
+cd -
+# Retourne là où on était avant cd /etc/nginx
+# (la cible dépend de l'étape 1, probablement /home/alice)
+
+# 5. Arborescence de /etc/nginx sur 2 niveaux
+tree -L 2 /etc/nginx
+# Exemple de sortie :
+# /etc/nginx
+# ├── conf.d
+# ├── mime.types
+# ├── nginx.conf
+# ├── sites-available
+# │   └── default
+# └── sites-enabled
+#     └── default -&gt; /etc/nginx/sites-available/default
+
+# 6. Retourner au home et afficher les fichiers cachés
+cd ~
+ls -a
+# ou en une ligne :
+cd ~ &amp;&amp; ls -a
+# Les fichiers cachés : .bash_history, .bashrc, .profile,
+# .ssh/, etc.
+</div><p id="y3k8hn_269"><span class="control" id="y3k8hn_271">Point important sur la commande 3</span>: <code class="code" id="y3k8hn_272">ls -lt /var/log | head -6</code> illustre un principe cl&eacute; &mdash; vous pouvez inspecter n'importe quel r&eacute;pertoire du syst&egrave;me en le passant en argument &agrave; <code class="code" id="y3k8hn_273">ls</code>, sans avoir &agrave; vous y d&eacute;placer avec <code class="code" id="y3k8hn_274">cd</code>. C'est plus rapide et ne modifie pas votre r&eacute;pertoire courant.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="y3k8hn_275">Vous ma&icirc;trisez maintenant les quatre commandes de navigation fondamentales : <code class="code" id="y3k8hn_278">pwd</code> pour vous rep&eacute;rer, <code class="code" id="y3k8hn_279">cd</code> pour vous d&eacute;placer avec ses raccourcis essentiels (<code class="code" id="y3k8hn_280">cd -</code>, <code class="code" id="y3k8hn_281">cd ~</code>, la tabulation), <code class="code" id="y3k8hn_282">ls</code> avec ses options cl&eacute;s (<code class="code" id="y3k8hn_283">-l</code>, <code class="code" id="y3k8hn_284">-a</code>, <code class="code" id="y3k8hn_285">-h</code>, <code class="code" id="y3k8hn_286">-t</code>, <code class="code" id="y3k8hn_287">-S</code>) et leurs combinaisons courantes, et <code class="code" id="y3k8hn_288">tree</code> pour une vision globale de l'arborescence.</p><p id="y3k8hn_276">Ces commandes sont le quotidien de tout d&eacute;veloppeur travaillant sur Linux. Elles ne n&eacute;cessitent pas de m&eacute;morisation forc&eacute;e : elles s'acqui&egrave;rent naturellement par la pratique. D&egrave;s la prochaine session de terminal, utilisez-les syst&eacute;matiquement. Dans quelques semaines, elles seront aussi naturelles que d'ouvrir un explorateur de fichiers.</p><p id="y3k8hn_277">Le TP qui suit vous donne l'occasion de les combiner dans un contexte professionnel r&eacute;aliste.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-02-01.html" class="navigation-links__prev">L'arborescence Linux et les chemins</a><a href="module-02-99-tp.html" class="navigation-links__next">TP : Exploration et cartographie d'un serveur Linux</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

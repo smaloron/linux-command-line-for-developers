@@ -1,0 +1,390 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.592656"><title>TP : D&eacute;ploiement et diagnostic r&eacute;seau d'une API REST | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-mise-en-place-de-l-environnement","level":0,"title":"Étape 1 : Mise en place de l\u0027environnement","anchor":"#tape-1-mise-en-place-de-l-environnement"},{"id":"tape-2-diagnostic-r-seau-de-base","level":0,"title":"Étape 2 : Diagnostic réseau de base","anchor":"#tape-2-diagnostic-r-seau-de-base"},{"id":"tape-3-configuration-du-pare-feu","level":0,"title":"Étape 3 : Configuration du pare-feu","anchor":"#tape-3-configuration-du-pare-feu"},{"id":"tape-4-script-de-monitoring-r-seau","level":0,"title":"Étape 4 : Script de monitoring réseau","anchor":"#tape-4-script-de-monitoring-r-seau"},{"id":"tape-5-simulation-d-incident-et-diagnostic","level":0,"title":"Étape 5 : Simulation d\u0027incident et diagnostic","anchor":"#tape-5-simulation-d-incident-et-diagnostic"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : D&eacute;ploiement et diagnostic r&eacute;seau d'une API REST | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-10-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : D&eacute;ploiement et diagnostic r&eacute;seau d'une API REST | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-10-99-tp.html#webpage",
+    "url": "writerside-documentation/module-10-99-tp.html",
+    "name": "TP : D&eacute;ploiement et diagnostic r&eacute;seau d'une API REST | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-10-99-TP" data-main-title="TP : Déploiement et diagnostic réseau d'une API REST" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-10-00.md|Module 10 — Réseau"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-10-99-TP" id="module-10-99-TP.md">TP : Déploiement et diagnostic réseau d'une API REST</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="bnrrvr_14">Vous rejoignez l'&eacute;quipe infrastructure de Velolib, une startup qui d&eacute;veloppe une application de location de v&eacute;los. L'&eacute;quipe vient de terminer le d&eacute;veloppement d'une nouvelle API REST et vous confie la t&acirc;che de la d&eacute;ployer sur un serveur de staging, de la s&eacute;curiser, et de mettre en place les outils de diagnostic r&eacute;seau n&eacute;cessaires pour surveiller son bon fonctionnement.</p><p id="bnrrvr_15">L'API est une application Node.js qui expose des endpoints pour g&eacute;rer les v&eacute;los, les stations et les locations. Elle doit communiquer avec une base de donn&eacute;es PostgreSQL et un cache Redis. Un reverse proxy Nginx est pr&eacute;vu pour servir le trafic HTTPS.</p><p id="bnrrvr_16">Votre r&ocirc;le dans ce TP est double : op&eacute;rationnel (d&eacute;ployer et s&eacute;curiser l'infrastructure) et diagnostic (construire les outils pour surveiller et d&eacute;boguer cette infrastructure).</p><p id="bnrrvr_17">Vous travaillerez sur votre machine locale ou une machine virtuelle Ubuntu 22.04 ou 24.04. Les commandes qui n&eacute;cessitent des services distants seront adapt&eacute;es pour fonctionner en local (localhost).</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="bnrrvr_18"><li class="list__item" id="bnrrvr_19"><p id="bnrrvr_24">Configurer un pare-feu ufw adapt&eacute; &agrave; une architecture web typique</p></li><li class="list__item" id="bnrrvr_20"><p id="bnrrvr_25">Diagnostiquer la connectivit&eacute; et la disponibilit&eacute; de services r&eacute;seau</p></li><li class="list__item" id="bnrrvr_21"><p id="bnrrvr_26">Tester une API REST avec <code class="code" id="bnrrvr_27">curl</code> et <code class="code" id="bnrrvr_28">jq</code> de fa&ccedil;on syst&eacute;matique</p></li><li class="list__item" id="bnrrvr_22"><p id="bnrrvr_29">&Eacute;crire un script de monitoring r&eacute;seau complet</p></li><li class="list__item" id="bnrrvr_23"><p id="bnrrvr_30">Configurer SSH pour un acc&egrave;s s&eacute;curis&eacute; &agrave; un environnement distant</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="bnrrvr_31">3 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="bnrrvr_32"><li class="list__item" id="bnrrvr_35"><p id="bnrrvr_37">Ubuntu 22.04 ou 24.04 (ou WSL2 sur Windows)</p></li><li class="list__item" id="bnrrvr_36"><p id="bnrrvr_38">Packages install&eacute;s : <code class="code" id="bnrrvr_39">curl</code>, <code class="code" id="bnrrvr_40">jq</code>, <code class="code" id="bnrrvr_41">net-tools</code> ou <code class="code" id="bnrrvr_42">iproute2</code>, <code class="code" id="bnrrvr_43">ufw</code>, <code class="code" id="bnrrvr_44">netcat</code> (<code class="code" id="bnrrvr_45">nc</code>), <code class="code" id="bnrrvr_46">openssh-client</code></p></li></ul><div class="code-block" data-lang="bash">
+# Vérification des prérequis
+sudo apt update
+sudo apt install -y curl jq ufw netcat-openbsd openssh-client
+</div></section></section><section class="chapter"><h2 id="tape-1-mise-en-place-de-l-environnement" data-toc="tape-1-mise-en-place-de-l-environnement">&Eacute;tape 1 : Mise en place de l'environnement</h2><section class="chapter"><h3 id="1-1-d-marrage-d-une-api-de-test-locale" data-toc="1-1-d-marrage-d-une-api-de-test-locale">1.1 D&eacute;marrage d'une API de test locale</h3><p id="bnrrvr_49">Pour simuler l'environnement de staging sans avoir besoin d'un vrai serveur Node.js, nous allons utiliser <code class="code" id="bnrrvr_51">json-server</code>, un outil qui cr&eacute;e une fausse API REST &agrave; partir d'un fichier JSON.</p><div class="code-block" data-lang="bash">
+# Installer json-server (nécessite Node.js)
+# Si Node.js n'est pas installé : sudo apt install nodejs npm
+npm install -g json-server
+
+# Créer les données de l'API Velolib
+mkdir -p ~/velolib-tp &amp;&amp; cd ~/velolib-tp
+
+cat &gt; db.json &lt;&lt; 'EOF'
+{
+  &quot;stations&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Gare du Nord&quot;,
+      &quot;address&quot;: &quot;18 Rue de Dunkerque, Paris&quot;,
+      &quot;capacity&quot;: 30,
+      &quot;available_bikes&quot;: 12,
+      &quot;lat&quot;: 48.8809,
+      &quot;lng&quot;: 2.3553
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;name&quot;: &quot;République&quot;,
+      &quot;address&quot;: &quot;Place de la République, Paris&quot;,
+      &quot;capacity&quot;: 25,
+      &quot;available_bikes&quot;: 8,
+      &quot;lat&quot;: 48.8673,
+      &quot;lng&quot;: 2.3629
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;name&quot;: &quot;Bastille&quot;,
+      &quot;address&quot;: &quot;Place de la Bastille, Paris&quot;,
+      &quot;capacity&quot;: 20,
+      &quot;available_bikes&quot;: 15,
+      &quot;lat&quot;: 48.8533,
+      &quot;lng&quot;: 2.3692
+    }
+  ],
+  &quot;bikes&quot;: [
+    {&quot;id&quot;: 1, &quot;station_id&quot;: 1, &quot;type&quot;: &quot;classique&quot;, &quot;status&quot;: &quot;available&quot;},
+    {&quot;id&quot;: 2, &quot;station_id&quot;: 1, &quot;type&quot;: &quot;electrique&quot;, &quot;status&quot;: &quot;available&quot;},
+    {&quot;id&quot;: 3, &quot;station_id&quot;: 2, &quot;type&quot;: &quot;classique&quot;, &quot;status&quot;: &quot;maintenance&quot;},
+    {&quot;id&quot;: 4, &quot;station_id&quot;: 3, &quot;type&quot;: &quot;electrique&quot;, &quot;status&quot;: &quot;available&quot;}
+  ],
+  &quot;rentals&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;bike_id&quot;: 1,
+      &quot;user&quot;: &quot;alice@velolib.fr&quot;,
+      &quot;start_station&quot;: 1,
+      &quot;end_station&quot;: 2,
+      &quot;duration_minutes&quot;: 25
+    }
+  ]
+}
+EOF
+
+# Démarrer l'API en arrière-plan sur le port 3000
+json-server --watch db.json --port 3000 &amp;
+API_PID=$!
+echo &quot;API démarrée (PID: ${API_PID}) sur le port 3000&quot;
+
+# Vérifier qu'elle répond
+sleep 1
+curl -s http://localhost:3000/stations | jq '.[0]'
+</div></section><section class="chapter"><h3 id="1-2-v-rification-de-l-environnement" data-toc="1-2-v-rification-de-l-environnement">1.2 V&eacute;rification de l'environnement</h3><p id="bnrrvr_52">Avant de configurer le pare-feu, inventoriez les services actifs sur votre machine.</p><div class="code-block" data-lang="bash">
+# Lister tous les ports en écoute
+sudo ss -tlnp
+
+# Notez dans un fichier les ports ouverts avant configuration pare-feu
+sudo ss -tlnp &gt; ~/velolib-tp/ports-before-firewall.txt
+cat ~/velolib-tp/ports-before-firewall.txt
+</div><p id="bnrrvr_54"><span class="control" id="bnrrvr_56">Question</span>: quels services sont d&eacute;j&agrave; en &eacute;coute sur votre machine ? Sur quelles interfaces &eacute;coutent-ils ?</p></section></section><section class="chapter"><h2 id="tape-2-diagnostic-r-seau-de-base" data-toc="tape-2-diagnostic-r-seau-de-base">&Eacute;tape 2 : Diagnostic r&eacute;seau de base</h2><section class="chapter"><h3 id="2-1-tester-la-connectivit-de-l-api" data-toc="2-1-tester-la-connectivit-de-l-api">2.1 Tester la connectivit&eacute; de l'API</h3><p id="bnrrvr_59">Utilisez les outils vus en cours pour diagnostiquer l'&eacute;tat de votre API locale.</p><div class="code-block" data-lang="bash">
+cd ~/velolib-tp
+
+# Test 1 : connectivité de base
+ping -c 3 127.0.0.1
+
+# Test 2 : est-ce que le port 3000 répond ?
+nc -zv localhost 3000
+
+# Test 3 : quel processus écoute sur 3000 ?
+sudo lsof -i :3000
+
+# Test 4 : premier appel API
+curl -s http://localhost:3000/stations
+
+# Test 5 : afficher les en-têtes de réponse
+curl -I http://localhost:3000/stations
+</div></section><section class="chapter"><h3 id="2-2-exploration-de-l-api-avec-curl-et-jq" data-toc="2-2-exploration-de-l-api-avec-curl-et-jq">2.2 Exploration de l'API avec curl et jq</h3><p id="bnrrvr_61">Cr&eacute;ez un fichier <code class="code" id="bnrrvr_64">test-api.sh</code> qui teste chaque endpoint de l'API et pr&eacute;sente les r&eacute;sultats de fa&ccedil;on claire.</p><div class="code-block" data-lang="bash">
+cat &gt; ~/velolib-tp/test-api.sh &lt;&lt; 'EOF'
+#!/bin/bash
+# test-api.sh — Tests de l'API Velolib
+
+set -euo pipefail
+
+BASE_URL=&quot;http://localhost:3000&quot;
+FAILURES=0
+
+run_test() {
+    local name=&quot;$1&quot;
+    local url=&quot;$2&quot;
+    local expected_code=&quot;${3:-200}&quot;
+
+    HTTP_CODE=$(curl -s -o /tmp/response.json \
+        -w &quot;%{http_code}&quot; &quot;${url}&quot;)
+
+    if [ &quot;${HTTP_CODE}&quot; = &quot;${expected_code}&quot; ]; then
+        echo &quot;[OK] ${name} (HTTP ${HTTP_CODE})&quot;
+        # Afficher le nombre d'éléments si c'est un tableau
+        COUNT=$(jq 'if type == &quot;array&quot; then length else 1 end' \
+            /tmp/response.json 2&gt;/dev/null || echo &quot;?&quot;)
+        echo &quot;     ${COUNT} élément(s) retourné(s)&quot;
+    else
+        echo &quot;[ECHEC] ${name} (attendu: ${expected_code}, reçu: ${HTTP_CODE})&quot;
+        FAILURES=$((FAILURES + 1))
+    fi
+}
+
+echo &quot;=== Tests API Velolib ===&quot;
+echo &quot;&quot;
+
+run_test &quot;Liste des stations&quot; &quot;${BASE_URL}/stations&quot;
+run_test &quot;Station par ID&quot; &quot;${BASE_URL}/stations/1&quot;
+run_test &quot;Station inexistante&quot; &quot;${BASE_URL}/stations/999&quot; &quot;404&quot;
+run_test &quot;Liste des vélos&quot; &quot;${BASE_URL}/bikes&quot;
+run_test &quot;Vélos disponibles&quot; &quot;${BASE_URL}/bikes?status=available&quot;
+run_test &quot;Liste des locations&quot; &quot;${BASE_URL}/rentals&quot;
+
+echo &quot;&quot;
+echo &quot;=== Analyse des données ===&quot;
+
+# Nombre de vélos par statut
+echo &quot;Vélos par statut :&quot;
+curl -s &quot;${BASE_URL}/bikes&quot; | \
+    jq 'group_by(.status) | .[] | &quot;\(.[0].status): \(length)&quot;'
+
+# Station avec le plus de vélos disponibles
+echo &quot;&quot;
+echo &quot;Station la plus disponible :&quot;
+curl -s &quot;${BASE_URL}/stations&quot; | \
+    jq 'max_by(.available_bikes) | &quot;\(.name): \(.available_bikes) vélos&quot;'
+
+echo &quot;&quot;
+if [ &quot;${FAILURES}&quot; -eq 0 ]; then
+    echo &quot;Tous les tests sont passés.&quot;
+else
+    echo &quot;${FAILURES} test(s) en échec.&quot;
+    exit 1
+fi
+EOF
+
+chmod +x ~/velolib-tp/test-api.sh
+./test-api.sh
+</div></section></section><section class="chapter"><h2 id="tape-3-configuration-du-pare-feu" data-toc="tape-3-configuration-du-pare-feu">&Eacute;tape 3 : Configuration du pare-feu</h2><section class="chapter"><h3 id="3-1-d-finir-la-politique-de-s-curit" data-toc="3-1-d-finir-la-politique-de-s-curit">3.1 D&eacute;finir la politique de s&eacute;curit&eacute;</h3><p id="bnrrvr_68">Sur le serveur de staging Velolib, la politique de s&eacute;curit&eacute; r&eacute;seau est la suivante :</p><ul class="list _bullet" id="bnrrvr_69"><li class="list__item" id="bnrrvr_70"><p id="bnrrvr_74">Port <code class="code" id="bnrrvr_75">22</code> (SSH) : accessible uniquement depuis <code class="code" id="bnrrvr_76">127.0.0.1</code> (en TP on simule l'acc&egrave;s local)</p></li><li class="list__item" id="bnrrvr_71"><p id="bnrrvr_77">Port <code class="code" id="bnrrvr_78">80</code> (HTTP) et <code class="code" id="bnrrvr_79">443</code> (HTTPS) : accessibles depuis partout</p></li><li class="list__item" id="bnrrvr_72"><p id="bnrrvr_80">Port <code class="code" id="bnrrvr_81">3000</code> (API Node.js) : accessible uniquement en local</p></li><li class="list__item" id="bnrrvr_73"><p id="bnrrvr_82">Tous les autres ports : bloqu&eacute;s</p></li></ul></section><section class="chapter"><h3 id="3-2-appliquer-la-configuration" data-toc="3-2-appliquer-la-configuration">3.2 Appliquer la configuration</h3><div class="code-block" data-lang="bash">
+# ATTENTION : sur une vraie machine distante, vérifiez toujours
+# que la règle SSH est en place avant d'activer ufw !
+
+# Vérifier l'état actuel
+sudo ufw status
+
+# Configurer la politique
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Règles d'accès
+sudo ufw allow 22/tcp        # SSH
+sudo ufw allow 80/tcp        # HTTP
+sudo ufw allow 443/tcp       # HTTPS
+
+# En TP : autoriser l'API en local (pour les tests)
+# Sur un vrai serveur : UNIQUEMENT si Nginx est configuré
+sudo ufw allow from 127.0.0.1 to any port 3000
+
+# Activer
+sudo ufw enable
+
+# Vérifier
+sudo ufw status verbose
+</div></section><section class="chapter"><h3 id="3-3-v-rifier-que-les-r-gles-fonctionnent" data-toc="3-3-v-rifier-que-les-r-gles-fonctionnent">3.3 V&eacute;rifier que les r&egrave;gles fonctionnent</h3><div class="code-block" data-lang="bash">
+# L'API doit toujours répondre en local
+curl -s http://localhost:3000/stations | jq 'length'
+
+# Simuler un accès depuis l'extérieur (en changeant l'interface)
+# Sur une vraie machine, vous testeriez depuis une autre IP
+# Ici on vérifie juste que la configuration est correcte
+sudo ufw status numbered
+</div></section></section><section class="chapter"><h2 id="tape-4-script-de-monitoring-r-seau" data-toc="tape-4-script-de-monitoring-r-seau">&Eacute;tape 4 : Script de monitoring r&eacute;seau</h2><section class="chapter"><h3 id="4-1-construire-un-outil-de-surveillance" data-toc="4-1-construire-un-outil-de-surveillance">4.1 Construire un outil de surveillance</h3><p id="bnrrvr_88">Cr&eacute;ez un script <code class="code" id="bnrrvr_90">monitor.sh</code> qui sera ex&eacute;cut&eacute; r&eacute;guli&egrave;rement pour v&eacute;rifier l'&eacute;tat de l'infrastructure Velolib.</p><div class="code-block" data-lang="bash">
+cat &gt; ~/velolib-tp/monitor.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# monitor.sh — Surveillance de l'infrastructure Velolib
+
+set -uo pipefail
+
+# Configuration
+API_URL=&quot;http://localhost:3000&quot;
+LOG_FILE=~/velolib-tp/monitor.log
+ALERT_THRESHOLD_MS=500   # alerte si réponse &gt; 500ms
+FAILURES=0
+
+# Journalisation
+log() {
+    local level=&quot;$1&quot;
+    local message=&quot;$2&quot;
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] [${level}] ${message}&quot; | \
+        tee -a &quot;${LOG_FILE}&quot;
+}
+
+# Mesurer le temps de réponse d'un endpoint
+check_endpoint() {
+    local name=&quot;$1&quot;
+    local url=&quot;$2&quot;
+    local expected_code=&quot;${3:-200}&quot;
+
+    RESULT=$(curl -s -o /tmp/monitor_response.json \
+        -w &quot;%{http_code} %{time_total}&quot; \
+        --connect-timeout 5 \
+        &quot;${url}&quot; 2&gt;/dev/null || echo &quot;000 0&quot;)
+
+    HTTP_CODE=$(echo &quot;${RESULT}&quot; | awk '{print $1}')
+    TIME_MS=$(echo &quot;${RESULT}&quot; | \
+        awk '{printf &quot;%d&quot;, $2 * 1000}')
+
+    if [ &quot;${HTTP_CODE}&quot; = &quot;${expected_code}&quot; ]; then
+        if [ &quot;${TIME_MS}&quot; -gt &quot;${ALERT_THRESHOLD_MS}&quot; ]; then
+            log &quot;WARN&quot; &quot;${name} lent : ${TIME_MS}ms \
+(seuil : ${ALERT_THRESHOLD_MS}ms)&quot;
+            FAILURES=$((FAILURES + 1))
+        else
+            log &quot;INFO&quot; &quot;${name} OK : ${TIME_MS}ms&quot;
+        fi
+    else
+        log &quot;ERROR&quot; &quot;${name} ECHEC : HTTP ${HTTP_CODE} (attendu ${expected_code})&quot;
+        FAILURES=$((FAILURES + 1))
+    fi
+}
+
+# Vérifier qu'un port est accessible
+check_port() {
+    local name=&quot;$1&quot;
+    local host=&quot;$2&quot;
+    local port=&quot;$3&quot;
+
+    if nc -z -w 3 &quot;${host}&quot; &quot;${port}&quot; 2&gt;/dev/null; then
+        log &quot;INFO&quot; &quot;Port ${port} (${name}) : accessible&quot;
+    else
+        log &quot;ERROR&quot; &quot;Port ${port} (${name}) : INACCESSIBLE&quot;
+        FAILURES=$((FAILURES + 1))
+    fi
+}
+
+log &quot;INFO&quot; &quot;=== Début du monitoring ===&quot;
+
+# Vérifications réseau
+check_port &quot;API Velolib&quot; &quot;localhost&quot; 3000
+
+# Vérifications applicatives
+check_endpoint &quot;Health API&quot; &quot;${API_URL}/stations&quot;
+check_endpoint &quot;Stations&quot; &quot;${API_URL}/stations&quot;
+check_endpoint &quot;Vélos&quot; &quot;${API_URL}/bikes&quot;
+check_endpoint &quot;Page inexistante&quot; &quot;${API_URL}/inexistant&quot; &quot;404&quot;
+
+# Métriques métier
+AVAILABLE_BIKES=$(curl -s &quot;${API_URL}/bikes?status=available&quot; | \
+    jq 'length' 2&gt;/dev/null || echo &quot;?&quot;)
+log &quot;INFO&quot; &quot;Vélos disponibles : ${AVAILABLE_BIKES}&quot;
+
+log &quot;INFO&quot; &quot;=== Fin du monitoring (${FAILURES} erreur(s)) ===&quot;
+
+exit &quot;${FAILURES}&quot;
+SCRIPT
+
+chmod +x ~/velolib-tp/monitor.sh
+./monitor.sh
+</div></section><section class="chapter"><h3 id="4-2-lire-les-logs-de-monitoring" data-toc="4-2-lire-les-logs-de-monitoring">4.2 Lire les logs de monitoring</h3><div class="code-block" data-lang="bash">
+# Afficher les logs du monitoring
+cat ~/velolib-tp/monitor.log
+
+# Filtrer par niveau
+grep &quot;\[ERROR\]&quot; ~/velolib-tp/monitor.log
+grep &quot;\[WARN\]&quot; ~/velolib-tp/monitor.log
+
+# Compter les erreurs
+grep -c &quot;\[ERROR\]&quot; ~/velolib-tp/monitor.log || echo &quot;0 erreur&quot;
+</div></section></section><section class="chapter"><h2 id="tape-5-simulation-d-incident-et-diagnostic" data-toc="tape-5-simulation-d-incident-et-diagnostic">&Eacute;tape 5 : Simulation d'incident et diagnostic</h2><section class="chapter"><h3 id="5-1-simulation-d-une-panne" data-toc="5-1-simulation-d-une-panne">5.1 Simulation d'une panne</h3><div class="code-block" data-lang="bash">
+# Arrêter l'API pour simuler une panne
+kill &quot;${API_PID}&quot; 2&gt;/dev/null || \
+    pkill -f &quot;json-server&quot; 2&gt;/dev/null || true
+echo &quot;API arrêtée. Simulation de panne en cours...&quot;
+
+# Lancer le monitoring : il doit détecter la panne
+~/velolib-tp/monitor.sh || true  # ne pas arrêter le TP sur l'erreur
+
+# Vérifier les logs d'erreur
+grep &quot;\[ERROR\]&quot; ~/velolib-tp/monitor.log | tail -5
+</div></section><section class="chapter"><h3 id="5-2-diagnostic-de-la-panne" data-toc="5-2-diagnostic-de-la-panne">5.2 Diagnostic de la panne</h3><div class="code-block" data-lang="bash">
+cat &gt; ~/velolib-tp/diagnose.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# diagnose.sh — Diagnostic d'incident Velolib
+
+echo &quot;=== Diagnostic de l'infrastructure Velolib ===&quot;
+echo &quot;Date : $(date)&quot;
+echo &quot;&quot;
+
+echo &quot;--- Connectivité de base ---&quot;
+if ping -c 1 -q 127.0.0.1 &gt; /dev/null 2&gt;&amp;1; then
+    echo &quot;[OK] Loopback (127.0.0.1)&quot;
+else
+    echo &quot;[ECHEC] Loopback inaccessible - problème réseau grave&quot;
+fi
+
+echo &quot;&quot;
+echo &quot;--- État des ports ---&quot;
+echo &quot;Ports en écoute :&quot;
+ss -tlnp | grep -E &quot;:(3000|80|443|22)&quot; || echo &quot;  Aucun port applicatif en écoute&quot;
+
+echo &quot;&quot;
+echo &quot;--- API Velolib (port 3000) ---&quot;
+if nc -z -w 2 localhost 3000 2&gt;/dev/null; then
+    echo &quot;[OK] Port 3000 accessible&quot;
+    HTTP_CODE=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; \
+        --connect-timeout 3 http://localhost:3000/stations)
+    echo &quot;     Code HTTP /stations : ${HTTP_CODE}&quot;
+else
+    echo &quot;[ECHEC] Port 3000 inaccessible&quot;
+    echo &quot;Processus utilisant le port 3000 :&quot;
+    sudo lsof -i :3000 2&gt;/dev/null || echo &quot;  Aucun processus&quot;
+fi
+
+echo &quot;&quot;
+echo &quot;--- Processus json-server ---&quot;
+if pgrep -f &quot;json-server&quot; &gt; /dev/null 2&gt;&amp;1; then
+    echo &quot;[OK] json-server en cours d'exécution&quot;
+    pgrep -a -f &quot;json-server&quot;
+else
+    echo &quot;[ECHEC] json-server n'est pas démarré&quot;
+    echo &quot;Pour redémarrer : cd ~/velolib-tp &amp;&amp; json-server \\&quot;
+    echo &quot;                  --watch db.json --port 3000 &amp;&quot;
+fi
+
+echo &quot;&quot;
+echo &quot;--- Résumé ---&quot;
+echo &quot;Consultez les logs : ~/velolib-tp/monitor.log&quot;
+SCRIPT
+
+chmod +x ~/velolib-tp/diagnose.sh
+~/velolib-tp/diagnose.sh
+</div></section><section class="chapter"><h3 id="5-3-r-solution-de-la-panne" data-toc="5-3-r-solution-de-la-panne">5.3 R&eacute;solution de la panne</h3><div class="code-block" data-lang="bash">
+# Redémarrer l'API
+cd ~/velolib-tp
+json-server --watch db.json --port 3000 &amp;
+sleep 2
+
+# Vérifier que l'API est revenue
+~/velolib-tp/monitor.sh
+echo &quot;Panne résolue.&quot;
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="analyse-de-l-tape-1-2-inventaire-des-ports" data-toc="analyse-de-l-tape-1-2-inventaire-des-ports">Analyse de l'&eacute;tape 1.2 (inventaire des ports)</h3><p id="bnrrvr_106">La commande <code class="code" id="bnrrvr_110">sudo ss -tlnp</code> devrait typiquement montrer sur une machine Ubuntu fra&icirc;che :</p><ul class="list _bullet" id="bnrrvr_107"><li class="list__item" id="bnrrvr_111"><p id="bnrrvr_113">Port <code class="code" id="bnrrvr_114">22</code>: sshd (si SSH install&eacute;)</p></li><li class="list__item" id="bnrrvr_112"><p id="bnrrvr_115">&Eacute;ventuellement d'autres services selon votre configuration</p></li></ul><p id="bnrrvr_108">Apr&egrave;s d&eacute;marrage de json-server, le port <code class="code" id="bnrrvr_116">3000</code> doit appara&icirc;tre :</p><div class="code-block" data-lang="none">
+LISTEN  0  128  0.0.0.0:3000  0.0.0.0:*  users:((&quot;node&quot;,pid=XXXX,...))
+</div></section><section class="chapter"><h3 id="analyse-de-l-tape-2-2-exploration-api" data-toc="analyse-de-l-tape-2-2-exploration-api">Analyse de l'&eacute;tape 2.2 (exploration API)</h3><p id="bnrrvr_117">La sortie attendue de <code class="code" id="bnrrvr_121">test-api.sh</code> doit montrer que :</p><ul class="list _bullet" id="bnrrvr_118"><li class="list__item" id="bnrrvr_122"><p id="bnrrvr_125">Les endpoints principaux retournent 200</p></li><li class="list__item" id="bnrrvr_123"><p id="bnrrvr_126">L'endpoint inexistant retourne 404 (json-server g&egrave;re cela nativement)</p></li><li class="list__item" id="bnrrvr_124"><p id="bnrrvr_127">L'analyse avec <code class="code" id="bnrrvr_128">jq</code> fonctionne : 2 v&eacute;los disponibles, 1 en maintenance</p></li></ul><p id="bnrrvr_119">Commandes jq utilis&eacute;es :</p><ul class="list _bullet" id="bnrrvr_120"><li class="list__item" id="bnrrvr_129"><p id="bnrrvr_131"><code class="code" id="bnrrvr_132">group_by(.status)</code>: regroupe les v&eacute;los par statut</p></li><li class="list__item" id="bnrrvr_130"><p id="bnrrvr_133"><code class="code" id="bnrrvr_134">max_by(.available_bikes)</code>: trouve la station la plus disponible</p></li></ul></section><section class="chapter"><h3 id="analyse-de-l-tape-3-pare-feu" data-toc="analyse-de-l-tape-3-pare-feu">Analyse de l'&eacute;tape 3 (pare-feu)</h3><p id="bnrrvr_135">La configuration ufw finale doit ressembler &agrave; :</p><div class="code-block" data-lang="none">
+To              Action  From
+--              ------  ----
+22/tcp          ALLOW   Anywhere
+80/tcp          ALLOW   Anywhere
+443/tcp         ALLOW   Anywhere
+3000            ALLOW   127.0.0.1
+</div><p id="bnrrvr_137">L'API reste accessible en local (tests) mais pas depuis l'ext&eacute;rieur. Sur un vrai serveur, le port 3000 ne serait autoris&eacute; que si Nginx sert de proxy &mdash; ou pas du tout, Nginx passant par un socket Unix.</p></section><section class="chapter"><h3 id="analyse-de-l-tape-4-monitoring" data-toc="analyse-de-l-tape-4-monitoring">Analyse de l'&eacute;tape 4 (monitoring)</h3><p id="bnrrvr_138">Le script <code class="code" id="bnrrvr_140">monitor.sh</code> illustre plusieurs techniques importantes :</p><ul class="list _bullet" id="bnrrvr_139"><li class="list__item" id="bnrrvr_141"><p id="bnrrvr_145">Utilisation de <code class="code" id="bnrrvr_146">curl -w</code> pour mesurer le temps de r&eacute;ponse</p></li><li class="list__item" id="bnrrvr_142"><p id="bnrrvr_147">Logging avec timestamp via <code class="code" id="bnrrvr_148">tee</code> (sortie console ET fichier)</p></li><li class="list__item" id="bnrrvr_143"><p id="bnrrvr_149">V&eacute;rification combin&eacute;e du code HTTP et des performances</p></li><li class="list__item" id="bnrrvr_144"><p id="bnrrvr_150">Code de sortie non nul en cas d'erreur (pour int&eacute;gration CI/CD)</p></li></ul></section><section class="chapter"><h3 id="analyse-de-l-tape-5-incident" data-toc="analyse-de-l-tape-5-incident">Analyse de l'&eacute;tape 5 (incident)</h3><p id="bnrrvr_151">Lors de la panne simul&eacute;e, <code class="code" id="bnrrvr_154">diagnose.sh</code> devrait afficher :</p><div class="code-block" data-lang="none">
+[ECHEC] Port 3000 inaccessible
+  Aucun processus
+[ECHEC] json-server n'est pas démarré
+</div><p id="bnrrvr_153">Cette approche structur&eacute;e de diagnostic (connectivit&eacute; &rarr; ports &rarr; processus) est la m&eacute;thode &agrave; suivre syst&eacute;matiquement lors d'un incident r&eacute;el. Elle &eacute;vite de chercher un bug applicatif alors que le service n'est simplement pas d&eacute;marr&eacute;.</p></section><section class="chapter"><h3 id="points-de-vigilance" data-toc="points-de-vigilance">Points de vigilance</h3><p id="bnrrvr_155">Le pare-feu doit &ecirc;tre configur&eacute; avant le d&eacute;ploiement, pas apr&egrave;s. Sur un vrai serveur, l'ordre est critique : si vous activez ufw sans r&egrave;gle SSH, vous perdez l'acc&egrave;s &agrave; distance. Testez toujours la connexion SSH dans une session s&eacute;par&eacute;e pendant la configuration.</p><p id="bnrrvr_156">Le monitoring doit &ecirc;tre idempotent : il peut &ecirc;tre relanc&eacute; autant de fois que n&eacute;cessaire sans effet de bord. Le fichier de log grossit &agrave; chaque ex&eacute;cution &mdash; en production, on utilise <code class="code" id="bnrrvr_157">logrotate</code> pour limiter sa taille.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-10-04.html" class="navigation-links__prev">Pare-feu avec ufw</a><a href="module-10-conclusion.html" class="navigation-links__next">Conclusion</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

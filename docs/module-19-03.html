@@ -1,0 +1,205 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.79245"><title>Surveillance et monitoring | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Surveillance et monitoring | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-19-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Surveillance et monitoring | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-19-03.html#webpage",
+    "url": "writerside-documentation/module-19-03.html",
+    "name": "Surveillance et monitoring | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-19-03" data-main-title="Surveillance et monitoring" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-19-00.md|Module 19 — Outils et productivité"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-19-03" id="module-19-03.md">Surveillance et monitoring</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="nlr85c_6">Un m&eacute;decin urgentiste, avant de diagnostiquer et d'agir, commence toujours par prendre les constantes du patient : tension, pouls, temp&eacute;rature, saturation. Il ne pose pas de question al&eacute;atoire sur le pass&eacute; m&eacute;dical avant d'avoir ces donn&eacute;es en main.</p><p id="nlr85c_7">Quand un serveur pose probl&egrave;me &mdash; application lente, service qui refuse de d&eacute;marrer, disque plein &mdash; la d&eacute;marche est identique. Avant de tenter quoi que ce soit, vous devez lire les constantes de votre syst&egrave;me : charge CPU, m&eacute;moire disponible, espace disque, processus en cours. Sans ces informations, vous travaillez &agrave; l'aveugle.</p><p id="nlr85c_8">Cette partie vous pr&eacute;sente les outils de surveillance du terminal. Certains donnent une photo instantan&eacute;e du syst&egrave;me. D'autres permettent de surveiller en continu. D'autres encore mesurent les performances d'une commande sp&eacute;cifique. Ensemble, ils constituent votre tableau de bord d'urgentiste.</p><section class="chapter"><h3 id="surveiller-en-temps-r-el-avec-watch" data-toc="surveiller-en-temps-r-el-avec-watch">Surveiller en temps r&eacute;el avec watch</h3><p id="nlr85c_12">Avez-vous d&eacute;j&agrave; eu besoin de surveiller l'&eacute;volution d'une situation au fil du temps ? Par exemple, observer la progression d'un d&eacute;ploiement Docker, surveiller l'espace disque pendant une copie volumineuse, ou v&eacute;rifier si un service vient bien de d&eacute;marrer ?</p><p id="nlr85c_13"><code class="code" id="nlr85c_18">watch</code> ex&eacute;cute une commande &agrave; intervalles r&eacute;guliers et affiche sa sortie en rafra&icirc;chissant l'&eacute;cran. C'est une fa&ccedil;on simple de transformer n'importe quelle commande en outil de monitoring temps r&eacute;el.</p><section class="chapter"><h4 id="syntaxe-et-options-essentielles" data-toc="syntaxe-et-options-essentielles">Syntaxe et options essentielles</h4><div class="code-block" data-lang="bash">
+# Syntaxe de base : exécuter toutes les 2 secondes (défaut)
+watch commande
+
+# Changer l'intervalle (en secondes)
+watch -n 5 commande       # toutes les 5 secondes
+watch -n 0.5 commande     # toutes les 0.5 secondes
+
+# Mettre en surbrillance les changements
+watch -d commande
+
+# Quitter dès que la commande retourne un code non-nul
+watch -e commande
+</div></section><section class="chapter"><h4 id="exemples-concrets" data-toc="exemples-concrets">Exemples concrets</h4><div class="code-block" data-lang="bash">
+# Surveiller les conteneurs Docker
+watch -n 2 docker ps
+
+# Surveiller l'espace disque pendant une copie
+watch -n 1 df -h
+
+# Surveiller les connexions réseau actives
+watch -n 2 ss -tnp
+
+# Surveiller les processus liés à node
+watch -n 1 &quot;ps aux | grep node | grep -v grep&quot;
+
+# Surveiller un fichier de log (alternative à tail -f)
+watch -n 1 &quot;tail -n 20 /var/log/nginx/error.log&quot;
+
+# Vérifier qu'un service est démarré
+watch -n 2 &quot;systemctl is-active nginx &amp;&amp; echo OK&quot;
+</div><p id="nlr85c_21">L'option <code class="code" id="nlr85c_22">-d</code> (differences) est particuli&egrave;rement utile : les valeurs qui ont chang&eacute; depuis le dernier rafra&icirc;chissement apparaissent en surbrillance, vous permettant de rep&eacute;rer imm&eacute;diatement les &eacute;volutions.</p></section><section class="chapter"><h4 id="exemple-pratique-5" data-toc="exemple-pratique-5">Exemple pratique</h4><p id="nlr85c_23">Surveiller l'avancement d'un d&eacute;ploiement Docker Compose :</p><div class="code-block" data-lang="bash">
+# Terminal 1 : lancer le déploiement
+docker compose up -d
+
+# Terminal 2 (ou panneau tmux) : surveiller les conteneurs
+watch -n 1 -d &quot;docker ps --format \
+    'table {{.Names}}\t{{.Status}}\t{{.Ports}}'&quot;
+</div><p id="nlr85c_25">La sortie se rafra&icirc;chit chaque seconde et met en surbrillance les changements d'&eacute;tat (starting &rarr; running, etc.).</p></section><section class="chapter"><h4 id="exercice-5" data-toc="exercice-5">Exercice 5</h4><p id="nlr85c_26">Utilisez <code class="code" id="nlr85c_29">watch</code> pour observer l'&eacute;volution de votre syst&egrave;me :</p><ol class="list _decimal" id="nlr85c_27" type="1"><li class="list__item" id="nlr85c_30"><p id="nlr85c_33">Lancez <code class="code" id="nlr85c_34">watch -n 2 -d free -h</code> et observez la m&eacute;moire disponible</p></li><li class="list__item" id="nlr85c_31"><p id="nlr85c_35">Dans un autre terminal, lancez une commande gourmande comme <code class="code" id="nlr85c_36">find / -name &quot;*.log&quot; 2&gt;/dev/null</code> et observez les changements</p></li><li class="list__item" id="nlr85c_32"><p id="nlr85c_37">Interrompez <code class="code" id="nlr85c_38">watch</code> avec <code class="code" id="nlr85c_39">Ctrl+C</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-5" data-toc="correction-exercice-5">Correction exercice 5</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Terminal 1 : surveillance mémoire
+watch -n 2 -d free -h
+
+# Terminal 2 : commande gourmande
+find / -name &quot;*.log&quot; 2&gt;/dev/null
+
+# Pour quitter watch
+# Ctrl+C
+</div><p id="nlr85c_41"><span class="control" id="nlr85c_44">Observations attendues</span>:</p><ul class="list _bullet" id="nlr85c_42"><li class="list__item" id="nlr85c_45"><p id="nlr85c_49">La m&eacute;moire &quot;used&quot; augmente l&eacute;g&egrave;rement pendant la commande <code class="code" id="nlr85c_50">find</code></p></li><li class="list__item" id="nlr85c_46"><p id="nlr85c_51">L'option <code class="code" id="nlr85c_52">-d</code> met en surbrillance les valeurs modifi&eacute;es</p></li><li class="list__item" id="nlr85c_47"><p id="nlr85c_53"><code class="code" id="nlr85c_54">free -h</code> affiche les valeurs en Mo/Go pour une lecture facile</p></li><li class="list__item" id="nlr85c_48"><p id="nlr85c_55"><code class="code" id="nlr85c_56">2&gt;/dev/null</code> dans la commande <code class="code" id="nlr85c_57">find</code> supprime les erreurs &quot;Permission denied&quot; qui polluent la sortie</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="mesurer-les-performances-avec-time" data-toc="mesurer-les-performances-avec-time">Mesurer les performances avec time</h3><p id="nlr85c_58">Vous optimisez un script qui tourne chaque nuit. Comment savoir si vos modifications l'ont vraiment acc&eacute;l&eacute;r&eacute; ? La commande <code class="code" id="nlr85c_62">time</code> mesure le temps d'ex&eacute;cution de n'importe quelle commande.</p><section class="chapter"><h4 id="comprendre-la-sortie-de-time" data-toc="comprendre-la-sortie-de-time">Comprendre la sortie de time</h4><div class="code-block" data-lang="bash">
+time find /usr -name &quot;*.so&quot; &gt; /dev/null
+</div><div class="code-block" data-lang="none">
+real    0m1.842s
+user    0m0.234s
+sys     0m1.347s
+</div><p id="nlr85c_65">Trois valeurs sont affich&eacute;es :</p><ul class="list _bullet" id="nlr85c_66"><li class="list__item" id="nlr85c_68"><p id="nlr85c_71"><span class="control" id="nlr85c_72">real</span>: le temps total &eacute;coul&eacute; &quot;&agrave; la montre&quot; (wall clock time). C'est la dur&eacute;e que vous avez r&eacute;ellement attendue.</p></li><li class="list__item" id="nlr85c_69"><p id="nlr85c_73"><span class="control" id="nlr85c_74">user</span>: le temps CPU consomm&eacute; en mode utilisateur (calculs de votre programme).</p></li><li class="list__item" id="nlr85c_70"><p id="nlr85c_75"><span class="control" id="nlr85c_76">sys</span>: le temps CPU consomm&eacute; par le noyau (appels syst&egrave;me : I/O, r&eacute;seau, etc.).</p></li></ul><p id="nlr85c_67">La somme <code class="code" id="nlr85c_77">user + sys</code> repr&eacute;sente le temps CPU total. Si cette somme est inf&eacute;rieure &agrave; <code class="code" id="nlr85c_78">real</code>, le programme a pass&eacute; du temps &agrave; attendre (I/O, r&eacute;seau, processus externe).</p></section><section class="chapter"><h4 id="exemples-d-analyse" data-toc="exemples-d-analyse">Exemples d'analyse</h4><div class="code-block" data-lang="bash">
+# Comparer deux méthodes de recherche
+time grep -r &quot;TODO&quot; /var/www/html 2&gt;/dev/null
+# real    0m3.241s
+
+time rg &quot;TODO&quot; /var/www/html 2&gt;/dev/null
+# real    0m0.187s
+# ripgrep est ~17x plus rapide dans cet exemple
+
+# Mesurer le temps de build
+time npm run build
+
+# Mesurer le temps d'un script
+time ./mon_script.sh
+</div><div class="code-block" data-lang="bash">
+# Comprendre un goulot d'étranglement
+time tar -czf backup.tar.gz /var/log/nginx/
+
+# real    0m45.000s
+# user    0m2.000s
+# sys     0m3.000s
+# =&gt; user+sys = 5s, real = 45s =&gt; goulot I/O (lecture/écriture disque)
+</div><p id="nlr85c_81">Si <code class="code" id="nlr85c_82">real &gt;&gt; user + sys</code>, le programme attend principalement des entr&eacute;es/sorties (disque ou r&eacute;seau). Si <code class="code" id="nlr85c_83">user + sys &asymp; real</code>, le programme est limit&eacute; par le CPU.</p></section><section class="chapter"><h4 id="exercice-6" data-toc="exercice-6">Exercice 6</h4><p id="nlr85c_84">Comparez les performances de deux approches pour lister les fichiers <code class="code" id="nlr85c_88">.log</code> dans <code class="code" id="nlr85c_89">/var/log</code>:</p><div class="code-block" data-lang="bash">
+# Approche 1
+time find /var/log -name &quot;*.log&quot; 2&gt;/dev/null
+
+# Approche 2
+time ls /var/log/*.log 2&gt;/dev/null
+</div><p id="nlr85c_86">Analysez la diff&eacute;rence : quelle approche est plus rapide et pourquoi ?</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-6" data-toc="correction-exercice-6">Correction exercice 6</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Approche 1 : find avec parcours récursif
+time find /var/log -name &quot;*.log&quot; 2&gt;/dev/null
+# real    0m0.015s   (environ)
+
+# Approche 2 : ls avec glob
+time ls /var/log/*.log 2&gt;/dev/null
+# real    0m0.004s   (environ)
+</div><p id="nlr85c_91"><span class="control" id="nlr85c_95">Analyse</span>:</p><ul class="list _bullet" id="nlr85c_92"><li class="list__item" id="nlr85c_96"><p id="nlr85c_100"><code class="code" id="nlr85c_101">ls *.log</code> est g&eacute;n&eacute;ralement plus rapide car le shell d&eacute;veloppe le glob avant d'appeler <code class="code" id="nlr85c_102">ls</code>, et ne parcourt que le r&eacute;pertoire courant</p></li><li class="list__item" id="nlr85c_97"><p id="nlr85c_103"><code class="code" id="nlr85c_104">find</code> est plus puissant (r&eacute;cursif, crit&egrave;res multiples) mais plus lent sur les grandes arborescences</p></li><li class="list__item" id="nlr85c_98"><p id="nlr85c_105">Pour une simple liste de fichiers dans un r&eacute;pertoire : pr&eacute;f&eacute;rez le glob ou <code class="code" id="nlr85c_106">ls</code></p></li><li class="list__item" id="nlr85c_99"><p id="nlr85c_107">Pour une recherche r&eacute;cursive ou avec des crit&egrave;res : utilisez <code class="code" id="nlr85c_108">find</code></p></li></ul><p id="nlr85c_93"><span class="control" id="nlr85c_109">Pi&egrave;ge</span>: si aucun fichier ne correspond &agrave; <code class="code" id="nlr85c_110">*.log</code>, le shell &eacute;choue avec &quot;No such file or directory&quot;. <code class="code" id="nlr85c_111">find</code> retourne simplement rien.</p></div></div></section></section></section><section class="chapter"><h3 id="tat-du-syst-me-free-uptime-et-vmstat" data-toc="tat-du-syst-me-free-uptime-et-vmstat">&Eacute;tat du syst&egrave;me : free, uptime et vmstat</h3><section class="chapter"><h4 id="m-moire-avec-free" data-toc="m-moire-avec-free">M&eacute;moire avec free</h4><div class="code-block" data-lang="bash">
+# Afficher la mémoire en format lisible
+free -h
+</div><div class="code-block" data-lang="none">
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       2.1Gi       3.2Gi       156Mi       2.4Gi       5.2Gi
+Swap:          2.0Gi          0B       2.0Gi
+</div><p id="nlr85c_118">Les colonnes importantes :</p><ul class="list _bullet" id="nlr85c_119"><li class="list__item" id="nlr85c_122"><p id="nlr85c_125"><span class="control" id="nlr85c_126">used</span>: m&eacute;moire actuellement utilis&eacute;e par les programmes</p></li><li class="list__item" id="nlr85c_123"><p id="nlr85c_127"><span class="control" id="nlr85c_128">available</span>: m&eacute;moire r&eacute;ellement disponible pour de nouvelles applications (inclut la m&eacute;moire lib&eacute;rable du cache)</p></li><li class="list__item" id="nlr85c_124"><p id="nlr85c_129"><span class="control" id="nlr85c_130">buff/cache</span>: m&eacute;moire utilis&eacute;e pour le cache disque (Linux la r&eacute;cup&egrave;re si n&eacute;cessaire)</p></li></ul><div class="code-block" data-lang="bash">
+# Rafraîchissement périodique (toutes les 2 secondes, 5 fois)
+free -h -s 2 -c 5
+
+# Afficher en mégaoctets
+free -m
+
+# Afficher en gigaoctets
+free -g
+</div><p id="nlr85c_121"><span class="control" id="nlr85c_131">Pi&egrave;ge courant</span>: ne pas s'alarmer si <code class="code" id="nlr85c_132">free</code> est faible et <code class="code" id="nlr85c_133">buff/cache</code> est &eacute;lev&eacute;. Linux utilise la m&eacute;moire libre comme cache disque (c'est pr&eacute;vu). La colonne pertinente est <code class="code" id="nlr85c_134">available</code>, pas <code class="code" id="nlr85c_135">free</code>.</p></section><section class="chapter"><h4 id="charge-syst-me-avec-uptime" data-toc="charge-syst-me-avec-uptime">Charge syst&egrave;me avec uptime</h4><div class="code-block" data-lang="bash">
+uptime
+</div><div class="code-block" data-lang="none">
+14:32:15 up 15 days, 3:42,  2 users,  load average: 0.52, 0.48, 0.61
+</div><p id="nlr85c_138">La sortie indique :</p><ul class="list _bullet" id="nlr85c_139"><li class="list__item" id="nlr85c_143"><p id="nlr85c_147">L'heure courante</p></li><li class="list__item" id="nlr85c_144"><p id="nlr85c_148">Le temps depuis le d&eacute;marrage</p></li><li class="list__item" id="nlr85c_145"><p id="nlr85c_149">Le nombre d'utilisateurs connect&eacute;s</p></li><li class="list__item" id="nlr85c_146"><p id="nlr85c_150">La <span class="control" id="nlr85c_151">charge moyenne</span> sur 1, 5 et 15 minutes</p></li></ul><p id="nlr85c_140">La charge moyenne repr&eacute;sente le nombre moyen de processus en attente d'ex&eacute;cution CPU. Sur un serveur avec 4 c&oelig;urs :</p><ul class="list _bullet" id="nlr85c_141"><li class="list__item" id="nlr85c_152"><p id="nlr85c_155"><code class="code" id="nlr85c_156">load average: 1.50</code> &rarr; syst&egrave;me peu charg&eacute; (37.5% d'utilisation)</p></li><li class="list__item" id="nlr85c_153"><p id="nlr85c_157"><code class="code" id="nlr85c_158">load average: 4.00</code> &rarr; syst&egrave;me pleinement charg&eacute; (100%)</p></li><li class="list__item" id="nlr85c_154"><p id="nlr85c_159"><code class="code" id="nlr85c_160">load average: 8.00</code> &rarr; syst&egrave;me surcharg&eacute; (files d'attente)</p></li></ul><div class="code-block" data-lang="bash">
+# Connaître le nombre de cœurs pour interpréter la charge
+nproc
+# ou
+grep -c &quot;processor&quot; /proc/cpuinfo
+</div></section><section class="chapter"><h4 id="statistiques-syst-me-avec-vmstat" data-toc="statistiques-syst-me-avec-vmstat">Statistiques syst&egrave;me avec vmstat</h4><p id="nlr85c_161"><code class="code" id="nlr85c_167">vmstat</code> offre une vue synth&eacute;tique du CPU, de la m&eacute;moire, des I/O et des &eacute;changes disque :</p><div class="code-block" data-lang="bash">
+# Instantané
+vmstat
+
+# Mise à jour toutes les 2 secondes
+vmstat 2
+
+# Mise à jour toutes les 2 secondes, 10 fois
+vmstat 2 10
+</div><div class="code-block" data-lang="none">
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+ 1  0      0 3276800 102400 2400000   0    0     0    12  245  512  8  2 89  1  0
+</div><p id="nlr85c_164">Colonnes cl&eacute;s :</p><ul class="list _bullet" id="nlr85c_165"><li class="list__item" id="nlr85c_168"><p id="nlr85c_174"><code class="code" id="nlr85c_175">r</code>: processus en cours d'ex&eacute;cution (si &gt; nproc : surcharge CPU)</p></li><li class="list__item" id="nlr85c_169"><p id="nlr85c_176"><code class="code" id="nlr85c_177">b</code>: processus bloqu&eacute;s en attente I/O</p></li><li class="list__item" id="nlr85c_170"><p id="nlr85c_178"><code class="code" id="nlr85c_179">si</code>/<code class="code" id="nlr85c_180">so</code>: swap in/swap out (si &gt; 0 : manque de RAM)</p></li><li class="list__item" id="nlr85c_171"><p id="nlr85c_181"><code class="code" id="nlr85c_182">us</code>/<code class="code" id="nlr85c_183">sy</code>: % CPU utilisateur et syst&egrave;me</p></li><li class="list__item" id="nlr85c_172"><p id="nlr85c_184"><code class="code" id="nlr85c_185">wa</code>: % CPU en attente d'I/O (si &eacute;lev&eacute; : goulot disque ou r&eacute;seau)</p></li><li class="list__item" id="nlr85c_173"><p id="nlr85c_186"><code class="code" id="nlr85c_187">id</code>: % CPU inactif</p></li></ul><div class="code-block" data-lang="bash">
+# Surveiller les I/O disque spécifiquement
+iostat -x 2
+</div></section><section class="chapter"><h4 id="exemple-pratique-6" data-toc="exemple-pratique-6">Exemple pratique</h4><p id="nlr85c_188">Diagnostic d'un serveur lent &mdash; d&eacute;marche compl&egrave;te :</p><div class="code-block" data-lang="bash">
+# 1. Charge globale
+uptime
+# load average: 7.80, 6.20, 4.10 =&gt; serveur sous charge
+
+# 2. Combien de coeurs ?
+nproc
+# 4 =&gt; charge de 7.80 pour 4 coeurs = surchargé
+
+# 3. Qui consomme le CPU ?
+# Ouvrir htop et trier par CPU (touche P dans htop)
+htop
+
+# 4. Mémoire disponible ?
+free -h
+# available: 200Mi =&gt; très peu de mémoire
+
+# 5. Est-ce que le swap est utilisé ?
+vmstat 1 5
+# si: 450, so: 220 =&gt; échange swap actif, mémoire insuffisante
+
+# Diagnostic : surcharge mémoire et CPU, probablement une fuite
+# mémoire ou un processus en boucle
+</div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="nlr85c_191">Vous recevez une alerte : un serveur web r&eacute;pond lentement. Vous devez &eacute;tablir un diagnostic rapide.</p><p id="nlr85c_192"><span class="control" id="nlr85c_195">Contexte</span>: vous &ecirc;tes connect&eacute; en SSH sur le serveur. R&eacute;alisez un diagnostic complet en utilisant les outils de cette partie.</p><ol class="list _decimal" id="nlr85c_193" type="1"><li class="list__item" id="nlr85c_196"><p id="nlr85c_202">Affichez la charge du syst&egrave;me et interpr&eacute;tez les valeurs (serveur 4 c&oelig;urs)</p></li><li class="list__item" id="nlr85c_197"><p id="nlr85c_203">V&eacute;rifiez la m&eacute;moire disponible et identifiez si le swap est actif</p></li><li class="list__item" id="nlr85c_198"><p id="nlr85c_204">Lancez <code class="code" id="nlr85c_205">vmstat 2 5</code> et analysez les colonnes <code class="code" id="nlr85c_206">us</code>, <code class="code" id="nlr85c_207">sy</code>, <code class="code" id="nlr85c_208">wa</code>, <code class="code" id="nlr85c_209">id</code></p></li><li class="list__item" id="nlr85c_199"><p id="nlr85c_210">Configurez un <code class="code" id="nlr85c_211">watch</code> pour surveiller en continu les m&eacute;triques cl&eacute;s</p></li><li class="list__item" id="nlr85c_200"><p id="nlr85c_212">Mesurez avec <code class="code" id="nlr85c_213">time</code> combien de temps prend la r&eacute;solution DNS de <code class="code" id="nlr85c_214">google.com</code> (commande : <code class="code" id="nlr85c_215">dig google.com</code>)</p></li><li class="list__item" id="nlr85c_201"><p id="nlr85c_216">R&eacute;digez un &quot;rapport de diagnostic&quot; synth&eacute;tique en 5-10 lignes expliquant ce que vous avez observ&eacute; et ce que vous recommandez</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : charge système
+uptime
+# Interprétation : load average / nproc
+# Ex: load=6.5 / nproc=4 =&gt; serveur à 162%, surchargé
+nproc
+
+# Étape 2 : mémoire et swap
+free -h
+# Si &quot;available&quot; &lt; 200Mi =&gt; alerte mémoire
+# Si &quot;Swap used&quot; &gt; 0 =&gt; swap actif =&gt; problème RAM
+
+# Étape 3 : vmstat
+vmstat 2 5
+# us &gt; 70 =&gt; CPU utilisateur surchargé (code applicatif)
+# sy &gt; 30 =&gt; CPU noyau surchargé (I/O, réseau)
+# wa &gt; 20 =&gt; attente I/O =&gt; goulot disque
+# si/so &gt; 0 =&gt; swap actif =&gt; manque de RAM
+
+# Étape 4 : surveillance continue avec watch
+watch -n 2 -d &quot;free -h &amp;&amp; echo '---' &amp;&amp; uptime&quot;
+
+# Étape 5 : mesure DNS
+time dig google.com &gt; /dev/null
+# Si real &gt; 1s =&gt; problème DNS ou réseau
+
+# Étape 6 : rapport de diagnostic (exemple)
+# === Rapport de diagnostic ===
+# Charge : 6.5 pour 4 cœurs (162% =&gt; surchargé)
+# Mémoire : 180Mi disponibles, swap actif (si=450/so=220)
+# vmstat : wa=35% =&gt; goulot I/O disque probable
+# DNS : 0.8s =&gt; normal
+# Recommandation :
+#   - Identifier le processus consommateur avec htop
+#   - Vérifier les logs d'application pour erreurs/boucles
+#   - Envisager l'ajout de RAM ou réduction du cache applicatif
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="nlr85c_218">Les outils de monitoring forment votre kit de diagnostic. <code class="code" id="nlr85c_221">watch</code> est votre observation continue, <code class="code" id="nlr85c_222">time</code> est votre chronom&egrave;tre, et <code class="code" id="nlr85c_223">free</code>, <code class="code" id="nlr85c_224">uptime</code>, <code class="code" id="nlr85c_225">vmstat</code> sont vos instruments de mesure des constantes vitales du syst&egrave;me.</p><p id="nlr85c_219">Ces outils sont l&eacute;gers, disponibles sur tous les syst&egrave;mes, et ne n&eacute;cessitent aucune installation. Avant d'installer un syst&egrave;me de monitoring complet (Prometheus, Grafana), la ma&icirc;trise de ces commandes basiques vous permettra de r&eacute;soudre rapidement la grande majorit&eacute; des incidents.</p><p id="nlr85c_220">D&eacute;veloppez le r&eacute;flexe de commencer tout diagnostic par <code class="code" id="nlr85c_226">uptime</code>, <code class="code" id="nlr85c_227">free -h</code> et <code class="code" id="nlr85c_228">vmstat</code>. Ces trois commandes vous donnent 80% des informations n&eacute;cessaires pour orienter la suite de votre investigation.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-19-02.html" class="navigation-links__prev">Multiplexeurs de terminal</a><a href="module-19-04.html" class="navigation-links__next">Outils modernes &mdash; alternatives aux classiques</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.798595"><title>TP : Administration des acc&egrave;s d'un serveur de d&eacute;ploiement | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-analyse-et-pr-paration","level":0,"title":"Étape 1 : Analyse et préparation","anchor":"#tape-1-analyse-et-pr-paration"},{"id":"tape-2-cr-ation-des-utilisateurs-et-groupes","level":0,"title":"Étape 2 : Création des utilisateurs et groupes","anchor":"#tape-2-cr-ation-des-utilisateurs-et-groupes"},{"id":"tape-3-configuration-des-r-pertoires-applicatifs","level":0,"title":"Étape 3 : Configuration des répertoires applicatifs","anchor":"#tape-3-configuration-des-r-pertoires-applicatifs"},{"id":"tape-4-configuration-de-sudo","level":0,"title":"Étape 4 : Configuration de sudo","anchor":"#tape-4-configuration-de-sudo"},{"id":"tape-5-s-curisation-ssh-et-rapport-final","level":0,"title":"Étape 5 : Sécurisation SSH et rapport final","anchor":"#tape-5-s-curisation-ssh-et-rapport-final"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Administration des acc&egrave;s d'un serveur de d&eacute;ploiement | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-09-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Administration des acc&egrave;s d'un serveur de d&eacute;ploiement | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-09-99-tp.html#webpage",
+    "url": "writerside-documentation/module-09-99-tp.html",
+    "name": "TP : Administration des acc&egrave;s d'un serveur de d&eacute;ploiement | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-09-99-TP" data-main-title="TP : Administration des accès d'un serveur de déploiement" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-09-00.md|Module 9 — Gestion des utilisateurs et des groupes"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-09-99-TP" id="module-09-99-TP.md">TP : Administration des accès d'un serveur de déploiement</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="c4mzb1_14">Vous venez d'&ecirc;tre recrut&eacute; dans une startup en pleine croissance en tant que d&eacute;veloppeur avec des responsabilit&eacute;s DevOps. L'&eacute;quipe technique compte cinq personnes et la soci&eacute;t&eacute; a r&eacute;cemment acquis un VPS (Virtual Private Server) pour h&eacute;berger ses applications.</p><p id="c4mzb1_15">Le probl&egrave;me : jusqu'&agrave; pr&eacute;sent, tout le monde se connectait avec le m&ecirc;me compte root partag&eacute;. Le mot de passe &eacute;tait not&eacute; dans un fichier Notion &quot;accessible &agrave; tous&quot;. La derni&egrave;re semaine, une mauvaise manipulation a supprim&eacute; des fichiers de logs importants. Personne ne sait qui a fait quoi.</p><p id="c4mzb1_16">Le directeur technique vous confie la mission de remettre de l'ordre. Voici la configuration cible &agrave; mettre en place :</p><p id="c4mzb1_17"><span class="control" id="c4mzb1_23">L'&eacute;quipe :</span></p><ul class="list _bullet" id="c4mzb1_18"><li class="list__item" id="c4mzb1_24"><p id="c4mzb1_29"><code class="code" id="c4mzb1_30">alice</code> &mdash; Lead d&eacute;veloppeuse, responsable de la s&eacute;curit&eacute; du serveur</p></li><li class="list__item" id="c4mzb1_25"><p id="c4mzb1_31"><code class="code" id="c4mzb1_32">bob</code> &mdash; D&eacute;veloppeur backend</p></li><li class="list__item" id="c4mzb1_26"><p id="c4mzb1_33"><code class="code" id="c4mzb1_34">carol</code> &mdash; D&eacute;veloppeuse frontend</p></li><li class="list__item" id="c4mzb1_27"><p id="c4mzb1_35"><code class="code" id="c4mzb1_36">ci_runner</code> &mdash; Agent de d&eacute;ploiement automatique (pas un humain)</p></li><li class="list__item" id="c4mzb1_28"><p id="c4mzb1_37"><code class="code" id="c4mzb1_38">www-app</code> &mdash; Compte de service pour l'application web</p></li></ul><p id="c4mzb1_19"><span class="control" id="c4mzb1_39">Les applications :</span></p><ul class="list _bullet" id="c4mzb1_20"><li class="list__item" id="c4mzb1_40"><p id="c4mzb1_42"><code class="code" id="c4mzb1_43">/var/www/blog</code> &mdash; Blog public (accessible &agrave; <code class="code" id="c4mzb1_44">bob</code>, <code class="code" id="c4mzb1_45">carol</code>, <code class="code" id="c4mzb1_46">ci_runner</code>, <code class="code" id="c4mzb1_47">www-app</code>)</p></li><li class="list__item" id="c4mzb1_41"><p id="c4mzb1_48"><code class="code" id="c4mzb1_49">/var/www/api</code> &mdash; API backend sensible (accessible uniquement &agrave; <code class="code" id="c4mzb1_50">bob</code>, <code class="code" id="c4mzb1_51">ci_runner</code>, <code class="code" id="c4mzb1_52">www-app</code>)</p></li></ul><p id="c4mzb1_21"><span class="control" id="c4mzb1_53">Les services &agrave; g&eacute;rer :</span></p><ul class="list _bullet" id="c4mzb1_22"><li class="list__item" id="c4mzb1_54"><p id="c4mzb1_56">Nginx (reverse proxy)</p></li><li class="list__item" id="c4mzb1_55"><p id="c4mzb1_57">Une application Node.js appel&eacute;e <code class="code" id="c4mzb1_58">myapp</code></p></li></ul></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ol class="list _decimal" id="c4mzb1_59" type="1"><li class="list__item" id="c4mzb1_60"><p id="c4mzb1_65">Cr&eacute;er et configurer les comptes utilisateurs et groupes selon le cahier des charges</p></li><li class="list__item" id="c4mzb1_61"><p id="c4mzb1_66">Mettre en place les r&eacute;pertoires applicatifs avec les bonnes permissions</p></li><li class="list__item" id="c4mzb1_62"><p id="c4mzb1_67">Configurer <code class="code" id="c4mzb1_68">sudo</code> avec des droits granulaires par profil</p></li><li class="list__item" id="c4mzb1_63"><p id="c4mzb1_69">S&eacute;curiser l'acc&egrave;s SSH en d&eacute;sactivant la connexion root directe</p></li><li class="list__item" id="c4mzb1_64"><p id="c4mzb1_70">Produire un rapport d'audit automatis&eacute; de la configuration</p></li></ol></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="c4mzb1_71">2 &agrave; 3 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="c4mzb1_72"><li class="list__item" id="c4mzb1_74"><p id="c4mzb1_78">Un syst&egrave;me Linux (Ubuntu 20.04 ou 22.04 recommand&eacute;)</p></li><li class="list__item" id="c4mzb1_75"><p id="c4mzb1_79">Acc&egrave;s &agrave; un compte avec droits sudo</p></li><li class="list__item" id="c4mzb1_76"><p id="c4mzb1_80">Modules 7, 8 et 9 (parties 1, 2 et 3) du cours termin&eacute;s</p></li><li class="list__item" id="c4mzb1_77"><p id="c4mzb1_81">Connaissances de base en scripting Bash (module 14)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-analyse-et-pr-paration" data-toc="tape-1-analyse-et-pr-paration">&Eacute;tape 1 : Analyse et pr&eacute;paration</h2><section class="chapter"><h3 id="1-1-tat-des-lieux-du-syst-me" data-toc="1-1-tat-des-lieux-du-syst-me">1.1 &Eacute;tat des lieux du syst&egrave;me</h3><p id="c4mzb1_84">Avant de modifier quoi que ce soit, documentez l'&eacute;tat initial. Cr&eacute;ez un fichier <code class="code" id="c4mzb1_86">rapport_initial.txt</code> contenant :</p><div class="code-block" data-lang="bash">
+# Créer le répertoire de travail pour ce TP
+mkdir -p ~/tp-module09
+cd ~/tp-module09
+
+# Produire le rapport initial
+{
+    echo &quot;=== RAPPORT INITIAL - $(date) ===&quot;
+    echo &quot;&quot;
+    echo &quot;--- Utilisateurs humains (UID &gt;= 1000) ---&quot;
+    awk -F: '$3 &gt;= 1000 &amp;&amp; $3 &lt; 65534 {
+        print $1, &quot;uid=&quot;$3, &quot;shell=&quot;$7
+    }' /etc/passwd
+
+    echo &quot;&quot;
+    echo &quot;--- Groupes existants ---&quot;
+    cut -d: -f1,3 /etc/group | sort -t: -k2 -n
+
+    echo &quot;&quot;
+    echo &quot;--- Utilisateurs connectés ---&quot;
+    w
+
+    echo &quot;&quot;
+    echo &quot;--- Droits sudo actuels ---&quot;
+    sudo cat /etc/sudoers | grep -v &quot;^#&quot; | grep -v &quot;^$&quot;
+
+} &gt; rapport_initial.txt
+
+cat rapport_initial.txt
+</div></section><section class="chapter"><h3 id="1-2-conception-de-la-matrice-des-acc-s" data-toc="1-2-conception-de-la-matrice-des-acc-s">1.2 Conception de la matrice des acc&egrave;s</h3><p id="c4mzb1_87">Avant d'ex&eacute;cuter des commandes, compl&eacute;tez ce tableau sur papier ou dans un fichier texte. Cela vous &eacute;vitera des erreurs lors de la mise en place.</p><p id="c4mzb1_88">Cr&eacute;ez un fichier <code class="code" id="c4mzb1_93">matrice_acces.txt</code> d&eacute;crivant :</p><ul class="list _bullet" id="c4mzb1_89"><li class="list__item" id="c4mzb1_94"><p id="c4mzb1_98">Les groupes que vous allez cr&eacute;er et leur r&ocirc;le</p></li><li class="list__item" id="c4mzb1_95"><p id="c4mzb1_99">Quel utilisateur appartient &agrave; quel groupe</p></li><li class="list__item" id="c4mzb1_96"><p id="c4mzb1_100">Quels droits sudo vous allez accorder &agrave; chaque profil</p></li><li class="list__item" id="c4mzb1_97"><p id="c4mzb1_101">Les permissions des r&eacute;pertoires applicatifs</p></li></ul><p id="c4mzb1_90">Voici un exemple de structure attendue :</p><div class="code-block" data-lang="none">
+GROUPES :
+- blog-team    : alice, bob, carol, ci_runner, www-app
+- api-team     : alice, bob, ci_runner, www-app
+- deployers    : alice, ci_runner
+
+SUDO :
+- alice        : accès complet (sudoers)
+- bob, carol   : systemctl status/logs uniquement
+- ci_runner    : restart nginx, myapp sans mot de passe
+- www-app      : aucun droit sudo
+</div></section></section><section class="chapter"><h2 id="tape-2-cr-ation-des-utilisateurs-et-groupes" data-toc="tape-2-cr-ation-des-utilisateurs-et-groupes">&Eacute;tape 2 : Cr&eacute;ation des utilisateurs et groupes</h2><section class="chapter"><h3 id="2-1-cr-er-les-groupes" data-toc="2-1-cr-er-les-groupes">2.1 Cr&eacute;er les groupes</h3><p id="c4mzb1_105">Cr&eacute;ez tous les groupes n&eacute;cessaires selon votre matrice d'acc&egrave;s. Utilisez des GID explicites pour faciliter la reproductibilit&eacute; (par exemple : 2001 pour blog-team, 2002 pour api-team, etc.).</p><p id="c4mzb1_106">V&eacute;rifiez chaque cr&eacute;ation avec <code class="code" id="c4mzb1_107">grep</code> dans <code class="code" id="c4mzb1_108">/etc/group</code>.</p></section><section class="chapter"><h3 id="2-2-cr-er-les-comptes-utilisateurs" data-toc="2-2-cr-er-les-comptes-utilisateurs">2.2 Cr&eacute;er les comptes utilisateurs</h3><p id="c4mzb1_109">Cr&eacute;ez les cinq comptes en respectant ces r&egrave;gles :</p><ul class="list _bullet" id="c4mzb1_110"><li class="list__item" id="c4mzb1_112"><p id="c4mzb1_115"><code class="code" id="c4mzb1_116">alice</code>, <code class="code" id="c4mzb1_117">bob</code>, <code class="code" id="c4mzb1_118">carol</code>: comptes humains avec home et shell bash</p></li><li class="list__item" id="c4mzb1_113"><p id="c4mzb1_119"><code class="code" id="c4mzb1_120">ci_runner</code>: compte de service syst&egrave;me avec shell bash (il a besoin de bash pour ex&eacute;cuter des scripts)</p></li><li class="list__item" id="c4mzb1_114"><p id="c4mzb1_121"><code class="code" id="c4mzb1_122">www-app</code>: compte de service avec <code class="code" id="c4mzb1_123">/usr/sbin/nologin</code> (il tourne en arri&egrave;re-plan, jamais de connexion interactive)</p></li></ul><p id="c4mzb1_111">Pour chaque compte humain, d&eacute;finissez un mot de passe temporaire et forcez son renouvellement &agrave; la premi&egrave;re connexion.</p></section><section class="chapter"><h3 id="2-3-assigner-les-groupes" data-toc="2-3-assigner-les-groupes">2.3 Assigner les groupes</h3><p id="c4mzb1_124">Ajoutez chaque utilisateur aux bons groupes selon votre matrice. N'oubliez pas l'option <code class="code" id="c4mzb1_127">-a</code> avec <code class="code" id="c4mzb1_128">-G</code> pour ne pas &eacute;craser les groupes existants.</p><p id="c4mzb1_125">V&eacute;rifiez avec <code class="code" id="c4mzb1_129">id nom_utilisateur</code> pour chaque compte.</p></section></section><section class="chapter"><h2 id="tape-3-configuration-des-r-pertoires-applicatifs" data-toc="tape-3-configuration-des-r-pertoires-applicatifs">&Eacute;tape 3 : Configuration des r&eacute;pertoires applicatifs</h2><section class="chapter"><h3 id="3-1-cr-er-la-structure-de-r-pertoires" data-toc="3-1-cr-er-la-structure-de-r-pertoires">3.1 Cr&eacute;er la structure de r&eacute;pertoires</h3><div class="code-block" data-lang="bash">
+# Structure à créer
+/var/www/
+├── blog/
+│   ├── public/     # Fichiers statiques publics
+│   └── logs/       # Logs du blog (écriture www-app uniquement)
+└── api/
+    ├── src/        # Code source
+    └── logs/       # Logs de l'API (écriture www-app uniquement)
+</div></section><section class="chapter"><h3 id="3-2-configurer-les-permissions" data-toc="3-2-configurer-les-permissions">3.2 Configurer les permissions</h3><p id="c4mzb1_134">Appliquez les r&egrave;gles suivantes :</p><ul class="list _bullet" id="c4mzb1_135"><li class="list__item" id="c4mzb1_136"><p id="c4mzb1_140">Le r&eacute;pertoire <code class="code" id="c4mzb1_141">blog</code> et ses sous-dossiers doivent &ecirc;tre accessibles &agrave; tous les membres de <code class="code" id="c4mzb1_142">blog-team</code> en lecture et &eacute;criture</p></li><li class="list__item" id="c4mzb1_137"><p id="c4mzb1_143">Le r&eacute;pertoire <code class="code" id="c4mzb1_144">api</code> et ses sous-dossiers ne doivent &ecirc;tre accessibles qu'aux membres de <code class="code" id="c4mzb1_145">api-team</code></p></li><li class="list__item" id="c4mzb1_138"><p id="c4mzb1_146">Les r&eacute;pertoires <code class="code" id="c4mzb1_147">logs</code> ne doivent &ecirc;tre accessibles en &eacute;criture qu'&agrave; <code class="code" id="c4mzb1_148">www-app</code>, mais lisibles par les membres de l'&eacute;quipe</p></li><li class="list__item" id="c4mzb1_139"><p id="c4mzb1_149">Activez le setgid sur les r&eacute;pertoires partag&eacute;s pour garantir l'h&eacute;ritage de groupe</p></li></ul></section><section class="chapter"><h3 id="3-3-v-rifier-les-permissions" data-toc="3-3-v-rifier-les-permissions">3.3 V&eacute;rifier les permissions</h3><p id="c4mzb1_150">Pour chaque r&eacute;pertoire, v&eacute;rifiez avec <code class="code" id="c4mzb1_153">ls -la</code> que les permissions correspondent aux r&egrave;gles. Simulez la cr&eacute;ation d'un fichier avec diff&eacute;rents utilisateurs pour confirmer le comportement :</p><div class="code-block" data-lang="bash">
+# Test avec l'utilisateur bob
+sudo -u bob touch /var/www/blog/public/test.txt
+ls -la /var/www/blog/public/
+
+# Tester qu'un accès non autorisé échoue
+sudo -u carol touch /var/www/api/src/test.txt  # Doit échouer
+</div></section></section><section class="chapter"><h2 id="tape-4-configuration-de-sudo" data-toc="tape-4-configuration-de-sudo">&Eacute;tape 4 : Configuration de sudo</h2><section class="chapter"><h3 id="4-1-r-gles-pour-alice-lead-technique" data-toc="4-1-r-gles-pour-alice-lead-technique">4.1 R&egrave;gles pour alice (lead technique)</h3><p id="c4mzb1_158"><code class="code" id="c4mzb1_159">alice</code> doit avoir un acc&egrave;s complet &agrave; sudo. Cr&eacute;ez un fichier <code class="code" id="c4mzb1_160">/etc/sudoers.d/alice-admin</code>.</p></section><section class="chapter"><h3 id="4-2-r-gles-pour-bob-et-carol-d-veloppeurs" data-toc="4-2-r-gles-pour-bob-et-carol-d-veloppeurs">4.2 R&egrave;gles pour bob et carol (d&eacute;veloppeurs)</h3><p id="c4mzb1_161"><code class="code" id="c4mzb1_164">bob</code> et <code class="code" id="c4mzb1_165">carol</code> doivent pouvoir :</p><ul class="list _bullet" id="c4mzb1_162"><li class="list__item" id="c4mzb1_166"><p id="c4mzb1_169">Consulter le statut de tous les services systemctl</p></li><li class="list__item" id="c4mzb1_167"><p id="c4mzb1_170">Lire les journaux avec journalctl</p></li><li class="list__item" id="c4mzb1_168"><p id="c4mzb1_171">Rien d'autre</p></li></ul><p id="c4mzb1_163">Cr&eacute;ez un fichier <code class="code" id="c4mzb1_172">/etc/sudoers.d/dev-readonly</code>.</p></section><section class="chapter"><h3 id="4-3-r-gles-pour-ci-runner-agent-ci-cd" data-toc="4-3-r-gles-pour-ci-runner-agent-ci-cd">4.3 R&egrave;gles pour ci_runner (agent CI/CD)</h3><p id="c4mzb1_173"><code class="code" id="c4mzb1_176">ci_runner</code> doit pouvoir, <span class="control" id="c4mzb1_177">sans mot de passe</span>:</p><ul class="list _bullet" id="c4mzb1_174"><li class="list__item" id="c4mzb1_178"><p id="c4mzb1_182">D&eacute;marrer, arr&ecirc;ter, relancer <code class="code" id="c4mzb1_183">nginx</code> et <code class="code" id="c4mzb1_184">myapp</code></p></li><li class="list__item" id="c4mzb1_179"><p id="c4mzb1_185">Tester la configuration Nginx (<code class="code" id="c4mzb1_186">nginx -t</code>)</p></li><li class="list__item" id="c4mzb1_180"><p id="c4mzb1_187">Recharger Nginx (<code class="code" id="c4mzb1_188">nginx -s reload</code>)</p></li><li class="list__item" id="c4mzb1_181"><p id="c4mzb1_189">Ex&eacute;cuter <code class="code" id="c4mzb1_190">docker compose up</code>, <code class="code" id="c4mzb1_191">docker compose down</code>, <code class="code" id="c4mzb1_192">docker compose pull</code></p></li></ul><p id="c4mzb1_175">Cr&eacute;ez un fichier <code class="code" id="c4mzb1_193">/etc/sudoers.d/ci-runner</code>.</p></section><section class="chapter"><h3 id="4-4-validation-de-la-configuration" data-toc="4-4-validation-de-la-configuration">4.4 Validation de la configuration</h3><div class="code-block" data-lang="bash">
+# Valider tous les fichiers sudoers
+sudo visudo -c
+
+# Vérifier les droits de chaque profil
+for user in alice bob carol ci_runner; do
+    echo &quot;=== $user ===&quot;
+    sudo -l -U &quot;$user&quot;
+    echo &quot;&quot;
+done
+</div></section></section><section class="chapter"><h2 id="tape-5-s-curisation-ssh-et-rapport-final" data-toc="tape-5-s-curisation-ssh-et-rapport-final">&Eacute;tape 5 : S&eacute;curisation SSH et rapport final</h2><section class="chapter"><h3 id="5-1-d-sactiver-la-connexion-ssh-en-root" data-toc="5-1-d-sactiver-la-connexion-ssh-en-root">5.1 D&eacute;sactiver la connexion SSH en root</h3><p id="c4mzb1_198">Modifiez <code class="code" id="c4mzb1_201">/etc/ssh/sshd_config</code> pour interdire la connexion directe en tant que root. Rechargez le service SSH.</p><aside class="prompt" data-type="warning" data-title="" id="c4mzb1_199"><p>Assurez-vous qu'au moins un compte avec droits sudo est op&eacute;rationnel avant de d&eacute;sactiver la connexion root SSH. Autrement, vous risquez de vous retrouver sans acc&egrave;s administrateur au serveur.</p></aside><div class="code-block" data-lang="bash">
+# Vérifier la configuration avant de recharger
+sudo sshd -t
+
+# Recharger (sans couper les connexions actives)
+sudo systemctl reload sshd
+
+# Vérifier la directive
+grep &quot;PermitRootLogin&quot; /etc/ssh/sshd_config
+</div></section><section class="chapter"><h3 id="5-2-produire-le-rapport-final" data-toc="5-2-produire-le-rapport-final">5.2 Produire le rapport final</h3><p id="c4mzb1_202">Cr&eacute;ez un script <code class="code" id="c4mzb1_206">audit_final.sh</code> qui g&eacute;n&egrave;re un rapport complet :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# audit_final.sh - Rapport de configuration post-setup
+
+set -euo pipefail
+
+OUTPUT=&quot;rapport_final_$(date +%Y%m%d_%H%M%S).txt&quot;
+
+{
+    echo &quot;=== RAPPORT D'AUDIT - $(date) ===&quot;
+    echo &quot;&quot;
+
+    echo &quot;--- Utilisateurs créés ---&quot;
+    # À compléter : afficher les utilisateurs alice, bob, carol,
+    # ci_runner, www-app avec leur UID et shell
+
+    echo &quot;&quot;
+    echo &quot;--- Groupes et membres ---&quot;
+    # À compléter : afficher le contenu des groupes blog-team,
+    # api-team
+
+    echo &quot;&quot;
+    echo &quot;--- Permissions des répertoires ---&quot;
+    # À compléter : ls -la de /var/www/blog et /var/www/api
+
+    echo &quot;&quot;
+    echo &quot;--- Configuration sudo ---&quot;
+    # À compléter : résumé des droits de chaque utilisateur
+
+    echo &quot;&quot;
+    echo &quot;--- Configuration SSH ---&quot;
+    # À compléter : vérifier PermitRootLogin
+
+} | tee &quot;$OUTPUT&quot;
+
+echo &quot;&quot;
+echo &quot;Rapport sauvegardé dans $OUTPUT&quot;
+</div><p id="c4mzb1_204">Compl&eacute;tez et ex&eacute;cutez ce script.</p></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="tape-1-tat-des-lieux" data-toc="tape-1-tat-des-lieux">&Eacute;tape 1 &mdash; &Eacute;tat des lieux</h3><div class="code-block" data-lang="bash">
+mkdir -p ~/tp-module09
+cd ~/tp-module09
+
+{
+    echo &quot;=== RAPPORT INITIAL - $(date) ===&quot;
+    echo &quot;&quot;
+    echo &quot;--- Utilisateurs humains (UID &gt;= 1000) ---&quot;
+    awk -F: '$3 &gt;= 1000 &amp;&amp; $3 &lt; 65534 {
+        print $1, &quot;uid=&quot;$3, &quot;shell=&quot;$7
+    }' /etc/passwd
+
+    echo &quot;&quot;
+    echo &quot;--- Groupes existants ---&quot;
+    cut -d: -f1,3 /etc/group | sort -t: -k2 -n
+
+    echo &quot;&quot;
+    echo &quot;--- Utilisateurs connectés ---&quot;
+    w
+
+    echo &quot;&quot;
+    echo &quot;--- Droits sudo actuels (fichier principal) ---&quot;
+    sudo grep -v &quot;^#\|^$&quot; /etc/sudoers
+
+} &gt; rapport_initial.txt
+
+cat rapport_initial.txt
+</div></section><section class="chapter"><h3 id="tape-2-utilisateurs-et-groupes" data-toc="tape-2-utilisateurs-et-groupes">&Eacute;tape 2 &mdash; Utilisateurs et groupes</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup_users_groups.sh
+set -euo pipefail
+
+# --- Création des groupes ---
+sudo groupadd --gid 2001 blog-team 2&gt;/dev/null || \
+    echo &quot;blog-team existe déjà&quot;
+
+sudo groupadd --gid 2002 api-team 2&gt;/dev/null || \
+    echo &quot;api-team existe déjà&quot;
+
+echo &quot;Groupes créés.&quot;
+grep -E &quot;^(blog-team|api-team):&quot; /etc/group
+
+# --- Création des utilisateurs humains ---
+for user in alice bob carol; do
+    sudo useradd \
+        --create-home \
+        --shell /bin/bash \
+        --comment &quot;Développeur $user&quot; \
+        &quot;$user&quot; 2&gt;/dev/null || echo &quot;$user existe déjà&quot;
+
+    # Mot de passe temporaire (à remplacer en vrai)
+    echo &quot;$user:TempPass2024!&quot; | sudo chpasswd
+
+    # Forcer le changement à la première connexion
+    sudo passwd --expire &quot;$user&quot;
+done
+
+# --- Agent CI/CD ---
+sudo useradd \
+    --system \
+    --create-home \
+    --home-dir /opt/ci_runner \
+    --shell /bin/bash \
+    --comment &quot;Agent CI/CD&quot; \
+    ci_runner 2&gt;/dev/null || echo &quot;ci_runner existe déjà&quot;
+
+# --- Compte de service web ---
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    --comment &quot;Service application web&quot; \
+    www-app 2&gt;/dev/null || echo &quot;www-app existe déjà&quot;
+
+# --- Assignation des groupes ---
+# alice : accès aux deux applications + groupe sudo
+sudo usermod -aG blog-team,api-team,sudo alice
+
+# bob : backend uniquement
+sudo usermod -aG blog-team,api-team bob
+
+# carol : frontend = blog uniquement
+sudo usermod -aG blog-team carol
+
+# ci_runner : les deux applications (déploiement)
+sudo usermod -aG blog-team,api-team ci_runner
+
+# www-app : les deux applications (service)
+sudo usermod -aG blog-team,api-team www-app
+
+# --- Vérification ---
+echo &quot;&quot;
+echo &quot;=== Vérification des identités ===&quot;
+for user in alice bob carol ci_runner www-app; do
+    echo -n &quot;$user : &quot;
+    id &quot;$user&quot;
+done
+</div></section><section class="chapter"><h3 id="tape-3-r-pertoires-applicatifs" data-toc="tape-3-r-pertoires-applicatifs">&Eacute;tape 3 &mdash; R&eacute;pertoires applicatifs</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup_directories.sh
+set -euo pipefail
+
+# --- Création de la structure ---
+sudo mkdir -p /var/www/blog/{public,logs}
+sudo mkdir -p /var/www/api/{src,logs}
+
+# --- Répertoire blog ---
+# Propriétaire : www-app, groupe : blog-team
+sudo chown www-app:blog-team /var/www/blog
+sudo chown www-app:blog-team /var/www/blog/public
+sudo chmod 2775 /var/www/blog         # rwxrwsr-x
+sudo chmod 2775 /var/www/blog/public  # rwxrwsr-x
+
+# Logs : www-app écrit, blog-team lit
+sudo chown www-app:blog-team /var/www/blog/logs
+sudo chmod 2750 /var/www/blog/logs    # rwxr-s--- 
+
+# --- Répertoire api ---
+# Propriétaire : www-app, groupe : api-team
+sudo chown www-app:api-team /var/www/api
+sudo chown www-app:api-team /var/www/api/src
+sudo chmod 2770 /var/www/api          # rwxrws---
+sudo chmod 2770 /var/www/api/src      # rwxrws---
+
+# Logs api : www-app écrit, api-team lit
+sudo chown www-app:api-team /var/www/api/logs
+sudo chmod 2750 /var/www/api/logs     # rwxr-s---
+
+# --- Vérification ---
+echo &quot;=== Permissions des répertoires ===&quot;
+ls -la /var/www/
+ls -la /var/www/blog/
+ls -la /var/www/api/
+
+# --- Tests d'accès ---
+echo &quot;&quot;
+echo &quot;=== Tests d'accès ===&quot;
+
+# bob peut écrire dans blog (blog-team)
+if sudo -u bob touch /var/www/blog/public/test_bob.txt 2&gt;/dev/null; then
+    echo &quot;OK: bob peut écrire dans /var/www/blog/public&quot;
+    ls -la /var/www/blog/public/test_bob.txt
+else
+    echo &quot;ERREUR: bob ne peut pas écrire dans /var/www/blog/public&quot;
+fi
+
+# carol ne peut pas écrire dans api (pas dans api-team)
+if sudo -u carol touch /var/www/api/src/test_carol.txt 2&gt;/dev/null; then
+    echo &quot;ERREUR: carol ne devrait pas pouvoir écrire dans api/src&quot;
+else
+    echo &quot;OK: carol ne peut pas écrire dans /var/www/api/src&quot;
+fi
+
+# Nettoyage des fichiers de test
+sudo rm -f /var/www/blog/public/test_bob.txt
+</div></section><section class="chapter"><h3 id="tape-4-configuration-sudo" data-toc="tape-4-configuration-sudo">&Eacute;tape 4 &mdash; Configuration sudo</h3><div class="code-block" data-lang="bash">
+# alice : accès complet
+sudo bash -c 'cat &gt; /etc/sudoers.d/alice-admin &lt;&lt; EOF
+# alice - Lead technique, accès administrateur complet
+alice ALL=(ALL:ALL) ALL
+EOF'
+
+# bob et carol : lecture des services et logs
+sudo bash -c 'cat &gt; /etc/sudoers.d/dev-readonly &lt;&lt; EOF
+# Développeurs - consultation des services uniquement
+bob   ALL=(ALL) /usr/bin/systemctl status *,\
+                /usr/bin/journalctl *
+carol ALL=(ALL) /usr/bin/systemctl status *,\
+                /usr/bin/journalctl *
+EOF'
+
+# ci_runner : déploiement sans mot de passe
+sudo bash -c 'cat &gt; /etc/sudoers.d/ci-runner &lt;&lt; EOF
+# Agent CI/CD - droits de déploiement sans mot de passe
+ci_runner ALL=(ALL) NOPASSWD: /usr/bin/systemctl start nginx,\
+                               /usr/bin/systemctl stop nginx,\
+                               /usr/bin/systemctl restart nginx,\
+                               /usr/bin/systemctl start myapp,\
+                               /usr/bin/systemctl stop myapp,\
+                               /usr/bin/systemctl restart myapp,\
+                               /usr/sbin/nginx -t,\
+                               /usr/sbin/nginx -s reload,\
+                               /usr/bin/docker compose up *,\
+                               /usr/bin/docker compose down *,\
+                               /usr/bin/docker compose pull *
+EOF'
+
+# Valider la configuration complète
+sudo visudo -c
+echo &quot;Configuration sudo validée.&quot;
+
+# Vérifier les droits de chaque utilisateur
+for user in alice bob carol ci_runner www-app; do
+    echo &quot;&quot;
+    echo &quot;=== Droits sudo de $user ===&quot;
+    sudo -l -U &quot;$user&quot; 2&gt;/dev/null | grep -E &quot;may run|NOPASSWD|User&quot; | head -8
+done
+</div></section><section class="chapter"><h3 id="tape-5-s-curisation-ssh-et-rapport" data-toc="tape-5-s-curisation-ssh-et-rapport">&Eacute;tape 5 &mdash; S&eacute;curisation SSH et rapport</h3><div class="code-block" data-lang="bash">
+# Sauvegarder la configuration SSH
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+
+# Désactiver la connexion root
+sudo sed -i \
+    's/^#\?PermitRootLogin.*/PermitRootLogin no/' \
+    /etc/ssh/sshd_config
+
+# Vérifier la syntaxe avant d'appliquer
+sudo sshd -t &amp;&amp; echo &quot;Configuration SSH valide&quot;
+
+# Recharger sans couper les connexions actives
+sudo systemctl reload sshd
+
+# Script de rapport final
+cat &gt; ~/tp-module09/audit_final.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+set -euo pipefail
+
+OUTPUT=&quot;rapport_final_$(date +%Y%m%d_%H%M%S).txt&quot;
+
+{
+    echo &quot;=== RAPPORT D'AUDIT FINAL - $(date) ===&quot;
+    echo &quot;&quot;
+
+    echo &quot;--- Utilisateurs créés ---&quot;
+    for user in alice bob carol ci_runner www-app; do
+        printf &quot;%-12s &quot; &quot;$user&quot;
+        id &quot;$user&quot; 2&gt;/dev/null || echo &quot;ABSENT&quot;
+    done
+
+    echo &quot;&quot;
+    echo &quot;--- Groupes et membres ---&quot;
+    for group in blog-team api-team; do
+        echo &quot;$group :&quot;
+        grep &quot;^$group:&quot; /etc/group || echo &quot;  (groupe absent)&quot;
+    done
+
+    echo &quot;&quot;
+    echo &quot;--- Permissions des répertoires ---&quot;
+    ls -la /var/www/ 2&gt;/dev/null || echo &quot;/var/www absent&quot;
+    echo &quot;&quot;
+    ls -la /var/www/blog/ 2&gt;/dev/null || echo &quot;/var/www/blog absent&quot;
+    echo &quot;&quot;
+    ls -la /var/www/api/ 2&gt;/dev/null || echo &quot;/var/www/api absent&quot;
+
+    echo &quot;&quot;
+    echo &quot;--- Configuration sudo ---&quot;
+    for user in alice bob carol ci_runner; do
+        echo &quot;  $user :&quot;
+        sudo -l -U &quot;$user&quot; 2&gt;/dev/null | \
+            grep -E &quot;NOPASSWD|may run&quot; | \
+            head -3 | \
+            sed 's/^/    /'
+    done
+
+    echo &quot;&quot;
+    echo &quot;--- Configuration SSH ---&quot;
+    grep &quot;PermitRootLogin&quot; /etc/ssh/sshd_config
+    echo &quot;Statut SSH : $(systemctl is-active sshd)&quot;
+
+} | tee &quot;$OUTPUT&quot;
+
+echo &quot;&quot;
+echo &quot;Rapport sauvegardé dans $OUTPUT&quot;
+SCRIPT
+
+chmod +x ~/tp-module09/audit_final.sh
+~/tp-module09/audit_final.sh
+</div><p id="c4mzb1_217"><span class="control" id="c4mzb1_220">Ce que ce TP vous a appris :</span></p><p id="c4mzb1_218">Vous avez mis en place une architecture de s&eacute;curit&eacute; compl&egrave;te sur un serveur Linux : du mod&egrave;le utilisateur/groupe pour cloisonner les acc&egrave;s aux fichiers, jusqu'&agrave; la configuration granulaire de sudo pour contr&ocirc;ler les droits d'administration, en passant par la s&eacute;curisation SSH. C'est exactement la d&eacute;marche &agrave; adopter lors de la mise en production d'une nouvelle application ou lors d'un audit de s&eacute;curit&eacute;.</p><p id="c4mzb1_219">La cl&eacute; de cette approche est le <span class="control" id="c4mzb1_221">principe du moindre privil&egrave;ge</span>: chaque entit&eacute; dispose uniquement des droits dont elle a besoin pour remplir son r&ocirc;le, ni plus. Ce principe r&eacute;duit drastiquement la surface d'attaque et limite les dommages en cas de compromission.</p></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-09-03.html" class="navigation-links__prev">Partie 3 &mdash; sudo, &eacute;l&eacute;vation de privil&egrave;ges et s&eacute;curit&eacute;</a><a href="module-09-conclusion.html" class="navigation-links__next">Conclusion du module 9</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

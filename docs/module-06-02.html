@@ -1,0 +1,191 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.502116"><title>Les pipes et la substitution de commandes | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Les pipes et la substitution de commandes | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-06-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Les pipes et la substitution de commandes | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-06-02.html#webpage",
+    "url": "writerside-documentation/module-06-02.html",
+    "name": "Les pipes et la substitution de commandes | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-06-02" data-main-title="Les pipes et la substitution de commandes" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-06-00.md|Module 6 — Redirections, pipes et flux"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-06-02" id="module-06-02.md">Les pipes et la substitution de commandes</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="ls1ben_6">Vous savez maintenant envoyer la sortie d'une commande dans un fichier. Mais imaginez que vous n'ayez pas besoin de garder ce fichier interm&eacute;diaire &mdash; vous voulez simplement passer les donn&eacute;es d'une commande &agrave; la suivante, directement, sans escale.</p><p id="ls1ben_7">C'est le r&ocirc;le du <span class="control" id="ls1ben_13">pipe</span> (tuyau, symbolis&eacute; par <code class="code" id="ls1ben_14">|</code>). Il branche la sortie standard d'une commande sur l'entr&eacute;e standard de la suivante, en temps r&eacute;el, sans cr&eacute;er de fichier temporaire. Comme dans une cha&icirc;ne de montage, chaque commande re&ccedil;oit les pi&egrave;ces de la pr&eacute;c&eacute;dente, les transforme, et les passe &agrave; la suivante.</p><p id="ls1ben_8">Cette partie vous montrera aussi la <span class="control" id="ls1ben_15">substitution de commandes</span>: la capacit&eacute; &agrave; capturer la sortie d'une commande et &agrave; l'utiliser comme argument dans une autre commande, ou &agrave; la stocker dans une variable. Ces deux m&eacute;canismes &mdash; pipes et substitution &mdash; sont probablement les outils que vous utiliserez le plus souvent dans vos scripts et vos sessions de terminal.</p><section class="chapter"><h3 id="les-pipes" data-toc="les-pipes">Les pipes</h3><p id="ls1ben_16">Avez-vous d&eacute;j&agrave; eu &agrave; chercher un processus parmi des dizaines affich&eacute;s par <code class="code" id="ls1ben_26">ps aux</code>? Ou &agrave; filtrer des fichiers parmi une longue liste ? Sans pipe, vous devriez d'abord capturer la sortie dans un fichier, puis chercher dedans. Avec un pipe, c'est une seule commande.</p><p id="ls1ben_17">La syntaxe est simple : <code class="code" id="ls1ben_27">commande1 | commande2</code>. La sortie <code class="code" id="ls1ben_28">stdout</code> de <code class="code" id="ls1ben_29">commande1</code> devient le <code class="code" id="ls1ben_30">stdin</code> de <code class="code" id="ls1ben_31">commande2</code>.</p><div class="code-block" data-lang="bash">
+# Chercher un processus node parmi tous les processus
+ps aux | grep node
+
+# Compter le nombre de fichiers .js dans le répertoire courant
+ls *.js | wc -l
+
+# Afficher les 10 premières lignes d'un log filtré
+cat access.log | grep &quot;404&quot; | head -10
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1066.71875 94"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1066.71875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_cmd1_cmd2_0" d="M226.297,47L233.065,47C239.833,47,253.37,47,263.522,47C273.674,47,280.443,47,286.544,47C292.646,47,298.081,47,300.798,47L303.516,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_cmd2_cmd3_1" d="M567.516,47L574.284,47C581.052,47,594.589,47,604.741,47C614.893,47,621.661,47,627.763,47C633.865,47,639.299,47,642.017,47L644.734,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_cmd3_ecran_2" d="M908.734,47L912.901,47C917.068,47,925.401,47,931.651,47C937.901,47,942.068,47,945.568,47C949.068,47,951.901,47,953.318,47L954.734,47"></path></g><g class="edgeLabels"><g transform="translate(266.90625, 47)" class="edgeLabel"><g transform="translate(-15.609375, -12)" class="label"><foreignObject height="24" width="31.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>pipe</p></span></div></foreignObject></g></g><g transform="translate(608.125, 47)" class="edgeLabel"><g transform="translate(-15.609375, -12)" class="label"><foreignObject height="24" width="31.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>pipe</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(117.1484375, 47)" id="flowchart-cmd1-1430" class="node default"><rect height="54" width="218.296875" y="-27" x="-109.1484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-79.1484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="158.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>commande1\n(stdout)</p></span></div></foreignObject></g></g><g transform="translate(437.515625, 47)" id="flowchart-cmd2-1431" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>commande2\n(stdin → stdout)</p></span></div></foreignObject></g></g><g transform="translate(778.734375, 47)" id="flowchart-cmd3-1432" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>commande3\n(stdin → stdout)</p></span></div></foreignObject></g></g><g transform="translate(1008.7265625, 47)" id="flowchart-ecran-1434" class="node default"><rect height="54" width="99.984375" y="-27" x="-49.9921875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-19.9921875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="39.984375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Écran</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ls1ben_20">On peut encha&icirc;ner autant de pipes que n&eacute;cessaire. Chaque commande est un maillon de la cha&icirc;ne. Le shell cr&eacute;e automatiquement les connexions entre elles et les ex&eacute;cute en parall&egrave;le &mdash; ce n'est pas s&eacute;quentiel. Pendant que <code class="code" id="ls1ben_32">grep</code> filtre, <code class="code" id="ls1ben_33">cat</code> continue de lire, ce qui rend les pipelines tr&egrave;s efficaces m&ecirc;me sur de gros volumes.</p><div class="code-block" data-lang="bash">
+# Pipeline classique d'analyse de logs
+# Étape 1 : lire le fichier
+# Étape 2 : extraire les lignes 404
+# Étape 3 : extraire l'adresse IP (1er champ)
+# Étape 4 : trier les IP
+# Étape 5 : compter les occurrences groupées
+# Étape 6 : trier par fréquence décroissante
+# Étape 7 : afficher les 10 premières
+cat access.log \
+    | grep &quot;404&quot; \
+    | awk '{print $1}' \
+    | sort \
+    | uniq -c \
+    | sort -rn \
+    | head -10
+</div><p id="ls1ben_22">Le caract&egrave;re <code class="code" id="ls1ben_34">\</code> en fin de ligne permet de continuer la commande sur la ligne suivante pour am&eacute;liorer la lisibilit&eacute;.</p><aside class="prompt" data-type="note" data-title="" id="ls1ben_23"><p>Le pipe redirige uniquement `stdout`, pas `stderr`. Si vous voulez qu'une commande transmette aussi ses erreurs au pipe suivant, vous devez d'abord fusionner les deux flux : `commande 2&gt;&amp;1 | suite`.</p></aside><section class="chapter"><h4 id="exemple-pratique-1-pipe" data-toc="exemple-pratique-1-pipe">Exemple pratique</h4><p id="ls1ben_35">Voici un pipeline complet pour analyser un fichier CSV et extraire des statistiques :</p><div class="code-block" data-lang="bash">
+# Fichier data.csv avec colonnes : nom,ville,score
+# Extraire les utilisateurs de Paris, trier par score décroissant
+# et afficher uniquement nom et score
+cat data.csv \
+    | grep &quot;Paris&quot; \
+    | cut -d',' -f1,3 \
+    | sort -t',' -k2 -rn \
+    | head -5
+</div><p id="ls1ben_37">Ou encore, pour surveiller un serveur web en temps r&eacute;el :</p><div class="code-block" data-lang="bash">
+# Suivre les logs et afficher uniquement les erreurs 5xx
+tail -f /var/log/nginx/access.log | grep &quot; 5[0-9][0-9] &quot;
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="ls1ben_39">Vous avez un fichier <code class="code" id="ls1ben_41">serveurs.txt</code> contenant une liste de noms de serveurs, un par ligne, avec parfois des doublons et des lignes vides. &Eacute;crivez un pipeline qui : lit le fichier, supprime les lignes vides, trie les noms, supprime les doublons, et affiche le r&eacute;sultat avec le nombre total de serveurs uniques.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+cat serveurs.txt \
+    | grep -v &quot;^$&quot; \
+    | sort \
+    | uniq \
+    | tee serveurs_uniques.txt \
+    | wc -l
+</div><p id="ls1ben_43">D&eacute;composition :</p><ul class="list _bullet" id="ls1ben_44"><li class="list__item" id="ls1ben_48"><p id="ls1ben_53"><code class="code" id="ls1ben_54">grep -v &quot;^$&quot;</code>: supprime les lignes vides (<code class="code" id="ls1ben_55">^$</code> = ligne dont le d&eacute;but est imm&eacute;diatement suivi de la fin)</p></li><li class="list__item" id="ls1ben_49"><p id="ls1ben_56"><code class="code" id="ls1ben_57">sort</code>: trie les noms alphab&eacute;tiquement (n&eacute;cessaire avant <code class="code" id="ls1ben_58">uniq</code>)</p></li><li class="list__item" id="ls1ben_50"><p id="ls1ben_59"><code class="code" id="ls1ben_60">uniq</code>: supprime les doublons <span class="control" id="ls1ben_61">cons&eacute;cutifs</span> (d'o&ugrave; l'importance du <code class="code" id="ls1ben_62">sort</code> avant)</p></li><li class="list__item" id="ls1ben_51"><p id="ls1ben_63"><code class="code" id="ls1ben_64">tee serveurs_uniques.txt</code>: affiche ET enregistre dans un fichier (nous verrons <code class="code" id="ls1ben_65">tee</code> en d&eacute;tail dans la partie suivante)</p></li><li class="list__item" id="ls1ben_52"><p id="ls1ben_66"><code class="code" id="ls1ben_67">wc -l</code>: compte le nombre de lignes = nombre de serveurs uniques</p></li></ul><p id="ls1ben_45">Alternative sans <code class="code" id="ls1ben_68">tee</code> si on ne veut que le compte :</p><div class="code-block" data-lang="bash">
+grep -v &quot;^$&quot; serveurs.txt | sort | uniq | wc -l
+</div></div></div></section></section></section><section class="chapter"><h3 id="les-pipelines-cda-courants" data-toc="les-pipelines-cda-courants">Les pipelines CDA courants</h3><p id="ls1ben_69">Au-del&agrave; des exemples simples, voici des pipelines que vous rencontrerez ou &eacute;crirez fr&eacute;quemment dans un contexte professionnel.</p><p id="ls1ben_70"><span class="control" id="ls1ben_77">Analyser des API REST avec curl et jq :</span></p><div class="code-block" data-lang="bash">
+# Récupérer et formater la réponse JSON d'une API
+curl -s https://api.example.com/users \
+    | jq '.[] | {id: .id, email: .email}' \
+    | head -20
+
+# Compter les utilisateurs actifs
+curl -s https://api.example.com/users \
+    | jq '[.[] | select(.active == true)] | length'
+</div><p id="ls1ben_72"><span class="control" id="ls1ben_78">Surveiller les processus :</span></p><div class="code-block" data-lang="bash">
+# Trouver le processus qui consomme le plus de mémoire
+ps aux \
+    | sort -k4 -rn \
+    | head -5 \
+    | awk '{print $11, $4&quot;%&quot;}'
+
+# Trouver les processus d'une application
+ps aux | grep -v grep | grep &quot;node&quot;
+</div><p id="ls1ben_74"><span class="control" id="ls1ben_79">Traiter des fichiers de configuration :</span></p><div class="code-block" data-lang="bash">
+# Lister toutes les directives ServerName dans les configs Nginx
+grep -r &quot;server_name&quot; /etc/nginx/sites-enabled/ \
+    | awk '{print $2}' \
+    | sort -u
+</div><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="ls1ben_80">En vous basant sur le fichier <code class="code" id="ls1ben_82">/etc/passwd</code>, construisez un pipeline qui liste uniquement les utilisateurs dont le shell est <code class="code" id="ls1ben_83">/bin/bash</code>, affiche leurs noms d'utilisateur (premier champ), et trie la liste alphab&eacute;tiquement. Le fichier <code class="code" id="ls1ben_84">/etc/passwd</code> utilise <code class="code" id="ls1ben_85">:</code> comme s&eacute;parateur.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+cat /etc/passwd \
+    | grep &quot;/bin/bash$&quot; \
+    | cut -d: -f1 \
+    | sort
+</div><p id="ls1ben_87">D&eacute;composition :</p><ul class="list _bullet" id="ls1ben_88"><li class="list__item" id="ls1ben_92"><p id="ls1ben_95"><code class="code" id="ls1ben_96">grep &quot;/bin/bash$&quot;</code>: filtre les lignes qui se terminent par <code class="code" id="ls1ben_97">/bin/bash</code> (le <code class="code" id="ls1ben_98">$</code> ancre la fin de ligne)</p></li><li class="list__item" id="ls1ben_93"><p id="ls1ben_99"><code class="code" id="ls1ben_100">cut -d: -f1</code>: extrait le premier champ (nom d'utilisateur) en utilisant <code class="code" id="ls1ben_101">:</code> comme d&eacute;limiteur</p></li><li class="list__item" id="ls1ben_94"><p id="ls1ben_102"><code class="code" id="ls1ben_103">sort</code>: trie alphab&eacute;tiquement</p></li></ul><p id="ls1ben_89">Version avec <code class="code" id="ls1ben_104">awk</code> pour le m&ecirc;me r&eacute;sultat :</p><div class="code-block" data-lang="bash">
+awk -F: '$7 == &quot;/bin/bash&quot; {print $1}' /etc/passwd | sort
+</div></div></div></section></section></section><section class="chapter"><h3 id="la-substitution-de-commandes" data-toc="la-substitution-de-commandes">La substitution de commandes</h3><p id="ls1ben_105">Vous ma&icirc;trisez le pipe pour encha&icirc;ner des commandes en flux. Mais comment utiliser la <span class="control" id="ls1ben_114">sortie</span> d'une commande comme <span class="control" id="ls1ben_115">argument</span> d'une autre ? Ou la stocker dans une variable de script ?</p><p id="ls1ben_106">La substitution de commandes r&eacute;pond &agrave; ce besoin. La syntaxe est <code class="code" id="ls1ben_116">$(commande)</code>: le shell ex&eacute;cute la commande entre parenth&egrave;ses et remplace l'ensemble <code class="code" id="ls1ben_117">$(...)</code> par sa sortie.</p><div class="code-block" data-lang="bash">
+# Stocker la date dans une variable
+date_du_jour=$(date +%Y-%m-%d)
+echo &quot;Aujourd'hui : $date_du_jour&quot;
+
+# Créer un répertoire avec la date dans le nom
+mkdir &quot;backup-$(date +%Y%m%d)&quot;
+
+# Compter les fichiers et utiliser le résultat dans un message
+nb_fichiers=$(ls *.log | wc -l)
+echo &quot;Il y a $nb_fichiers fichiers de logs.&quot;
+
+# Utiliser la sortie d'une commande comme argument
+kill $(pgrep -f &quot;node server.js&quot;)
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 443.5390625 198"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="443.5390625" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_shell_cmd_interne_0" d="M96.663,62L86.667,68.167C76.671,74.333,56.679,86.667,49.182,95.917C41.685,105.167,46.683,111.333,51.262,116.982C55.84,122.631,59.998,127.762,62.078,130.327L64.157,132.892"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_cmd_interne_shell_1" d="M110.442,136L115.44,129.833C120.438,123.667,130.434,111.333,135.432,102.083C140.43,92.833,140.43,86.667,140.43,81.167C140.43,75.667,140.43,70.833,140.43,68.417L140.43,66"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_shell_cmd_principale_2" d="M187.797,51.223L211.047,59.186C234.297,67.149,280.797,83.074,304.047,94.12C327.297,105.167,327.297,111.333,327.297,116.833C327.297,122.333,327.297,127.167,327.297,129.583L327.297,132"></path></g><g class="edgeLabels"><g transform="translate(36.6875, 99)" class="edgeLabel"><g transform="translate(-28.6875, -12)" class="label"><foreignObject height="24" width="57.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>exécute</p></span></div></foreignObject></g></g><g transform="translate(140.4296875, 99)" class="edgeLabel"><g transform="translate(-55.0546875, -12)" class="label"><foreignObject height="24" width="110.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>sortie capturée</p></span></div></foreignObject></g></g><g transform="translate(327.296875, 99)" class="edgeLabel"><g transform="translate(-61.3046875, -12)" class="label"><foreignObject height="24" width="122.609375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>substitution dans</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(140.4296875, 35)" id="flowchart-shell-1511" class="node default"><rect height="54" width="94.734375" y="-27" x="-47.3671875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-17.3671875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="34.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Shell</p></span></div></foreignObject></g></g><g transform="translate(88.55859375, 163)" id="flowchart-cmd_interne-1512" class="node default"><rect height="54" width="158.265625" y="-27" x="-79.1328125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-49.1328125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="98.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>$(commande)</p></span></div></foreignObject></g></g><g transform="translate(327.296875, 163)" id="flowchart-cmd_principale-1516" class="node default"><rect height="54" width="216.484375" y="-27" x="-108.2421875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-78.2421875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="156.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Commande principale</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ls1ben_109">La substitution de commandes est partout dans les scripts de d&eacute;ploiement et d'automatisation. Elle permet de construire des commandes dynamiques en fonction de l'&eacute;tat du syst&egrave;me.</p><div class="code-block" data-lang="bash">
+# Obtenir l'ID du dernier conteneur Docker lancé
+dernier_container=$(docker ps -q | head -1)
+docker logs $dernier_container
+
+# Trouver la version de Node.js installée
+node_version=$(node --version)
+echo &quot;Node.js version : $node_version&quot;
+
+# Vérifier si un port est utilisé
+pid_sur_port=$(lsof -ti :3000)
+if [ -n &quot;$pid_sur_port&quot; ]; then
+    echo &quot;Le port 3000 est utilisé par le PID $pid_sur_port&quot;
+fi
+</div><aside class="prompt" data-type="note" data-title="" id="ls1ben_111"><p>Il existe une ancienne syntaxe avec des backticks : `` `commande` ``. Elle est &eacute;quivalente mais moins recommand&eacute;e car moins lisible et difficile &agrave; imbriquer. Pr&eacute;f&eacute;rez toujours `$(commande)`.</p></aside><section class="chapter"><h4 id="exemple-pratique-2-subst" data-toc="exemple-pratique-2-subst">Exemple pratique</h4><p id="ls1ben_118">Un script de d&eacute;ploiement qui nomme ses archives automatiquement :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Script de sauvegarde avec horodatage automatique
+
+app_name=&quot;monapp&quot;
+backup_dir=&quot;/var/backups&quot;
+timestamp=$(date +%Y%m%d_%H%M%S)
+nb_fichiers=$(find /var/www/${app_name} -type f | wc -l)
+
+echo &quot;Sauvegarde de $nb_fichiers fichiers...&quot;
+
+tar -czf &quot;${backup_dir}/${app_name}_${timestamp}.tar.gz&quot; \
+    /var/www/${app_name}
+
+echo &quot;Archive créée : ${app_name}_${timestamp}.tar.gz&quot;
+
+# Nettoyer les archives de plus de 30 jours
+anciennes=$(find ${backup_dir} -name &quot;*.tar.gz&quot; -mtime +30 | wc -l)
+find ${backup_dir} -name &quot;*.tar.gz&quot; -mtime +30 -delete
+echo &quot;$anciennes anciennes archives supprimées.&quot;
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="ls1ben_120">&Eacute;crivez une commande qui affiche le message : <code class="code" id="ls1ben_122">&quot;Il y a X utilisateurs avec un shell bash sur ce syst&egrave;me.&quot;</code> o&ugrave; X est calcul&eacute; dynamiquement en comptant les lignes correspondantes dans <code class="code" id="ls1ben_123">/etc/passwd</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+nb=$(grep -c &quot;/bin/bash&quot; /etc/passwd)
+echo &quot;Il y a $nb utilisateurs avec un shell bash sur ce système.&quot;
+</div><p id="ls1ben_125">Variante en une seule ligne avec substitution inline :</p><div class="code-block" data-lang="bash">
+echo &quot;Il y a $(grep -c '/bin/bash' /etc/passwd) \
+utilisateurs avec un shell bash sur ce système.&quot;
+</div><p id="ls1ben_127">Note : <code class="code" id="ls1ben_129">grep -c</code> est un raccourci pour <code class="code" id="ls1ben_130">grep | wc -l</code>. Il retourne directement le nombre de lignes correspondantes, ce qui simplifie la substitution.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="ls1ben_131">Vous travaillez sur un serveur d'application. Vous devez cr&eacute;er un <span class="control" id="ls1ben_136">script de diagnostic</span> qui, sans fichier interm&eacute;diaire et sans intervention manuelle, produit un rapport complet en une seule ex&eacute;cution.</p><p id="ls1ben_132">Le script doit afficher les informations suivantes, enti&egrave;rement calcul&eacute;es par substitution de commandes et pipelines :</p><ol class="list _decimal" id="ls1ben_133" type="1"><li class="list__item" id="ls1ben_137"><p id="ls1ben_142">La date et l'heure actuelles</p></li><li class="list__item" id="ls1ben_138"><p id="ls1ben_143">Le nombre de processus actuellement en cours d'ex&eacute;cution</p></li><li class="list__item" id="ls1ben_139"><p id="ls1ben_144">Les 3 processus qui consomment le plus de m&eacute;moire (nom et %)</p></li><li class="list__item" id="ls1ben_140"><p id="ls1ben_145">Le nombre de connexions r&eacute;seau actives sur le port 80 et sur le port 443</p></li><li class="list__item" id="ls1ben_141"><p id="ls1ben_146">L'espace disque disponible sur la partition racine <code class="code" id="ls1ben_147">/</code></p></li></ol><p id="ls1ben_134">Le tout doit &ecirc;tre format&eacute; lisiblement avec des titres de section, en utilisant uniquement des pipes et des substitutions de commandes.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Script de diagnostic système
+
+echo &quot;=====================================&quot;
+echo &quot;  RAPPORT DE DIAGNOSTIC SYSTÈME&quot;
+echo &quot;=====================================&quot;
+echo &quot;&quot;
+
+# 1. Date et heure
+echo &quot;--- Date et heure ---&quot;
+echo &quot;$(date '+%d/%m/%Y à %H:%M:%S')&quot;
+echo &quot;&quot;
+
+# 2. Nombre de processus
+echo &quot;--- Processus ---&quot;
+nb_processus=$(ps aux | tail -n +2 | wc -l)
+echo &quot;Processus actifs : $nb_processus&quot;
+echo &quot;&quot;
+
+# 3. Top 3 consommateurs de mémoire
+echo &quot;--- Top 3 consommateurs de mémoire ---&quot;
+ps aux \
+    | tail -n +2 \
+    | sort -k4 -rn \
+    | head -3 \
+    | awk '{printf &quot;%-30s %s%%\n&quot;, $11, $4}'
+echo &quot;&quot;
+
+# 4. Connexions réseau
+echo &quot;--- Connexions réseau ---&quot;
+nb_port80=$(ss -tn | grep &quot;:80 &quot; | wc -l)
+nb_port443=$(ss -tn | grep &quot;:443 &quot; | wc -l)
+echo &quot;Port 80  (HTTP)  : $nb_port80 connexion(s)&quot;
+echo &quot;Port 443 (HTTPS) : $nb_port443 connexion(s)&quot;
+echo &quot;&quot;
+
+# 5. Espace disque
+echo &quot;--- Espace disque ---&quot;
+df -h / | tail -1 | awk '{
+    printf &quot;Total : %s | Utilisé : %s | Libre : %s (%s)\n&quot;,
+    $2, $3, $4, $5
+}'
+echo &quot;&quot;
+echo &quot;=====================================&quot;
+</div><p id="ls1ben_149">Points remarquables de cette correction :</p><ul class="list _bullet" id="ls1ben_150"><li class="list__item" id="ls1ben_152"><p id="ls1ben_155"><code class="code" id="ls1ben_156">tail -n +2</code> supprime la ligne d'en-t&ecirc;te de <code class="code" id="ls1ben_157">ps aux</code></p></li><li class="list__item" id="ls1ben_153"><p id="ls1ben_158"><code class="code" id="ls1ben_159">awk '{printf ...}'</code> permet un formatage pr&eacute;cis de la sortie</p></li><li class="list__item" id="ls1ben_154"><p id="ls1ben_160">Chaque section est ind&eacute;pendante et utilise soit un pipe, soit une substitution, soit les deux</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="ls1ben_161">Le pipe est l'outil le plus caract&eacute;ristique de la philosophie Unix : assembler des briques simples pour r&eacute;soudre des probl&egrave;mes complexes. Vous savez maintenant construire des pipelines de traitement de donn&eacute;es &agrave; plusieurs &eacute;tapes, filtrer, trier, compter et formater en quelques caract&egrave;res.</p><p id="ls1ben_162">La substitution de commandes compl&egrave;te cette bo&icirc;te &agrave; outils en vous permettant de capturer dynamiquement n'importe quelle valeur calcul&eacute;e par le shell pour l'injecter dans vos scripts. Ces deux m&eacute;canismes forment le socle des scripts d'automatisation que vous &eacute;crirez tout au long de votre carri&egrave;re.</p><p id="ls1ben_163">Dans la partie suivante, vous d&eacute;couvrirez comment contr&ocirc;ler l'encha&icirc;nement des commandes selon leur succ&egrave;s ou leur &eacute;chec, et comment exploiter deux outils compl&eacute;mentaires, <code class="code" id="ls1ben_164">xargs</code> et <code class="code" id="ls1ben_165">tee</code>, pour pousser encore plus loin la puissance de vos pipelines.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06-01.html" class="navigation-links__prev">Les flux standard et les redirections</a><a href="module-06-03.html" class="navigation-links__next">Op&eacute;rateurs de contr&ocirc;le, xargs et tee</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

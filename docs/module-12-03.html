@@ -1,0 +1,478 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.665088"><title>Partie 3 &mdash; Fichiers .env et gestion des secrets | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 3 &mdash; Fichiers .env et gestion des secrets | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-12-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 3 &mdash; Fichiers .env et gestion des secrets | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-12-03.html#webpage",
+    "url": "writerside-documentation/module-12-03.html",
+    "name": "Partie 3 &mdash; Fichiers .env et gestion des secrets | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-12-03" data-main-title="Partie 3 — Fichiers .env et gestion des secrets" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-12-00.md|Module 12 — Variables d'environnement et configuration du shell"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-12-03" id="module-12-03.md">Partie 3 — Fichiers .env et gestion des secrets</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-83wpfr_6">En 2022, un stagiaire d'une grande entreprise technologique a pouss&eacute; un code sur GitHub en oubliant de retirer ses cl&eacute;s AWS. En 6 minutes, des bots automatiques ont scann&eacute; le d&eacute;p&ocirc;t public, d&eacute;tect&eacute; les cl&eacute;s et commenc&eacute; &agrave; provisionner des centaines de machines virtuelles pour miner de la cryptomonnaie. La facture AWS a d&eacute;pass&eacute; 50 000 dollars avant que l'alerte ne soit donn&eacute;e. Ce type d'incident se produit quotidiennement.</p><p id="-83wpfr_7">Ce sc&eacute;nario illustre parfaitement pourquoi la gestion des secrets est une comp&eacute;tence critique pour tout d&eacute;veloppeur. Les mots de passe, cl&eacute;s API, tokens d'authentification et autres informations sensibles ne doivent jamais se retrouver dans le code source. La solution &eacute;prouv&eacute;e dans l'industrie : les fichiers <code class="code" id="-83wpfr_13">.env</code>.</p><p id="-83wpfr_8">Dans cette partie, vous allez apprendre &agrave; utiliser les fichiers <code class="code" id="-83wpfr_14">.env</code> pour s&eacute;parer la configuration du code, &agrave; les charger correctement dans votre shell et vos applications, et surtout &agrave; &eacute;viter les pi&egrave;ges de s&eacute;curit&eacute; qui ont co&ucirc;t&eacute; cher &agrave; beaucoup de d&eacute;veloppeurs avant vous.</p><section class="chapter"><h3 id="comprendre-les-fichiers-env" data-toc="comprendre-les-fichiers-env">Comprendre les fichiers .env</h3><p id="-83wpfr_15">Un fichier <code class="code" id="-83wpfr_22">.env</code> (prononc&eacute; &quot;dot env&quot;) est un fichier texte simple dont le nom commence par un point &mdash; ce qui le rend cach&eacute; sous Linux. Il contient des paires cl&eacute;-valeur, une par ligne, repr&eacute;sentant la configuration d'une application.</p><p id="-83wpfr_16">L'id&eacute;e fondamentale vient du manifeste &quot;Twelve-Factor App&quot; : <span class="control" id="-83wpfr_23">la configuration qui change entre les environnements (d&eacute;veloppement, recette, production) doit &ecirc;tre s&eacute;par&eacute;e du code</span>. Si vous devez modifier votre code pour passer de la base de donn&eacute;es de d&eacute;veloppement &agrave; celle de production, c'est une mauvaise pratique.</p><section class="chapter"><h4 id="format-d-un-fichier-env" data-toc="format-d-un-fichier-env">Format d'un fichier .env</h4><div class="code-block" data-lang="bash">
+# Ceci est un commentaire (les lignes commençant par # sont ignorées)
+# Format : CLE=valeur (pas d'espaces autour du =)
+
+# Configuration de l'application
+NODE_ENV=development
+PORT=3000
+APP_NAME=MonAPI
+
+# Base de données
+DATABASE_URL=postgresql://localhost:5432/dev_database
+DATABASE_POOL_SIZE=5
+
+# Authentification
+JWT_SECRET=une-cle-tres-longue-et-complexe-pour-le-developpement
+JWT_EXPIRY=7d
+
+# Services externes
+STRIPE_API_KEY=sk_test_abcdefghijklmnop
+SENDGRID_API_KEY=SG.xxxxxxxxxxxxx
+REDIS_URL=redis://localhost:6379
+
+# Fonctionnalités
+ENABLE_CACHE=true
+LOG_LEVEL=debug
+MAX_FILE_SIZE=10mb
+</div><p id="-83wpfr_25">R&egrave;gles de syntaxe &agrave; respecter :</p><div class="code-block" data-lang="bash">
+# CORRECT : pas d'espaces autour du =
+PORT=3000
+DATABASE_URL=postgresql://localhost/db
+
+# INCORRECT : espaces autour du = (erreur de parsing)
+# PORT = 3000
+# DATABASE_URL = postgresql://localhost/db
+
+# Les valeurs avec espaces ou caractères spéciaux : utiliser des guillemets
+APP_DESCRIPTION=&quot;Mon API de gestion des tâches&quot;
+SECRET_KEY=&quot;ma clé avec des espaces&quot;
+
+# Les valeurs sans caractères spéciaux : guillemets optionnels
+PORT=3000
+NODE_ENV=development
+</div></section><section class="chapter"><h4 id="charger-un-fichier-env-dans-le-shell" data-toc="charger-un-fichier-env-dans-le-shell">Charger un fichier .env dans le shell</h4><p id="-83wpfr_27">Par d&eacute;faut, un fichier <code class="code" id="-83wpfr_30">.env</code> n'est pas charg&eacute; automatiquement. Il faut le lire explicitement :</p><div class="code-block" data-lang="bash">
+# Méthode 1 : exporter les variables avec xargs (la plus courante)
+export $(cat .env | xargs)
+
+# Méthode 1 bis : ignorer les lignes de commentaires
+export $(grep -v '^#' .env | xargs)
+
+# Méthode 2 : source le fichier (avec précaution)
+# Fonctionne si le fichier est syntaxiquement compatible bash
+set -a   # toutes les variables définies seront exportées
+source .env
+set +a   # revenir au comportement normal
+
+# Méthode 3 : utiliser un outil dédié
+# (voir section sur direnv plus bas)
+</div><aside class="prompt" data-type="warning" data-title="" id="-83wpfr_29"><p>La m&eacute;thode `export $(cat .env | xargs)` &eacute;choue si les valeurs contiennent des espaces ou des caract&egrave;res sp&eacute;ciaux. Dans ce cas, utilisez `set -a &amp;&amp; source .env &amp;&amp; set +a` qui g&egrave;re correctement ces cas.</p></aside></section><section class="chapter"><h4 id="v-rifier-le-chargement" data-toc="v-rifier-le-chargement">V&eacute;rifier le chargement</h4><div class="code-block" data-lang="bash">
+# Après le chargement, vérifier que les variables sont disponibles
+echo $DATABASE_URL
+echo $JWT_SECRET
+
+# Voir toutes les variables chargées
+env | sort | head -30
+
+# Vérifier une variable spécifique
+printenv PORT
+</div></section><section class="chapter"><h4 id="exemple-pratique-5" data-toc="exemple-pratique-5">Exemple pratique</h4><p id="-83wpfr_32">Voici un sc&eacute;nario complet : initialiser et utiliser un projet Node.js avec un fichier <code class="code" id="-83wpfr_36">.env</code>.</p><div class="code-block" data-lang="bash">
+# Créer la structure du projet
+mkdir mon-api &amp;&amp; cd mon-api
+npm init -y
+
+# Créer le fichier .env
+cat &gt; .env &lt;&lt; 'EOF'
+NODE_ENV=development
+PORT=3000
+DATABASE_URL=postgresql://localhost:5432/mon_api_dev
+JWT_SECRET=dev-secret-key-not-for-production
+LOG_LEVEL=debug
+EOF
+
+# TRÈS IMPORTANT : créer .gitignore immédiatement
+cat &gt; .gitignore &lt;&lt; 'EOF'
+node_modules/
+.env
+.env.local
+.env.*.local
+EOF
+
+# Créer un template pour que l'équipe sache quelles
+# variables sont nécessaires (sans les valeurs sensibles)
+cat &gt; .env.example &lt;&lt; 'EOF'
+# Configuration de l'application
+NODE_ENV=development
+PORT=3000
+
+# Base de données (remplacer par vos valeurs)
+DATABASE_URL=postgresql://localhost:5432/nom_de_la_base
+
+# Sécurité (générer une clé forte)
+JWT_SECRET=
+
+# Logs
+LOG_LEVEL=debug
+EOF
+
+# Vérifier que .env est bien ignoré par Git
+git init
+git status
+# .env ne doit PAS apparaître dans les fichiers non suivis
+# .env.example DOIT apparaître (c'est lui qu'on commit)
+</div><p id="-83wpfr_34">Dans l'application Node.js, la biblioth&egrave;que <code class="code" id="-83wpfr_37">dotenv</code> lit automatiquement le fichier <code class="code" id="-83wpfr_38">.env</code>:</p><div class="code-block" data-lang="javascript">
+// En haut de app.js ou server.js
+require('dotenv').config();
+
+// Les variables sont maintenant disponibles via process.env
+const port = process.env.PORT || 3000;
+const dbUrl = process.env.DATABASE_URL;
+const jwtSecret = process.env.JWT_SECRET;
+
+if (!jwtSecret) {
+    console.error('Erreur : JWT_SECRET non défini');
+    process.exit(1);
+}
+</div></section><section class="chapter"><h4 id="exercice-5" data-toc="exercice-5">Exercice 5</h4><p id="-83wpfr_39">Vous d&eacute;veloppez une application qui se connecte &agrave; une API m&eacute;t&eacute;o. Cr&eacute;ez un r&eacute;pertoire <code class="code" id="-83wpfr_42">meteo-app</code>, initialisez un projet Git, et mettez en place la gestion de configuration avec <code class="code" id="-83wpfr_43">.env</code>:</p><ol class="list _decimal" id="-83wpfr_40" type="1"><li class="list__item" id="-83wpfr_44"><p id="-83wpfr_49">Cr&eacute;ez le fichier <code class="code" id="-83wpfr_50">.env</code> avec les variables : <code class="code" id="-83wpfr_51">API_KEY</code>, <code class="code" id="-83wpfr_52">API_URL</code> (valeur : <code class="code" id="-83wpfr_53">https://api.openweathermap.org/data/2.5</code>), <code class="code" id="-83wpfr_54">DEFAULT_CITY</code>, <code class="code" id="-83wpfr_55">UNITS</code> (valeur : <code class="code" id="-83wpfr_56">metric</code>)</p></li><li class="list__item" id="-83wpfr_45"><p id="-83wpfr_57">Cr&eacute;ez le fichier <code class="code" id="-83wpfr_58">.gitignore</code> qui exclut <code class="code" id="-83wpfr_59">.env</code></p></li><li class="list__item" id="-83wpfr_46"><p id="-83wpfr_60">Cr&eacute;ez le fichier <code class="code" id="-83wpfr_61">.env.example</code> avec les m&ecirc;mes cl&eacute;s mais des valeurs vides ou des commentaires explicatifs</p></li><li class="list__item" id="-83wpfr_47"><p id="-83wpfr_62">Chargez les variables dans votre shell et v&eacute;rifiez avec <code class="code" id="-83wpfr_63">echo</code></p></li><li class="list__item" id="-83wpfr_48"><p id="-83wpfr_64">V&eacute;rifiez que <code class="code" id="-83wpfr_65">git status</code> ne propose pas de suivre <code class="code" id="-83wpfr_66">.env</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-5" data-toc="correction-exercice-5">Correction exercice 5</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1-3 : structure du projet
+mkdir meteo-app &amp;&amp; cd meteo-app
+git init
+
+# Fichier .env avec les vraies valeurs (JAMAIS commité)
+cat &gt; .env &lt;&lt; 'EOF'
+API_KEY=ma-cle-api-openweathermap-secrete
+API_URL=https://api.openweathermap.org/data/2.5
+DEFAULT_CITY=Paris
+UNITS=metric
+EOF
+
+# .gitignore
+cat &gt; .gitignore &lt;&lt; 'EOF'
+.env
+.env.local
+node_modules/
+EOF
+
+# .env.example (commité dans le dépôt)
+cat &gt; .env.example &lt;&lt; 'EOF'
+# Clé API OpenWeatherMap
+# Obtenir une clé gratuite sur https://openweathermap.org/api
+API_KEY=
+
+# URL de base de l'API (ne pas modifier)
+API_URL=https://api.openweathermap.org/data/2.5
+
+# Ville affichée par défaut
+DEFAULT_CITY=Paris
+
+# Unités de mesure : metric (Celsius), imperial (Fahrenheit), standard (Kelvin)
+UNITS=metric
+EOF
+
+# Étape 4 : charger les variables
+set -a
+source .env
+set +a
+
+# Vérification
+echo &quot;Clé API : $API_KEY&quot;
+echo &quot;URL : $API_URL&quot;
+echo &quot;Ville : $DEFAULT_CITY&quot;
+
+# Étape 5 : vérifier git status
+git status
+# Le résultat doit montrer :
+# Untracked files: .env.example, .gitignore
+# .env ne doit pas apparaître
+</div></div></div></section></section></section><section class="chapter"><h3 id="g-rer-plusieurs-environnements" data-toc="g-rer-plusieurs-environnements">G&eacute;rer plusieurs environnements</h3><p id="-83wpfr_69">En d&eacute;veloppement professionnel, une m&ecirc;me application tourne dans plusieurs environnements : d&eacute;veloppement local, serveur de recette, production. Chaque environnement a sa propre configuration.</p><section class="chapter"><h4 id="convention-de-nommage-des-fichiers-env" data-toc="convention-de-nommage-des-fichiers-env">Convention de nommage des fichiers .env</h4><div class="code-block" data-lang="bash">
+.env              # Configuration par défaut (développement)
+.env.local        # Surcharge locale (non commité)
+.env.development  # Spécifique à l'environnement de développement
+.env.staging      # Spécifique à la recette
+.env.production   # Spécifique à la production
+.env.test         # Spécifique aux tests automatisés
+.env.example      # Template commité, montrant les clés nécessaires
+</div><aside class="prompt" data-type="note" data-title="" id="-83wpfr_76"><p>Aucun fichier `.env` contenant des secrets r&eacute;els ne doit &ecirc;tre commit&eacute;. Seul `.env.example` (sans valeurs sensibles) est versionn&eacute;.</p></aside></section><section class="chapter"><h4 id="priorit-des-fichiers-convention-create-react-app-vite" data-toc="priorit-des-fichiers-convention-create-react-app-vite">Priorit&eacute; des fichiers (convention Create React App / Vite)</h4><div class="code-block" data-lang="none">
+.env.local          → priorité la plus haute (non commité)
+.env.&lt;environment&gt;  → spécifique à l'environnement
+.env                → valeurs par défaut
+</div><p id="-83wpfr_78">Exemple pour un projet Vite :</p><div class="code-block" data-lang="bash">
+# .env (valeurs de développement par défaut)
+VITE_API_URL=http://localhost:3000
+VITE_APP_NAME=MonApp
+
+# .env.production (valeurs de production)
+VITE_API_URL=https://api.monapp.com
+VITE_APP_NAME=MonApp
+
+# .env.local (valeurs personnelles, non commité)
+VITE_API_URL=http://localhost:4000  # Port différent pour ce développeur
+</div></section><section class="chapter"><h4 id="passer-en-production-bonnes-pratiques" data-toc="passer-en-production-bonnes-pratiques">Passer en production : bonnes pratiques</h4><p id="-83wpfr_80">En production, les variables d'environnement ne proviennent jamais d'un fichier <code class="code" id="-83wpfr_82">.env</code>. Elles sont inject&eacute;es par le syst&egrave;me d'h&eacute;bergement :</p><div class="code-block" data-lang="bash">
+# Exemple : définir les variables en production sur un serveur Linux
+# Dans /etc/environment (persistant, tous les utilisateurs)
+DATABASE_URL=&quot;postgresql://prod-server:5432/prod_db&quot;
+NODE_ENV=&quot;production&quot;
+
+# Dans le service systemd de l'application
+# Fichier : /etc/systemd/system/mon-api.service
+# [Service]
+# Environment=&quot;NODE_ENV=production&quot;
+# Environment=&quot;PORT=3000&quot;
+# EnvironmentFile=/etc/mon-api/production.env
+
+# Sur les plateformes cloud (Heroku, Railway, Render, Vercel)
+# → Interface web ou CLI pour définir les variables
+heroku config:set JWT_SECRET=&quot;ma-clé-de-production&quot;
+</div></section><section class="chapter"><h4 id="l-outil-direnv-chargement-automatique" data-toc="l-outil-direnv-chargement-automatique">L'outil direnv : chargement automatique</h4><p id="-83wpfr_83"><code class="code" id="-83wpfr_85">direnv</code> est un outil qui charge automatiquement un fichier <code class="code" id="-83wpfr_86">.env</code> quand vous entrez dans un r&eacute;pertoire, et le d&eacute;charge quand vous en sortez. C'est extr&ecirc;mement pratique pour jongler entre plusieurs projets.</p><div class="code-block" data-lang="bash">
+# Installation (Ubuntu/Debian)
+sudo apt install direnv
+
+# Activation dans ~/.bashrc
+echo 'eval &quot;$(direnv hook bash)&quot;' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# Dans chaque projet, autoriser le chargement automatique
+cd mon-projet
+direnv allow
+
+# Maintenant, chaque fois que vous entrez dans ce répertoire,
+# les variables du .env sont chargées automatiquement.
+# En sortant du répertoire, elles sont déchargées.
+</div></section><section class="chapter"><h4 id="exercice-6" data-toc="exercice-6">Exercice 6</h4><p id="-83wpfr_87">Vous travaillez sur deux projets en parall&egrave;le : une API backend (<code class="code" id="-83wpfr_90">api-projet</code>) et un frontend (<code class="code" id="-83wpfr_91">front-projet</code>). Chaque projet a ses propres variables d'environnement.</p><ol class="list _decimal" id="-83wpfr_88" type="1"><li class="list__item" id="-83wpfr_92"><p id="-83wpfr_95">Cr&eacute;ez les deux r&eacute;pertoires avec leurs fichiers <code class="code" id="-83wpfr_96">.env</code> respectifs (inventer des valeurs plausibles pour chaque)</p></li><li class="list__item" id="-83wpfr_93"><p id="-83wpfr_97">Montrez comment les variables changent quand on passe d'un r&eacute;pertoire &agrave; l'autre (sans direnv, en chargeant manuellement)</p></li><li class="list__item" id="-83wpfr_94"><p id="-83wpfr_98">Cr&eacute;ez une fonction shell <code class="code" id="-83wpfr_99">loadenv</code> dans <code class="code" id="-83wpfr_100">~/.bashrc</code> qui prend un chemin optionnel en argument (par d&eacute;faut <code class="code" id="-83wpfr_101">./.env</code>) et charge le fichier <code class="code" id="-83wpfr_102">.env</code> correspondant de fa&ccedil;on s&eacute;curis&eacute;e</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-6" data-toc="correction-exercice-6">Correction exercice 6</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : créer les deux projets
+mkdir api-projet front-projet
+
+# .env du backend
+cat &gt; api-projet/.env &lt;&lt; 'EOF'
+NODE_ENV=development
+PORT=3000
+DATABASE_URL=postgresql://localhost:5432/api_db
+JWT_SECRET=api-secret-key-dev
+LOG_LEVEL=debug
+EOF
+
+# .env du frontend
+cat &gt; front-projet/.env &lt;&lt; 'EOF'
+NODE_ENV=development
+PORT=5173
+VITE_API_URL=http://localhost:3000
+VITE_APP_TITLE=MonApplication
+EOF
+
+# Étape 2 : charger et vérifier pour chaque projet
+cd api-projet
+set -a &amp;&amp; source .env &amp;&amp; set +a
+echo &quot;PORT du backend : $PORT&quot;   # 3000
+echo &quot;DATABASE_URL : $DATABASE_URL&quot;
+
+cd ../front-projet
+# Recharger les variables du frontend
+set -a &amp;&amp; source .env &amp;&amp; set +a
+echo &quot;PORT du frontend : $PORT&quot;   # 5173
+echo &quot;API URL : $VITE_API_URL&quot;
+
+# Étape 3 : fonction loadenv dans ~/.bashrc
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# Charger un fichier .env de façon sécurisée
+loadenv() {
+    local env_file=&quot;${1:-./.env}&quot;
+
+    if [ ! -f &quot;$env_file&quot; ]; then
+        echo &quot;Erreur : fichier '$env_file' introuvable&quot;
+        return 1
+    fi
+
+    # Compter les variables chargées
+    local count=0
+
+    while IFS= read -r line || [ -n &quot;$line&quot; ]; do
+        # Ignorer les lignes vides et les commentaires
+        [[ -z &quot;$line&quot; || &quot;$line&quot; =~ ^[[:space:]]*# ]] &amp;&amp; continue
+
+        # Exporter la variable
+        if [[ &quot;$line&quot; =~ ^[A-Z_][A-Z0-9_]*= ]]; then
+            export &quot;$line&quot;
+            count=$((count + 1))
+        fi
+    done &lt; &quot;$env_file&quot;
+
+    echo &quot;$count variables chargées depuis $env_file&quot;
+}
+EOF
+
+source ~/.bashrc
+
+# Test
+loadenv ./api-projet/.env
+# Résultat : 5 variables chargées depuis ./api-projet/.env
+
+echo $PORT          # 3000
+echo $DATABASE_URL  # postgresql://...
+</div></div></div></section></section></section><section class="chapter"><h3 id="s-curit-les-r-gles-absolues" data-toc="s-curit-les-r-gles-absolues">S&eacute;curit&eacute; : les r&egrave;gles absolues</h3><p id="-83wpfr_105">La gestion des secrets est un domaine o&ugrave; les erreurs peuvent avoir des cons&eacute;quences imm&eacute;diates et graves. Voici les r&egrave;gles &agrave; respecter sans exception.</p><section class="chapter"><h4 id="ce-qu-il-ne-faut-jamais-faire" data-toc="ce-qu-il-ne-faut-jamais-faire">Ce qu'il ne faut jamais faire</h4><div class="code-block" data-lang="bash">
+# ❌ Jamais : écrire un secret en dur dans le code
+const apiKey = &quot;sk-proj-abcdefgh12345&quot;;
+
+# ❌ Jamais : commiter un .env avec des secrets réels
+git add .env
+git commit -m &quot;ajout config&quot;
+
+# ❌ Jamais : afficher des secrets dans les logs
+console.log(&quot;Connexion avec la clé :&quot;, process.env.API_KEY);
+
+# ❌ Jamais : partager des secrets par email ou Slack
+# (utiliser un gestionnaire de secrets dédié)
+</div></section><section class="chapter"><h4 id="ce-qu-il-faut-toujours-faire" data-toc="ce-qu-il-faut-toujours-faire">Ce qu'il faut toujours faire</h4><div class="code-block" data-lang="bash">
+# ✅ Toujours : .env dans .gitignore AVANT le premier commit
+echo &quot;.env&quot; &gt;&gt; .gitignore
+git add .gitignore
+git commit -m &quot;init : configuration gitignore&quot;
+
+# ✅ Toujours : .env.example commité (valeurs vides ou exemples)
+cat &gt; .env.example &lt;&lt; 'EOF'
+DATABASE_URL=
+JWT_SECRET=
+API_KEY=
+EOF
+git add .env.example
+git commit -m &quot;docs : ajout du template .env.example&quot;
+
+# ✅ Toujours : vérifier avant de pusher
+git diff --cached   # Voir ce qui va être commité
+git status          # Vérifier qu'aucun .env n'est listé
+
+# ✅ Toujours : utiliser des secrets différents par environnement
+# (la clé de dev n'est pas la clé de prod)
+</div></section><section class="chapter"><h4 id="que-faire-si-on-a-commit-un-secret-par-erreur" data-toc="que-faire-si-on-a-commit-un-secret-par-erreur">Que faire si on a commit&eacute; un secret par erreur ?</h4><div class="code-block" data-lang="bash">
+# URGENT : si le dépôt est public, considérer le secret comme compromis
+# Révoquer et régénérer la clé immédiatement (avant tout nettoyage Git)
+
+# Retirer le fichier de Git sans le supprimer du disque
+git rm --cached .env
+
+# Ajouter .env au .gitignore
+echo &quot;.env&quot; &gt;&gt; .gitignore
+
+# Commiter la correction
+git add .gitignore
+git commit -m &quot;fix : retrait .env du suivi Git&quot;
+
+# Pour effacer de l'historique Git (plus complexe) :
+# → Utiliser git-filter-repo ou BFG Repo-Cleaner
+# → Force-pusher sur toutes les branches
+
+# Dans tous les cas : régénérer les clés compromises
+</div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-83wpfr_113">Vous int&eacute;grez un projet d'API REST existant dont voici le d&eacute;p&ocirc;t que vous clonez. Le projet utilise Node.js et PostgreSQL. Votre mission est de mettre en place une gestion propre de la configuration.</p><p id="-83wpfr_114">Le projet n&eacute;cessite ces variables :</p><ul class="list _bullet" id="-83wpfr_115"><li class="list__item" id="-83wpfr_119"><p id="-83wpfr_125"><code class="code" id="-83wpfr_126">NODE_ENV</code>: environnement d'ex&eacute;cution</p></li><li class="list__item" id="-83wpfr_120"><p id="-83wpfr_127"><code class="code" id="-83wpfr_128">PORT</code>: port d'&eacute;coute (d&eacute;faut : 3000)</p></li><li class="list__item" id="-83wpfr_121"><p id="-83wpfr_129"><code class="code" id="-83wpfr_130">DATABASE_URL</code>: URL compl&egrave;te de connexion PostgreSQL</p></li><li class="list__item" id="-83wpfr_122"><p id="-83wpfr_131"><code class="code" id="-83wpfr_132">JWT_SECRET</code>: cl&eacute; de signature des tokens (minimum 32 caract&egrave;res)</p></li><li class="list__item" id="-83wpfr_123"><p id="-83wpfr_133"><code class="code" id="-83wpfr_134">CORS_ORIGIN</code>: URL du frontend autoris&eacute;e (<code class="code" id="-83wpfr_135">http://localhost:5173</code>)</p></li><li class="list__item" id="-83wpfr_124"><p id="-83wpfr_136"><code class="code" id="-83wpfr_137">RATE_LIMIT_MAX</code>: nombre max de requ&ecirc;tes par minute (d&eacute;faut : 100)</p></li></ul><p id="-83wpfr_116"><span class="control" id="-83wpfr_138">Travail demand&eacute; :</span></p><ol class="list _decimal" id="-83wpfr_117" type="1"><li class="list__item" id="-83wpfr_139"><p id="-83wpfr_144">Cr&eacute;ez le fichier <code class="code" id="-83wpfr_145">.env.example</code> document&eacute; (avec commentaires expliquant chaque variable)</p></li><li class="list__item" id="-83wpfr_140"><p id="-83wpfr_146">Cr&eacute;ez votre fichier <code class="code" id="-83wpfr_147">.env</code> local avec des valeurs de d&eacute;veloppement</p></li><li class="list__item" id="-83wpfr_141"><p id="-83wpfr_148">V&eacute;rifiez que <code class="code" id="-83wpfr_149">.env</code> est bien exclu du d&eacute;p&ocirc;t Git</p></li><li class="list__item" id="-83wpfr_142"><p id="-83wpfr_150">&Eacute;crivez un script shell <code class="code" id="-83wpfr_151">check-env.sh</code> qui v&eacute;rifie que toutes les variables requises sont d&eacute;finies avant de lancer l'application. Le script doit afficher quelles variables sont pr&eacute;sentes (sans afficher leur valeur) et celles qui manquent, et retourner un code d'erreur si au moins une variable est absente.</p></li><li class="list__item" id="-83wpfr_143"><p id="-83wpfr_152">Chargez votre <code class="code" id="-83wpfr_153">.env</code> et lancez le script pour valider</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# ── Étape 1 : .env.example documenté ─────────────────────────
+cat &gt; .env.example &lt;&lt; 'EOF'
+# =============================================================
+# Configuration de l'API
+# Copier ce fichier en .env et remplir les valeurs
+# Ne jamais commiter .env !
+# =============================================================
+
+# Environnement d'exécution
+# Valeurs possibles : development | test | staging | production
+NODE_ENV=development
+
+# Port d'écoute du serveur (3000 par défaut)
+PORT=3000
+
+# URL de connexion à la base de données PostgreSQL
+# Format : postgresql://utilisateur:mot_de_passe@hôte:port/base
+DATABASE_URL=postgresql://postgres:password@localhost:5432/monapi
+
+# Clé secrète pour signer les tokens JWT
+# Générer avec : openssl rand -base64 32
+JWT_SECRET=
+
+# URL du frontend autorisée par CORS
+CORS_ORIGIN=http://localhost:5173
+
+# Nombre maximum de requêtes par minute par IP
+RATE_LIMIT_MAX=100
+EOF
+
+# ── Étape 2 : .env local avec valeurs de développement ───────
+cat &gt; .env &lt;&lt; 'EOF'
+NODE_ENV=development
+PORT=3000
+DATABASE_URL=postgresql://postgres:devpassword@localhost:5432/monapi_dev
+JWT_SECRET=cette-cle-jwt-est-suffisamment-longue-pour-le-dev-32c
+CORS_ORIGIN=http://localhost:5173
+RATE_LIMIT_MAX=100
+EOF
+
+# ── Étape 3 : vérifier le .gitignore ─────────────────────────
+grep &quot;.env&quot; .gitignore || echo &quot;.env&quot; &gt;&gt; .gitignore
+git status
+# .env ne doit pas apparaître (seulement .env.example si non commité)
+
+# ── Étape 4 : script de vérification ─────────────────────────
+cat &gt; check-env.sh &lt;&lt; 'SCRIPT'
+#!/bin/bash
+# check-env.sh : vérifier que toutes les variables requises sont définies
+
+set -euo pipefail
+
+# Liste des variables requises
+REQUIRED_VARS=(
+    &quot;NODE_ENV&quot;
+    &quot;PORT&quot;
+    &quot;DATABASE_URL&quot;
+    &quot;JWT_SECRET&quot;
+    &quot;CORS_ORIGIN&quot;
+    &quot;RATE_LIMIT_MAX&quot;
+)
+
+missing=0
+present=0
+
+echo &quot;=== Vérification des variables d'environnement ===&quot;
+echo &quot;&quot;
+
+for var in &quot;${REQUIRED_VARS[@]}&quot;; do
+    if [ -z &quot;${!var:-}&quot; ]; then
+        echo &quot;  ABSENT  : $var&quot;
+        missing=$((missing + 1))
+    else
+        echo &quot;  PRESENT : $var (longueur: ${#!var})&quot;
+        present=$((present + 1))
+    fi
+done
+
+echo &quot;&quot;
+echo &quot;Résultat : $present présente(s), $missing absente(s)&quot;
+
+if [ &quot;$missing&quot; -gt 0 ]; then
+    echo &quot;&quot;
+    echo &quot;Erreur : $missing variable(s) requise(s) absente(s).&quot;
+    echo &quot;Vérifiez votre fichier .env.&quot;
+    exit 1
+fi
+
+echo &quot;Toutes les variables sont présentes. Démarrage possible.&quot;
+exit 0
+SCRIPT
+
+chmod +x check-env.sh
+
+# ── Étape 5 : charger et tester ───────────────────────────────
+set -a &amp;&amp; source .env &amp;&amp; set +a
+
+./check-env.sh
+# Résultat attendu :
+# === Vérification des variables d'environnement ===
+#   PRESENT : NODE_ENV (longueur: 11)
+#   PRESENT : PORT (longueur: 4)
+#   PRESENT : DATABASE_URL (longueur: 52)
+#   PRESENT : JWT_SECRET (longueur: 52)
+#   PRESENT : CORS_ORIGIN (longueur: 22)
+#   PRESENT : RATE_LIMIT_MAX (longueur: 3)
+# Résultat : 6 présente(s), 0 absente(s)
+# Toutes les variables sont présentes. Démarrage possible.
+</div><p id="-83wpfr_155"><span class="control" id="-83wpfr_158">Points importants :</span></p><ul class="list _bullet" id="-83wpfr_156"><li class="list__item" id="-83wpfr_159"><p id="-83wpfr_162"><code class="code" id="-83wpfr_163">${!var:-}</code> est une indirection avec valeur par d&eacute;faut vide : lit la variable dont le nom est dans <code class="code" id="-83wpfr_164">$var</code>, sans erreur si absente</p></li><li class="list__item" id="-83wpfr_160"><p id="-83wpfr_165"><code class="code" id="-83wpfr_166">${#variable}</code> donne la longueur de la valeur sans l'afficher (technique pour confirmer qu'une variable est d&eacute;finie sans exposer son contenu dans les logs)</p></li><li class="list__item" id="-83wpfr_161"><p id="-83wpfr_167"><code class="code" id="-83wpfr_168">chmod +x</code> rend le script ex&eacute;cutable avant de l'appeler</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-83wpfr_169">Dans cette partie, vous avez ma&icirc;tris&eacute; l'un des patterns les plus importants du d&eacute;veloppement professionnel moderne : la s&eacute;paration de la configuration et du code via les fichiers <code class="code" id="-83wpfr_171">.env</code>. Vous savez cr&eacute;er et charger ces fichiers, g&eacute;rer plusieurs environnements, et appliquer les r&egrave;gles de s&eacute;curit&eacute; fondamentales pour ne jamais exposer de secrets dans votre d&eacute;p&ocirc;t Git.</p><p id="-83wpfr_170">Ces comp&eacute;tences sont directement utilis&eacute;es dans les pratiques DevOps, les d&eacute;ploiements sur le cloud, et les pipelines CI/CD. Tout projet professionnel s&eacute;rieux applique ces conventions.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-12-02.html" class="navigation-links__prev">Partie 2 &mdash; Fichiers de configuration et personnalisation du shell</a><a href="module-12-99-tp.html" class="navigation-links__next">TP : Configurer un environnement de d&eacute;veloppement complet</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

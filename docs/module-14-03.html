@@ -1,0 +1,715 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.750067"><title>Partie 3 &mdash; Fonctions et gestion des erreurs | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final-de-partie","level":0,"title":"Exercice final de partie","anchor":"#exercice-final-de-partie"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 3 &mdash; Fonctions et gestion des erreurs | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-14-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 3 &mdash; Fonctions et gestion des erreurs | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-14-03.html#webpage",
+    "url": "writerside-documentation/module-14-03.html",
+    "name": "Partie 3 &mdash; Fonctions et gestion des erreurs | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-14-03" data-main-title="Partie 3 — Fonctions et gestion des erreurs" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-14-00.md|Module 14 — Scripting Bash"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-14-03" id="module-14-03.md">Partie 3 — Fonctions et gestion des erreurs</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="l8vv0b_6">Avez-vous d&eacute;j&agrave; relu un script de cent lignes et eu du mal &agrave; comprendre ce qu'il fait, m&ecirc;me si vous l'avez &eacute;crit vous-m&ecirc;me deux semaines plus t&ocirc;t ? C'est le signe qu'il est temps d'y introduire des fonctions. Et avez-vous d&eacute;j&agrave; vu un script s'arr&ecirc;ter &agrave; mi-chemin d'une t&acirc;che critique, en laissant le syst&egrave;me dans un &eacute;tat inconsistant &mdash; des fichiers &agrave; moiti&eacute; copi&eacute;s, une base de donn&eacute;es &agrave; moiti&eacute; migr&eacute;e ? C'est le signe qu'il manque une gestion des erreurs s&eacute;rieuse.</p><p id="l8vv0b_7">Imaginez un cuisinier dans un restaurant. Il ne r&eacute;invente pas la sauce b&eacute;chamel &agrave; chaque plat : il a une recette ma&icirc;tris&eacute;e, qu'il applique de fa&ccedil;on identique. Si quelque chose tourne mal &mdash; un ingr&eacute;dient manquant, une casserole qui d&eacute;borde &mdash; il a des proc&eacute;dures d'urgence claires pour minimiser les d&eacute;g&acirc;ts et informer son &eacute;quipe.</p><p id="l8vv0b_8">Les fonctions Bash jouent le r&ocirc;le de ces recettes standardis&eacute;es : une logique nomm&eacute;e, r&eacute;utilisable, testable. La gestion des erreurs, c'est le protocole d'urgence qui garantit que votre script se comporte de fa&ccedil;on pr&eacute;visible m&ecirc;me quand quelque chose se passe mal.</p><section class="chapter"><h3 id="les-fonctions" data-toc="les-fonctions">Les fonctions</h3><p id="l8vv0b_12">Une fonction Bash permet de regrouper des commandes sous un nom, de les appeler &agrave; volont&eacute; et de leur passer des arguments.</p><p id="l8vv0b_13"><span class="control" id="l8vv0b_36">D&eacute;clarer et appeler une fonction</span></p><p id="l8vv0b_14">Il existe deux syntaxes &eacute;quivalentes. La premi&egrave;re est la plus courante en pratique professionnelle :</p><div class="code-block" data-lang="bash">
+# Syntaxe recommandée
+nom_fonction() {
+    # corps de la fonction
+    echo &quot;Je suis une fonction&quot;
+}
+
+# Syntaxe alternative (mot-clé function)
+function nom_fonction {
+    echo &quot;Je suis une fonction&quot;
+}
+
+# Appel de la fonction (sans parenthèses)
+nom_fonction
+</div><aside class="prompt" data-type="note" data-title="" id="l8vv0b_16"><p>Une fonction doit &ecirc;tre d&eacute;clar&eacute;e AVANT d'&ecirc;tre appel&eacute;e dans le script. La convention est de regrouper toutes les d&eacute;clarations de fonctions en haut du script, apr&egrave;s les variables de configuration, et d'appeler la logique principale en bas.</p></aside><p id="l8vv0b_17"><span class="control" id="l8vv0b_37">Passer des arguments &agrave; une fonction</span></p><p id="l8vv0b_18">Les arguments d'une fonction fonctionnent exactement comme les arguments du script : <code class="code" id="l8vv0b_38">$1</code>, <code class="code" id="l8vv0b_39">$2</code>, <code class="code" id="l8vv0b_40">$@</code>, etc. Ces variables sont locales &agrave; la fonction et n'&eacute;crasent pas les arguments du script.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+# Fonction qui affiche un message formaté
+log_message() {
+    local level=&quot;$1&quot;    # INFO, WARNING, ERROR
+    local message=&quot;$2&quot;
+    local timestamp=$(date '+%H:%M:%S')
+
+    echo &quot;[$timestamp] [$level] $message&quot;
+}
+
+# Appels de la fonction
+log_message &quot;INFO&quot; &quot;Démarrage du script&quot;
+log_message &quot;WARNING&quot; &quot;Espace disque faible&quot;
+log_message &quot;ERROR&quot; &quot;Connexion impossible&quot;
+</div><p id="l8vv0b_20"><span class="control" id="l8vv0b_41">Variables locales avec <code class="code" id="l8vv0b_42">local</code></span></p><p id="l8vv0b_21">Sans le mot-cl&eacute; <code class="code" id="l8vv0b_43">local</code>, toute variable d&eacute;finie dans une fonction est globale et peut &eacute;craser une variable du m&ecirc;me nom d&eacute;finie ailleurs dans le script. C'est une source fr&eacute;quente de bugs.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+compteur=100  # Variable globale
+
+incrementer() {
+    local compteur=0  # Variable LOCALE — n'affecte pas la globale
+    local pas=&quot;${1:-1}&quot;
+    ((compteur += pas))
+    echo &quot;Local : $compteur&quot;
+}
+
+incrementer 5
+echo &quot;Global : $compteur&quot;  # Affiche toujours 100
+</div><p id="l8vv0b_23">R&egrave;gle d'or : <span class="control" id="l8vv0b_44">toujours utiliser <code class="code" id="l8vv0b_45">local</code> pour les variables internes d'une fonction</span>, sauf si vous avez explicitement besoin d'une variable globale.</p><p id="l8vv0b_24"><span class="control" id="l8vv0b_46">Codes de retour des fonctions</span></p><p id="l8vv0b_25">Une fonction retourne un code num&eacute;rique via <code class="code" id="l8vv0b_47">return</code>. Par convention, 0 signifie succ&egrave;s et toute autre valeur signifie une erreur. Ce code est accessible via <code class="code" id="l8vv0b_48">$?</code> imm&eacute;diatement apr&egrave;s l'appel de la fonction :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+verifier_port() {
+    local port=&quot;$1&quot;
+    local host=&quot;${2:-localhost}&quot;
+
+    if nc -z &quot;$host&quot; &quot;$port&quot; 2&gt;/dev/null; then
+        return 0  # Le port répond
+    else
+        return 1  # Le port ne répond pas
+    fi
+}
+
+if verifier_port 3000; then
+    echo &quot;L'application est en écoute sur le port 3000&quot;
+else
+    echo &quot;L'application ne répond pas sur le port 3000&quot;
+fi
+
+if verifier_port 5432; then
+    echo &quot;PostgreSQL est disponible&quot;
+else
+    echo &quot;PostgreSQL n'est pas accessible&quot;
+fi
+</div><p id="l8vv0b_27"><span class="control" id="l8vv0b_49">Capturer la sortie d'une fonction</span></p><p id="l8vv0b_28">Si vous avez besoin qu'une fonction &quot;retourne&quot; une valeur (pas juste un code de succ&egrave;s/erreur), faites-lui afficher la valeur avec <code class="code" id="l8vv0b_50">echo</code> et capturez sa sortie avec <code class="code" id="l8vv0b_51">$()</code>:</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+get_timestamp() {
+    echo &quot;$(date '+%Y%m%d_%H%M%S')&quot;
+}
+
+get_backup_name() {
+    local app=&quot;$1&quot;
+    local timestamp
+    timestamp=$(get_timestamp)
+    echo &quot;${app}_backup_${timestamp}.tar.gz&quot;
+}
+
+nom_sauvegarde=$(get_backup_name &quot;mon-app&quot;)
+echo &quot;Fichier de sauvegarde : $nom_sauvegarde&quot;
+# Affiche : Fichier de sauvegarde : mon-app_backup_20240115_143200.tar.gz
+</div><p id="l8vv0b_30"><span class="control" id="l8vv0b_52">Organiser un script avec des fonctions</span></p><p id="l8vv0b_31">Voici un exemple d'organisation professionnelle qui montre comment structurer un script plus complexe :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy.sh
+# Déploiement automatisé d'une application web
+
+# =============================================================
+# Configuration
+# =============================================================
+APP_NAME=&quot;mon-app&quot;
+DEPLOY_DIR=&quot;/var/www/${APP_NAME}&quot;
+REPO_URL=&quot;git@github.com:mon-org/mon-app.git&quot;
+LOG_FILE=&quot;/var/log/${APP_NAME}/deploy.log&quot;
+
+# =============================================================
+# Fonctions utilitaires
+# =============================================================
+
+log() {
+    local level=&quot;${1:-INFO}&quot;
+    local message=&quot;$2&quot;
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+    echo &quot;[$timestamp] [$level] $message&quot; | tee -a &quot;$LOG_FILE&quot;
+}
+
+check_dependencies() {
+    local deps=(&quot;git&quot; &quot;node&quot; &quot;npm&quot; &quot;nginx&quot;)
+    local missing=()
+
+    for dep in &quot;${deps[@]}&quot;; do
+        if ! command -v &quot;$dep&quot; &amp;&gt;/dev/null; then
+            missing+=(&quot;$dep&quot;)
+        fi
+    done
+
+    if [ ${#missing[@]} -gt 0 ]; then
+        log &quot;ERROR&quot; &quot;Dépendances manquantes : ${missing[*]}&quot;
+        return 1
+    fi
+
+    log &quot;INFO&quot; &quot;Toutes les dépendances sont présentes&quot;
+    return 0
+}
+
+pull_code() {
+    log &quot;INFO&quot; &quot;Récupération du code source...&quot;
+
+    if [ -d &quot;$DEPLOY_DIR/.git&quot; ]; then
+        cd &quot;$DEPLOY_DIR&quot; || return 1
+        git pull origin main
+    else
+        git clone &quot;$REPO_URL&quot; &quot;$DEPLOY_DIR&quot;
+    fi
+}
+
+build_app() {
+    log &quot;INFO&quot; &quot;Build de l'application...&quot;
+    cd &quot;$DEPLOY_DIR&quot; || return 1
+    npm ci --production
+    npm run build
+}
+
+restart_service() {
+    log &quot;INFO&quot; &quot;Redémarrage du service ${APP_NAME}...&quot;
+    systemctl restart &quot;$APP_NAME&quot;
+    sleep 2
+    if systemctl is-active --quiet &quot;$APP_NAME&quot;; then
+        log &quot;INFO&quot; &quot;Service démarré avec succès&quot;
+        return 0
+    else
+        log &quot;ERROR&quot; &quot;Le service n'a pas démarré&quot;
+        return 1
+    fi
+}
+
+# =============================================================
+# Point d'entrée principal
+# =============================================================
+
+main() {
+    log &quot;INFO&quot; &quot;=== Début du déploiement : $APP_NAME ===&quot;
+
+    check_dependencies || exit 1
+    pull_code || exit 1
+    build_app || exit 1
+    restart_service || exit 1
+
+    log &quot;INFO&quot; &quot;=== Déploiement réussi ===&quot;
+}
+
+main &quot;$@&quot;
+</div><p id="l8vv0b_33">Cette structure &mdash; configuration, fonctions utilitaires, fonction <code class="code" id="l8vv0b_53">main</code> &mdash; est un standard reconnaissable imm&eacute;diatement par tout d&eacute;veloppeur Bash exp&eacute;riment&eacute;.</p><section class="chapter"><h4 id="exemple-pratique-5" data-toc="exemple-pratique-5">Exemple pratique</h4><p id="l8vv0b_54">Une biblioth&egrave;que de fonctions de logging r&eacute;utilisables :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# lib_log.sh
+# Bibliothèque de fonctions de logging
+
+# Couleurs ANSI (désactivées si pas de terminal)
+if [ -t 1 ]; then
+    RED='\033[0;31m'
+    YELLOW='\033[0;33m'
+    GREEN='\033[0;32m'
+    BLUE='\033[0;34m'
+    NC='\033[0m'    # No Color
+else
+    RED='' YELLOW='' GREEN='' BLUE='' NC=''
+fi
+
+log_info() {
+    echo -e &quot;${GREEN}[INFO]${NC}    $*&quot;
+}
+
+log_warning() {
+    echo -e &quot;${YELLOW}[WARNING]${NC} $*&quot; &gt;&amp;2
+}
+
+log_error() {
+    echo -e &quot;${RED}[ERROR]${NC}   $*&quot; &gt;&amp;2
+}
+
+log_debug() {
+    if [ &quot;${DEBUG:-0}&quot; = &quot;1&quot; ]; then
+        echo -e &quot;${BLUE}[DEBUG]${NC}   $*&quot; &gt;&amp;2
+    fi
+}
+
+log_step() {
+    echo &quot;&quot;
+    echo -e &quot;${BLUE}==&gt;${NC} $*&quot;
+}
+</div><p id="l8vv0b_56">Ce fichier peut &ecirc;tre inclus dans n'importe quel script avec :</p><div class="code-block" data-lang="bash">
+source /chemin/vers/lib_log.sh
+</div></section><section class="chapter"><h4 id="exercice-5" data-toc="exercice-5">Exercice 5</h4><p id="l8vv0b_58">&Eacute;crivez un ensemble de fonctions pour un script de gestion de sauvegardes. Cr&eacute;ez un fichier <code class="code" id="l8vv0b_61">backup_functions.sh</code> contenant :</p><ul class="list _bullet" id="l8vv0b_59"><li class="list__item" id="l8vv0b_62"><p id="l8vv0b_66"><code class="code" id="l8vv0b_67">create_backup(app_name, source_dir)</code>: cr&eacute;e une archive <code class="code" id="l8vv0b_68">.tar.gz</code> dans <code class="code" id="l8vv0b_69">/tmp/</code> avec un nom horodat&eacute;, retourne 0 ou 1</p></li><li class="list__item" id="l8vv0b_63"><p id="l8vv0b_70"><code class="code" id="l8vv0b_71">verify_backup(archive_path)</code>: v&eacute;rifie l'int&eacute;grit&eacute; de l'archive (avec <code class="code" id="l8vv0b_72">tar -tzf</code>), retourne 0 ou 1</p></li><li class="list__item" id="l8vv0b_64"><p id="l8vv0b_73"><code class="code" id="l8vv0b_74">get_backup_size(archive_path)</code>: affiche la taille lisible de l'archive</p></li><li class="list__item" id="l8vv0b_65"><p id="l8vv0b_75">Un bloc principal qui utilise ces trois fonctions en s&eacute;quence</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-5" data-toc="correction-exercice-5">Correction exercice 5</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# backup_functions.sh
+# Fonctions de gestion des sauvegardes
+
+# =============================================================
+# Fonctions
+# =============================================================
+
+create_backup() {
+    local app_name=&quot;$1&quot;
+    local source_dir=&quot;$2&quot;
+    local timestamp
+    timestamp=$(date '+%Y%m%d_%H%M%S')
+    local archive=&quot;/tmp/${app_name}_${timestamp}.tar.gz&quot;
+
+    if [ ! -d &quot;$source_dir&quot; ]; then
+        echo &quot;Erreur : Répertoire source introuvable : $source_dir&quot; &gt;&amp;2
+        return 1
+    fi
+
+    echo &quot;Création de l'archive : $archive&quot;
+    if tar -czf &quot;$archive&quot; -C &quot;$(dirname &quot;$source_dir&quot;)&quot; \
+           &quot;$(basename &quot;$source_dir&quot;)&quot; 2&gt;/dev/null; then
+        echo &quot;$archive&quot;  # Affiche le chemin pour la capture
+        return 0
+    else
+        echo &quot;Erreur lors de la création de l'archive&quot; &gt;&amp;2
+        return 1
+    fi
+}
+
+verify_backup() {
+    local archive=&quot;$1&quot;
+
+    if [ ! -f &quot;$archive&quot; ]; then
+        echo &quot;Erreur : Archive introuvable : $archive&quot; &gt;&amp;2
+        return 1
+    fi
+
+    echo &quot;Vérification de l'intégrité : $archive&quot;
+    if tar -tzf &quot;$archive&quot; &gt; /dev/null 2&gt;&amp;1; then
+        local file_count
+        file_count=$(tar -tzf &quot;$archive&quot; | wc -l)
+        echo &quot;Archive valide ($file_count entrées)&quot;
+        return 0
+    else
+        echo &quot;Erreur : Archive corrompue ou incomplète&quot; &gt;&amp;2
+        return 1
+    fi
+}
+
+get_backup_size() {
+    local archive=&quot;$1&quot;
+
+    if [ ! -f &quot;$archive&quot; ]; then
+        echo &quot;Erreur : Archive introuvable&quot; &gt;&amp;2
+        return 1
+    fi
+
+    du -sh &quot;$archive&quot; | cut -f1
+}
+
+# =============================================================
+# Programme principal
+# =============================================================
+
+main() {
+    local app=&quot;${1:-mon-app}&quot;
+    local source=&quot;${2:-/var/www/mon-app}&quot;
+
+    echo &quot;=== Sauvegarde de : $app ===&quot;
+
+    # Étape 1 : Créer la sauvegarde
+    archive_path=$(create_backup &quot;$app&quot; &quot;$source&quot;)
+    if [ $? -ne 0 ]; then
+        echo &quot;Échec de la création de la sauvegarde&quot;
+        exit 1
+    fi
+
+    # Étape 2 : Vérifier l'intégrité
+    if ! verify_backup &quot;$archive_path&quot;; then
+        echo &quot;La sauvegarde est invalide, suppression...&quot;
+        rm -f &quot;$archive_path&quot;
+        exit 1
+    fi
+
+    # Étape 3 : Afficher la taille
+    taille=$(get_backup_size &quot;$archive_path&quot;)
+    echo &quot;Taille de la sauvegarde : $taille&quot;
+    echo &quot;Emplacement : $archive_path&quot;
+    echo &quot;=== Sauvegarde terminée avec succès ===&quot;
+}
+
+main &quot;$@&quot;
+</div></div></div></section></section></section><section class="chapter"><h3 id="gestion-des-erreurs" data-toc="gestion-des-erreurs">Gestion des erreurs</h3><p id="l8vv0b_78">Un script sans gestion des erreurs est une bombe &agrave; retardement. En environnement de production, les erreurs surviennent toujours &agrave; un moment ou un autre : un r&eacute;pertoire inaccessible, un service qui ne r&eacute;pond pas, un disque plein. Sans traitement explicite, Bash continue d'ex&eacute;cuter les commandes suivantes m&ecirc;me apr&egrave;s une erreur, potentiellement dans un &eacute;tat inconsistant.</p><p id="l8vv0b_79"><span class="control" id="l8vv0b_107">Le code de retour : la base</span></p><p id="l8vv0b_80">Chaque commande en Bash retourne un code de retour (exit code). 0 signifie succ&egrave;s, toute autre valeur signifie une erreur. Ce code est accessible via <code class="code" id="l8vv0b_108">$?</code> imm&eacute;diatement apr&egrave;s la commande :</p><div class="code-block" data-lang="bash">
+mkdir /nouveau/répertoire
+if [ $? -ne 0 ]; then
+    echo &quot;Impossible de créer le répertoire&quot;
+    exit 1
+fi
+
+# Syntaxe plus compacte avec &amp;&amp;
+mkdir /nouveau/répertoire &amp;&amp; echo &quot;Répertoire créé&quot;
+
+# Ou avec ||
+mkdir /nouveau/répertoire || { echo &quot;Erreur&quot;; exit 1; }
+</div><p id="l8vv0b_82"><span class="control" id="l8vv0b_109"><code class="code" id="l8vv0b_110">set -e</code>: arr&ecirc;t automatique sur erreur</span></p><p id="l8vv0b_83">Par d&eacute;faut, Bash continue l'ex&eacute;cution m&ecirc;me quand une commande &eacute;choue. <code class="code" id="l8vv0b_111">set -e</code> change ce comportement : le script s'arr&ecirc;te d&egrave;s qu'une commande retourne un code non-nul.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -e  # Arrêt sur la première erreur
+
+cd /répertoire/inexistant   # Échoue -&gt; le script s'arrête ici
+echo &quot;Cette ligne n'est jamais atteinte&quot;
+</div><p id="l8vv0b_85"><span class="control" id="l8vv0b_112"><code class="code" id="l8vv0b_113">set -u</code>: erreur sur variable non d&eacute;finie</span></p><p id="l8vv0b_86">Sans <code class="code" id="l8vv0b_114">set -u</code>, utiliser une variable non d&eacute;finie retourne une cha&icirc;ne vide &mdash; source de bugs difficiles &agrave; tracer. Avec <code class="code" id="l8vv0b_115">set -u</code>, Bash l&egrave;ve une erreur explicite :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -u
+
+echo &quot;$VARIABLE_INDEFINIE&quot;
+# Erreur : VARIABLE_INDEFINIE : variable non définie
+</div><p id="l8vv0b_88"><span class="control" id="l8vv0b_116"><code class="code" id="l8vv0b_117">set -o pipefail</code>: propager les erreurs dans les pipes</span></p><p id="l8vv0b_89">Par d&eacute;faut, un pipe retourne le code de retour de sa derni&egrave;re commande. Si <code class="code" id="l8vv0b_118">grep</code> &eacute;choue mais que <code class="code" id="l8vv0b_119">wc</code> r&eacute;ussit, le pipe retourne 0. <code class="code" id="l8vv0b_120">pipefail</code> corrige ce comportement :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -o pipefail
+
+# Sans pipefail : retourne 0 (wc a réussi)
+# Avec pipefail : retourne 1 (grep a échoué)
+cat fichier_inexistant | wc -l
+</div><p id="l8vv0b_91"><span class="control" id="l8vv0b_121">L'en-t&ecirc;te recommand&eacute; : <code class="code" id="l8vv0b_122">set -euo pipefail</code></span></p><p id="l8vv0b_92">La convention professionnelle est de placer cet en-t&ecirc;te en debut de tout script de production :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -euo pipefail
+</div><p id="l8vv0b_94">Ces trois options combin&eacute;es :</p><ul class="list _bullet" id="l8vv0b_95"><li class="list__item" id="l8vv0b_123"><p id="l8vv0b_126"><code class="code" id="l8vv0b_127">-e</code>: arr&ecirc;t sur erreur</p></li><li class="list__item" id="l8vv0b_124"><p id="l8vv0b_128"><code class="code" id="l8vv0b_129">-u</code>: erreur sur variable non d&eacute;finie</p></li><li class="list__item" id="l8vv0b_125"><p id="l8vv0b_130"><code class="code" id="l8vv0b_131">-o pipefail</code>: erreur dans les pipes propag&eacute;e</p></li></ul><p id="l8vv0b_96"><span class="control" id="l8vv0b_132"><code class="code" id="l8vv0b_133">trap</code>: nettoyer en cas d'erreur ou de sortie</span></p><p id="l8vv0b_97"><code class="code" id="l8vv0b_134">trap</code> permet d'ex&eacute;cuter une commande ou une fonction quand un signal est re&ccedil;u. En scripting, il est surtout utilis&eacute; pour nettoyer les fichiers temporaires et afficher un message d'erreur contextualis&eacute; :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -euo pipefail
+
+# Fichier temporaire
+TEMP_FILE=$(mktemp)
+
+# Nettoyage automatique à la sortie du script
+# (qu'elle soit normale, suite à une erreur ou Ctrl+C)
+cleanup() {
+    local exit_code=$?
+    rm -f &quot;$TEMP_FILE&quot;
+    if [ $exit_code -ne 0 ]; then
+        echo &quot;Le script a échoué avec le code : $exit_code&quot; &gt;&amp;2
+    fi
+}
+trap cleanup EXIT
+
+# Nettoyage supplémentaire sur Ctrl+C
+trap 'echo &quot;Interruption par l utilisateur&quot;; exit 130' INT
+
+# Le reste du script...
+echo &quot;Travail en cours avec $TEMP_FILE&quot;
+</div><p id="l8vv0b_99"><span class="control" id="l8vv0b_135"><code class="code" id="l8vv0b_136">trap ERR</code>: afficher la ligne d'erreur</span></p><p id="l8vv0b_100">Ce trap tr&egrave;s pratique affiche le num&eacute;ro de ligne o&ugrave; l'erreur s'est produite, ce qui aide consid&eacute;rablement au debugging :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+set -euo pipefail
+
+on_error() {
+    local exit_code=$?
+    local line=$1
+    echo &quot;&quot; &gt;&amp;2
+    echo &quot;ERREUR : le script a échoué à la ligne $line&quot; &gt;&amp;2
+    echo &quot;Code de retour : $exit_code&quot; &gt;&amp;2
+}
+trap 'on_error $LINENO' ERR
+</div><p id="l8vv0b_102"><span class="control" id="l8vv0b_137">Un mod&egrave;le de script robuste complet</span></p><p id="l8vv0b_103">Voici un gabarit que vous pouvez r&eacute;utiliser comme point de d&eacute;part pour tout script de production :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# =============================================================
+# nom_script.sh
+# Description courte
+# Usage : ./nom_script.sh [options]
+# =============================================================
+set -euo pipefail
+
+# =============================================================
+# Configuration
+# =============================================================
+SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+SCRIPT_NAME=&quot;$(basename &quot;$0&quot;)&quot;
+LOG_FILE=&quot;${SCRIPT_DIR}/${SCRIPT_NAME%.sh}.log&quot;
+TEMP_DIR=$(mktemp -d)
+
+# =============================================================
+# Fonctions utilitaires
+# =============================================================
+
+log() {
+    echo &quot;[$(date '+%H:%M:%S')] $*&quot; | tee -a &quot;$LOG_FILE&quot;
+}
+
+die() {
+    log &quot;ERREUR : $*&quot;
+    exit 1
+}
+
+cleanup() {
+    rm -rf &quot;$TEMP_DIR&quot;
+    log &quot;Nettoyage terminé&quot;
+}
+
+on_error() {
+    local line=$1
+    log &quot;Script interrompu à la ligne $line&quot;
+}
+
+trap cleanup EXIT
+trap 'on_error $LINENO' ERR
+
+# =============================================================
+# Vérification des arguments
+# =============================================================
+
+usage() {
+    echo &quot;Usage : $SCRIPT_NAME &lt;argument&gt;&quot;
+    echo &quot;&quot;
+    echo &quot;Arguments :&quot;
+    echo &quot;  argument   Description de l'argument&quot;
+    exit 1
+}
+
+[ $# -ge 1 ] || usage
+
+# =============================================================
+# Fonctions métier
+# =============================================================
+
+run() {
+    log &quot;Début de l'exécution&quot;
+    # Logique principale ici
+    log &quot;Exécution terminée avec succès&quot;
+}
+
+# =============================================================
+# Point d'entrée
+# =============================================================
+
+run &quot;$@&quot;
+</div><section class="chapter"><h4 id="exemple-pratique-6" data-toc="exemple-pratique-6">Exemple pratique</h4><p id="l8vv0b_138">Un script de migration de base de donn&eacute;es avec gestion d'erreurs compl&egrave;te :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# db_migrate.sh
+# Applique les migrations de base de données en toute sécurité
+set -euo pipefail
+
+DB_HOST=&quot;${DB_HOST:-localhost}&quot;
+DB_NAME=&quot;${DB_NAME:-}&quot;
+MIGRATIONS_DIR=&quot;${1:-./migrations}&quot;
+BACKUP_FILE=&quot;/tmp/pre_migration_$(date +%Y%m%d_%H%M%S).sql&quot;
+
+[ -n &quot;$DB_NAME&quot; ] || {
+    echo &quot;Erreur : Variable DB_NAME non définie&quot; &gt;&amp;2
+    exit 1
+}
+
+on_error() {
+    echo &quot;&quot; &gt;&amp;2
+    echo &quot;ERREUR à la ligne $1. Vérifiez $BACKUP_FILE&quot; &gt;&amp;2
+    echo &quot;Pour restaurer : psql $DB_NAME &lt; $BACKUP_FILE&quot; &gt;&amp;2
+}
+trap 'on_error $LINENO' ERR
+
+echo &quot;=== Migration de la base : $DB_NAME ===&quot;
+echo &quot;Sauvegarde préalable...&quot;
+pg_dump &quot;$DB_NAME&quot; &gt; &quot;$BACKUP_FILE&quot;
+echo &quot;Sauvegarde créée : $BACKUP_FILE&quot;
+
+migration_count=0
+for sql_file in &quot;${MIGRATIONS_DIR}&quot;/*.sql; do
+    [ -f &quot;$sql_file&quot; ] || continue
+    echo &quot;Application : $(basename &quot;$sql_file&quot;)&quot;
+    psql &quot;$DB_NAME&quot; &lt; &quot;$sql_file&quot;
+    ((migration_count++))
+done
+
+echo &quot;=== $migration_count migration(s) appliquée(s) avec succès ===&quot;
+</div></section><section class="chapter"><h4 id="exercice-6" data-toc="exercice-6">Exercice 6</h4><p id="l8vv0b_140">Reprenez le script <code class="code" id="l8vv0b_143">deploy.sh</code> de la section pr&eacute;c&eacute;dente et ajoutez-y :</p><ul class="list _bullet" id="l8vv0b_141"><li class="list__item" id="l8vv0b_144"><p id="l8vv0b_148">L'en-t&ecirc;te <code class="code" id="l8vv0b_149">set -euo pipefail</code></p></li><li class="list__item" id="l8vv0b_145"><p id="l8vv0b_150">Une fonction <code class="code" id="l8vv0b_151">on_error</code> avec <code class="code" id="l8vv0b_152">trap</code> qui affiche la ligne d'erreur et un message de rollback</p></li><li class="list__item" id="l8vv0b_146"><p id="l8vv0b_153">Une fonction <code class="code" id="l8vv0b_154">cleanup</code> avec <code class="code" id="l8vv0b_155">trap EXIT</code> qui supprime les fichiers temporaires cr&eacute;&eacute;s pendant le d&eacute;ploiement</p></li><li class="list__item" id="l8vv0b_147"><p id="l8vv0b_156">Une v&eacute;rification que les variables d'environnement essentielles (<code class="code" id="l8vv0b_157">APP_NAME</code>, <code class="code" id="l8vv0b_158">DEPLOY_DIR</code>) sont d&eacute;finies et non vides</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-6" data-toc="correction-exercice-6">Correction exercice 6</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy_robust.sh
+# Déploiement avec gestion des erreurs complète
+set -euo pipefail
+
+# =============================================================
+# Configuration
+# =============================================================
+APP_NAME=&quot;${APP_NAME:-}&quot;
+DEPLOY_DIR=&quot;${DEPLOY_DIR:-}&quot;
+REPO_URL=&quot;${REPO_URL:-}&quot;
+LOG_FILE=&quot;/var/log/${APP_NAME:-app}/deploy.log&quot;
+TEMP_DIR=$(mktemp -d)
+
+# =============================================================
+# Vérification des variables obligatoires
+# =============================================================
+check_env() {
+    local errors=()
+
+    [ -n &quot;$APP_NAME&quot; ]  || errors+=(&quot;APP_NAME&quot;)
+    [ -n &quot;$DEPLOY_DIR&quot; ] || errors+=(&quot;DEPLOY_DIR&quot;)
+    [ -n &quot;$REPO_URL&quot; ]   || errors+=(&quot;REPO_URL&quot;)
+
+    if [ ${#errors[@]} -gt 0 ]; then
+        echo &quot;Erreur : Variables non définies : ${errors[*]}&quot; &gt;&amp;2
+        echo &quot;Définissez-les dans votre environnement ou un .env&quot; &gt;&amp;2
+        exit 1
+    fi
+}
+
+# =============================================================
+# Fonctions de gestion des erreurs
+# =============================================================
+log() {
+    echo &quot;[$(date '+%H:%M:%S')] $*&quot; | tee -a &quot;$LOG_FILE&quot;
+}
+
+cleanup() {
+    log &quot;Nettoyage des fichiers temporaires...&quot;
+    rm -rf &quot;$TEMP_DIR&quot;
+}
+
+on_error() {
+    local line=$1
+    log &quot;ERREUR CRITIQUE à la ligne $line&quot;
+    log &quot;Le déploiement a échoué. L'application précédente&quot;
+    log &quot;reste active. Vérifiez les logs : $LOG_FILE&quot;
+}
+
+trap cleanup EXIT
+trap 'on_error $LINENO' ERR
+
+# =============================================================
+# Fonctions de déploiement
+# =============================================================
+pull_code() {
+    log &quot;Récupération du code source...&quot;
+    if [ -d &quot;$DEPLOY_DIR/.git&quot; ]; then
+        git -C &quot;$DEPLOY_DIR&quot; pull origin main
+    else
+        git clone &quot;$REPO_URL&quot; &quot;$DEPLOY_DIR&quot;
+    fi
+}
+
+build_app() {
+    log &quot;Build de l'application dans $TEMP_DIR...&quot;
+    cp -r &quot;$DEPLOY_DIR&quot; &quot;$TEMP_DIR/build&quot;
+    cd &quot;$TEMP_DIR/build&quot;
+    npm ci --production
+    npm run build
+    log &quot;Build réussi&quot;
+}
+
+restart_service() {
+    log &quot;Redémarrage de $APP_NAME...&quot;
+    systemctl restart &quot;$APP_NAME&quot;
+    sleep 3
+    systemctl is-active --quiet &quot;$APP_NAME&quot; \
+        || { log &quot;Le service n'a pas démarré&quot;; return 1; }
+    log &quot;Service actif&quot;
+}
+
+# =============================================================
+# Point d'entrée
+# =============================================================
+main() {
+    check_env
+    log &quot;=== Déploiement de $APP_NAME ===&quot;
+    pull_code
+    build_app
+    restart_service
+    log &quot;=== Déploiement réussi ===&quot;
+}
+
+main &quot;$@&quot;
+</div></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final-de-partie" data-toc="exercice-final-de-partie">Exercice final de partie</h2><p id="l8vv0b_161">Vous &ecirc;tes d&eacute;veloppeur dans une agence web et vous devez cr&eacute;er un script de monitoring qui sera ex&eacute;cut&eacute; toutes les 5 minutes par cron. Ce script doit surveiller plusieurs services critiques et envoyer une alerte si l'un d'eux est d&eacute;faillant.</p><p id="l8vv0b_162">&Eacute;crivez <code class="code" id="l8vv0b_165">monitor.sh</code> avec les exigences suivantes :</p><ol class="list _decimal" id="l8vv0b_163" type="1"><li class="list__item" id="l8vv0b_166"><p id="l8vv0b_171">En-t&ecirc;te <code class="code" id="l8vv0b_172">set -euo pipefail</code> et gestion des erreurs</p></li><li class="list__item" id="l8vv0b_167"><p id="l8vv0b_173">Fonctions distinctes pour chaque v&eacute;rification :</p><ul class="list _bullet" id="l8vv0b_174"><li class="list__item" id="l8vv0b_175"><p id="l8vv0b_178"><code class="code" id="l8vv0b_179">check_http(url, nom)</code>: v&eacute;rifie qu'une URL retourne HTTP 200</p></li><li class="list__item" id="l8vv0b_176"><p id="l8vv0b_180"><code class="code" id="l8vv0b_181">check_port(host, port, nom)</code>: v&eacute;rifie qu'un port r&eacute;pond</p></li><li class="list__item" id="l8vv0b_177"><p id="l8vv0b_182"><code class="code" id="l8vv0b_183">check_disk(seuil_pct)</code>: v&eacute;rifie l'espace disque</p></li></ul></li><li class="list__item" id="l8vv0b_168"><p id="l8vv0b_184">Une fonction <code class="code" id="l8vv0b_185">send_alert(message)</code> qui &eacute;crit dans un fichier d'alerte horodat&eacute; dans <code class="code" id="l8vv0b_186">/var/log/monitor/alerts.log</code></p></li><li class="list__item" id="l8vv0b_169"><p id="l8vv0b_187">Un bloc principal qui v&eacute;rifie votre frontend (port 80), votre API (port 3000), votre base de donn&eacute;es (port 5432) et l'espace disque (seuil : 85 %)</p></li><li class="list__item" id="l8vv0b_170"><p id="l8vv0b_188">Chaque v&eacute;rification &eacute;chou&eacute;e doit d&eacute;clencher une alerte mais NE PAS arr&ecirc;ter le script (les autres v&eacute;rifications doivent continuer)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# monitor.sh
+# Surveillance des services critiques
+set -uo pipefail  # Pas de -e : on gère chaque erreur manuellement
+
+# =============================================================
+# Configuration
+# =============================================================
+ALERT_LOG=&quot;/var/log/monitor/alerts.log&quot;
+HOSTNAME=$(hostname)
+STATUS_OK=0
+STATUS_FAIL=1
+checks_ok=0
+checks_failed=0
+
+# =============================================================
+# Utilitaires
+# =============================================================
+log() {
+    echo &quot;[$(date '+%Y-%m-%d %H:%M:%S')] $*&quot;
+}
+
+send_alert() {
+    local message=&quot;$1&quot;
+    local timestamp
+    timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+
+    mkdir -p &quot;$(dirname &quot;$ALERT_LOG&quot;)&quot;
+    echo &quot;[$timestamp] [ALERTE] [$HOSTNAME] $message&quot; \
+        &gt;&gt; &quot;$ALERT_LOG&quot;
+
+    log &quot;ALERTE envoyée : $message&quot;
+}
+
+# =============================================================
+# Vérifications
+# =============================================================
+check_http() {
+    local url=&quot;$1&quot;
+    local nom=&quot;${2:-$url}&quot;
+    local http_code
+
+    http_code=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; \
+        --connect-timeout 5 --max-time 10 &quot;$url&quot; 2&gt;/dev/null \
+        || echo &quot;000&quot;)
+
+    if [ &quot;$http_code&quot; = &quot;200&quot; ]; then
+        log &quot;OK    - $nom (HTTP $http_code)&quot;
+        ((checks_ok++))
+        return $STATUS_OK
+    else
+        send_alert &quot;$nom indisponible (HTTP $http_code)&quot;
+        ((checks_failed++))
+        return $STATUS_FAIL
+    fi
+}
+
+check_port() {
+    local host=&quot;$1&quot;
+    local port=&quot;$2&quot;
+    local nom=&quot;${3:-$host:$port}&quot;
+
+    if nc -z -w 5 &quot;$host&quot; &quot;$port&quot; 2&gt;/dev/null; then
+        log &quot;OK    - $nom (port $port ouvert)&quot;
+        ((checks_ok++))
+        return $STATUS_OK
+    else
+        send_alert &quot;$nom inaccessible (port $port fermé)&quot;
+        ((checks_failed++))
+        return $STATUS_FAIL
+    fi
+}
+
+check_disk() {
+    local seuil=&quot;$1&quot;
+    local usage
+
+    usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+
+    if [ &quot;$usage&quot; -lt &quot;$seuil&quot; ]; then
+        log &quot;OK    - Disque (${usage}% &lt; ${seuil}%)&quot;
+        ((checks_ok++))
+        return $STATUS_OK
+    else
+        send_alert &quot;Espace disque critique : ${usage}% (seuil : ${seuil}%)&quot;
+        ((checks_failed++))
+        return $STATUS_FAIL
+    fi
+}
+
+# =============================================================
+# Programme principal
+# =============================================================
+main() {
+    log &quot;=== Début du monitoring : $HOSTNAME ===&quot;
+
+    # Chaque vérification est isolée avec || true pour ne pas
+    # arrêter le script en cas d'échec
+    check_http &quot;http://localhost&quot; &quot;Frontend&quot; || true
+    check_port &quot;localhost&quot; &quot;3000&quot; &quot;API Node.js&quot; || true
+    check_port &quot;localhost&quot; &quot;5432&quot; &quot;PostgreSQL&quot; || true
+    check_disk &quot;85&quot; || true
+
+    log &quot;=== Monitoring terminé ===&quot;
+    log &quot;Résultats : $checks_ok OK | $checks_failed ÉCHEC(S)&quot;
+
+    # Retourner un code non-nul si des checks ont échoué
+    [ $checks_failed -eq 0 ]
+}
+
+main &quot;$@&quot;
+</div><p id="l8vv0b_190"><span class="control" id="l8vv0b_193">Points cl&eacute;s de la correction :</span></p><ul class="list _bullet" id="l8vv0b_191"><li class="list__item" id="l8vv0b_194"><p id="l8vv0b_198"><code class="code" id="l8vv0b_199">set -uo pipefail</code> sans <code class="code" id="l8vv0b_200">-e</code>: on veut que les erreurs des v&eacute;rifications ne stoppent pas le script</p></li><li class="list__item" id="l8vv0b_195"><p id="l8vv0b_201"><code class="code" id="l8vv0b_202">|| true</code>: force le code de retour &agrave; 0 apr&egrave;s chaque check pour que le script continue quoi qu'il arrive</p></li><li class="list__item" id="l8vv0b_196"><p id="l8vv0b_203"><code class="code" id="l8vv0b_204">((checks_ok++))</code> avec <code class="code" id="l8vv0b_205">set -u</code>: les variables doivent &ecirc;tre initialis&eacute;es (ce qui est fait en haut du script)</p></li><li class="list__item" id="l8vv0b_197"><p id="l8vv0b_206"><code class="code" id="l8vv0b_207">[ $checks_failed -eq 0 ]</code> en derni&egrave;re ligne : le script retourne 0 si tout va bien, 1 sinon &mdash; utile pour cron et les outils de monitoring</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="l8vv0b_208">Vous ma&icirc;trisez maintenant les deux piliers qui transforment un script fonctionnel en script professionnel : les fonctions et la gestion des erreurs.</p><p id="l8vv0b_209">Les fonctions vous permettent de d&eacute;couper votre logique en blocs nomm&eacute;s, testables ind&eacute;pendamment, et r&eacute;utilisables d'un script &agrave; l'autre. La convention <code class="code" id="l8vv0b_212">main() { ... }; main &quot;$@&quot;</code>, associ&eacute;e aux variables <code class="code" id="l8vv0b_213">local</code> et aux codes de retour explicites, produit des scripts aussi lisibles qu'un programme structur&eacute;.</p><p id="l8vv0b_210">La combinaison <code class="code" id="l8vv0b_214">set -euo pipefail</code> avec <code class="code" id="l8vv0b_215">trap</code> vous donne un filet de s&eacute;curit&eacute; solide : votre script s'arr&ecirc;te d&egrave;s qu'une erreur survient, nettoie ses fichiers temporaires et vous indique exactement o&ugrave; le probl&egrave;me s'est produit.</p><p id="l8vv0b_211">Ces pratiques, appliqu&eacute;es syst&eacute;matiquement, font la diff&eacute;rence entre un script jetable et un outil de production maintenu avec confiance par toute une &eacute;quipe.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-14-02.html" class="navigation-links__prev">Partie 2 &mdash; Structures de contr&ocirc;le et boucles</a><a href="module-14-99-tp.html" class="navigation-links__next">TP : Construire un syst&egrave;me d'automatisation pour une application web</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

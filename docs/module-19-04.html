@@ -1,0 +1,268 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.122119"><title>Outils modernes &mdash; alternatives aux classiques | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Outils modernes &mdash; alternatives aux classiques | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-19-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Outils modernes &mdash; alternatives aux classiques | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-19-04.html#webpage",
+    "url": "writerside-documentation/module-19-04.html",
+    "name": "Outils modernes &mdash; alternatives aux classiques | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-19-04" data-main-title="Outils modernes — alternatives aux classiques" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-19-00.md|Module 19 — Outils et productivité"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-19-04" id="module-19-04.md">Outils modernes — alternatives aux classiques</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="nlrv4v_6">Pendant trente ans, les outils Unix classiques &mdash; <code class="code" id="nlrv4v_15">grep</code>, <code class="code" id="nlrv4v_16">find</code>, <code class="code" id="nlrv4v_17">cat</code>, <code class="code" id="nlrv4v_18">ls</code> &mdash; ont &eacute;t&eacute; les compagnons fid&egrave;les de tout d&eacute;veloppeur et administrateur syst&egrave;me. Ils sont fiables, universels, et seront toujours pr&eacute;sents sur n'importe quel syst&egrave;me Linux. Il faut les conna&icirc;tre.</p><p id="nlrv4v_7">Mais l'&eacute;cosyst&egrave;me open source ne s'est pas arr&ecirc;t&eacute; l&agrave;. Depuis une quinzaine d'ann&eacute;es, une nouvelle g&eacute;n&eacute;ration d'outils est apparue. &Eacute;crits en Rust, en Go, ou dans d'autres langages modernes, ils reprennent les m&ecirc;mes concepts que leurs pr&eacute;d&eacute;cesseurs en les am&eacute;liorant radicalement : vitesse, lisibilit&eacute;, ergonomie. Certains sont devenus des standards de facto dans les &eacute;quipes de d&eacute;veloppement.</p><p id="nlrv4v_8">Imaginez un couteau de cuisine classique et un couteau de chef japonais. Les deux d&eacute;coupent des l&eacute;gumes. Mais le second est plus pr&eacute;cis, plus rapide, plus agr&eacute;able &agrave; utiliser. Vous n'allez pas jeter le premier, mais vous utiliserez le second pour tout ce qui compte. Les outils pr&eacute;sent&eacute;s dans cette partie sont les couteaux de chef de votre terminal.</p><p id="nlrv4v_9">Cette partie ne cherche pas &agrave; remplacer les classiques dans votre t&ecirc;te &mdash; vous avez d&eacute;j&agrave; les fondations. Elle vous pr&eacute;sente les alternatives modernes que vous gagnerez &agrave; adopter dans votre flux de travail quotidien.</p><section class="chapter"><h3 id="bat-un-cat-avec-des-superpouvoirs" data-toc="bat-un-cat-avec-des-superpouvoirs">bat &mdash; un cat avec des superpouvoirs</h3><p id="nlrv4v_19"><code class="code" id="nlrv4v_24">grep</code> sur un fichier de configuration pour comprendre ce qu'il fait. Vous tapez <code class="code" id="nlrv4v_25">cat /etc/nginx/nginx.conf</code>. Ce qui s'affiche ressemble &agrave; un bloc de texte monochrome, difficile &agrave; lire. <code class="code" id="nlrv4v_26">bat</code> r&eacute;sout ce probl&egrave;me.</p><p id="nlrv4v_20"><code class="code" id="nlrv4v_27">bat</code> est un remplacement de <code class="code" id="nlrv4v_28">cat</code> qui ajoute la coloration syntaxique, les num&eacute;ros de ligne, l'int&eacute;gration Git et la pagination automatique.</p><section class="chapter"><h4 id="installation" data-toc="installation">Installation</h4><div class="code-block" data-lang="bash">
+# Ubuntu / Debian
+sudo apt install bat
+
+# Note : la commande peut s'appeler batcat sur Ubuntu
+# Créer un alias si nécessaire
+which batcat &amp;&amp; alias bat='batcat'
+</div></section><section class="chapter"><h4 id="utilisation" data-toc="utilisation">Utilisation</h4><div class="code-block" data-lang="bash">
+# Afficher un fichier avec coloration syntaxique
+bat fichier.js
+
+# Afficher plusieurs fichiers
+bat fichier1.py fichier2.py
+
+# Afficher avec numéros de ligne
+bat -n fichier.sh
+
+# Désactiver la pagination (comme cat)
+bat --pager=never fichier.conf
+
+# Afficher seulement certaines lignes
+bat -r 10:25 fichier.js    # lignes 10 à 25
+
+# Intégration dans un pipe (mode plain automatique)
+cat fichier.json | bat -l json
+
+# Forcer la langue de coloration
+bat -l yaml docker-compose.yml
+</div><p id="nlrv4v_31">Ce que <code class="code" id="nlrv4v_33">bat</code> affiche en plus de <code class="code" id="nlrv4v_34">cat</code>:</p><ul class="list _bullet" id="nlrv4v_32"><li class="list__item" id="nlrv4v_35"><p id="nlrv4v_39">Coloration syntaxique selon le type de fichier</p></li><li class="list__item" id="nlrv4v_36"><p id="nlrv4v_40">Num&eacute;ros de ligne</p></li><li class="list__item" id="nlrv4v_37"><p id="nlrv4v_41">Fl&egrave;ches Git indiquant les lignes modifi&eacute;es, ajout&eacute;es ou supprim&eacute;es</p></li><li class="list__item" id="nlrv4v_38"><p id="nlrv4v_42">Ent&ecirc;te avec le nom du fichier et la grille</p></li></ul></section><section class="chapter"><h4 id="exemple-pratique-7" data-toc="exemple-pratique-7">Exemple pratique</h4><div class="code-block" data-lang="bash">
+# Avec cat : bloc monochrome illisible
+cat /etc/nginx/nginx.conf
+
+# Avec bat : coloration nginx, numéros de ligne, modifications Git
+bat /etc/nginx/nginx.conf
+
+# Intégration utile : voir les logs avec coloration
+tail -f /var/log/nginx/error.log | bat --pager=never -l log
+</div></section></section><section class="chapter"><h3 id="ripgrep-rg-grep-vitesse-industrielle" data-toc="ripgrep-rg-grep-vitesse-industrielle">ripgrep (rg) &mdash; grep &agrave; vitesse industrielle</h3><p id="nlrv4v_45"><code class="code" id="nlrv4v_51">grep</code> est un outil fondamental que vous utilisez quotidiennement. Mais sur une grande base de code &mdash; 10 000 fichiers TypeScript, par exemple &mdash; il peut prendre plusieurs secondes, voire dizaines de secondes. <code class="code" id="nlrv4v_52">ripgrep</code> (commande <code class="code" id="nlrv4v_53">rg</code>) est sa r&eacute;incarnation moderne.</p><p id="nlrv4v_46"><code class="code" id="nlrv4v_54">rg</code> est entre 10 et 100 fois plus rapide que <code class="code" id="nlrv4v_55">grep</code>, respecte <code class="code" id="nlrv4v_56">.gitignore</code> par d&eacute;faut, g&egrave;re les fichiers binaires intelligemment, et affiche les r&eacute;sultats avec coloration.</p><section class="chapter"><h4 id="installation" data-toc="installation">Installation</h4><div class="code-block" data-lang="bash">
+# Ubuntu / Debian
+sudo apt install ripgrep
+
+# Vérifier
+rg --version
+</div></section><section class="chapter"><h4 id="utilisation-compar-e" data-toc="utilisation-compar-e">Utilisation compar&eacute;e</h4><div class="code-block" data-lang="bash">
+# grep classique : chercher &quot;TODO&quot; récursivement
+grep -r &quot;TODO&quot; src/ --include=&quot;*.ts&quot;
+
+# ripgrep : équivalent, plus rapide et plus lisible
+rg &quot;TODO&quot; src/
+
+# Recherche insensible à la casse
+rg -i &quot;error&quot; logs/
+
+# Afficher uniquement les noms de fichiers
+rg -l &quot;console.log&quot; src/
+
+# Recherche avec contexte (3 lignes avant et après)
+rg -C 3 &quot;throw new Error&quot;
+
+# Recherche par type de fichier
+rg &quot;import&quot; -t js
+rg &quot;SELECT&quot; -t sql
+
+# Exclure des répertoires
+rg &quot;TODO&quot; --glob '!node_modules' --glob '!dist'
+
+# Recherche avec expression régulière
+rg &quot;https?://[^\s]+&quot; --only-matching fichier.md
+</div></section><section class="chapter"><h4 id="comparaison-de-performances" data-toc="comparaison-de-performances">Comparaison de performances</h4><div class="code-block" data-lang="bash">
+# Sur un dépôt de 50 000 fichiers :
+time grep -r &quot;getUserById&quot; . --include=&quot;*.ts&quot; 2&gt;/dev/null
+# real    0m18.340s
+
+time rg &quot;getUserById&quot; --type ts
+# real    0m0.312s
+</div><p id="nlrv4v_60">La diff&eacute;rence vient de plusieurs optimisations : <code class="code" id="nlrv4v_61">rg</code> utilise le parall&eacute;lisme, ignore les fichiers list&eacute;s dans <code class="code" id="nlrv4v_62">.gitignore</code>, et emploie des algorithmes de recherche de cha&icirc;nes plus efficaces.</p></section><section class="chapter"><h4 id="exercice-7" data-toc="exercice-7">Exercice 7</h4><p id="nlrv4v_63">Dans un r&eacute;pertoire de projet (ou dans <code class="code" id="nlrv4v_66">/usr/share/doc</code> si vous n'en avez pas sous la main), cherchez :</p><ol class="list _decimal" id="nlrv4v_64" type="1"><li class="list__item" id="nlrv4v_67"><p id="nlrv4v_72">Tous les fichiers contenant le mot &quot;configuration&quot; avec <code class="code" id="nlrv4v_73">grep -r</code></p></li><li class="list__item" id="nlrv4v_68"><p id="nlrv4v_74">La m&ecirc;me recherche avec <code class="code" id="nlrv4v_75">rg</code></p></li><li class="list__item" id="nlrv4v_69"><p id="nlrv4v_76">Comparez les temps avec <code class="code" id="nlrv4v_77">time</code></p></li><li class="list__item" id="nlrv4v_70"><p id="nlrv4v_78">Cherchez les fichiers contenant une URL (pattern <code class="code" id="nlrv4v_79">http</code>) avec <code class="code" id="nlrv4v_80">rg</code></p></li><li class="list__item" id="nlrv4v_71"><p id="nlrv4v_81">Affichez le contexte (2 lignes avant/apr&egrave;s) pour le premier r&eacute;sultat</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-7" data-toc="correction-exercice-7">Correction exercice 7</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : grep classique
+time grep -r &quot;configuration&quot; /usr/share/doc 2&gt;/dev/null &gt; /dev/null
+
+# Étape 2 : ripgrep
+time rg &quot;configuration&quot; /usr/share/doc 2&gt;/dev/null &gt; /dev/null
+
+# Étape 3 : la différence devrait être notable
+
+# Étape 4 : rechercher des URLs
+rg &quot;https?://&quot; /usr/share/doc --only-matching 2&gt;/dev/null | head -20
+
+# Étape 5 : contexte autour du premier résultat
+rg -C 2 &quot;https?://&quot; /usr/share/doc 2&gt;/dev/null | head -30
+</div><p id="nlrv4v_83"><span class="control" id="nlrv4v_86">Points d'attention</span>:</p><ul class="list _bullet" id="nlrv4v_84"><li class="list__item" id="nlrv4v_87"><p id="nlrv4v_90"><code class="code" id="nlrv4v_91">rg</code> ignore automatiquement les fichiers binaires, ce que <code class="code" id="nlrv4v_92">grep</code> ne fait pas sans l'option <code class="code" id="nlrv4v_93">--text</code> ou <code class="code" id="nlrv4v_94">--binary-files</code></p></li><li class="list__item" id="nlrv4v_88"><p id="nlrv4v_95">La coloration de <code class="code" id="nlrv4v_96">rg</code> facilite la lecture des r&eacute;sultats</p></li><li class="list__item" id="nlrv4v_89"><p id="nlrv4v_97"><code class="code" id="nlrv4v_98">--only-matching</code> n'affiche que la partie correspondante au motif, pas la ligne enti&egrave;re</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="fd-find-moderne-et-ergonomique" data-toc="fd-find-moderne-et-ergonomique">fd &mdash; find moderne et ergonomique</h3><p id="nlrv4v_99"><code class="code" id="nlrv4v_103">find</code> est puissant mais sa syntaxe est verbieuse. Pour chercher les fichiers <code class="code" id="nlrv4v_104">.js</code> dans le r&eacute;pertoire courant, il faut <code class="code" id="nlrv4v_105">find . -name &quot;*.js&quot;</code>. <code class="code" id="nlrv4v_106">fd</code> propose une syntaxe plus intuitive et de meilleures performances.</p><section class="chapter"><h4 id="installation" data-toc="installation">Installation</h4><div class="code-block" data-lang="bash">
+# Ubuntu / Debian
+sudo apt install fd-find
+
+# La commande s'appelle fdfind sur Ubuntu, créer un alias
+alias fd='fdfind'
+</div></section><section class="chapter"><h4 id="comparaison-de-syntaxe" data-toc="comparaison-de-syntaxe">Comparaison de syntaxe</h4><div class="code-block" data-lang="bash">
+# Chercher des fichiers .js
+find . -name &quot;*.js&quot;          # find classique
+fd &quot;\.js$&quot;                   # fd (regex)
+fd -e js                     # fd (extension)
+
+# Chercher uniquement les répertoires
+find . -type d -name &quot;test&quot;
+fd -t d test
+
+# Chercher par taille
+find . -size +1M
+fd -S +1M
+
+# Chercher et exécuter
+find . -name &quot;*.log&quot; -exec rm {} +
+fd -e log -x rm {}
+
+# Exclure des répertoires
+find . -name &quot;*.ts&quot; -not -path &quot;*/node_modules/*&quot;
+fd -e ts --exclude node_modules
+</div></section><section class="chapter"><h4 id="avantages-de-fd" data-toc="avantages-de-fd">Avantages de fd</h4><ul class="list _bullet" id="nlrv4v_109"><li class="list__item" id="nlrv4v_112"><p id="nlrv4v_117">Respecte <code class="code" id="nlrv4v_118">.gitignore</code> par d&eacute;faut</p></li><li class="list__item" id="nlrv4v_113"><p id="nlrv4v_119">Coloration de la sortie</p></li><li class="list__item" id="nlrv4v_114"><p id="nlrv4v_120">Syntaxe plus courte et lisible</p></li><li class="list__item" id="nlrv4v_115"><p id="nlrv4v_121">Plus rapide que <code class="code" id="nlrv4v_122">find</code> dans la plupart des cas</p></li><li class="list__item" id="nlrv4v_116"><p id="nlrv4v_123">Expressions r&eacute;guli&egrave;res par d&eacute;faut (pas des globs)</p></li></ul><div class="code-block" data-lang="bash">
+# Exemples pratiques
+# Trouver tous les fichiers de test
+fd &quot;\.test\.(js|ts)$&quot;
+
+# Trouver et lister les fichiers récemment modifiés
+fd -e py --changed-within 2d
+
+# Trouver les fichiers cachés
+fd -H &quot;\.env&quot;
+</div></section></section><section class="chapter"><h3 id="fzf-recherche-floue-interactive" data-toc="fzf-recherche-floue-interactive">fzf &mdash; recherche floue interactive</h3><p id="nlrv4v_124"><code class="code" id="nlrv4v_130">fzf</code> est peut-&ecirc;tre l'outil qui transforme le plus radicalement l'exp&eacute;rience du terminal. C'est un <span class="control" id="nlrv4v_131">filtre interactif &agrave; recherche floue</span> (fuzzy finder) : il prend n'importe quelle liste en entr&eacute;e et vous permet de la filtrer en tapant quelques caract&egrave;res, avec s&eacute;lection en temps r&eacute;el.</p><section class="chapter"><h4 id="installation" data-toc="installation">Installation</h4><div class="code-block" data-lang="bash">
+# Ubuntu / Debian
+sudo apt install fzf
+
+# Activer l'intégration shell (recommandé)
+# Ajouter dans ~/.bashrc :
+source /usr/share/doc/fzf/examples/key-bindings.bash
+source /usr/share/doc/fzf/examples/completion.bash
+</div></section><section class="chapter"><h4 id="utilisation-de-base" data-toc="utilisation-de-base">Utilisation de base</h4><div class="code-block" data-lang="bash">
+# Recherche floue dans la liste des fichiers du répertoire courant
+fzf
+
+# Recherche floue et exécuter une commande sur le fichier sélectionné
+vim $(fzf)
+
+# Recherche floue dans l'historique (remplace Ctrl+R)
+history | fzf
+
+# Recherche floue dans les processus
+ps aux | fzf
+</div></section><section class="chapter"><h4 id="int-grations-cl-s" data-toc="int-grations-cl-s">Int&eacute;grations cl&eacute;s</h4><p id="nlrv4v_134">L'int&eacute;gration shell de <code class="code" id="nlrv4v_137">fzf</code> ajoute des raccourcis puissants :</p><ul class="list _bullet" id="nlrv4v_135"><li class="list__item" id="nlrv4v_138"><p id="nlrv4v_141"><code class="code" id="nlrv4v_142">Ctrl+R</code>: recherche floue dans l'historique (remplace la recherche basique)</p></li><li class="list__item" id="nlrv4v_139"><p id="nlrv4v_143"><code class="code" id="nlrv4v_144">Ctrl+T</code>: s&eacute;lectionner un fichier avec fuzzy search</p></li><li class="list__item" id="nlrv4v_140"><p id="nlrv4v_145"><code class="code" id="nlrv4v_146">Alt+C</code>: changer de r&eacute;pertoire avec fuzzy search</p></li></ul><div class="code-block" data-lang="bash">
+# Naviguer rapidement dans un projet profond
+# Alt+C =&gt; taper quelques lettres du répertoire cible
+# Sélectionner avec Entrée =&gt; cd automatique
+
+# Ouvrir un fichier dans vim
+# Ctrl+T =&gt; taper quelques lettres du nom du fichier
+# Entrée =&gt; le chemin est inséré dans la ligne de commande
+vim        # Ctrl+T =&gt; sélectionner =&gt; vim /chemin/vers/fichier.py
+</div></section><section class="chapter"><h4 id="cas-d-usage-avanc-s" data-toc="cas-d-usage-avanc-s">Cas d'usage avanc&eacute;s</h4><div class="code-block" data-lang="bash">
+# Tuer un processus interactivement
+kill $(ps aux | fzf | awk '{print $2}')
+
+# Sélectionner une branche Git et basculer dessus
+git checkout $(git branch | fzf)
+
+# Sélectionner un conteneur Docker et voir ses logs
+docker logs $(docker ps | fzf | awk '{print $1}')
+
+# Sélectionner un fichier et le copier dans le presse-papier
+cat $(fzf) | xclip -selection clipboard
+
+# Preview du fichier pendant la recherche
+fzf --preview 'bat --color=always {}'
+</div></section><section class="chapter"><h4 id="exemple-pratique-8" data-toc="exemple-pratique-8">Exemple pratique</h4><p id="nlrv4v_148">Flux de travail dans un grand projet :</p><div class="code-block" data-lang="bash">
+# Ouvrir n'importe quel fichier du projet en 3 frappes
+vim $(fd -e ts | fzf --preview 'bat --color=always {}')
+
+# Retrouver une commande passée
+# Ctrl+R =&gt; taper &quot;docker run&quot; =&gt; sélectionner =&gt; Entrée
+# La commande est insérée et prête à être modifiée
+
+# Naviguer vers un répertoire profond
+# Alt+C =&gt; taper &quot;contr&quot; =&gt; sélectionner &quot;src/controllers&quot; =&gt; Entrée
+</div></section></section><section class="chapter"><h3 id="autres-outils-conna-tre" data-toc="autres-outils-conna-tre">Autres outils &agrave; conna&icirc;tre</h3><section class="chapter"><h4 id="zoxide-remplacement-de-cd-intelligent" data-toc="zoxide-remplacement-de-cd-intelligent">zoxide &mdash; remplacement de cd intelligent</h4><p id="nlrv4v_155"><code class="code" id="nlrv4v_157">zoxide</code> apprend vos r&eacute;pertoires fr&eacute;quents et vous permet d'y acc&eacute;der avec quelques lettres, sans chemin complet.</p><div class="code-block" data-lang="bash">
+# Installation
+sudo apt install zoxide
+
+# Activer dans ~/.bashrc
+eval &quot;$(zoxide init bash)&quot;
+
+# Utilisation : z remplace cd
+z projets          # aller dans le répertoire correspondant le plus
+                   # probable (selon l'historique)
+z mon app          # aller dans un répertoire contenant &quot;mon&quot; et &quot;app&quot;
+zi                 # sélection interactive avec fzf
+</div></section><section class="chapter"><h4 id="eza-remplacement-de-ls" data-toc="eza-remplacement-de-ls">eza &mdash; remplacement de ls</h4><p id="nlrv4v_158"><code class="code" id="nlrv4v_160">eza</code> (anciennement <code class="code" id="nlrv4v_161">exa</code>) am&eacute;liore <code class="code" id="nlrv4v_162">ls</code> avec la coloration, les ic&ocirc;nes optionnelles, l'affichage Git, et une meilleure lisibilit&eacute;.</p><div class="code-block" data-lang="bash">
+# Installation
+sudo apt install eza
+
+# Utilisation
+eza                        # équivalent ls
+eza -l                     # équivalent ls -l
+eza -la                    # équivalent ls -la
+eza --tree -L 2            # arborescence, profondeur 2
+eza -l --git               # afficher le statut Git des fichiers
+</div></section><section class="chapter"><h4 id="tldr-man-pages-simplifi-es" data-toc="tldr-man-pages-simplifi-es">tldr &mdash; man pages simplifi&eacute;es</h4><p id="nlrv4v_163"><code class="code" id="nlrv4v_165">tldr</code> affiche des exemples concrets pour les commandes courantes, sans la verbosit&eacute; des pages <code class="code" id="nlrv4v_166">man</code>.</p><div class="code-block" data-lang="bash">
+# Installation
+sudo apt install tldr
+tldr --update   # mettre à jour la base de données
+
+# Utilisation
+tldr tar        # exemples des usages les plus courants de tar
+tldr curl       # exemples curl
+tldr git        # exemples git
+tldr rsync      # exemples rsync
+</div></section><section class="chapter"><h4 id="delta-meilleur-affichage-des-diffs-git" data-toc="delta-meilleur-affichage-des-diffs-git">delta &mdash; meilleur affichage des diffs Git</h4><p id="nlrv4v_167"><code class="code" id="nlrv4v_170">delta</code> am&eacute;liore l'affichage des diffs <code class="code" id="nlrv4v_171">git diff</code> avec la coloration syntaxique, la num&eacute;rotation des lignes, et une pr&eacute;sentation plus lisible.</p><div class="code-block" data-lang="bash">
+# Installation
+sudo apt install git-delta
+
+# Configurer Git pour utiliser delta
+git config --global core.pager delta
+git config --global interactive.diffFilter &quot;delta --color-only&quot;
+git config --global delta.navigate true
+git config --global delta.side-by-side true
+</div></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="nlrv4v_172">Vous rejoignez un nouveau projet. Vous devez explorer rapidement une base de code que vous ne connaissez pas et effectuer plusieurs op&eacute;rations de maintenance.</p><p id="nlrv4v_173"><span class="control" id="nlrv4v_176">Contexte</span>: vous avez clon&eacute; un d&eacute;p&ocirc;t sur votre machine. Utilisez les outils modernes de cette partie pour les t&acirc;ches suivantes.</p><ol class="list _decimal" id="nlrv4v_174" type="1"><li class="list__item" id="nlrv4v_177"><p id="nlrv4v_182">Avec <code class="code" id="nlrv4v_183">fd</code>, listez tous les fichiers de configuration (<code class="code" id="nlrv4v_184">*.yml</code>, <code class="code" id="nlrv4v_185">*.yaml</code>, <code class="code" id="nlrv4v_186">*.env</code>, <code class="code" id="nlrv4v_187">*.json</code>) en excluant <code class="code" id="nlrv4v_188">node_modules</code></p></li><li class="list__item" id="nlrv4v_178"><p id="nlrv4v_189">Avec <code class="code" id="nlrv4v_190">rg</code>, cherchez tous les <code class="code" id="nlrv4v_191">console.log</code> restants dans le code source TypeScript et affichez le contexte (2 lignes)</p></li><li class="list__item" id="nlrv4v_179"><p id="nlrv4v_192">Avec <code class="code" id="nlrv4v_193">bat</code>, affichez le contenu du <code class="code" id="nlrv4v_194">package.json</code> avec coloration</p></li><li class="list__item" id="nlrv4v_180"><p id="nlrv4v_195">Avec <code class="code" id="nlrv4v_196">fzf</code> combin&eacute; &agrave; <code class="code" id="nlrv4v_197">rg</code>, cr&eacute;ez une commande interactive pour trouver et afficher n'importe quel fichier contenant &quot;TODO&quot;</p></li><li class="list__item" id="nlrv4v_181"><p id="nlrv4v_198">Avec <code class="code" id="nlrv4v_199">time</code>, comparez les performances de <code class="code" id="nlrv4v_200">find</code> vs <code class="code" id="nlrv4v_201">fd</code> pour lister tous les fichiers <code class="code" id="nlrv4v_202">.ts</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Étape 1 : fichiers de configuration
+fd -e yml -e yaml -e json -e env . \
+    --exclude node_modules \
+    --exclude dist
+
+# Étape 2 : console.log avec contexte
+rg -C 2 &quot;console\.log&quot; --type ts
+
+# Étape 3 : afficher package.json
+bat package.json
+
+# Étape 4 : trouver les TODO interactivement
+# Créer l'alias ou la fonction suivante (à mettre dans ~/.bashrc) :
+todo_find() {
+    local file
+    file=$(rg -l &quot;TODO&quot; --type ts | \
+        fzf --preview 'rg -n &quot;TODO&quot; {}')
+    if [ -n &quot;$file&quot; ]; then
+        bat &quot;$file&quot;
+    fi
+}
+# Utilisation :
+todo_find
+
+# Étape 5 : comparaison de performances
+time find . -name &quot;*.ts&quot; -not -path &quot;*/node_modules/*&quot; \
+    &gt; /dev/null 2&gt;&amp;1
+
+time fd -e ts --exclude node_modules \
+    &gt; /dev/null 2&gt;&amp;1
+</div><p id="nlrv4v_204"><span class="control" id="nlrv4v_205">Bilan</span>: ces outils ne remplacent pas la connaissance des classiques &mdash; ils la compl&egrave;tent. Dans un environnement inconnu ou minimal, vous utiliserez <code class="code" id="nlrv4v_206">grep</code>, <code class="code" id="nlrv4v_207">find</code>, <code class="code" id="nlrv4v_208">cat</code>. Dans votre environnement de travail quotidien, les alternatives modernes vous feront gagner en confort et en efficacit&eacute;.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="nlrv4v_209">Les outils modernes comme <code class="code" id="nlrv4v_212">ripgrep</code>, <code class="code" id="nlrv4v_213">fd</code>, <code class="code" id="nlrv4v_214">fzf</code> et <code class="code" id="nlrv4v_215">bat</code> ne sont pas de simples gadgets. Ce sont des outils professionnels adopt&eacute;s par des milliers d'&eacute;quipes de d&eacute;veloppement dans le monde entier.</p><p id="nlrv4v_210">Leur adoption est progressive : commencez par <code class="code" id="nlrv4v_216">bat</code> (plug-and-play) et <code class="code" id="nlrv4v_217">rg</code> (drop-in replacement de <code class="code" id="nlrv4v_218">grep</code>). Puis investissez du temps dans <code class="code" id="nlrv4v_219">fzf</code> &mdash; la courbe d'apprentissage est l&eacute;g&egrave;rement plus longue, mais le gain de productivit&eacute; est remarquable.</p><p id="nlrv4v_211">Gardez en t&ecirc;te que les classiques restent indispensables. Ils sont disponibles partout, dans tout conteneur Docker, sur tout serveur. Les outils modernes sont pour votre machine de d&eacute;veloppement. Les deux ensemble forment la bo&icirc;te &agrave; outils compl&egrave;te d'un d&eacute;veloppeur efficace.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-19-03.html" class="navigation-links__prev">Surveillance et monitoring</a><a href="module-19-99-tp.html" class="navigation-links__next">TP : Atelier productivit&eacute; terminal &mdash; optimiser son environnement de travail</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

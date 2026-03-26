@@ -1,0 +1,556 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.123282"><title>TP &mdash; Diagnostiquer et g&eacute;rer les processus d'un serveur de staging | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-audit-de-l-tat-du-serveur","level":0,"title":"Étape 1 : Audit de l\u0027état du serveur","anchor":"#tape-1-audit-de-l-tat-du-serveur"},{"id":"tape-2-simulation-et-r-solution-de-probl-mes","level":0,"title":"Étape 2 : Simulation et résolution de problèmes","anchor":"#tape-2-simulation-et-r-solution-de-probl-mes"},{"id":"tape-3-scripts-de-gestion","level":0,"title":"Étape 3 : Scripts de gestion","anchor":"#tape-3-scripts-de-gestion"},{"id":"tape-4-monitoring-en-continu","level":0,"title":"Étape 4 : Monitoring en continu","anchor":"#tape-4-monitoring-en-continu"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP &mdash; Diagnostiquer et g&eacute;rer les processus d'un serveur de staging | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP &mdash; Diagnostiquer et g&eacute;rer les processus d'un serveur de staging | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-99-tp.html#webpage",
+    "url": "writerside-documentation/module-08-99-tp.html",
+    "name": "TP &mdash; Diagnostiquer et g&eacute;rer les processus d'un serveur de staging | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-99-TP" data-main-title="TP — Diagnostiquer et gérer les processus d'un serveur de staging" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 — Gestion des processus"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-99-TP" id="module-08-99-TP.md">TP — Diagnostiquer et gérer les processus d'un serveur de staging</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="fdmy3i_13">Vous venez d'&ecirc;tre recrut&eacute; dans une startup qui d&eacute;veloppe une application SaaS. L'&eacute;quipe de d&eacute;veloppement rencontre des probl&egrave;mes r&eacute;currents sur son serveur de staging : des processus qui bloquent les ports, des builds qui consomment toutes les ressources, des services qui ne r&eacute;pondent plus apr&egrave;s un d&eacute;ploiement rat&eacute;. Jusqu'ici, la &quot;solution&quot; &eacute;tait de red&eacute;marrer le serveur &mdash; ce qui coupait tout le monde pendant 5 minutes.</p><p id="fdmy3i_14">Votre mission : mettre en place des outils et des bonnes pratiques pour diagnostiquer et r&eacute;soudre ces situations proprement, sans jamais avoir besoin de red&eacute;marrer.</p><p id="fdmy3i_15">Ce TP simule plusieurs sc&eacute;narios r&eacute;els que vous rencontrerez en entreprise. Vous allez construire une bo&icirc;te &agrave; outils de scripts que l'&eacute;quipe pourra r&eacute;utiliser.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="fdmy3i_16"><li class="list__item" id="fdmy3i_17"><p id="fdmy3i_22">Diagnostiquer l'&eacute;tat d'un syst&egrave;me Linux en utilisant <code class="code" id="fdmy3i_23">ps</code>, <code class="code" id="fdmy3i_24">top</code>, <code class="code" id="fdmy3i_25">htop</code> et <code class="code" id="fdmy3i_26">pgrep</code></p></li><li class="list__item" id="fdmy3i_18"><p id="fdmy3i_27">G&eacute;rer des processus en arri&egrave;re-plan avec <code class="code" id="fdmy3i_28">&amp;</code>, <code class="code" id="fdmy3i_29">nohup</code>, <code class="code" id="fdmy3i_30">jobs</code></p></li><li class="list__item" id="fdmy3i_19"><p id="fdmy3i_31">Terminer des processus proprement avec les signaux appropri&eacute;s</p></li><li class="list__item" id="fdmy3i_20"><p id="fdmy3i_32">&Eacute;crire des scripts de gestion robustes avec <code class="code" id="fdmy3i_33">trap</code> et gestion d'erreur</p></li><li class="list__item" id="fdmy3i_21"><p id="fdmy3i_34">R&eacute;soudre des probl&egrave;mes concrets de type &quot;port occup&eacute;&quot; ou &quot;processus bloqu&eacute;&quot;</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="fdmy3i_35">2h &agrave; 2h30</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="fdmy3i_36"><li class="list__item" id="fdmy3i_38"><p id="fdmy3i_43">Terminal Linux (Ubuntu 22.04 ou Debian 12 recommand&eacute;)</p></li><li class="list__item" id="fdmy3i_39"><p id="fdmy3i_44">Bash 5.x (<code class="code" id="fdmy3i_45">bash --version</code>)</p></li><li class="list__item" id="fdmy3i_40"><p id="fdmy3i_46">Commandes disponibles : <code class="code" id="fdmy3i_47">ps</code>, <code class="code" id="fdmy3i_48">top</code>, <code class="code" id="fdmy3i_49">kill</code>, <code class="code" id="fdmy3i_50">pkill</code>, <code class="code" id="fdmy3i_51">pgrep</code>, <code class="code" id="fdmy3i_52">lsof</code>, <code class="code" id="fdmy3i_53">sleep</code>, <code class="code" id="fdmy3i_54">nohup</code></p></li><li class="list__item" id="fdmy3i_41"><p id="fdmy3i_55"><code class="code" id="fdmy3i_56">htop</code> recommand&eacute; (<code class="code" id="fdmy3i_57">sudo apt install htop</code>)</p></li><li class="list__item" id="fdmy3i_42"><p id="fdmy3i_58">Droits sudo pour certaines &eacute;tapes</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-audit-de-l-tat-du-serveur" data-toc="tape-1-audit-de-l-tat-du-serveur">&Eacute;tape 1 : Audit de l'&eacute;tat du serveur</h2><p id="fdmy3i_59">Avant toute intervention, un bon d&eacute;veloppeur commence par observer. Vous allez cr&eacute;er un script d'audit qui produit un rapport complet de l'&eacute;tat du syst&egrave;me.</p><section class="chapter"><h3 id="1-1-exploration-manuelle" data-toc="1-1-exploration-manuelle">1.1 Exploration manuelle</h3><p id="fdmy3i_62">Commencez par explorer manuellement le syst&egrave;me pour comprendre ce que vous allez automatiser.</p><div class="code-block" data-lang="bash">
+# 1. Charge et uptime
+uptime
+
+# 2. Processus par état
+ps -eo stat= | sort | uniq -c
+
+# 3. Top 5 consommateurs CPU
+ps aux --sort=-%cpu --no-headers | head -5
+
+# 4. Top 5 consommateurs mémoire
+ps aux --sort=-%mem --no-headers | head -5
+
+# 5. Processus zombies ou bloqués
+ps -eo pid,stat,comm | awk '$2 ~ /[ZD]/'
+
+# 6. Mémoire disponible
+free -h
+</div><p id="fdmy3i_64">Notez les r&eacute;sultats. Sur votre syst&egrave;me :</p><ul class="list _bullet" id="fdmy3i_65"><li class="list__item" id="fdmy3i_66"><p id="fdmy3i_69">Combien de processus sont dans l'&eacute;tat <code class="code" id="fdmy3i_70">S</code> (sleeping) ?</p></li><li class="list__item" id="fdmy3i_67"><p id="fdmy3i_71">Y a-t-il des processus dans l'&eacute;tat <code class="code" id="fdmy3i_72">D</code>?</p></li><li class="list__item" id="fdmy3i_68"><p id="fdmy3i_73">Quel processus consomme le plus de m&eacute;moire ?</p></li></ul></section><section class="chapter"><h3 id="1-2-cr-er-le-script-d-audit" data-toc="1-2-cr-er-le-script-d-audit">1.2 Cr&eacute;er le script d'audit</h3><p id="fdmy3i_74">Cr&eacute;ez un fichier <code class="code" id="fdmy3i_80">audit.sh</code> dans votre r&eacute;pertoire de travail. Ce script doit produire un rapport format&eacute; lisible par un humain et aussi exportable en fichier texte.</p><p id="fdmy3i_75">Le rapport doit contenir :</p><ol class="list _decimal" id="fdmy3i_76" type="1"><li class="list__item" id="fdmy3i_81"><p id="fdmy3i_89">Un en-t&ecirc;te avec la date et le nom du serveur (<code class="code" id="fdmy3i_90">hostname</code>)</p></li><li class="list__item" id="fdmy3i_82"><p id="fdmy3i_91">La charge syst&egrave;me et le nombre de c&oelig;urs</p></li><li class="list__item" id="fdmy3i_83"><p id="fdmy3i_92">Un indicateur de saturation CPU (OK / ATTENTION / CRITIQUE)</p></li><li class="list__item" id="fdmy3i_84"><p id="fdmy3i_93">L'utilisation m&eacute;moire avec indication de saturation</p></li><li class="list__item" id="fdmy3i_85"><p id="fdmy3i_94">Les 5 processus les plus gourmands en CPU</p></li><li class="list__item" id="fdmy3i_86"><p id="fdmy3i_95">Les 5 processus les plus gourmands en m&eacute;moire</p></li><li class="list__item" id="fdmy3i_87"><p id="fdmy3i_96">La liste des processus anormaux (zombies, disk sleep)</p></li><li class="list__item" id="fdmy3i_88"><p id="fdmy3i_97">Un r&eacute;sum&eacute; en une ligne</p></li></ol><p id="fdmy3i_77">Le script doit accepter un argument optionnel <code class="code" id="fdmy3i_98">-o fichier.txt</code> pour &eacute;crire le rapport dans un fichier en plus de l'affichage.</p><div class="code-block" data-lang="bash">
+# Utilisation :
+./audit.sh
+./audit.sh -o /tmp/rapport-$(date +%Y%m%d).txt
+</div></section></section><section class="chapter"><h2 id="tape-2-simulation-et-r-solution-de-probl-mes" data-toc="tape-2-simulation-et-r-solution-de-probl-mes">&Eacute;tape 2 : Simulation et r&eacute;solution de probl&egrave;mes</h2><p id="fdmy3i_99">Vous allez simuler des situations probl&eacute;matiques, puis les r&eacute;soudre avec les outils appropri&eacute;s.</p><section class="chapter"><h3 id="2-1-simulation-processus-gourmand" data-toc="2-1-simulation-processus-gourmand">2.1 Simulation : processus gourmand</h3><p id="fdmy3i_103">Lancez un processus qui simule une application qui &quot;s'emballe&quot; :</p><div class="code-block" data-lang="bash">
+# Simuler un processus gourmand en CPU
+# (Cette commande consomme 100% d'un cœur CPU)
+yes &gt; /dev/null &amp;
+GREEDY_PID=$!
+echo &quot;Processus gourmand lancé : PID $GREEDY_PID&quot;
+</div><p id="fdmy3i_105">Maintenant :</p><ol class="list _decimal" id="fdmy3i_106" type="1"><li class="list__item" id="fdmy3i_108"><p id="fdmy3i_115">Observez son impact dans <code class="code" id="fdmy3i_116">top</code> (appuyez sur P pour trier par CPU)</p></li><li class="list__item" id="fdmy3i_109"><p id="fdmy3i_117">Notez sa consommation CPU</p></li><li class="list__item" id="fdmy3i_110"><p id="fdmy3i_118">Envoyez-lui SIGSTOP pour le suspendre temporairement</p></li><li class="list__item" id="fdmy3i_111"><p id="fdmy3i_119">V&eacute;rifiez que la charge CPU baisse</p></li><li class="list__item" id="fdmy3i_112"><p id="fdmy3i_120">Envoyez SIGCONT pour le reprendre</p></li><li class="list__item" id="fdmy3i_113"><p id="fdmy3i_121">Terminez-le proprement avec SIGTERM</p></li><li class="list__item" id="fdmy3i_114"><p id="fdmy3i_122">V&eacute;rifiez qu'il est bien termin&eacute;</p></li></ol><p id="fdmy3i_107">Toutes ces &eacute;tapes en ligne de commande, sans utiliser l'interface de <code class="code" id="fdmy3i_123">htop</code>.</p></section><section class="chapter"><h3 id="2-2-simulation-port-occup" data-toc="2-2-simulation-port-occup">2.2 Simulation : port occup&eacute;</h3><p id="fdmy3i_124">Simulez le sc&eacute;nario du port occup&eacute; :</p><div class="code-block" data-lang="bash">
+# Simuler une application qui écoute sur un port
+# (nécessite Python 3, présent sur Ubuntu)
+python3 -m http.server 8080 &amp;
+FAKE_SERVER_PID=$!
+echo &quot;Faux serveur lancé sur le port 8080 : PID $FAKE_SERVER_PID&quot;
+</div><p id="fdmy3i_126">Maintenant :</p><ol class="list _decimal" id="fdmy3i_127" type="1"><li class="list__item" id="fdmy3i_129"><p id="fdmy3i_133">Essayez de lancer un second serveur sur le m&ecirc;me port : <code class="code" id="fdmy3i_134">python3 -m http.server 8080</code> &mdash; observez l'erreur</p></li><li class="list__item" id="fdmy3i_130"><p id="fdmy3i_135">Trouvez le PID du processus occupant le port 8080 avec <code class="code" id="fdmy3i_136">lsof</code></p></li><li class="list__item" id="fdmy3i_131"><p id="fdmy3i_137">Terminez-le proprement</p></li><li class="list__item" id="fdmy3i_132"><p id="fdmy3i_138">V&eacute;rifiez que le port est lib&eacute;r&eacute; en relan&ccedil;ant le serveur</p></li></ol><p id="fdmy3i_128">&Eacute;crivez vos commandes dans un fichier <code class="code" id="fdmy3i_139">etape2.sh</code> pour garder une trace.</p></section><section class="chapter"><h3 id="2-3-simulation-processus-orphelin" data-toc="2-3-simulation-processus-orphelin">2.3 Simulation : processus orphelin</h3><div class="code-block" data-lang="bash">
+# Lancer un processus en arrière-plan dans un sous-shell
+# pour simuler un processus dont le parent va mourir
+(sleep 3600 &amp;) ; echo &quot;Sous-shell terminé, sleep continue&quot;
+
+# Trouver ce sleep orphelin
+pgrep -a sleep
+</div><p id="fdmy3i_141">R&eacute;pondez aux questions :</p><ul class="list _bullet" id="fdmy3i_142"><li class="list__item" id="fdmy3i_144"><p id="fdmy3i_147">Quel est le PPID de ce processus <code class="code" id="fdmy3i_148">sleep</code> maintenant que son parent (le sous-shell) est mort ?</p></li><li class="list__item" id="fdmy3i_145"><p id="fdmy3i_149">Quel processus a adopt&eacute; ce processus orphelin ?</p></li><li class="list__item" id="fdmy3i_146"><p id="fdmy3i_150">Comment le retrouver et le terminer ?</p></li></ul></section></section><section class="chapter"><h2 id="tape-3-scripts-de-gestion" data-toc="tape-3-scripts-de-gestion">&Eacute;tape 3 : Scripts de gestion</h2><p id="fdmy3i_151">Vous allez construire deux scripts utilitaires que l'&eacute;quipe pourra utiliser au quotidien.</p><section class="chapter"><h3 id="3-1-script-process-manager-sh" data-toc="3-1-script-process-manager-sh">3.1 Script <code class="code" id="fdmy3i_160">process-manager.sh</code></h3><p id="fdmy3i_155">Cr&eacute;ez un script interactif qui propose un menu :</p><div class="code-block" data-lang="none">
+============================
+  GESTIONNAIRE DE PROCESSUS
+============================
+1. Afficher les processus actifs (tri CPU)
+2. Chercher un processus par nom
+3. Arrêter un processus par PID
+4. Arrêter tous les processus par nom
+5. Libérer un port
+6. Afficher l'arborescence d'un processus
+0. Quitter
+============================
+Votre choix :
+</div><p id="fdmy3i_157">Chaque option doit :</p><ul class="list _bullet" id="fdmy3i_158"><li class="list__item" id="fdmy3i_161"><p id="fdmy3i_165">Demander les informations n&eacute;cessaires &agrave; l'utilisateur</p></li><li class="list__item" id="fdmy3i_162"><p id="fdmy3i_166">Effectuer une confirmation avant toute action destructive</p></li><li class="list__item" id="fdmy3i_163"><p id="fdmy3i_167">Afficher un message clair de succ&egrave;s ou d'erreur</p></li><li class="list__item" id="fdmy3i_164"><p id="fdmy3i_168">Toujours revenir au menu apr&egrave;s l'action</p></li></ul><p id="fdmy3i_159">Pour l'option 3 (arr&ecirc;t par PID) : tenter SIGTERM d'abord, attendre 5 secondes, puis proposer SIGKILL si le processus est toujours actif.</p></section><section class="chapter"><h3 id="3-2-script-launch-app-sh" data-toc="3-2-script-launch-app-sh">3.2 Script <code class="code" id="fdmy3i_176">launch-app.sh</code></h3><p id="fdmy3i_170">Cr&eacute;ez un script de lancement d'application qui :</p><ol class="list _decimal" id="fdmy3i_171" type="1"><li class="list__item" id="fdmy3i_177"><p id="fdmy3i_182">V&eacute;rifie qu'une instance n'est pas d&eacute;j&agrave; en cours (via un fichier de PID dans <code class="code" id="fdmy3i_183">/tmp/myapp.pid</code>)</p></li><li class="list__item" id="fdmy3i_178"><p id="fdmy3i_184">Lance l'application en arri&egrave;re-plan avec <code class="code" id="fdmy3i_185">nohup</code>, les logs redirig&eacute;s vers <code class="code" id="fdmy3i_186">./logs/app.log</code></p></li><li class="list__item" id="fdmy3i_179"><p id="fdmy3i_187">Attend 3 secondes et v&eacute;rifie que l'application a bien d&eacute;marr&eacute;</p></li><li class="list__item" id="fdmy3i_180"><p id="fdmy3i_188">Sauvegarde le PID dans <code class="code" id="fdmy3i_189">/tmp/myapp.pid</code></p></li><li class="list__item" id="fdmy3i_181"><p id="fdmy3i_190">Intercepte les signaux SIGTERM et SIGINT pour arr&ecirc;ter l'application proprement quand le script lui-m&ecirc;me est stopp&eacute;</p></li></ol><p id="fdmy3i_172">Pour simuler &quot;l'application&quot;, utilisez :</p><div class="code-block" data-lang="bash">
+# Simulation d'une application (dure 3600 secondes)
+sleep 3600
+</div><p id="fdmy3i_174">&Eacute;crivez aussi <code class="code" id="fdmy3i_191">stop-app.sh</code> qui lit le PID depuis <code class="code" id="fdmy3i_192">/tmp/myapp.pid</code>, envoie SIGTERM, attend, et force avec SIGKILL si n&eacute;cessaire.</p></section></section><section class="chapter"><h2 id="tape-4-monitoring-en-continu" data-toc="tape-4-monitoring-en-continu">&Eacute;tape 4 : Monitoring en continu</h2><section class="chapter"><h3 id="4-1-script-de-surveillance-watchdog-sh" data-toc="4-1-script-de-surveillance-watchdog-sh">4.1 Script de surveillance <code class="code" id="fdmy3i_200">watchdog.sh</code></h3><p id="fdmy3i_196">Cr&eacute;ez un script qui surveille en continu un processus et le red&eacute;marre s'il se termine de mani&egrave;re inattendue.</p><p id="fdmy3i_197">Le script doit :</p><ol class="list _decimal" id="fdmy3i_198" type="1"><li class="list__item" id="fdmy3i_201"><p id="fdmy3i_207">Accepter un argument : le nom de la commande &agrave; surveiller (ex : <code class="code" id="fdmy3i_208">./watchdog.sh &quot;sleep 10&quot;</code>)</p></li><li class="list__item" id="fdmy3i_202"><p id="fdmy3i_209">Lancer la commande et m&eacute;moriser son PID</p></li><li class="list__item" id="fdmy3i_203"><p id="fdmy3i_210">Toutes les 2 secondes, v&eacute;rifier que le processus est toujours actif</p></li><li class="list__item" id="fdmy3i_204"><p id="fdmy3i_211">Si le processus s'est arr&ecirc;t&eacute;, afficher un message avec la date et le code de retour, puis le relancer</p></li><li class="list__item" id="fdmy3i_205"><p id="fdmy3i_212">Compter le nombre de red&eacute;marrages</p></li><li class="list__item" id="fdmy3i_206"><p id="fdmy3i_213">S'arr&ecirc;ter proprement sur Ctrl+C en affichant les statistiques</p></li></ol><div class="code-block" data-lang="bash">
+# Exemple de sortie attendue :
+# [14:32:01] Démarrage de &quot;sleep 10&quot; (PID: 4567)
+# [14:32:11] Processus terminé (code: 0). Redémarrage #1...
+# [14:32:11] Démarrage de &quot;sleep 10&quot; (PID: 4580)
+# [14:32:21] Processus terminé (code: 0). Redémarrage #2...
+# ^C
+# [14:32:25] Arrêt du watchdog. Statistiques :
+#   Durée totale    : 24 secondes
+#   Redémarrages    : 2
+#   Dernier PID     : 4580
+</div></section><section class="chapter"><h3 id="4-2-test-du-watchdog" data-toc="4-2-test-du-watchdog">4.2 Test du watchdog</h3><p id="fdmy3i_214">Testez votre watchdog avec une commande qui se termine d'elle-m&ecirc;me :</p><div class="code-block" data-lang="bash">
+./watchdog.sh &quot;sleep 5&quot;
+</div><p id="fdmy3i_216">Laissez-le tourner 30 secondes pour observer plusieurs red&eacute;marrages, puis interrompez avec Ctrl+C.</p></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="correction-tape-1-script-audit-sh" data-toc="correction-tape-1-script-audit-sh">Correction &mdash; &Eacute;tape 1 : Script audit.sh</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# audit.sh - Rapport d'état du serveur
+
+set -euo pipefail
+
+# Gestion de l'argument -o
+OUTPUT_FILE=&quot;&quot;
+while getopts &quot;o:&quot; opt; do
+    case $opt in
+        o) OUTPUT_FILE=&quot;$OPTARG&quot; ;;
+        *) echo &quot;Usage: $0 [-o fichier]&quot; &gt;&amp;2; exit 1 ;;
+    esac
+done
+
+# Fonction d'affichage (écran + fichier si demandé)
+report() {
+    if [ -n &quot;$OUTPUT_FILE&quot; ]; then
+        echo &quot;$@&quot; | tee -a &quot;$OUTPUT_FILE&quot;
+    else
+        echo &quot;$@&quot;
+    fi
+}
+
+# Initialiser le fichier de sortie
+if [ -n &quot;$OUTPUT_FILE&quot; ]; then
+    &gt; &quot;$OUTPUT_FILE&quot;
+fi
+
+# En-tête
+report &quot;======================================================&quot;
+report &quot;  RAPPORT D'AUDIT SERVEUR&quot;
+report &quot;  Date    : $(date '+%Y-%m-%d %H:%M:%S')&quot;
+report &quot;  Serveur : $(hostname)&quot;
+report &quot;======================================================&quot;
+report &quot;&quot;
+
+# Charge et cœurs
+LOAD1=$(uptime | awk -F'load average:' '{print $2}' | \
+    awk -F',' '{print $1}' | tr -d ' ')
+LOAD5=$(uptime | awk -F'load average:' '{print $2}' | \
+    awk -F',' '{print $2}' | tr -d ' ')
+LOAD15=$(uptime | awk -F'load average:' '{print $2}' | \
+    awk -F',' '{print $3}' | tr -d ' ')
+CORES=$(nproc)
+UPTIME=$(uptime -p)
+
+report &quot;--- CHARGE SYSTÈME ---&quot;
+report &quot;Uptime  : $UPTIME&quot;
+report &quot;Cœurs   : $CORES&quot;
+report &quot;Load    : 1min=$LOAD1  5min=$LOAD5  15min=$LOAD15&quot;
+
+# Indicateur saturation CPU
+LOAD15_INT=$(echo &quot;$LOAD15&quot; | awk '{printf &quot;%d&quot;, $1}')
+if [ &quot;$LOAD15_INT&quot; -lt &quot;$CORES&quot; ]; then
+    STATUT_CPU=&quot;OK&quot;
+elif [ &quot;$LOAD15_INT&quot; -lt &quot;$((CORES * 2))&quot; ]; then
+    STATUT_CPU=&quot;ATTENTION&quot;
+else
+    STATUT_CPU=&quot;CRITIQUE&quot;
+fi
+report &quot;Saturation CPU : $STATUT_CPU&quot;
+report &quot;&quot;
+
+# Mémoire
+report &quot;--- MÉMOIRE ---&quot;
+MEM_TOTAL=$(free -m | awk '/^Mem:/ {print $2}')
+MEM_USED=$(free -m | awk '/^Mem:/ {print $3}')
+MEM_AVAIL=$(free -m | awk '/^Mem:/ {print $7}')
+MEM_PCT=$((MEM_USED * 100 / MEM_TOTAL))
+
+report &quot;Total     : ${MEM_TOTAL} Mo&quot;
+report &quot;Utilisée  : ${MEM_USED} Mo (${MEM_PCT}%)&quot;
+report &quot;Disponible: ${MEM_AVAIL} Mo&quot;
+
+if [ &quot;$MEM_PCT&quot; -lt 70 ]; then
+    report &quot;Saturation mémoire : OK&quot;
+elif [ &quot;$MEM_PCT&quot; -lt 90 ]; then
+    report &quot;Saturation mémoire : ATTENTION&quot;
+else
+    report &quot;Saturation mémoire : CRITIQUE&quot;
+fi
+report &quot;&quot;
+
+# Top 5 CPU
+report &quot;--- TOP 5 PAR CPU ---&quot;
+report &quot;$(printf '%-6s %-5s %-5s %s' PID %CPU %MEM COMMANDE)&quot;
+ps aux --sort=-%cpu --no-headers | head -5 | \
+    awk '{printf &quot;%-6s %-5s %-5s %s\n&quot;, $2, $3, $4, $11}' | \
+    while read -r line; do report &quot;$line&quot;; done
+report &quot;&quot;
+
+# Top 5 mémoire
+report &quot;--- TOP 5 PAR MÉMOIRE ---&quot;
+report &quot;$(printf '%-6s %-5s %-5s %s' PID %CPU %MEM COMMANDE)&quot;
+ps aux --sort=-%mem --no-headers | head -5 | \
+    awk '{printf &quot;%-6s %-5s %-5s %s\n&quot;, $2, $3, $4, $11}' | \
+    while read -r line; do report &quot;$line&quot;; done
+report &quot;&quot;
+
+# Processus anormaux
+ZOMBIES=$(ps -eo stat= | grep -c 'Z' || echo 0)
+DISK_SLEEP=$(ps -eo stat= | grep -c 'D' || echo 0)
+report &quot;--- PROCESSUS ANORMAUX ---&quot;
+report &quot;Zombies     : $ZOMBIES&quot;
+report &quot;Disk sleep  : $DISK_SLEEP&quot;
+
+if [ &quot;$ZOMBIES&quot; -gt 0 ]; then
+    report &quot;Détail zombies :&quot;
+    ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/' | \
+        while read -r line; do report &quot;  $line&quot;; done
+fi
+report &quot;&quot;
+
+# Résumé
+TOTAL_PROCS=$(ps aux --no-headers | wc -l)
+report &quot;--- RÉSUMÉ ---&quot;
+report &quot;Processus totaux: $TOTAL_PROCS | CPU: $STATUT_CPU | \
+Mémoire: ${MEM_PCT}% | Zombies: $ZOMBIES&quot;
+report &quot;&quot;
+report &quot;======================================================&quot;
+
+if [ -n &quot;$OUTPUT_FILE&quot; ]; then
+    echo &quot;Rapport sauvegardé dans : $OUTPUT_FILE&quot;
+fi
+</div></section><section class="chapter"><h3 id="correction-tape-2-r-soudre-les-probl-mes" data-toc="correction-tape-2-r-soudre-les-probl-mes">Correction &mdash; &Eacute;tape 2 : R&eacute;soudre les probl&egrave;mes</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# etape2.sh - Solutions aux scénarios
+
+# -----------------------------------------------
+# 2.1 : Processus gourmand
+# -----------------------------------------------
+
+# Lancer
+yes &gt; /dev/null &amp;
+GREEDY_PID=$!
+echo &quot;PID gourmand : $GREEDY_PID&quot;
+
+# Observer (snapshot)
+ps -p $GREEDY_PID -o pid,stat,%cpu,comm
+
+# Suspendre
+kill -STOP $GREEDY_PID
+echo &quot;Suspendu. Vérification :&quot;
+ps -p $GREEDY_PID -o pid,stat,%cpu,comm
+sleep 2
+
+# Reprendre
+kill -CONT $GREEDY_PID
+echo &quot;Repris.&quot;
+sleep 1
+
+# Terminer
+kill -TERM $GREEDY_PID
+sleep 1
+if ! kill -0 $GREEDY_PID 2&gt;/dev/null; then
+    echo &quot;Processus $GREEDY_PID terminé proprement&quot;
+fi
+
+# -----------------------------------------------
+# 2.2 : Port occupé
+# -----------------------------------------------
+
+# Lancer faux serveur
+python3 -m http.server 8080 &amp;
+SERVER_PID=$!
+echo &quot;Serveur PID : $SERVER_PID&quot;
+sleep 1
+
+# Trouver le PID via lsof
+PORT_PID=$(lsof -ti :8080)
+echo &quot;PID sur port 8080 : $PORT_PID&quot;
+echo &quot;Détails :&quot;
+ps -p $PORT_PID -o pid,user,comm,args
+
+# Terminer
+kill -TERM $PORT_PID
+sleep 1
+echo &quot;Port 8080 libéré : $(lsof -ti :8080 || echo 'personne')&quot;
+
+# -----------------------------------------------
+# 2.3 : Processus orphelin
+# -----------------------------------------------
+
+# Lancer l'orphelin
+(sleep 3600 &amp;)
+sleep 0.5
+ORPHAN_PID=$(pgrep -n sleep)  # le plus récent
+
+# Vérifier son PPID
+echo &quot;PID orphelin : $ORPHAN_PID&quot;
+echo &quot;PPID actuel :&quot;
+ps -p $ORPHAN_PID -o pid,ppid,comm
+
+# Le PPID sera 1 (systemd) ou 2 car son parent est mort
+# Terminer
+kill $ORPHAN_PID
+echo &quot;Orphelin terminé&quot;
+</div></section><section class="chapter"><h3 id="correction-tape-3-scripts-de-gestion" data-toc="correction-tape-3-scripts-de-gestion">Correction &mdash; &Eacute;tape 3 : Scripts de gestion</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# process-manager.sh
+
+show_menu() {
+    echo &quot;&quot;
+    echo &quot;============================&quot;
+    echo &quot;  GESTIONNAIRE DE PROCESSUS&quot;
+    echo &quot;============================&quot;
+    echo &quot;1. Processus actifs (tri CPU)&quot;
+    echo &quot;2. Chercher par nom&quot;
+    echo &quot;3. Arrêter par PID&quot;
+    echo &quot;4. Arrêter par nom&quot;
+    echo &quot;5. Libérer un port&quot;
+    echo &quot;6. Arborescence d'un processus&quot;
+    echo &quot;0. Quitter&quot;
+    echo &quot;============================&quot;
+    printf &quot;Votre choix : &quot;
+}
+
+stop_pid_gracefully() {
+    local pid=&quot;$1&quot;
+    if ! kill -0 &quot;$pid&quot; 2&gt;/dev/null; then
+        echo &quot;PID $pid introuvable.&quot;
+        return 1
+    fi
+
+    echo &quot;Envoi de SIGTERM au PID $pid...&quot;
+    kill -TERM &quot;$pid&quot;
+
+    local waited=0
+    while kill -0 &quot;$pid&quot; 2&gt;/dev/null; do
+        sleep 1
+        waited=$((waited + 1))
+        if [ $waited -ge 5 ]; then
+            echo &quot;Délai dépassé.&quot;
+            read -p &quot;Forcer avec SIGKILL ? (o/N) : &quot; force
+            if [ &quot;${force,,}&quot; = &quot;o&quot; ]; then
+                kill -9 &quot;$pid&quot;
+                echo &quot;PID $pid tué de force.&quot;
+            fi
+            return
+        fi
+    done
+    echo &quot;PID $pid terminé proprement en ${waited}s.&quot;
+}
+
+while true; do
+    show_menu
+    read -r choice
+
+    case $choice in
+        1)
+            echo &quot;&quot;
+            ps aux --sort=-%cpu | head -15
+            ;;
+        2)
+            printf &quot;Nom du processus : &quot;
+            read -r name
+            echo &quot;&quot;
+            pgrep -la &quot;$name&quot; || echo &quot;Aucun processus trouvé.&quot;
+            ;;
+        3)
+            printf &quot;PID à arrêter : &quot;
+            read -r pid
+            ps -p &quot;$pid&quot; -o pid,comm,args 2&gt;/dev/null || \
+                { echo &quot;PID $pid introuvable.&quot;; continue; }
+            printf &quot;Confirmer l'arrêt ? (o/N) : &quot;
+            read -r confirm
+            [ &quot;${confirm,,}&quot; = &quot;o&quot; ] &amp;&amp; stop_pid_gracefully &quot;$pid&quot;
+            ;;
+        4)
+            printf &quot;Nom du processus : &quot;
+            read -r name
+            PIDS=$(pgrep -d' ' &quot;$name&quot; || true)
+            if [ -z &quot;$PIDS&quot; ]; then
+                echo &quot;Aucun processus '$name' trouvé.&quot;
+                continue
+            fi
+            echo &quot;PIDs trouvés : $PIDS&quot;
+            printf &quot;Confirmer l'arrêt de tous ? (o/N) : &quot;
+            read -r confirm
+            if [ &quot;${confirm,,}&quot; = &quot;o&quot; ]; then
+                for p in $PIDS; do
+                    stop_pid_gracefully &quot;$p&quot;
+                done
+            fi
+            ;;
+        5)
+            printf &quot;Numéro de port : &quot;
+            read -r port
+            PID=$(lsof -ti &quot;:$port&quot; 2&gt;/dev/null || true)
+            if [ -z &quot;$PID&quot; ]; then
+                echo &quot;Port $port libre.&quot;
+                continue
+            fi
+            echo &quot;Processus sur le port $port :&quot;
+            ps -p &quot;$PID&quot; -o pid,comm,args
+            printf &quot;Libérer le port ? (o/N) : &quot;
+            read -r confirm
+            [ &quot;${confirm,,}&quot; = &quot;o&quot; ] &amp;&amp; stop_pid_gracefully &quot;$PID&quot;
+            ;;
+        6)
+            printf &quot;PID racine : &quot;
+            read -r pid
+            pstree -p &quot;$pid&quot; 2&gt;/dev/null || \
+                ps --forest -o pid,ppid,stat,comm --ppid &quot;$pid&quot; \
+                    -p &quot;$pid&quot;
+            ;;
+        0)
+            echo &quot;Au revoir.&quot;
+            exit 0
+            ;;
+        *)
+            echo &quot;Choix invalide.&quot;
+            ;;
+    esac
+done
+</div><div class="code-block" data-lang="bash">
+#!/bin/bash
+# launch-app.sh
+
+PID_FILE=&quot;/tmp/myapp.pid&quot;
+LOG_DIR=&quot;./logs&quot;
+LOG_FILE=&quot;$LOG_DIR/app.log&quot;
+APP_CMD=&quot;sleep 3600&quot;   # Remplacer par la vraie commande
+
+mkdir -p &quot;$LOG_DIR&quot;
+
+# Vérifier si déjà lancée
+if [ -f &quot;$PID_FILE&quot; ]; then
+    OLD_PID=$(cat &quot;$PID_FILE&quot;)
+    if kill -0 &quot;$OLD_PID&quot; 2&gt;/dev/null; then
+        echo &quot;Application déjà en cours (PID: $OLD_PID)&quot;
+        exit 1
+    else
+        echo &quot;PID obsolète trouvé, nettoyage...&quot;
+        rm -f &quot;$PID_FILE&quot;
+    fi
+fi
+
+# Cleanup si le script est interrompu
+cleanup() {
+    if [ -f &quot;$PID_FILE&quot; ]; then
+        APP_PID=$(cat &quot;$PID_FILE&quot;)
+        echo &quot;Arrêt de l'application (PID: $APP_PID)...&quot;
+        kill -TERM &quot;$APP_PID&quot; 2&gt;/dev/null || true
+        rm -f &quot;$PID_FILE&quot;
+    fi
+    exit 0
+}
+trap cleanup SIGTERM SIGINT
+
+# Lancer l'application
+echo &quot;Lancement de l'application...&quot;
+nohup $APP_CMD &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1 &amp;
+APP_PID=$!
+
+echo &quot;$APP_PID&quot; &gt; &quot;$PID_FILE&quot;
+echo &quot;Application lancée (PID: $APP_PID)&quot;
+echo &quot;Logs : $LOG_FILE&quot;
+
+# Vérifier le démarrage
+sleep 3
+if kill -0 &quot;$APP_PID&quot; 2&gt;/dev/null; then
+    echo &quot;Démarrage confirmé&quot;
+else
+    echo &quot;ERREUR : l'application s'est arrêtée immédiatement&quot;
+    rm -f &quot;$PID_FILE&quot;
+    exit 1
+fi
+
+echo &quot;En attente... (Ctrl+C pour arrêter)&quot;
+wait &quot;$APP_PID&quot;
+</div><div class="code-block" data-lang="bash">
+#!/bin/bash
+# stop-app.sh
+
+PID_FILE=&quot;/tmp/myapp.pid&quot;
+
+[ -f &quot;$PID_FILE&quot; ] || { echo &quot;Application non démarrée.&quot;; exit 1; }
+
+PID=$(cat &quot;$PID_FILE&quot;)
+kill -0 &quot;$PID&quot; 2&gt;/dev/null || \
+    { echo &quot;PID $PID introuvable.&quot;; rm -f &quot;$PID_FILE&quot;; exit 1; }
+
+echo &quot;Arrêt de l'application (PID: $PID)...&quot;
+kill -TERM &quot;$PID&quot;
+
+for i in $(seq 1 10); do
+    kill -0 &quot;$PID&quot; 2&gt;/dev/null || break
+    echo &quot;  Attente... ($i/10)&quot;
+    sleep 1
+done
+
+if kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+    echo &quot;Timeout : arrêt forcé&quot;
+    kill -9 &quot;$PID&quot;
+fi
+
+rm -f &quot;$PID_FILE&quot;
+echo &quot;Application arrêtée.&quot;
+</div></section><section class="chapter"><h3 id="correction-tape-4-watchdog" data-toc="correction-tape-4-watchdog">Correction &mdash; &Eacute;tape 4 : Watchdog</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# watchdog.sh
+
+APP_CMD=&quot;${1:?Usage: $0 \&quot;commande\&quot;}&quot;
+
+START_TIME=$(date +%s)
+RESTART_COUNT=0
+APP_PID=&quot;&quot;
+
+timestamp() {
+    date '+%H:%M:%S'
+}
+
+# Fonction de lancement
+launch() {
+    eval &quot;$APP_CMD&quot; &amp;
+    APP_PID=$!
+    echo &quot;[$(timestamp)] Démarrage de \&quot;$APP_CMD\&quot; (PID: $APP_PID)&quot;
+}
+
+# Arrêt propre du watchdog
+shutdown() {
+    echo &quot;&quot;
+    local END_TIME
+    END_TIME=$(date +%s)
+    local DURATION=$((END_TIME - START_TIME))
+
+    echo &quot;[$(timestamp)] Arrêt du watchdog. Statistiques :&quot;
+    echo &quot;  Durée totale    : $DURATION secondes&quot;
+    echo &quot;  Redémarrages    : $RESTART_COUNT&quot;
+    echo &quot;  Dernier PID     : ${APP_PID:-N/A}&quot;
+
+    # Arrêter l'application supervisée
+    if [ -n &quot;$APP_PID&quot; ] &amp;&amp; kill -0 &quot;$APP_PID&quot; 2&gt;/dev/null; then
+        kill -TERM &quot;$APP_PID&quot; 2&gt;/dev/null
+    fi
+
+    exit 0
+}
+
+trap shutdown SIGINT SIGTERM
+
+# Lancer la première fois
+launch
+
+# Boucle de surveillance
+while true; do
+    sleep 2
+
+    if ! kill -0 &quot;$APP_PID&quot; 2&gt;/dev/null; then
+        # Récupérer le code de sortie si possible
+        wait &quot;$APP_PID&quot; 2&gt;/dev/null
+        EXIT_CODE=$?
+
+        RESTART_COUNT=$((RESTART_COUNT + 1))
+        echo &quot;[$(timestamp)] Processus terminé \
+(code: $EXIT_CODE). Redémarrage #$RESTART_COUNT...&quot;
+
+        launch
+    fi
+done
+</div><div class="code-block" data-lang="bash">
+# Rendre tous les scripts exécutables
+chmod +x audit.sh etape2.sh process-manager.sh \
+         launch-app.sh stop-app.sh watchdog.sh
+
+# Tester le watchdog
+./watchdog.sh &quot;sleep 5&quot;
+# Laisser tourner 30 secondes, puis Ctrl+C
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-04.html" class="navigation-links__prev">Partie 4 &mdash; Signaux et arr&ecirc;t des processus</a><a href="module-08-conclusion.html" class="navigation-links__next">Conclusion &mdash; Module 8 : Gestion des processus</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

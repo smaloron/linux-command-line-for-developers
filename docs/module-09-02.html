@@ -1,0 +1,395 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.511343"><title>Partie 2 &mdash; G&eacute;rer les utilisateurs et les groupes | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; G&eacute;rer les utilisateurs et les groupes | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-09-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; G&eacute;rer les utilisateurs et les groupes | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-09-02.html#webpage",
+    "url": "writerside-documentation/module-09-02.html",
+    "name": "Partie 2 &mdash; G&eacute;rer les utilisateurs et les groupes | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-09-02" data-main-title="Partie 2 — Gérer les utilisateurs et les groupes" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-09-00.md|Module 9 — Gestion des utilisateurs et des groupes"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-09-02" id="module-09-02.md">Partie 2 — Gérer les utilisateurs et les groupes</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-57vvwe_6">Vous venez de d&eacute;ployer votre premi&egrave;re application sur un serveur. Votre responsable vous demande de cr&eacute;er un compte pour le stagiaire qui rejoint l'&eacute;quipe la semaine prochaine, de mettre en place un groupe <code class="code" id="-57vvwe_12">developers</code> partag&eacute; entre tous les d&eacute;veloppeurs, et d'ajouter tout le monde au groupe <code class="code" id="-57vvwe_13">docker</code> pour qu'ils puissent utiliser Docker sans taper <code class="code" id="-57vvwe_14">sudo</code> &agrave; chaque fois. Comment fait-on tout cela ?</p><p id="-57vvwe_7">Pensez &agrave; l'administration des ressources humaines dans une entreprise. Le service RH peut cr&eacute;er de nouveaux comptes (embauche), modifier les acc&egrave;s (changement de poste), d&eacute;sactiver des comptes (d&eacute;part) ou ajouter des employ&eacute;s &agrave; de nouveaux d&eacute;partements (projets transverses). Sur Linux, c'est vous &mdash; ou l'administrateur syst&egrave;me &mdash; qui jouez ce r&ocirc;le, avec un ensemble de commandes d&eacute;di&eacute;es.</p><p id="-57vvwe_8">Ma&icirc;triser la gestion des utilisateurs et des groupes, c'est &ecirc;tre capable de configurer finement qui peut faire quoi sur vos serveurs, vos applications et vos pipelines de d&eacute;ploiement.</p><section class="chapter"><h3 id="cr-er-et-g-rer-des-utilisateurs" data-toc="cr-er-et-g-rer-des-utilisateurs">Cr&eacute;er et g&eacute;rer des utilisateurs</h3><section class="chapter"><h4 id="useradd-et-adduser" data-toc="useradd-et-adduser"><code class="code" id="-57vvwe_34">useradd</code> et <code class="code" id="-57vvwe_35">adduser</code></h4><p id="-57vvwe_22">Linux propose deux fa&ccedil;ons de cr&eacute;er un utilisateur, et elles ne sont pas &eacute;quivalentes.</p><p id="-57vvwe_23"><code class="code" id="-57vvwe_36">useradd</code> est la commande bas niveau, pr&eacute;sente sur toutes les distributions. Elle fait exactement ce qu'on lui dit, ni plus ni moins :</p><div class="code-block" data-lang="bash">
+# Créer un utilisateur basique (peu pratique en pratique)
+sudo useradd alice
+</div><p id="-57vvwe_25">Ce simple <code class="code" id="-57vvwe_37">useradd</code> cr&eacute;e l'entr&eacute;e dans <code class="code" id="-57vvwe_38">/etc/passwd</code> mais ne cr&eacute;e pas le r&eacute;pertoire personnel, ne d&eacute;finit pas de mot de passe, ne configure pas le shell. L'utilisateur est inutilisable en l'&eacute;tat.</p><p id="-57vvwe_26">Pour cr&eacute;er un utilisateur complet avec <code class="code" id="-57vvwe_39">useradd</code>, il faut tout pr&eacute;ciser :</p><div class="code-block" data-lang="bash">
+# Créer un utilisateur complet
+sudo useradd \
+    --create-home \
+    --shell /bin/bash \
+    --comment &quot;Alice Martin&quot; \
+    --groups developers,docker \
+    alice
+
+# Définir son mot de passe
+sudo passwd alice
+</div><p id="-57vvwe_28">Sur Debian et Ubuntu, <code class="code" id="-57vvwe_40">adduser</code> est une surcouche interactive qui simplifie tout cela :</p><div class="code-block" data-lang="bash">
+# Interactif : pose des questions et configure tout proprement
+sudo adduser alice
+</div><p id="-57vvwe_30"><code class="code" id="-57vvwe_41">adduser</code> vous demandera le mot de passe, le nom complet, et cr&eacute;era le r&eacute;pertoire personnel automatiquement. C'est la commande &agrave; pr&eacute;f&eacute;rer pour cr&eacute;er des utilisateurs humains sur Ubuntu/Debian.</p><p id="-57vvwe_31">Voici les options les plus utiles de <code class="code" id="-57vvwe_42">useradd</code> pour les contextes de d&eacute;ploiement :</p><div class="code-block" data-lang="bash">
+# Créer un utilisateur de service (sans home, sans shell interactif)
+# Typique pour une application web ou une base de données
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    --comment &quot;Compte de service pour myapp&quot; \
+    myapp
+
+# Vérifier que l'utilisateur a bien été créé
+id myapp
+grep &quot;^myapp:&quot; /etc/passwd
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 896 612.296875" height="612.296875" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="896" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M448,62L448,66.167C448,70.333,448,78.667,448.042,84.958C448.083,91.25,448.167,95.5,448.237,99.083C448.307,102.667,448.364,105.584,448.393,107.042L448.422,108.501"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M395.27,247.567L378.225,260.522C361.18,273.477,327.09,299.387,310.045,314.425C293,329.464,293,333.63,293,337.13C293,340.63,293,343.464,293,344.88L293,346.297"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M516.509,232.788L556.758,248.206C597.006,263.624,677.503,294.46,717.752,311.962C758,329.464,758,333.63,758,337.13C758,340.63,758,343.464,758,344.88L758,346.297"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_3" d="M212.519,404.297L200.099,408.464C187.679,412.63,162.84,420.964,150.42,429.214C138,437.464,138,445.63,138,453.13C138,460.63,138,467.464,138,470.88L138,474.297"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_F_4" d="M373.481,404.297L385.901,408.464C398.321,412.63,423.16,420.964,435.58,429.214C448,437.464,448,445.63,448,453.13C448,460.63,448,467.464,448,470.88L448,474.297"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_G_5" d="M758,404.297L758,408.464C758,412.63,758,420.964,758,427.214C758,433.464,758,437.63,758,441.13C758,444.63,758,447.464,758,448.88L758,450.297"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(448, 35)" id="flowchart-A-1435" class="node default"><rect height="54" width="200.921875" y="-27" x="-100.4609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-70.4609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="140.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Créer un utilisateur</p></span></div></foreignObject></g></g><g transform="translate(448, 206.1484375)" id="flowchart-B-1436" class="node default"><polygon transform="translate(-94.1484375,94.1484375)" class="label-container" points="94.1484375,0 188.296875,-94.1484375 94.1484375,-188.296875 0,-94.1484375"></polygon><g transform="translate(-67.1484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="134.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Type d'utilisateur ?</p></span></div></foreignObject></g></g><g transform="translate(293, 377.296875)" id="flowchart-C-1438" class="node default"><rect height="54" width="193.21875" y="-27" x="-96.609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-66.609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="133.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Utilisateur humain</p></span></div></foreignObject></g></g><g transform="translate(758, 377.296875)" id="flowchart-D-1440" class="node default"><rect height="54" width="193.59375" y="-27" x="-96.796875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-66.796875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="133.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Compte de service</p></span></div></foreignObject></g></g><g transform="translate(138, 529.296875)" id="flowchart-E-1442" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sudo adduser nom\nCrée home, demande mdp\nUbuntu/Debian</p></span></div></foreignObject></g></g><g transform="translate(448, 529.296875)" id="flowchart-F-1444" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sudo useradd -m -s /bin/bash\n--groups G1,G2 nom\nUniversel</p></span></div></foreignObject></g></g><g transform="translate(758, 529.296875)" id="flowchart-G-1446" class="node default"><rect height="150" width="260" y="-75" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -60)" style="" class="label"><rect></rect><foreignObject height="120" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sudo useradd --system\n--no-create-home\n--shell /usr/sbin/nologin nom\nPas de connexion interactive</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="modifier-un-utilisateur-usermod" data-toc="modifier-un-utilisateur-usermod">Modifier un utilisateur : <code class="code" id="-57vvwe_50">usermod</code></h4><p id="-57vvwe_44"><code class="code" id="-57vvwe_51">usermod</code> (User Modify) permet de modifier un compte existant sans le recr&eacute;er. C'est la commande que vous utiliserez le plus souvent en production.</p><div class="code-block" data-lang="bash">
+# Changer le shell d'un utilisateur
+sudo usermod --shell /bin/zsh alice
+
+# Changer le répertoire personnel (sans déplacer les fichiers)
+sudo usermod --home /data/home/alice alice
+
+# Changer le répertoire personnel ET déplacer les fichiers
+sudo usermod --home /data/home/alice --move-home alice
+
+# Changer le nom de l'utilisateur
+sudo usermod --login alice_martin alice
+
+# Changer l'UID (attention aux permissions existantes !)
+sudo usermod --uid 1005 alice
+
+# Verrouiller un compte (sans le supprimer)
+sudo usermod --lock alice
+
+# Déverrouiller un compte
+sudo usermod --unlock alice
+</div><p id="-57vvwe_46">L'option la plus utilis&eacute;e en pratique est <code class="code" id="-57vvwe_52">--append --groups</code> (ou <code class="code" id="-57vvwe_53">-aG</code>), qui ajoute un utilisateur &agrave; un groupe suppl&eacute;mentaire :</p><div class="code-block" data-lang="bash">
+# Ajouter alice au groupe docker
+# IMPORTANT : toujours utiliser -a (append) sinon l'utilisateur
+# perd tous ses groupes actuels !
+sudo usermod -aG docker alice
+
+# Ajouter alice à plusieurs groupes d'un coup
+sudo usermod -aG docker,developers,deploy alice
+</div><aside class="prompt" data-type="warning" data-title="" id="-57vvwe_48"><p>Ne jamais utiliser `usermod -G groupe alice` sans le `-a`. Sans `-a`, l'utilisateur perd tous ses groupes actuels et ne conserve que ceux sp&eacute;cifi&eacute;s. C'est une erreur classique qui peut priver un utilisateur de ses droits d'acc&egrave;s.</p></aside><aside class="prompt" data-type="note" data-title="" id="-57vvwe_49"><p>Apr&egrave;s avoir ajout&eacute; un utilisateur &agrave; un groupe avec `usermod -aG`, l'utilisateur doit se reconnecter (ou ouvrir une nouvelle session) pour que le changement prenne effet. La commande `newgrp docker` permet d'activer un nouveau groupe dans la session courante sans se reconnecter.</p></aside></section><section class="chapter"><h4 id="supprimer-un-utilisateur-userdel" data-toc="supprimer-un-utilisateur-userdel">Supprimer un utilisateur : <code class="code" id="-57vvwe_57">userdel</code></h4><div class="code-block" data-lang="bash">
+# Supprimer le compte (conserve le répertoire personnel et les fichiers)
+sudo userdel alice
+
+# Supprimer le compte ET son répertoire personnel
+sudo userdel --remove alice
+</div><aside class="prompt" data-type="warning" data-title="" id="-57vvwe_56"><p>`userdel --remove` supprime d&eacute;finitivement le r&eacute;pertoire `/home/alice` et tout son contenu. Assurez-vous d'avoir fait une sauvegarde ou de ne pas en avoir besoin. Sur un serveur de production, il vaut mieux verrouiller le compte (`usermod --lock`) plut&ocirc;t que de le supprimer.</p></aside></section><section class="chapter"><h4 id="g-rer-les-mots-de-passe-passwd" data-toc="g-rer-les-mots-de-passe-passwd">G&eacute;rer les mots de passe : <code class="code" id="-57vvwe_60">passwd</code></h4><div class="code-block" data-lang="bash">
+# Changer son propre mot de passe
+passwd
+
+# Changer le mot de passe d'un autre utilisateur (root uniquement)
+sudo passwd alice
+
+# Forcer l'utilisateur à changer son mot de passe à la prochaine connexion
+sudo passwd --expire alice
+
+# Verrouiller le mot de passe (empêche la connexion par mot de passe)
+sudo passwd --lock alice
+
+# Déverrouiller le mot de passe
+sudo passwd --unlock alice
+</div></section><section class="chapter"><h4 id="exemple-pratique-2" data-toc="exemple-pratique-2">Exemple pratique</h4><p id="-57vvwe_61">Voici un sc&eacute;nario complet : vous onboardez un nouveau d&eacute;veloppeur.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# onboard_developer.sh
+# Usage: ./onboard_developer.sh username &quot;Prénom Nom&quot;
+
+set -euo pipefail
+
+USERNAME=&quot;$1&quot;
+FULLNAME=&quot;$2&quot;
+
+echo &quot;Création du compte pour $FULLNAME ($USERNAME)...&quot;
+
+# Créer l'utilisateur avec un shell bash et un home
+sudo useradd \
+    --create-home \
+    --shell /bin/bash \
+    --comment &quot;$FULLNAME&quot; \
+    &quot;$USERNAME&quot;
+
+# Ajouter aux groupes nécessaires
+sudo usermod -aG docker,developers &quot;$USERNAME&quot;
+
+# Forcer le changement de mot de passe à la première connexion
+sudo passwd --expire &quot;$USERNAME&quot;
+
+# Définir un mot de passe temporaire (à communiquer en sécurité)
+echo &quot;$USERNAME:TempPass123!&quot; | sudo chpasswd
+
+echo &quot;Compte créé. L'utilisateur devra changer son mot de passe.&quot;
+echo &quot;Groupes assignés :&quot;
+id &quot;$USERNAME&quot;
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-57vvwe_63">Votre &eacute;quipe accueille trois nouveaux membres :</p><ul class="list _bullet" id="-57vvwe_64"><li class="list__item" id="-57vvwe_68"><p id="-57vvwe_71"><code class="code" id="-57vvwe_72">jdupont</code> (Jean Dupont), d&eacute;veloppeur backend</p></li><li class="list__item" id="-57vvwe_69"><p id="-57vvwe_73"><code class="code" id="-57vvwe_74">mmartin</code> (Marie Martin), d&eacute;veloppeuse frontend</p></li><li class="list__item" id="-57vvwe_70"><p id="-57vvwe_75"><code class="code" id="-57vvwe_76">cservice</code> (compte de service pour une application web)</p></li></ul><p id="-57vvwe_65">&Eacute;crivez les commandes permettant de :</p><ol class="list _decimal" id="-57vvwe_66" type="1"><li class="list__item" id="-57vvwe_77"><p id="-57vvwe_81">Cr&eacute;er les trois comptes. <code class="code" id="-57vvwe_82">cservice</code> ne doit pas avoir de shell interactif ni de r&eacute;pertoire personnel.</p></li><li class="list__item" id="-57vvwe_78"><p id="-57vvwe_83">Ajouter <code class="code" id="-57vvwe_84">jdupont</code> et <code class="code" id="-57vvwe_85">mmartin</code> aux groupes <code class="code" id="-57vvwe_86">developers</code> et <code class="code" id="-57vvwe_87">docker</code>. (Cr&eacute;ez ces groupes s'ils n'existent pas &mdash; la section suivante explique comment, mais vous pouvez anticiper avec <code class="code" id="-57vvwe_88">groupadd</code>.)</p></li><li class="list__item" id="-57vvwe_79"><p id="-57vvwe_89">Forcer <code class="code" id="-57vvwe_90">jdupont</code> et <code class="code" id="-57vvwe_91">mmartin</code> &agrave; changer leur mot de passe &agrave; la prochaine connexion.</p></li><li class="list__item" id="-57vvwe_80"><p id="-57vvwe_92">V&eacute;rifiez que les trois comptes ont bien &eacute;t&eacute; cr&eacute;&eacute;s.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Créer les groupes (si nécessaire)
+sudo groupadd developers
+sudo groupadd docker
+
+# 1. Créer les comptes utilisateurs
+
+# Développeur backend
+sudo useradd \
+    --create-home \
+    --shell /bin/bash \
+    --comment &quot;Jean Dupont&quot; \
+    jdupont
+
+# Développeuse frontend
+sudo useradd \
+    --create-home \
+    --shell /bin/bash \
+    --comment &quot;Marie Martin&quot; \
+    mmartin
+
+# Compte de service (sans home, sans shell interactif)
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    --comment &quot;Compte de service web&quot; \
+    cservice
+
+# 2. Ajouter aux groupes
+sudo usermod -aG developers,docker jdupont
+sudo usermod -aG developers,docker mmartin
+
+# 3. Forcer le changement de mot de passe
+sudo passwd --expire jdupont
+sudo passwd --expire mmartin
+
+# 4. Vérification
+echo &quot;=== Vérification des comptes ===&quot;
+id jdupont
+id mmartin
+id cservice
+grep -E &quot;^(jdupont|mmartin|cservice):&quot; /etc/passwd
+</div><p id="-57vvwe_94"><span class="control" id="-57vvwe_96">Point d'attention</span>: le compte <code class="code" id="-57vvwe_97">cservice</code> est cr&eacute;&eacute; avec <code class="code" id="-57vvwe_98">--system</code>. Cela lui attribue automatiquement un UID inf&eacute;rieur &agrave; 1000 (zone r&eacute;serv&eacute;e aux comptes syst&egrave;me) et ne cr&eacute;e pas de r&eacute;pertoire personnel par d&eacute;faut. C'est la bonne pratique pour les comptes de service.</p></div></div></section></section></section><section class="chapter"><h3 id="g-rer-les-groupes" data-toc="g-rer-les-groupes">G&eacute;rer les groupes</h3><section class="chapter"><h4 id="qu-est-ce-qu-un-groupe" data-toc="qu-est-ce-qu-un-groupe">Qu'est-ce qu'un groupe ?</h4><p id="-57vvwe_105">Un groupe est une collection d'utilisateurs qui partagent les m&ecirc;mes droits d'acc&egrave;s &agrave; certaines ressources. C'est le m&eacute;canisme qui permet &agrave; plusieurs personnes de collaborer sur les m&ecirc;mes fichiers sans ouvrir les droits &agrave; tout le monde.</p><p id="-57vvwe_106">Voici le fichier <code class="code" id="-57vvwe_112">/etc/group</code> qui stocke les groupes :</p><div class="code-block" data-lang="bash">
+cat /etc/group
+</div><div class="code-block" data-lang="none">
+docker:x:998:alice,bob,jdupont
+developers:x:1002:alice,bob,jdupont,mmartin
+www-data:x:33:
+sudo:x:27:alice
+</div><p id="-57vvwe_109">Chaque ligne contient :</p><div class="code-block" data-lang="none">
+nom_groupe : mot_de_passe : GID : membres
+</div><p id="-57vvwe_111">Le mot de passe de groupe est rarement utilis&eacute; (remplac&eacute; par <code class="code" id="-57vvwe_113">x</code>). Le GID identifie le groupe num&eacute;riquement. Les membres sont list&eacute;s s&eacute;par&eacute;s par des virgules.</p></section><section class="chapter"><h4 id="les-commandes-de-gestion-des-groupes" data-toc="les-commandes-de-gestion-des-groupes">Les commandes de gestion des groupes</h4><div class="code-block" data-lang="bash">
+# Créer un groupe
+sudo groupadd developers
+
+# Créer un groupe avec un GID spécifique
+sudo groupadd --gid 2000 developers
+
+# Renommer un groupe
+sudo groupmod --new-name dev-team developers
+
+# Changer le GID d'un groupe
+sudo groupmod --gid 2001 developers
+
+# Supprimer un groupe
+sudo groupdel developers
+
+# Lister les groupes de l'utilisateur courant
+groups
+
+# Lister les groupes d'un utilisateur spécifique
+groups alice
+
+# Afficher le contenu du fichier /etc/group pour un groupe
+grep &quot;^docker:&quot; /etc/group
+</div></section><section class="chapter"><h4 id="cas-d-usage-le-groupe-docker" data-toc="cas-d-usage-le-groupe-docker">Cas d'usage : le groupe <code class="code" id="-57vvwe_119">docker</code></h4><p id="-57vvwe_116">Sur Ubuntu, Docker est configur&eacute; pour que seul root puisse l'utiliser par d&eacute;faut. Pour qu'un d&eacute;veloppeur puisse lancer des commandes Docker sans <code class="code" id="-57vvwe_120">sudo</code>, il suffit de l'ajouter au groupe <code class="code" id="-57vvwe_121">docker</code>:</p><div class="code-block" data-lang="bash">
+# Vérifier si le groupe docker existe
+grep &quot;^docker:&quot; /etc/group
+
+# Ajouter l'utilisateur au groupe docker
+sudo usermod -aG docker alice
+
+# L'utilisateur doit se reconnecter, ou utiliser newgrp
+# dans la session courante
+newgrp docker
+
+# Vérifier que ça fonctionne
+docker ps
+</div><aside class="prompt" data-type="warning" data-title="" id="-57vvwe_118"><p>Appartenir au groupe `docker` est &eacute;quivalent &agrave; avoir les droits root sur la machine h&ocirc;te. Un utilisateur dans le groupe `docker` peut monter n'importe quel r&eacute;pertoire de l'h&ocirc;te dans un conteneur et y acc&eacute;der avec les droits root. Sur un serveur de production, limitez soigneusement l'acc&egrave;s &agrave; ce groupe.</p></aside></section><section class="chapter"><h4 id="cas-d-usage-r-pertoire-de-projet-partag" data-toc="cas-d-usage-r-pertoire-de-projet-partag">Cas d'usage : r&eacute;pertoire de projet partag&eacute;</h4><p id="-57vvwe_122">Voici comment configurer un r&eacute;pertoire partag&eacute; entre tous les membres d'une &eacute;quipe :</p><div class="code-block" data-lang="bash">
+# Créer le groupe de l'équipe
+sudo groupadd developers
+
+# Ajouter les développeurs au groupe
+sudo usermod -aG developers alice
+sudo usermod -aG developers bob
+
+# Créer le répertoire du projet
+sudo mkdir -p /opt/projects/myapp
+
+# Donner la propriété au groupe developers
+sudo chown root:developers /opt/projects/myapp
+
+# Permissions : rwxrwxr-x
+# le groupe peut lire et écrire, les autres peuvent lire
+sudo chmod 775 /opt/projects/myapp
+
+# Activer le setgid pour que les nouveaux fichiers héritent
+# du groupe developers
+sudo chmod g+s /opt/projects/myapp
+
+# Vérifier
+ls -la /opt/projects/
+</div><div class="code-block" data-lang="none">
+drwxrwsr-x 2 root developers 4096 mars  15 10:30 myapp
+</div><p id="-57vvwe_125">Le <code class="code" id="-57vvwe_127">s</code> &agrave; la place du <code class="code" id="-57vvwe_128">x</code> sur le groupe indique le <span class="control" id="-57vvwe_129">setgid</span>: tout fichier cr&eacute;&eacute; dans ce r&eacute;pertoire appartiendra automatiquement au groupe <code class="code" id="-57vvwe_130">developers</code>, quelle que soit l'appartenance de groupes de l'utilisateur qui cr&eacute;e le fichier.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 586 574"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="586" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_A_0" d="M293,110L293,114.167C293,118.333,293,126.667,293,132.917C293,139.167,293,143.333,293,146.833C293,150.333,293,153.167,293,154.583L293,156"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M293,262L293,266.167C293,270.333,293,278.667,293,284.917C293,291.167,293,295.333,293,298.833C293,302.333,293,305.167,293,306.583L293,308"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M188.987,414L180.489,418.167C171.991,422.333,154.996,430.667,146.498,436.917C138,443.167,138,447.333,138,450.833C138,454.333,138,457.167,138,458.583L138,460"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_3" d="M397.013,414L405.511,418.167C414.009,422.333,431.004,430.667,439.502,436.917C448,443.167,448,447.333,448,450.833C448,454.333,448,457.167,448,458.583L448,460"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(293, 211)" id="flowchart-A-1517" class="node default"><rect height="102" width="327.84375" y="-51" x="-163.921875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-133.921875, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="267.84375"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>/opt/projects/myapp\nproprietaire: root:developers\npermissions: rwxrwsr-x</p></span></div></foreignObject></g></g><g transform="translate(293, 59)" id="flowchart-B-1518" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>alice (dans le groupe developers)\ncree fichier.txt</p></span></div></foreignObject></g></g><g transform="translate(293, 363)" id="flowchart-C-1519" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>fichier.txt\nproprietaire: alice:developers\n(grace au setgid)</p></span></div></foreignObject></g></g><g transform="translate(138, 515)" id="flowchart-D-1520" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>bob (dans le groupe developers)\npeut lire et ecrire fichier.txt</p></span></div></foreignObject></g></g><g transform="translate(448, 515)" id="flowchart-E-1521" class="node default"><rect height="102" width="260" y="-51" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>charlie (pas dans developers)\npeut seulement lire (autres: r-x)</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="-57vvwe_131">Configuration d'un environnement de d&eacute;ploiement pour une &eacute;quipe :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup_team_env.sh - Configure l'environnement partagé d'une équipe
+
+set -euo pipefail
+
+TEAM_GROUP=&quot;webteam&quot;
+DEPLOY_DIR=&quot;/var/www/app&quot;
+MEMBERS=&quot;alice bob carol&quot;
+
+# Créer le groupe de l'équipe
+sudo groupadd &quot;$TEAM_GROUP&quot; 2&gt;/dev/null || echo &quot;Groupe existant&quot;
+
+# Ajouter les membres au groupe
+for member in $MEMBERS; do
+    if id &quot;$member&quot; &amp;&gt;/dev/null; then
+        sudo usermod -aG &quot;$TEAM_GROUP&quot; &quot;$member&quot;
+        echo &quot;$member ajouté au groupe $TEAM_GROUP&quot;
+    else
+        echo &quot;ATTENTION: utilisateur $member inexistant&quot;
+    fi
+done
+
+# Créer et configurer le répertoire de déploiement
+sudo mkdir -p &quot;$DEPLOY_DIR&quot;
+sudo chown root:&quot;$TEAM_GROUP&quot; &quot;$DEPLOY_DIR&quot;
+sudo chmod 2775 &quot;$DEPLOY_DIR&quot;  # 2 = setgid activé
+
+echo &quot;Configuration terminée.&quot;
+echo &quot;Membres du groupe $TEAM_GROUP :&quot;
+grep &quot;^$TEAM_GROUP:&quot; /etc/group
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-57vvwe_133">Dans le cadre d'un projet, vous devez configurer un r&eacute;pertoire <code class="code" id="-57vvwe_136">/var/data/shared</code> accessible en lecture et &eacute;criture uniquement aux membres du groupe <code class="code" id="-57vvwe_137">dataengineers</code>. Les autres utilisateurs ne doivent pas pouvoir lire ni &eacute;crire dans ce r&eacute;pertoire.</p><ol class="list _decimal" id="-57vvwe_134" type="1"><li class="list__item" id="-57vvwe_138"><p id="-57vvwe_144">Cr&eacute;ez le groupe <code class="code" id="-57vvwe_145">dataengineers</code>.</p></li><li class="list__item" id="-57vvwe_139"><p id="-57vvwe_146">Ajoutez les utilisateurs <code class="code" id="-57vvwe_147">jdupont</code> et <code class="code" id="-57vvwe_148">mmartin</code> &agrave; ce groupe (cr&eacute;&eacute;s dans l'exercice pr&eacute;c&eacute;dent).</p></li><li class="list__item" id="-57vvwe_140"><p id="-57vvwe_149">Cr&eacute;ez le r&eacute;pertoire <code class="code" id="-57vvwe_150">/var/data/shared</code> avec les bonnes permissions.</p></li><li class="list__item" id="-57vvwe_141"><p id="-57vvwe_151">Activez le setgid sur ce r&eacute;pertoire.</p></li><li class="list__item" id="-57vvwe_142"><p id="-57vvwe_152">V&eacute;rifiez que le r&eacute;pertoire est correctement configur&eacute; avec <code class="code" id="-57vvwe_153">ls -la</code>.</p></li><li class="list__item" id="-57vvwe_143"><p id="-57vvwe_154">Testez en cr&eacute;ant un fichier dans le r&eacute;pertoire avec l'un des utilisateurs et v&eacute;rifiez son groupe propri&eacute;taire.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Créer le groupe
+sudo groupadd dataengineers
+
+# 2. Ajouter les utilisateurs au groupe
+sudo usermod -aG dataengineers jdupont
+sudo usermod -aG dataengineers mmartin
+
+# 3. Créer le répertoire
+sudo mkdir -p /var/data/shared
+
+# Propriétaire : root, groupe : dataengineers
+sudo chown root:dataengineers /var/data/shared
+
+# Permissions :
+# user  : rwx (7) - root peut tout faire
+# group : rwx (7) - dataengineers peuvent lire/écrire/entrer
+# other :  -- (0) - personne d'autre n'a accès
+sudo chmod 770 /var/data/shared
+
+# 4. Activer le setgid (g+s)
+sudo chmod g+s /var/data/shared
+
+# 5. Vérification
+ls -la /var/data/
+# Attendu : drwxrws--- 2 root dataengineers 4096 ... shared
+
+# 6. Test - se connecter en tant que jdupont
+# (nécessite que jdupont se soit reconnecté après l'ajout au groupe)
+su - jdupont -c &quot;touch /var/data/shared/test.txt &amp;&amp; ls -la /var/data/shared/&quot;
+# Attendu : test.txt appartient au groupe dataengineers (grace au setgid)
+</div><p id="-57vvwe_156"><span class="control" id="-57vvwe_159">Explication du mode 770</span>: les trois chiffres correspondent aux droits de l'utilisateur propri&eacute;taire (7=rwx), du groupe (7=rwx) et des autres (0=---). Les &quot;autres&quot; n'ont aucun droit, ce qui emp&ecirc;che tout acc&egrave;s non autoris&eacute;.</p><p id="-57vvwe_157"><span class="control" id="-57vvwe_160">Explication du setgid</span>: sans <code class="code" id="-57vvwe_161">g+s</code>, un fichier cr&eacute;&eacute; par <code class="code" id="-57vvwe_162">jdupont</code> aurait comme groupe <code class="code" id="-57vvwe_163">jdupont</code> (son groupe principal). Avec <code class="code" id="-57vvwe_164">g+s</code>, il h&eacute;rite du groupe du r&eacute;pertoire (<code class="code" id="-57vvwe_165">dataengineers</code>), ce qui garantit que tous les membres de l'&eacute;quipe peuvent acc&eacute;der aux fichiers cr&eacute;&eacute;s par n'importe quel membre.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-57vvwe_166">Vous prenez en charge l'administration d'un serveur h&eacute;bergeant deux applications web distinctes : un blog (<code class="code" id="-57vvwe_171">blog-app</code>) et un outil d'administration interne (<code class="code" id="-57vvwe_172">admin-app</code>). Chaque application a son propre compte de service. Deux d&eacute;veloppeurs, <code class="code" id="-57vvwe_173">devA</code> et <code class="code" id="-57vvwe_174">devB</code>, travaillent sur les deux applications. Un troisi&egrave;me d&eacute;veloppeur, <code class="code" id="-57vvwe_175">devC</code>, ne travaille que sur le blog.</p><p id="-57vvwe_167">Voici les contraintes :</p><ul class="list _bullet" id="-57vvwe_168"><li class="list__item" id="-57vvwe_176"><p id="-57vvwe_183">Chaque application doit s'ex&eacute;cuter avec son propre compte de service (sans shell interactif)</p></li><li class="list__item" id="-57vvwe_177"><p id="-57vvwe_184">Les fichiers de <code class="code" id="-57vvwe_185">blog-app</code> sont dans <code class="code" id="-57vvwe_186">/var/www/blog</code> et ceux de <code class="code" id="-57vvwe_187">admin-app</code> dans <code class="code" id="-57vvwe_188">/var/www/admin</code></p></li><li class="list__item" id="-57vvwe_178"><p id="-57vvwe_189"><code class="code" id="-57vvwe_190">devA</code> et <code class="code" id="-57vvwe_191">devB</code> peuvent d&eacute;ployer sur les deux applications</p></li><li class="list__item" id="-57vvwe_179"><p id="-57vvwe_192"><code class="code" id="-57vvwe_193">devC</code> peut d&eacute;ployer uniquement sur le blog</p></li><li class="list__item" id="-57vvwe_180"><p id="-57vvwe_194">Les membres de chaque &eacute;quipe doivent pouvoir cr&eacute;er des fichiers qui restent accessibles &agrave; tous les membres de leur &eacute;quipe</p></li><li class="list__item" id="-57vvwe_181"><p id="-57vvwe_195">Personne d'autre ne doit pouvoir lire les fichiers de <code class="code" id="-57vvwe_196">admin-app</code> (donn&eacute;es sensibles)</p></li><li class="list__item" id="-57vvwe_182"><p id="-57vvwe_197">Les comptes de service doivent pouvoir &eacute;crire dans leurs r&eacute;pertoires respectifs</p></li></ul><p id="-57vvwe_169">Concevez et impl&eacute;mentez la configuration compl&egrave;te (groupes, utilisateurs, r&eacute;pertoires, permissions).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup_webapp_env.sh - Configuration multi-application
+set -euo pipefail
+
+# ====================================================
+# ÉTAPE 1 : Créer les groupes
+# ====================================================
+
+# Groupe pour les déployeurs du blog
+sudo groupadd blog-deploy 2&gt;/dev/null || true
+
+# Groupe pour les déployeurs d'admin (sous-ensemble)
+sudo groupadd admin-deploy 2&gt;/dev/null || true
+
+# ====================================================
+# ÉTAPE 2 : Créer les comptes de service
+# ====================================================
+
+# Compte de service du blog
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    --comment &quot;Service blog-app&quot; \
+    --gid blog-deploy \
+    blog-svc 2&gt;/dev/null || true
+
+# Compte de service d'admin
+sudo useradd \
+    --system \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    --comment &quot;Service admin-app&quot; \
+    --gid admin-deploy \
+    admin-svc 2&gt;/dev/null || true
+
+# ====================================================
+# ÉTAPE 3 : Créer les comptes développeurs
+# ====================================================
+for dev in devA devB devC; do
+    sudo useradd \
+        --create-home \
+        --shell /bin/bash \
+        --comment &quot;Développeur $dev&quot; \
+        &quot;$dev&quot; 2&gt;/dev/null || true
+done
+
+# ====================================================
+# ÉTAPE 4 : Assigner les groupes
+# ====================================================
+
+# devA et devB : accès aux deux applications
+sudo usermod -aG blog-deploy,admin-deploy devA
+sudo usermod -aG blog-deploy,admin-deploy devB
+
+# devC : accès au blog uniquement
+sudo usermod -aG blog-deploy devC
+
+# ====================================================
+# ÉTAPE 5 : Créer et configurer les répertoires
+# ====================================================
+
+# Répertoire blog (lisible par tous car c'est un blog public)
+sudo mkdir -p /var/www/blog
+sudo chown blog-svc:blog-deploy /var/www/blog
+sudo chmod 2775 /var/www/blog
+# blog-svc peut écrire (propriétaire), blog-deploy peut déployer
+
+# Répertoire admin (données sensibles = pas d'accès aux autres)
+sudo mkdir -p /var/www/admin
+sudo chown admin-svc:admin-deploy /var/www/admin
+sudo chmod 2770 /var/www/admin
+# Aucun droit pour les &quot;autres&quot;
+
+# ====================================================
+# ÉTAPE 6 : Vérification
+# ====================================================
+echo &quot;=== Configuration des répertoires ===&quot;
+ls -la /var/www/
+
+echo &quot;&quot;
+echo &quot;=== Groupes et membres ===&quot;
+grep -E &quot;^(blog-deploy|admin-deploy):&quot; /etc/group
+
+echo &quot;&quot;
+echo &quot;=== Identités des développeurs ===&quot;
+for dev in devA devB devC; do
+    echo -n &quot;$dev : &quot;
+    id &quot;$dev&quot;
+done
+</div><p id="-57vvwe_199"><span class="control" id="-57vvwe_202">R&eacute;sum&eacute; des permissions</span>:</p><div class="table-wrapper"><table class="wide" id="-57vvwe_200"><thead><tr class="ijRowHead" id="-57vvwe_203"><th id="-57vvwe_206"><p>Ressource</p></th><th id="-57vvwe_207"><p>Propri&eacute;taire</p></th><th id="-57vvwe_208"><p>Groupe</p></th><th id="-57vvwe_209"><p>Mode</p></th><th id="-57vvwe_210"><p>Acc&egrave;s &quot;autres&quot;</p></th></tr></thead><tbody><tr id="-57vvwe_204"><td id="-57vvwe_211"><p><code class="code" id="-57vvwe_216">/var/www/blog</code></p></td><td id="-57vvwe_212"><p><code class="code" id="-57vvwe_217">blog-svc</code></p></td><td id="-57vvwe_213"><p><code class="code" id="-57vvwe_218">blog-deploy</code></p></td><td id="-57vvwe_214"><p><code class="code" id="-57vvwe_219">2775</code></p></td><td id="-57vvwe_215"><p>lecture seule</p></td></tr><tr id="-57vvwe_205"><td id="-57vvwe_220"><p><code class="code" id="-57vvwe_225">/var/www/admin</code></p></td><td id="-57vvwe_221"><p><code class="code" id="-57vvwe_226">admin-svc</code></p></td><td id="-57vvwe_222"><p><code class="code" id="-57vvwe_227">admin-deploy</code></p></td><td id="-57vvwe_223"><p><code class="code" id="-57vvwe_228">2770</code></p></td><td id="-57vvwe_224"><p>aucun</p></td></tr></tbody></table></div><p id="-57vvwe_201">Le setgid (le <code class="code" id="-57vvwe_229">2</code> en t&ecirc;te) garantit que tous les fichiers cr&eacute;&eacute;s par les d&eacute;veloppeurs dans ces r&eacute;pertoires h&eacute;ritent du groupe, permettant &agrave; chaque membre de l'&eacute;quipe d'acc&eacute;der aux fichiers cr&eacute;&eacute;s par ses coll&egrave;gues.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-57vvwe_230">Vous savez maintenant cr&eacute;er, modifier et supprimer des utilisateurs et des groupes Linux. Ces comp&eacute;tences sont au coeur de l'administration d'un serveur : cr&eacute;er des comptes de service pour vos applications, organiser les d&eacute;veloppeurs en groupes pour partager des r&eacute;pertoires de travail, et configurer finement qui peut acc&eacute;der &agrave; quoi.</p><p id="-57vvwe_231">Le couple utilisateur/groupe, combin&eacute; aux permissions vues dans les modules pr&eacute;c&eacute;dents, forme la base du mod&egrave;le de s&eacute;curit&eacute; Linux. Dans la prochaine partie, vous d&eacute;couvrirez <code class="code" id="-57vvwe_232">sudo</code>, qui vous permettra d'accorder des droits &eacute;lev&eacute;s de fa&ccedil;on contr&ocirc;l&eacute;e et tra&ccedil;able.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-09-01.html" class="navigation-links__prev">Partie 1 &mdash; Utilisateurs et identit&eacute;s sous Linux</a><a href="module-09-03.html" class="navigation-links__next">Partie 3 &mdash; sudo, &eacute;l&eacute;vation de privil&egrave;ges et s&eacute;curit&eacute;</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

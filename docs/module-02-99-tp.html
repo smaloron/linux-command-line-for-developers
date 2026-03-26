@@ -1,0 +1,251 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.708358"><title>TP : Exploration et cartographie d'un serveur Linux | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-prise-en-main-du-serveur","level":0,"title":"Étape 1 : Prise en main du serveur","anchor":"#tape-1-prise-en-main-du-serveur"},{"id":"tape-2-exploration-de-la-configuration-syst-me","level":0,"title":"Étape 2 : Exploration de la configuration système","anchor":"#tape-2-exploration-de-la-configuration-syst-me"},{"id":"tape-3-exploration-des-logs-syst-me","level":0,"title":"Étape 3 : Exploration des logs système","anchor":"#tape-3-exploration-des-logs-syst-me"},{"id":"tape-4-cartographie-d-une-application-web","level":0,"title":"Étape 4 : Cartographie d\u0027une application web","anchor":"#tape-4-cartographie-d-une-application-web"},{"id":"tape-5-synth-se-et-rapport-d-exploration","level":0,"title":"Étape 5 : Synthèse et rapport d\u0027exploration","anchor":"#tape-5-synth-se-et-rapport-d-exploration"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Exploration et cartographie d'un serveur Linux | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-02-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Exploration et cartographie d'un serveur Linux | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-02-99-tp.html#webpage",
+    "url": "writerside-documentation/module-02-99-tp.html",
+    "name": "TP : Exploration et cartographie d'un serveur Linux | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-02-99-TP" data-main-title="TP : Exploration et cartographie d'un serveur Linux" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-02-00.md|Navigation dans le système de fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-02-99-TP" id="module-02-99-TP.md">TP : Exploration et cartographie d'un serveur Linux</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="yvmquc_14">Vous int&eacute;grez aujourd'hui l'&eacute;quipe infrastructure d'une agence web qui d&eacute;veloppe et h&eacute;berge des applications pour ses clients. L'agence utilise des serveurs Ubuntu et vous &ecirc;tes la nouvelle recrue charg&eacute;e de la maintenance et du d&eacute;ploiement.</p><p id="yvmquc_15">Votre responsable vous confie une premi&egrave;re mission : <span class="control" id="yvmquc_18">explorer et documenter un serveur de production</span> qui h&eacute;berge plusieurs sites web. L'objectif est de produire une cartographie du serveur pour l'&eacute;quipe, afin que chacun sache exactement o&ugrave; trouver les fichiers de configuration, les logs et les applications d&eacute;ploy&eacute;es.</p><p id="yvmquc_16">Ce serveur n'a pas de documentation &agrave; jour. Vous devez tout d&eacute;couvrir par vous-m&ecirc;me, uniquement avec les commandes Linux vues dans ce module.</p><p id="yvmquc_17">Vous disposez d'un acc&egrave;s SSH &agrave; ce serveur (ou d'un terminal Linux local pour simuler l'exercice). Toutes les informations dont vous avez besoin se trouvent dans le syst&egrave;me de fichiers &mdash; il suffit de savoir o&ugrave; chercher.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="yvmquc_19"><li class="list__item" id="yvmquc_20"><p id="yvmquc_24">Appliquer les connaissances du FHS pour localiser des fichiers sans aide ext&eacute;rieure</p></li><li class="list__item" id="yvmquc_21"><p id="yvmquc_25">Ma&icirc;triser la navigation avec <code class="code" id="yvmquc_26">pwd</code>, <code class="code" id="yvmquc_27">cd</code>, <code class="code" id="yvmquc_28">ls</code> et <code class="code" id="yvmquc_29">tree</code> dans un contexte professionnel r&eacute;aliste</p></li><li class="list__item" id="yvmquc_22"><p id="yvmquc_30">Distinguer et utiliser correctement les chemins absolus et relatifs</p></li><li class="list__item" id="yvmquc_23"><p id="yvmquc_31">Produire une exploration m&eacute;thodique et document&eacute;e d'un syst&egrave;me</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="yvmquc_32">60 &agrave; 90 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="yvmquc_33"><li class="list__item" id="yvmquc_35"><p id="yvmquc_39">Acc&egrave;s &agrave; un terminal Linux (Ubuntu 20.04+ ou 22.04 recommand&eacute;)</p></li><li class="list__item" id="yvmquc_36"><p id="yvmquc_40">Installation alternative : WSL 2 sous Windows, ou un conteneur Docker Ubuntu</p></li><li class="list__item" id="yvmquc_37"><p id="yvmquc_41">La commande <code class="code" id="yvmquc_42">tree</code> doit &ecirc;tre install&eacute;e : <code class="code" id="yvmquc_43">sudo apt install tree</code></p></li><li class="list__item" id="yvmquc_38"><p id="yvmquc_44">Aucun acc&egrave;s root n&eacute;cessaire pour la majorit&eacute; des &eacute;tapes</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-prise-en-main-du-serveur" data-toc="tape-1-prise-en-main-du-serveur">&Eacute;tape 1 : Prise en main du serveur</h2><section class="chapter"><h3 id="1-1-premi-re-orientation" data-toc="1-1-premi-re-orientation">1.1 Premi&egrave;re orientation</h3><p id="yvmquc_48">D&egrave;s votre connexion au serveur, votre premi&egrave;re action est de vous rep&eacute;rer. Vous ne connaissez rien de ce syst&egrave;me. Commencez par r&eacute;pondre aux questions suivantes en utilisant uniquement des commandes Linux.</p><p id="yvmquc_49">Ex&eacute;cutez les commandes suivantes et notez les r&eacute;sultats :</p><div class="code-block" data-lang="bash">
+# Qui suis-je sur ce serveur ?
+whoami
+
+# Dans quel répertoire suis-je au démarrage ?
+pwd
+
+# Quelles informations identifient ce serveur ?
+uname -a
+
+# Quelle distribution Linux est installée ?
+cat /etc/os-release
+</div><p id="yvmquc_51">Notez les valeurs de <code class="code" id="yvmquc_52">PRETTY_NAME</code> et <code class="code" id="yvmquc_53">VERSION_ID</code> dans votre compte-rendu.</p></section><section class="chapter"><h3 id="1-2-explorer-le-r-pertoire-personnel" data-toc="1-2-explorer-le-r-pertoire-personnel">1.2 Explorer le r&eacute;pertoire personnel</h3><p id="yvmquc_54">Votre r&eacute;pertoire personnel est votre espace de travail sur ce serveur. Explorez-le en d&eacute;tail.</p><div class="code-block" data-lang="bash">
+# Aller dans le répertoire personnel
+cd ~
+
+# Vérifier où vous êtes
+pwd
+
+# Lister le contenu, y compris les fichiers cachés, avec les détails
+ls -lah
+
+# Afficher la structure sur 2 niveaux avec tree
+tree -a -L 2 ~
+</div><p id="yvmquc_56">Notez les fichiers cach&eacute;s pr&eacute;sents (<code class="code" id="yvmquc_57">.bashrc</code>, <code class="code" id="yvmquc_58">.profile</code>, <code class="code" id="yvmquc_59">.ssh</code>, etc.) et leur r&ocirc;le dans votre compte-rendu.</p></section><section class="chapter"><h3 id="1-3-explorer-le-premier-niveau-de-l-arborescence" data-toc="1-3-explorer-le-premier-niveau-de-l-arborescence">1.3 Explorer le premier niveau de l'arborescence</h3><p id="yvmquc_60">Affichez et m&eacute;morisez les r&eacute;pertoires pr&eacute;sents &agrave; la racine du syst&egrave;me.</p><div class="code-block" data-lang="bash">
+# Lister la racine avec les détails
+ls -lh /
+
+# Visualiser l'arborescence de premier niveau
+tree -L 1 -d /
+</div><p id="yvmquc_62">Identifiez les r&eacute;pertoires correspondant aux cat&eacute;gories suivantes et notez leur chemin exact : configuration, logs applicatifs, r&eacute;pertoires des utilisateurs, programmes install&eacute;s, fichiers temporaires.</p></section></section><section class="chapter"><h2 id="tape-2-exploration-de-la-configuration-syst-me" data-toc="tape-2-exploration-de-la-configuration-syst-me">&Eacute;tape 2 : Exploration de la configuration syst&egrave;me</h2><section class="chapter"><h3 id="2-1-la-configuration-r-seau-et-syst-me" data-toc="2-1-la-configuration-r-seau-et-syst-me">2.1 La configuration r&eacute;seau et syst&egrave;me</h3><p id="yvmquc_67">Les fichiers de configuration les plus importants se trouvent dans <code class="code" id="yvmquc_73">/etc</code>. Explorez ce r&eacute;pertoire m&eacute;thodiquement.</p><div class="code-block" data-lang="bash">
+# Aller dans /etc
+cd /etc
+
+# Vérifier votre position
+pwd
+
+# Lister le contenu avec détails et tailles lisibles
+ls -lh
+
+# Afficher l'arborescence sur 2 niveaux (répertoires uniquement)
+tree -d -L 2 /etc
+</div><p id="yvmquc_69">Recherchez et notez la localisation des fichiers suivants :</p><ul class="list _bullet" id="yvmquc_70"><li class="list__item" id="yvmquc_74"><p id="yvmquc_77">Le fichier de r&eacute;solution de noms locaux (<code class="code" id="yvmquc_78">hosts</code>)</p></li><li class="list__item" id="yvmquc_75"><p id="yvmquc_79">Le fichier listant les utilisateurs du syst&egrave;me (<code class="code" id="yvmquc_80">passwd</code>)</p></li><li class="list__item" id="yvmquc_76"><p id="yvmquc_81">Le fichier de variables d'environnement globales (<code class="code" id="yvmquc_82">environment</code>)</p></li></ul><p id="yvmquc_71">Pour chaque fichier trouv&eacute;, affichez son contenu avec <code class="code" id="yvmquc_83">cat</code>:</p><div class="code-block" data-lang="bash">
+cat /etc/hosts
+cat /etc/environment
+</div></section><section class="chapter"><h3 id="2-2-exploration-de-la-configuration-nginx" data-toc="2-2-exploration-de-la-configuration-nginx">2.2 Exploration de la configuration Nginx</h3><p id="yvmquc_84">Si Nginx est install&eacute; sur votre syst&egrave;me, explorez sa configuration. Sinon, cette &eacute;tape peut &ecirc;tre simul&eacute;e en explorant <code class="code" id="yvmquc_90">/etc/ssh</code> qui suit une organisation similaire.</p><div class="code-block" data-lang="bash">
+# Aller dans le répertoire de configuration Nginx
+cd /etc/nginx
+
+# Afficher l'arborescence complète
+tree /etc/nginx
+
+# Lister les sites activés
+ls -la sites-enabled/
+
+# Lister les sites disponibles
+ls -la sites-available/
+</div><p id="yvmquc_86">Notez les &eacute;l&eacute;ments suivants dans votre compte-rendu :</p><ul class="list _bullet" id="yvmquc_87"><li class="list__item" id="yvmquc_91"><p id="yvmquc_94">Combien de sites sont disponibles ?</p></li><li class="list__item" id="yvmquc_92"><p id="yvmquc_95">Combien sont activ&eacute;s ?</p></li><li class="list__item" id="yvmquc_93"><p id="yvmquc_96">Quel est le fichier de configuration principal ?</p></li></ul><p id="yvmquc_88">Pour aller plus loin, lisez les 20 premi&egrave;res lignes du fichier de configuration principal :</p><div class="code-block" data-lang="bash">
+# Afficher les premières lignes de la configuration
+head -n 20 /etc/nginx/nginx.conf
+</div></section><section class="chapter"><h3 id="2-3-navigation-entre-la-configuration-et-les-logs" data-toc="2-3-navigation-entre-la-configuration-et-les-logs">2.3 Navigation entre la configuration et les logs</h3><p id="yvmquc_97">Depuis <code class="code" id="yvmquc_102">/etc/nginx</code>, naviguez vers les logs correspondants sans retourner par le r&eacute;pertoire personnel. Utilisez un chemin absolu.</p><div class="code-block" data-lang="bash">
+# Depuis /etc/nginx, aller dans les logs
+cd /var/log/nginx
+
+# Vérifier votre position
+pwd
+
+# Lister les logs avec les détails et trier par date
+ls -lt
+
+# Lister les logs avec les tailles lisibles
+ls -lh
+</div><p id="yvmquc_99">Notez les types de fichiers de log pr&eacute;sents (access.log, error.log) et leur taille respective.</p><p id="yvmquc_100">Revenez ensuite instantan&eacute;ment dans <code class="code" id="yvmquc_103">/etc/nginx</code> en une seule commande.</p></section></section><section class="chapter"><h2 id="tape-3-exploration-des-logs-syst-me" data-toc="tape-3-exploration-des-logs-syst-me">&Eacute;tape 3 : Exploration des logs syst&egrave;me</h2><section class="chapter"><h3 id="3-1-vue-d-ensemble-des-logs" data-toc="3-1-vue-d-ensemble-des-logs">3.1 Vue d'ensemble des logs</h3><p id="yvmquc_107">Les logs sont votre outil de diagnostic principal en production. Apprenez &agrave; les localiser et &agrave; les parcourir rapidement.</p><div class="code-block" data-lang="bash">
+# Aller dans le répertoire des logs
+cd /var/log
+
+# Lister les logs avec détails et tailles lisibles
+ls -lh
+
+# Trouver les 10 fichiers de log les plus récents
+ls -lt | head -11
+
+# Trouver les 5 fichiers de log les plus volumineux
+ls -lhS | head -6
+
+# Afficher l'arborescence des logs
+tree -h /var/log
+</div><p id="yvmquc_109">Identifiez et notez :</p><ul class="list _bullet" id="yvmquc_110"><li class="list__item" id="yvmquc_111"><p id="yvmquc_114">Le log syst&egrave;me principal (syslog ou messages selon la distribution)</p></li><li class="list__item" id="yvmquc_112"><p id="yvmquc_115">Les logs d'authentification (auth.log)</p></li><li class="list__item" id="yvmquc_113"><p id="yvmquc_116">La taille du log le plus volumineux</p></li></ul></section><section class="chapter"><h3 id="3-2-lire-des-logs-de-fa-on-cibl-e" data-toc="3-2-lire-des-logs-de-fa-on-cibl-e">3.2 Lire des logs de fa&ccedil;on cibl&eacute;e</h3><p id="yvmquc_117">Sans ouvrir de fichier en entier, r&eacute;cup&eacute;rez des informations pr&eacute;cises :</p><div class="code-block" data-lang="bash">
+# Afficher les 20 dernières lignes du log système
+tail -n 20 /var/log/syslog
+# (ou /var/log/messages sur CentOS/RHEL)
+
+# Afficher les 5 premières lignes du fichier d'authentification
+head -n 5 /var/log/auth.log
+</div><aside class="prompt" data-type="note" data-title="" id="yvmquc_119"><p>Il est possible que vous n'ayez pas les permissions pour lire certains fichiers de log sans `sudo`. C'est normal : les logs d'authentification sont restreints pour des raisons de s&eacute;curit&eacute;. Notez simplement les messages d'erreur de permission dans votre compte-rendu.</p></aside></section><section class="chapter"><h3 id="3-3-explorer-les-logs-d-application" data-toc="3-3-explorer-les-logs-d-application">3.3 Explorer les logs d'application</h3><p id="yvmquc_120">Si un r&eacute;pertoire applicatif existe dans <code class="code" id="yvmquc_123">/var/log</code>, explorez-le :</p><div class="code-block" data-lang="bash">
+# Lister les sous-répertoires de /var/log
+ls -d /var/log/*/
+
+# Explorer le répertoire d'un service spécifique
+# (choisir parmi les résultats précédents)
+ls -lh /var/log/nginx/
+# ou
+ls -lh /var/log/apt/
+</div></section></section><section class="chapter"><h2 id="tape-4-cartographie-d-une-application-web" data-toc="tape-4-cartographie-d-une-application-web">&Eacute;tape 4 : Cartographie d'une application web</h2><section class="chapter"><h3 id="4-1-explorer-le-r-pertoire-web" data-toc="4-1-explorer-le-r-pertoire-web">4.1 Explorer le r&eacute;pertoire web</h3><p id="yvmquc_127">L'application web de l'agence est d&eacute;ploy&eacute;e quelque part dans le syst&egrave;me. Par convention, les fichiers web se trouvent dans <code class="code" id="yvmquc_131">/var/www</code>.</p><div class="code-block" data-lang="bash">
+# Aller dans le répertoire web
+cd /var/www
+
+# Afficher l'arborescence complète avec les tailles
+tree -h /var/www
+
+# Lister le contenu avec détails
+ls -lah
+</div><p id="yvmquc_129">Si <code class="code" id="yvmquc_132">/var/www</code> n'existe pas sur votre syst&egrave;me, cr&eacute;ez-le pour la suite de l'exercice :</p><div class="code-block" data-lang="bash">
+# Créer la structure pour simuler un serveur web
+mkdir -p /tmp/simulation-serveur/var/www/html
+mkdir -p /tmp/simulation-serveur/var/www/app-client1
+mkdir -p /tmp/simulation-serveur/var/www/app-client2
+
+# Poursuivre l'exercice dans ce répertoire
+cd /tmp/simulation-serveur
+tree .
+</div></section><section class="chapter"><h3 id="4-2-naviguer-dans-la-structure-de-l-application" data-toc="4-2-naviguer-dans-la-structure-de-l-application">4.2 Naviguer dans la structure de l'application</h3><p id="yvmquc_133">Depuis <code class="code" id="yvmquc_135">/var/www</code> (ou votre r&eacute;pertoire de simulation), r&eacute;alisez les d&eacute;placements suivants en utilisant exclusivement des chemins relatifs et les raccourcis de <code class="code" id="yvmquc_136">cd</code>:</p><div class="code-block" data-lang="bash">
+# Situation de départ : vous êtes dans /var/www
+
+# 1. Aller dans le sous-répertoire html
+cd html
+
+# 2. Vérifier votre position
+pwd
+
+# 3. Remonter d'un niveau
+cd ..
+
+# 4. Aller dans le premier sous-répertoire d'application trouvé
+#    (remplacer nom-appli par le nom réel)
+cd nom-appli
+
+# 5. Revenir dans /var/www en une commande
+cd -
+# ou
+cd ..
+</div></section><section class="chapter"><h3 id="4-3-comparaison-chemins-absolus-vs-relatifs" data-toc="4-3-comparaison-chemins-absolus-vs-relatifs">4.3 Comparaison chemins absolus vs relatifs</h3><p id="yvmquc_137">Depuis <code class="code" id="yvmquc_141">/var/www</code>, effectuez la m&ecirc;me op&eacute;ration (aller dans le log syst&egrave;me) avec les deux types de chemin, et comparez :</p><div class="code-block" data-lang="bash">
+# Avec un chemin relatif : trop de .. nécessaires, peu lisible
+cd ../../var/log    # depuis /var/www, ceci ne fonctionne pas correctement
+# /var/www → .. → /var → .. → / → var/log ?
+# Non : /var/../var/log = /var/log... mais écrire ../../var/log
+# depuis /var/www donne /log (incorrect)
+
+# Avec un chemin absolu : clair et non ambigu
+cd /var/log
+
+# Conclusion : pour naviguer entre branches différentes de l'arbre,
+# le chemin absolu est toujours préférable.
+</div><p id="yvmquc_139">Notez dans votre compte-rendu pourquoi les chemins relatifs sont peu adapt&eacute;s pour naviguer entre <code class="code" id="yvmquc_142">/var/www</code> et <code class="code" id="yvmquc_143">/var/log</code>, et quelle r&egrave;gle professionnelle vous en d&eacute;duisez.</p></section></section><section class="chapter"><h2 id="tape-5-synth-se-et-rapport-d-exploration" data-toc="tape-5-synth-se-et-rapport-d-exploration">&Eacute;tape 5 : Synth&egrave;se et rapport d'exploration</h2><section class="chapter"><h3 id="5-1-produire-la-cartographie-du-serveur" data-toc="5-1-produire-la-cartographie-du-serveur">5.1 Produire la cartographie du serveur</h3><p id="yvmquc_146">En utilisant <code class="code" id="yvmquc_148">tree</code> et <code class="code" id="yvmquc_149">ls</code>, produisez une vue d'ensemble du serveur. Ex&eacute;cutez les commandes suivantes et conservez leurs sorties :</p><div class="code-block" data-lang="bash">
+# Structure de premier niveau du système
+tree -L 1 -d /
+
+# Fichiers de configuration principaux
+ls -lh /etc | grep -v &quot;^d&quot;
+
+# Répertoires de configuration (uniquement les dossiers)
+ls -d /etc/*/
+
+# Vue d'ensemble des logs
+ls -lhS /var/log | head -15
+
+# Structure de configuration Nginx (si disponible)
+tree -L 2 /etc/nginx 2&gt;/dev/null || echo &quot;Nginx non installé&quot;
+
+# Structure web
+tree -h -L 2 /var/www 2&gt;/dev/null || echo &quot;/var/www non disponible&quot;
+</div></section><section class="chapter"><h3 id="5-2-v-rification-des-connaissances-acquises" data-toc="5-2-v-rification-des-connaissances-acquises">5.2 V&eacute;rification des connaissances acquises</h3><p id="yvmquc_150">R&eacute;pondez &agrave; ces questions en utilisant uniquement des commandes Linux, sans aide ext&eacute;rieure :</p><div class="code-block" data-lang="bash">
+# Question 1 : Quel est le shell par défaut de l'utilisateur root ?
+grep &quot;^root&quot; /etc/passwd | cut -d: -f7
+
+# Question 2 : Combien d'utilisateurs ont un répertoire dans /home ?
+ls /home | wc -l
+
+# Question 3 : Quel est le fichier le plus volumineux dans /var/log ?
+ls -lhS /var/log | grep &quot;^-&quot; | head -1
+
+# Question 4 : Depuis /tmp, atteignez /etc en chemin relatif.
+#              Est-ce pratique ? Pourquoi ?
+cd /tmp
+cd ../../etc    # Incorrect : ../../ depuis /tmp = /
+                # /tmp est à un niveau de la racine
+cd ../etc       # Correct : .. depuis /tmp = /, puis etc
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="tape-1-correction" data-toc="tape-1-correction">&Eacute;tape 1 &mdash; Correction</h3><p id="yvmquc_158"><span class="control" id="yvmquc_166">1.1 Prise en main</span></p><div class="code-block" data-lang="bash">
+whoami          # Affiche le nom d'utilisateur (ex: alice, deploy)
+pwd             # Affiche /home/alice ou similaire
+uname -a        # Ex: Linux hostname 5.15.0-91-generic #101-Ubuntu...
+cat /etc/os-release
+# PRETTY_NAME=&quot;Ubuntu 22.04.3 LTS&quot;
+# VERSION_ID=&quot;22.04&quot;
+</div><p id="yvmquc_160"><span class="control" id="yvmquc_167">1.2 Fichiers cach&eacute;s du r&eacute;pertoire personnel</span></p><p id="yvmquc_161">Les fichiers importants typiquement pr&eacute;sents :</p><ul class="list _bullet" id="yvmquc_162"><li class="list__item" id="yvmquc_168"><p id="yvmquc_172"><code class="code" id="yvmquc_173">.bashrc</code>: configuration interactive de Bash (alias, fonctions, variables)</p></li><li class="list__item" id="yvmquc_169"><p id="yvmquc_174"><code class="code" id="yvmquc_175">.bash_history</code>: historique des commandes</p></li><li class="list__item" id="yvmquc_170"><p id="yvmquc_176"><code class="code" id="yvmquc_177">.profile</code>: configuration charg&eacute;e au login</p></li><li class="list__item" id="yvmquc_171"><p id="yvmquc_178"><code class="code" id="yvmquc_179">.ssh/</code>: r&eacute;pertoire des cl&eacute;s et de la configuration SSH</p></li></ul><p id="yvmquc_163"><span class="control" id="yvmquc_180">1.3 Arborescence de premier niveau</span></p><div class="table-wrapper"><table class="wide" id="yvmquc_164"><thead><tr class="ijRowHead" id="yvmquc_181"><th id="yvmquc_187"><p>Cat&eacute;gorie</p></th><th id="yvmquc_188"><p>R&eacute;pertoire</p></th></tr></thead><tbody><tr id="yvmquc_182"><td id="yvmquc_189"><p>Configuration</p></td><td id="yvmquc_190"><p><code class="code" id="yvmquc_191">/etc</code></p></td></tr><tr id="yvmquc_183"><td id="yvmquc_192"><p>Logs applicatifs</p></td><td id="yvmquc_193"><p><code class="code" id="yvmquc_194">/var/log</code></p></td></tr><tr id="yvmquc_184"><td id="yvmquc_195"><p>R&eacute;pertoires utilisateurs</p></td><td id="yvmquc_196"><p><code class="code" id="yvmquc_197">/home</code></p></td></tr><tr id="yvmquc_185"><td id="yvmquc_198"><p>Programmes install&eacute;s</p></td><td id="yvmquc_199"><p><code class="code" id="yvmquc_200">/usr/bin</code></p></td></tr><tr id="yvmquc_186"><td id="yvmquc_201"><p>Fichiers temporaires</p></td><td id="yvmquc_202"><p><code class="code" id="yvmquc_203">/tmp</code></p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="tape-2-correction" data-toc="tape-2-correction">&Eacute;tape 2 &mdash; Correction</h3><p id="yvmquc_204"><span class="control" id="yvmquc_210">2.1 Localisation des fichiers cl&eacute;s</span></p><div class="code-block" data-lang="bash">
+# Résolution de noms locaux
+/etc/hosts
+
+# Liste des utilisateurs
+/etc/passwd
+
+# Variables d'environnement globales
+/etc/environment
+</div><p id="yvmquc_206"><span class="control" id="yvmquc_211">2.2 Navigation entre configuration et logs</span></p><p id="yvmquc_207">Pour revenir dans <code class="code" id="yvmquc_212">/etc/nginx</code> depuis <code class="code" id="yvmquc_213">/var/log/nginx</code>:</p><div class="code-block" data-lang="bash">
+cd -    # Si /etc/nginx était le dernier répertoire visité
+# ou
+cd /etc/nginx   # Chemin absolu, toujours fiable
+</div></section><section class="chapter"><h3 id="tape-3-correction" data-toc="tape-3-correction">&Eacute;tape 3 &mdash; Correction</h3><p id="yvmquc_214"><span class="control" id="yvmquc_220">3.1 Commandes pour les logs les plus r&eacute;cents et volumineux</span></p><div class="code-block" data-lang="bash">
+# 10 fichiers les plus récents
+ls -lt /var/log | head -11
+# head -11 car la première ligne est &quot;total X&quot;
+
+# 5 fichiers les plus volumineux
+ls -lhS /var/log | head -6
+</div><p id="yvmquc_216"><span class="control" id="yvmquc_221">3.2 Erreurs de permission</span></p><p id="yvmquc_217">Si <code class="code" id="yvmquc_222">tail -n 20 /var/log/auth.log</code> retourne : <code class="code" id="yvmquc_223">tail: cannot open '/var/log/auth.log' for reading: Permission denied</code></p><p id="yvmquc_218">C'est normal et attendu. Le fichier <code class="code" id="yvmquc_224">auth.log</code> contient des donn&eacute;es sensibles (tentatives de connexion). Il est accessible uniquement par root. La solution en production : <code class="code" id="yvmquc_225">sudo tail /var/log/auth.log</code>.</p></section><section class="chapter"><h3 id="tape-4-correction" data-toc="tape-4-correction">&Eacute;tape 4 &mdash; Correction</h3><p id="yvmquc_226"><span class="control" id="yvmquc_232">4.3 Chemins absolus vs relatifs entre <code class="code" id="yvmquc_233">/var/www</code> et <code class="code" id="yvmquc_234">/var/log</code></span></p><p id="yvmquc_227">Depuis <code class="code" id="yvmquc_235">/var/www</code>, <code class="code" id="yvmquc_236">cd ../../var/log</code> donne :</p><ul class="list _bullet" id="yvmquc_228"><li class="list__item" id="yvmquc_237"><p id="yvmquc_240"><code class="code" id="yvmquc_241">..</code> depuis <code class="code" id="yvmquc_242">/var/www</code> &rarr; <code class="code" id="yvmquc_243">/var</code></p></li><li class="list__item" id="yvmquc_238"><p id="yvmquc_244"><code class="code" id="yvmquc_245">..</code> depuis <code class="code" id="yvmquc_246">/var</code> &rarr; <code class="code" id="yvmquc_247">/</code></p></li><li class="list__item" id="yvmquc_239"><p id="yvmquc_248">Puis <code class="code" id="yvmquc_249">var/log</code> &rarr; <code class="code" id="yvmquc_250">/var/log</code></p></li></ul><p id="yvmquc_229">Soit <code class="code" id="yvmquc_251">../../var/log</code> = <code class="code" id="yvmquc_252">/var/log</code>. Cela fonctionne dans ce cas particulier, mais c'est peu lisible et fragile. Si le r&eacute;pertoire courant change, le calcul des <code class="code" id="yvmquc_253">..</code> est &agrave; refaire.</p><p id="yvmquc_230"><span class="control" id="yvmquc_254">R&egrave;gle professionnelle</span>: quand vous naviguez entre deux branches diff&eacute;rentes de l'arborescence (par exemple de <code class="code" id="yvmquc_255">/var/www</code> vers <code class="code" id="yvmquc_256">/etc/nginx</code>, ou de <code class="code" id="yvmquc_257">/home/alice</code> vers <code class="code" id="yvmquc_258">/var/log</code>), utilisez toujours un chemin absolu. Les chemins relatifs sont r&eacute;serv&eacute;s aux d&eacute;placements au sein d'un m&ecirc;me projet ou d'une m&ecirc;me branche.</p></section><section class="chapter"><h3 id="tape-5-correction" data-toc="tape-5-correction">&Eacute;tape 5 &mdash; Correction</h3><p id="yvmquc_259"><span class="control" id="yvmquc_262">5.2 R&eacute;ponses aux questions de v&eacute;rification</span></p><div class="code-block" data-lang="bash">
+# 1. Shell par défaut de root
+grep &quot;^root&quot; /etc/passwd | cut -d: -f7
+# Attendu : /bin/bash ou /usr/bin/bash
+
+# 2. Nombre d'utilisateurs avec un répertoire dans /home
+ls /home | wc -l
+# wc -l compte les lignes, chaque ligne étant un utilisateur
+
+# 3. Fichier le plus volumineux dans /var/log
+ls -lhS /var/log | grep &quot;^-&quot; | head -1
+# grep &quot;^-&quot; filtre uniquement les fichiers (pas les répertoires
+# qui commencent par &quot;d&quot;)
+
+# 4. Depuis /tmp, aller dans /etc en relatif
+cd /tmp
+cd ../etc
+# Explication : /tmp est à la racine, donc .. = /,
+# puis etc donne /etc.
+# C'est correct mais peu pratique : taper /etc est plus court
+# et plus lisible que ../etc quand on part de /tmp.
+</div><p id="yvmquc_261"><span class="control" id="yvmquc_263">Bilan de l'&eacute;tape 4</span>: les chemins relatifs sont efficaces quand la relation entre la source et la destination est courte et stable (naviguer dans un projet, acc&eacute;der &agrave; un fichier voisin). Ils deviennent contre-productifs pour les d&eacute;placements entre branches distinctes de l'arborescence : le chemin absolu est alors syst&eacute;matiquement pr&eacute;f&eacute;rable.</p></section></div></div></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-02-02.html" class="navigation-links__prev">Se d&eacute;placer dans l'arborescence</a><a href="module-02-conclusion.html" class="navigation-links__next">Conclusion du module 2</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

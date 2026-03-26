@@ -1,0 +1,198 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.824631"><title>TP : Analyse de logs et pipeline de traitement de donn&eacute;es | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"pr-paration-g-n-rer-le-fichier-de-logs","level":0,"title":"Préparation — Générer le fichier de logs","anchor":"#pr-paration-g-n-rer-le-fichier-de-logs"},{"id":"tape-1-exploration-et-statistiques-g-n-rales","level":0,"title":"Étape 1 : Exploration et statistiques générales","anchor":"#tape-1-exploration-et-statistiques-g-n-rales"},{"id":"tape-2-identifier-les-requ-tes-probl-matiques","level":0,"title":"Étape 2 : Identifier les requêtes problématiques","anchor":"#tape-2-identifier-les-requ-tes-probl-matiques"},{"id":"tape-3-analyse-par-adresse-ip","level":0,"title":"Étape 3 : Analyse par adresse IP","anchor":"#tape-3-analyse-par-adresse-ip"},{"id":"tape-4-g-n-rer-le-rapport-automatis","level":0,"title":"Étape 4 : Générer le rapport automatisé","anchor":"#tape-4-g-n-rer-le-rapport-automatis"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Analyse de logs et pipeline de traitement de donn&eacute;es | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-06-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Analyse de logs et pipeline de traitement de donn&eacute;es | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-06-99-tp.html#webpage",
+    "url": "writerside-documentation/module-06-99-tp.html",
+    "name": "TP : Analyse de logs et pipeline de traitement de donn&eacute;es | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-06-99-TP" data-main-title="TP : Analyse de logs et pipeline de traitement de données" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-06-00.md|Module 6 — Redirections, pipes et flux"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-06-99-TP" id="module-06-99-TP.md">TP : Analyse de logs et pipeline de traitement de données</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="lvmvog_14">Vous venez d'int&eacute;grer l'&eacute;quipe back-end d'une startup qui g&egrave;re une plateforme e-commerce. Votre responsable vous confie une mission urgente : le serveur web a subi une charge inhabituelle la semaine derni&egrave;re, et personne n'a encore analys&eacute; les logs pour comprendre ce qui s'est pass&eacute;.</p><p id="lvmvog_15">Vous disposez d'un fichier <code class="code" id="lvmvog_17">access.log</code> au format Apache/Nginx standard. Votre mission est d'analyser ce fichier enti&egrave;rement en ligne de commande, sans ouvrir d'&eacute;diteur de texte, en utilisant des pipelines, des redirections et les op&eacute;rateurs que vous avez appris dans ce module.</p><p id="lvmvog_16">&Agrave; la fin du TP, vous aurez produit un rapport complet au format texte, g&eacute;n&eacute;r&eacute; automatiquement par vos commandes, et vous aurez identifi&eacute; les patterns suspects dans le trafic.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="lvmvog_18"><li class="list__item" id="lvmvog_19"><p id="lvmvog_24">Construire des pipelines multi-&eacute;tapes pour analyser des donn&eacute;es r&eacute;elles</p></li><li class="list__item" id="lvmvog_20"><p id="lvmvog_25">Utiliser les redirections pour produire des fichiers de rapport</p></li><li class="list__item" id="lvmvog_21"><p id="lvmvog_26">Ma&icirc;triser <code class="code" id="lvmvog_27">xargs</code>, <code class="code" id="lvmvog_28">tee</code>, <code class="code" id="lvmvog_29">awk</code>, <code class="code" id="lvmvog_30">sort</code>, <code class="code" id="lvmvog_31">uniq</code> dans un contexte professionnel</p></li><li class="list__item" id="lvmvog_22"><p id="lvmvog_32">Utiliser les op&eacute;rateurs de contr&ocirc;le pour &eacute;crire un script robuste</p></li><li class="list__item" id="lvmvog_23"><p id="lvmvog_33">Produire un script r&eacute;utilisable de g&eacute;n&eacute;ration de rapport</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="lvmvog_34">90 &agrave; 120 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="lvmvog_35"><li class="list__item" id="lvmvog_37"><p id="lvmvog_41">Avoir suivi les modules 1 &agrave; 6 du cours</p></li><li class="list__item" id="lvmvog_38"><p id="lvmvog_42">Terminal Linux avec bash (version 4+)</p></li><li class="list__item" id="lvmvog_39"><p id="lvmvog_43">Outils disponibles : <code class="code" id="lvmvog_44">awk</code>, <code class="code" id="lvmvog_45">grep</code>, <code class="code" id="lvmvog_46">sort</code>, <code class="code" id="lvmvog_47">uniq</code>, <code class="code" id="lvmvog_48">cut</code>, <code class="code" id="lvmvog_49">wc</code>, <code class="code" id="lvmvog_50">head</code>, <code class="code" id="lvmvog_51">tail</code>, <code class="code" id="lvmvog_52">tee</code>, <code class="code" id="lvmvog_53">xargs</code>, <code class="code" id="lvmvog_54">sed</code>, <code class="code" id="lvmvog_55">curl</code></p></li><li class="list__item" id="lvmvog_40"><p id="lvmvog_56">Droits en &eacute;criture dans le r&eacute;pertoire de travail</p></li></ul></section></section><section class="chapter"><h2 id="pr-paration-g-n-rer-le-fichier-de-logs" data-toc="pr-paration-g-n-rer-le-fichier-de-logs">Pr&eacute;paration &mdash; G&eacute;n&eacute;rer le fichier de logs</h2><p id="lvmvog_57">Avant de commencer l'analyse, vous devez cr&eacute;er le fichier de logs &agrave; analyser. Ex&eacute;cutez le script suivant pour le g&eacute;n&eacute;rer :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Génère un fichier access.log simulé pour le TP
+
+mkdir -p ~/tp-module6 &amp;&amp; cd ~/tp-module6
+
+cat &gt; access.log &lt;&lt; 'ENDOFLOG'
+192.168.1.10 - alice [10/Jan/2025:08:01:02 +0000] &quot;GET /api/products HTTP/1.1&quot; 200 2345
+10.0.0.5 - bob [10/Jan/2025:08:01:15 +0000] &quot;POST /api/login HTTP/1.1&quot; 200 512
+192.168.1.10 - alice [10/Jan/2025:08:02:30 +0000] &quot;GET /api/cart HTTP/1.1&quot; 200 890
+203.0.113.42 - - [10/Jan/2025:08:03:00 +0000] &quot;GET /admin HTTP/1.1&quot; 403 128
+203.0.113.42 - - [10/Jan/2025:08:03:01 +0000] &quot;GET /admin/login HTTP/1.1&quot; 403 128
+203.0.113.42 - - [10/Jan/2025:08:03:02 +0000] &quot;POST /admin/login HTTP/1.1&quot; 401 64
+10.0.0.7 - carol [10/Jan/2025:08:05:00 +0000] &quot;GET /api/orders HTTP/1.1&quot; 200 4521
+198.51.100.8 - - [10/Jan/2025:08:06:10 +0000] &quot;GET /api/unknown HTTP/1.1&quot; 404 64
+192.168.1.10 - alice [10/Jan/2025:08:07:45 +0000] &quot;PUT /api/cart/12 HTTP/1.1&quot; 200 301
+10.0.0.5 - bob [10/Jan/2025:08:08:00 +0000] &quot;GET /api/products HTTP/1.1&quot; 200 2345
+203.0.113.42 - - [10/Jan/2025:08:08:01 +0000] &quot;GET /etc/passwd HTTP/1.1&quot; 404 64
+203.0.113.42 - - [10/Jan/2025:08:08:02 +0000] &quot;GET /.env HTTP/1.1&quot; 404 64
+203.0.113.42 - - [10/Jan/2025:08:08:03 +0000] &quot;GET /wp-admin HTTP/1.1&quot; 404 64
+10.0.0.7 - carol [10/Jan/2025:08:10:00 +0000] &quot;POST /api/orders HTTP/1.1&quot; 201 890
+192.168.1.15 - dave [10/Jan/2025:08:11:00 +0000] &quot;GET /api/products HTTP/1.1&quot; 200 2345
+198.51.100.9 - - [10/Jan/2025:08:12:00 +0000] &quot;GET /api/products HTTP/1.1&quot; 200 2345
+10.0.0.5 - bob [10/Jan/2025:08:13:00 +0000] &quot;DELETE /api/cart/5 HTTP/1.1&quot; 200 64
+192.168.1.10 - alice [10/Jan/2025:08:14:00 +0000] &quot;POST /api/checkout HTTP/1.1&quot; 500 256
+10.0.0.7 - carol [10/Jan/2025:08:15:00 +0000] &quot;GET /api/orders/42 HTTP/1.1&quot; 200 1024
+203.0.113.42 - - [10/Jan/2025:08:16:00 +0000] &quot;GET /phpmyadmin HTTP/1.1&quot; 404 64
+192.168.1.10 - alice [10/Jan/2025:08:17:00 +0000] &quot;POST /api/checkout HTTP/1.1&quot; 500 256
+192.168.1.10 - alice [10/Jan/2025:08:18:00 +0000] &quot;POST /api/checkout HTTP/1.1&quot; 200 890
+10.0.0.5 - bob [10/Jan/2025:08:19:00 +0000] &quot;GET /api/orders HTTP/1.1&quot; 200 3200
+192.168.1.15 - dave [10/Jan/2025:08:20:00 +0000] &quot;POST /api/login HTTP/1.1&quot; 401 64
+192.168.1.15 - dave [10/Jan/2025:08:20:01 +0000] &quot;POST /api/login HTTP/1.1&quot; 401 64
+192.168.1.15 - dave [10/Jan/2025:08:20:02 +0000] &quot;POST /api/login HTTP/1.1&quot; 200 512
+ENDOFLOG
+
+echo &quot;Fichier access.log créé ($(wc -l &lt; access.log) lignes)&quot;
+</div><p id="lvmvog_59">Placez-vous dans le r&eacute;pertoire de travail avant de commencer :</p><div class="code-block" data-lang="bash">
+cd ~/tp-module6
+</div></section><section class="chapter"><h2 id="tape-1-exploration-et-statistiques-g-n-rales" data-toc="tape-1-exploration-et-statistiques-g-n-rales">&Eacute;tape 1 : Exploration et statistiques g&eacute;n&eacute;rales</h2><section class="chapter"><h3 id="1-1-premi-re-exploration" data-toc="1-1-premi-re-exploration">1.1 Premi&egrave;re exploration</h3><p id="lvmvog_65">Avant d'analyser, prenez connaissance du fichier.</p><p id="lvmvog_66">Affichez les 5 premi&egrave;res et les 5 derni&egrave;res lignes du fichier pour comprendre sa structure. Comptez ensuite le nombre total de lignes. Utilisez des redirections pour &eacute;crire les r&eacute;sultats dans un fichier <code class="code" id="lvmvog_69">exploration.txt</code>.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div><aside class="prompt" data-type="tip" data-title="" id="lvmvog_68"><p>Rappelez-vous : `head -5` pour les premi&egrave;res lignes, `tail -5` pour les derni&egrave;res, et `wc -l` pour compter. Utilisez `&gt;&gt;` pour ajouter au m&ecirc;me fichier.</p></aside></section><section class="chapter"><h3 id="1-2-distribution-des-codes-http" data-toc="1-2-distribution-des-codes-http">1.2 Distribution des codes HTTP</h3><p id="lvmvog_70">Le format du log est : <code class="code" id="lvmvog_74">IP - user [date] &quot;METHODE /chemin HTTP/1.1&quot; CODE taille</code></p><p id="lvmvog_71">Le code HTTP est le <span class="control" id="lvmvog_75">9e champ</span> (d&eacute;limiteur : espace).</p><p id="lvmvog_72">Construisez un pipeline qui extrait tous les codes HTTP, les trie, les d&eacute;doublonne, compte les occurrences de chacun, et affiche le r&eacute;sultat du plus fr&eacute;quent au moins fr&eacute;quent. Sauvegardez le r&eacute;sultat dans <code class="code" id="lvmvog_76">codes_http.txt</code> tout en l'affichant &agrave; l'&eacute;cran.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section><section class="chapter"><h3 id="1-3-m-thodes-http-utilis-es" data-toc="1-3-m-thodes-http-utilis-es">1.3 M&eacute;thodes HTTP utilis&eacute;es</h3><p id="lvmvog_77">Extrayez la liste des m&eacute;thodes HTTP (GET, POST, PUT, DELETE...), comptez les occurrences de chacune et affichez-les par ordre d&eacute;croissant. La m&eacute;thode est dans le <span class="control" id="lvmvog_80">7e champ</span>, entre guillemets.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section></section><section class="chapter"><h2 id="tape-2-identifier-les-requ-tes-probl-matiques" data-toc="tape-2-identifier-les-requ-tes-probl-matiques">&Eacute;tape 2 : Identifier les requ&ecirc;tes probl&eacute;matiques</h2><section class="chapter"><h3 id="2-1-filtrer-les-erreurs" data-toc="2-1-filtrer-les-erreurs">2.1 Filtrer les erreurs</h3><p id="lvmvog_83">Cr&eacute;ez deux fichiers distincts :</p><ul class="list _bullet" id="lvmvog_84"><li class="list__item" id="lvmvog_87"><p id="lvmvog_89"><code class="code" id="lvmvog_90">erreurs_client.txt</code>: toutes les requ&ecirc;tes avec un code 4xx</p></li><li class="list__item" id="lvmvog_88"><p id="lvmvog_91"><code class="code" id="lvmvog_92">erreurs_serveur.txt</code>: toutes les requ&ecirc;tes avec un code 5xx</p></li></ul><p id="lvmvog_85">Utilisez <code class="code" id="lvmvog_93">grep</code> avec des expressions r&eacute;guli&egrave;res adapt&eacute;es. Affichez ensuite le nombre de lignes dans chaque fichier.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section><section class="chapter"><h3 id="2-2-analyser-les-404" data-toc="2-2-analyser-les-404">2.2 Analyser les 404</h3><p id="lvmvog_94">Parmi les erreurs 404, certaines sont des tentatives d'intrusion (acc&egrave;s &agrave; <code class="code" id="lvmvog_100">.env</code>, <code class="code" id="lvmvog_101">wp-admin</code>, <code class="code" id="lvmvog_102">phpmyadmin</code>, etc.).</p><p id="lvmvog_95">Construisez un pipeline qui :</p><ul class="list _bullet" id="lvmvog_96"><li class="list__item" id="lvmvog_103"><p id="lvmvog_107">Filtre les lignes avec le code 404</p></li><li class="list__item" id="lvmvog_104"><p id="lvmvog_108">Extrait l'URL demand&eacute;e (champ 7 entre guillemets)</p></li><li class="list__item" id="lvmvog_105"><p id="lvmvog_109">Trie et d&eacute;doublonne</p></li><li class="list__item" id="lvmvog_106"><p id="lvmvog_110">Affiche le r&eacute;sultat dans le terminal ET le sauvegarde dans <code class="code" id="lvmvog_111">urls_404.txt</code></p></li></ul><p id="lvmvog_97">Identifiez ensuite manuellement les URLs suspectes.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section></section><section class="chapter"><h2 id="tape-3-analyse-par-adresse-ip" data-toc="tape-3-analyse-par-adresse-ip">&Eacute;tape 3 : Analyse par adresse IP</h2><section class="chapter"><h3 id="3-1-fr-quence-des-requ-tes-par-ip" data-toc="3-1-fr-quence-des-requ-tes-par-ip">3.1 Fr&eacute;quence des requ&ecirc;tes par IP</h3><p id="lvmvog_115">Construisez un pipeline qui liste les adresses IP par nombre de requ&ecirc;tes d&eacute;croissant. Sauvegardez le r&eacute;sultat dans <code class="code" id="lvmvog_117">top_ips.txt</code>.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section><section class="chapter"><h3 id="3-2-profil-de-l-ip-suspecte" data-toc="3-2-profil-de-l-ip-suspecte">3.2 Profil de l'IP suspecte</h3><p id="lvmvog_118">L'IP <code class="code" id="lvmvog_121">203.0.113.42</code> semble suspecte au vu des &eacute;tapes pr&eacute;c&eacute;dentes.</p><p id="lvmvog_119">Utilisez <code class="code" id="lvmvog_122">grep</code> pour extraire toutes ses requ&ecirc;tes dans un fichier <code class="code" id="lvmvog_123">ip_suspecte.txt</code>. Puis, avec un pipeline s&eacute;par&eacute;, listez les codes HTTP distincts qu'elle a g&eacute;n&eacute;r&eacute;s.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section><section class="chapter"><h3 id="3-3-utiliser-xargs-pour-enrichir-l-analyse" data-toc="3-3-utiliser-xargs-pour-enrichir-l-analyse">3.3 Utiliser xargs pour enrichir l'analyse</h3><p id="lvmvog_124">&Agrave; partir du fichier <code class="code" id="lvmvog_127">top_ips.txt</code>, extrayez les adresses IP avec <code class="code" id="lvmvog_128">awk</code>, puis utilisez <code class="code" id="lvmvog_129">xargs</code> pour afficher, pour chacune, le nombre de requ&ecirc;tes avec un code 200 qu'elle a g&eacute;n&eacute;r&eacute;es.</p><div class="code-block" data-lang="bash">
+# Votre réponse ici
+</div></section></section><section class="chapter"><h2 id="tape-4-g-n-rer-le-rapport-automatis" data-toc="tape-4-g-n-rer-le-rapport-automatis">&Eacute;tape 4 : G&eacute;n&eacute;rer le rapport automatis&eacute;</h2><section class="chapter"><h3 id="4-1-script-de-rapport" data-toc="4-1-script-de-rapport">4.1 Script de rapport</h3><p id="lvmvog_131">Cr&eacute;ez un script <code class="code" id="lvmvog_136">rapport.sh</code> qui g&eacute;n&egrave;re automatiquement un rapport complet. Le script doit :</p><ol class="list _decimal" id="lvmvog_132" type="1"><li class="list__item" id="lvmvog_137"><p id="lvmvog_143">V&eacute;rifier que <code class="code" id="lvmvog_144">access.log</code> existe (<code class="code" id="lvmvog_145">&amp;&amp;</code>/<code class="code" id="lvmvog_146">||</code> et <code class="code" id="lvmvog_147">exit 1</code> si absent)</p></li><li class="list__item" id="lvmvog_138"><p id="lvmvog_148">Cr&eacute;er un r&eacute;pertoire <code class="code" id="lvmvog_149">rapports/</code> s'il n'existe pas</p></li><li class="list__item" id="lvmvog_139"><p id="lvmvog_150">G&eacute;n&eacute;rer un fichier <code class="code" id="lvmvog_151">rapports/rapport_YYYYMMDD_HHMMSS.txt</code></p></li><li class="list__item" id="lvmvog_140"><p id="lvmvog_152">Utiliser <code class="code" id="lvmvog_153">tee</code> pour afficher chaque section &agrave; l'&eacute;cran ET l'&eacute;crire dans le rapport</p></li><li class="list__item" id="lvmvog_141"><p id="lvmvog_154">Inclure les sections : statistiques g&eacute;n&eacute;rales, top 5 IPs, distribution des codes HTTP, URLs suspectes (404 non-standard)</p></li><li class="list__item" id="lvmvog_142"><p id="lvmvog_155">Terminer avec un message de succ&egrave;s indiquant le chemin du rapport</p></li></ol><p id="lvmvog_133">Rendez le script ex&eacute;cutable et testez-le.</p><div class="code-block" data-lang="bash">
+# Créez le fichier rapport.sh ici
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="correction-tape-1-1-exploration" data-toc="correction-tape-1-1-exploration">Correction &eacute;tape 1.1 &mdash; Exploration</h3><div class="code-block" data-lang="bash">
+# Premières et dernières lignes, avec séparateur
+{
+    echo &quot;=== PREMIÈRES LIGNES ===&quot;
+    head -5 access.log
+    echo &quot;&quot;
+    echo &quot;=== DERNIÈRES LIGNES ===&quot;
+    tail -5 access.log
+    echo &quot;&quot;
+    echo &quot;=== TOTAL ===&quot;
+    echo &quot;Nombre de lignes : $(wc -l &lt; access.log)&quot;
+} &gt; exploration.txt
+
+cat exploration.txt
+</div></section><section class="chapter"><h3 id="correction-tape-1-2-codes-http" data-toc="correction-tape-1-2-codes-http">Correction &eacute;tape 1.2 &mdash; Codes HTTP</h3><div class="code-block" data-lang="bash">
+awk '{print $9}' access.log \
+    | sort \
+    | uniq -c \
+    | sort -rn \
+    | tee codes_http.txt
+</div><p id="lvmvog_167">R&eacute;sultat attendu (ordre d&eacute;croissant d'occurrences) :</p><div class="code-block" data-lang="none">
+     11 200
+      7 404
+      3 401
+      2 500
+      1 403
+      1 201
+</div></section><section class="chapter"><h3 id="correction-tape-1-3-m-thodes-http" data-toc="correction-tape-1-3-m-thodes-http">Correction &eacute;tape 1.3 &mdash; M&eacute;thodes HTTP</h3><div class="code-block" data-lang="bash">
+awk '{print $6}' access.log \
+    | tr -d '&quot;' \
+    | sort \
+    | uniq -c \
+    | sort -rn
+</div><p id="lvmvog_170">Note : le champ 6 contient le <code class="code" id="lvmvog_171">&quot;</code> du d&eacute;but de la cha&icirc;ne <code class="code" id="lvmvog_172">&quot;GET</code>. <code class="code" id="lvmvog_173">tr -d '&quot;'</code> supprime les guillemets.</p></section><section class="chapter"><h3 id="correction-tape-2-1-filtrer-les-erreurs" data-toc="correction-tape-2-1-filtrer-les-erreurs">Correction &eacute;tape 2.1 &mdash; Filtrer les erreurs</h3><div class="code-block" data-lang="bash">
+# Erreurs client (4xx)
+grep ' 4[0-9][0-9] ' access.log &gt; erreurs_client.txt \
+    &amp;&amp; echo &quot;Erreurs 4xx : $(wc -l &lt; erreurs_client.txt) lignes&quot;
+
+# Erreurs serveur (5xx)
+grep ' 5[0-9][0-9] ' access.log &gt; erreurs_serveur.txt \
+    &amp;&amp; echo &quot;Erreurs 5xx : $(wc -l &lt; erreurs_serveur.txt) lignes&quot;
+</div></section><section class="chapter"><h3 id="correction-tape-2-2-analyse-des-404" data-toc="correction-tape-2-2-analyse-des-404">Correction &eacute;tape 2.2 &mdash; Analyse des 404</h3><div class="code-block" data-lang="bash">
+grep ' 404 ' access.log \
+    | awk '{print $7}' \
+    | sort \
+    | uniq \
+    | tee urls_404.txt
+</div><p id="lvmvog_176">URLs suspectes identifi&eacute;es : <code class="code" id="lvmvog_177">/.env</code>, <code class="code" id="lvmvog_178">/etc/passwd</code>, <code class="code" id="lvmvog_179">/phpmyadmin</code>, <code class="code" id="lvmvog_180">/wp-admin</code> &mdash; ce sont des tentatives de scan automatis&eacute;.</p></section><section class="chapter"><h3 id="correction-tape-3-1-fr-quence-par-ip" data-toc="correction-tape-3-1-fr-quence-par-ip">Correction &eacute;tape 3.1 &mdash; Fr&eacute;quence par IP</h3><div class="code-block" data-lang="bash">
+awk '{print $1}' access.log \
+    | sort \
+    | uniq -c \
+    | sort -rn \
+    | tee top_ips.txt
+</div></section><section class="chapter"><h3 id="correction-tape-3-2-profil-de-l-ip-suspecte" data-toc="correction-tape-3-2-profil-de-l-ip-suspecte">Correction &eacute;tape 3.2 &mdash; Profil de l'IP suspecte</h3><div class="code-block" data-lang="bash">
+# Extraire toutes les requêtes de l'IP suspecte
+grep &quot;^203.0.113.42&quot; access.log &gt; ip_suspecte.txt
+
+# Lister les codes HTTP distincts
+grep &quot;^203.0.113.42&quot; access.log \
+    | awk '{print $9}' \
+    | sort -u
+</div></section><section class="chapter"><h3 id="correction-tape-3-3-xargs" data-toc="correction-tape-3-3-xargs">Correction &eacute;tape 3.3 &mdash; xargs</h3><div class="code-block" data-lang="bash">
+awk '{print $2}' top_ips.txt \
+    | xargs -I {} sh -c \
+        'echo &quot;{} : $(grep &quot;^{} &quot; access.log | grep &quot; 200 &quot; | wc -l) requêtes OK&quot;'
+</div></section><section class="chapter"><h3 id="correction-tape-4-1-script-de-rapport" data-toc="correction-tape-4-1-script-de-rapport">Correction &eacute;tape 4.1 &mdash; Script de rapport</h3><div class="code-block" data-lang="bash">
+#!/bin/bash
+# rapport.sh — Génère un rapport d'analyse des logs
+
+LOG_FILE=&quot;access.log&quot;
+RAPPORT_DIR=&quot;rapports&quot;
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+RAPPORT=&quot;${RAPPORT_DIR}/rapport_${TIMESTAMP}.txt&quot;
+
+# 1. Vérification du fichier source
+[ -f &quot;$LOG_FILE&quot; ] \
+    || { echo &quot;ERREUR : $LOG_FILE introuvable&quot;; exit 1; }
+
+# 2. Créer le répertoire de rapports
+mkdir -p &quot;$RAPPORT_DIR&quot; \
+    || { echo &quot;ERREUR : impossible de créer $RAPPORT_DIR&quot;; exit 1; }
+
+# Alias pour loguer
+log() { echo &quot;$1&quot; | tee -a &quot;$RAPPORT&quot;; }
+
+log &quot;============================================&quot;
+log &quot;  RAPPORT D'ANALYSE DES LOGS&quot;
+log &quot;  Généré le : $(date '+%d/%m/%Y à %H:%M:%S')&quot;
+log &quot;============================================&quot;
+log &quot;&quot;
+
+# 3. Statistiques générales
+log &quot;--- STATISTIQUES GÉNÉRALES ---&quot;
+log &quot;Total de requêtes : $(wc -l &lt; $LOG_FILE)&quot;
+log &quot;Période : $(head -1 $LOG_FILE | awk '{print $4}' | tr -d '[') \
+→ $(tail -1 $LOG_FILE | awk '{print $4}' | tr -d '[')&quot;
+log &quot;&quot;
+
+# 4. Top 5 IPs
+log &quot;--- TOP 5 ADRESSES IP ---&quot;
+awk '{print $1}' &quot;$LOG_FILE&quot; \
+    | sort | uniq -c | sort -rn | head -5 \
+    | tee -a &quot;$RAPPORT&quot;
+log &quot;&quot;
+
+# 5. Distribution des codes HTTP
+log &quot;--- CODES HTTP ---&quot;
+awk '{print $9}' &quot;$LOG_FILE&quot; \
+    | sort | uniq -c | sort -rn \
+    | tee -a &quot;$RAPPORT&quot;
+log &quot;&quot;
+
+# 6. URLs suspectes (404 sur chemins non-standard)
+log &quot;--- URLS 404 SUSPECTES ---&quot;
+grep ' 404 ' &quot;$LOG_FILE&quot; \
+    | awk '{print $7}' \
+    | grep -vE &quot;^/api/&quot; \
+    | sort | uniq \
+    | tee -a &quot;$RAPPORT&quot;
+log &quot;&quot;
+
+log &quot;============================================&quot;
+log &quot;Rapport généré : $RAPPORT&quot;
+</div><p id="lvmvog_185">Pour utiliser le script :</p><div class="code-block" data-lang="bash">
+chmod +x rapport.sh
+./rapport.sh
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06-03.html" class="navigation-links__prev">Op&eacute;rateurs de contr&ocirc;le, xargs et tee</a><a href="module-06-conclusion.html" class="navigation-links__next">Conclusion du module 6</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

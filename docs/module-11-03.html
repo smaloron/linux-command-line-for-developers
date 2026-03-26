@@ -1,0 +1,481 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.122383"><title>&Eacute;quiper un environnement de d&eacute;veloppement | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="&Eacute;quiper un environnement de d&eacute;veloppement | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-11-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="&Eacute;quiper un environnement de d&eacute;veloppement | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-11-03.html#webpage",
+    "url": "writerside-documentation/module-11-03.html",
+    "name": "&Eacute;quiper un environnement de d&eacute;veloppement | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-11-03" data-main-title="Équiper un environnement de développement" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-11-00.md|Module 11 — Gestion des paquets et des logiciels"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-11-03" id="module-11-03.md">Équiper un environnement de développement</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-msazns_6">Vous venez de recevoir un nouveau serveur ou une nouvelle machine de d&eacute;veloppement. Le syst&egrave;me est l&agrave;, vierge. Par o&ugrave; commencer ? Qu'installer en priorit&eacute; ? Quels outils font partie du socle minimal attendu dans un environnement professionnel de d&eacute;veloppement ?</p><p id="-msazns_7">Cette question revient r&eacute;guli&egrave;rement dans la carri&egrave;re d'un d&eacute;veloppeur : onboarding d'un nouveau collaborateur, cr&eacute;ation d'une image Docker de base, mise en place d'un serveur de CI/CD, provisioning d'un environnement de staging. Avoir une r&eacute;ponse claire et document&eacute;e &agrave; cette question, c'est gagner un temps consid&eacute;rable et &eacute;viter les oublis qui font &quot;&ccedil;a marche sur ma machine&quot;.</p><p id="-msazns_8">Cette partie pr&eacute;sente l'outillage standard attendu dans un contexte professionnel CDA, organis&eacute; par cat&eacute;gorie, avec pour chaque outil les commandes d'installation et une justification de son utilit&eacute;.</p><section class="chapter"><h3 id="utilitaires-syst-me-essentiels" data-toc="utilitaires-syst-me-essentiels">Utilitaires syst&egrave;me essentiels</h3><p id="-msazns_15">Quel est le minimum vital sur un serveur Linux ? Avant m&ecirc;me de penser &agrave; votre stack applicative, certains outils de base rendent le syst&egrave;me utilisable et diagnosable.</p><p id="-msazns_16">Sur Ubuntu/Debian, une installation fra&icirc;che peut manquer de ces utilitaires selon la variante choisie (notamment les images cloud minimales). La s&eacute;quence suivante couvre le socle indispensable :</p><div class="code-block" data-lang="bash">
+sudo apt update &amp;&amp; sudo apt install -y \
+    build-essential \
+    ca-certificates \
+    curl \
+    git \
+    gnupg \
+    htop \
+    jq \
+    less \
+    lsof \
+    net-tools \
+    openssh-client \
+    tree \
+    unzip \
+    vim \
+    wget
+</div><p id="-msazns_18">Voici &agrave; quoi sert chacun de ces outils :</p><p id="-msazns_19"><code class="code" id="-msazns_33">build-essential</code> regroupe les compilateurs C/C++ et les outils de build (gcc, make, etc.) &mdash; indispensable pour compiler certains paquets natifs ou extensions de langages.</p><p id="-msazns_20"><code class="code" id="-msazns_34">ca-certificates</code> fournit les autorit&eacute;s de certification racines &mdash; sans lui, les requ&ecirc;tes HTTPS &eacute;chouent.</p><p id="-msazns_21"><code class="code" id="-msazns_35">curl</code> et <code class="code" id="-msazns_36">wget</code> permettent de faire des requ&ecirc;tes HTTP depuis le terminal &mdash; <code class="code" id="-msazns_37">curl</code> est plus polyvalent, <code class="code" id="-msazns_38">wget</code> plus adapt&eacute; aux t&eacute;l&eacute;chargements.</p><p id="-msazns_22"><code class="code" id="-msazns_39">git</code> est le gestionnaire de versions, pr&eacute;sent dans quasiment tous les workflows de d&eacute;veloppement.</p><p id="-msazns_23"><code class="code" id="-msazns_40">gnupg</code> fournit les outils de chiffrement GPG &mdash; n&eacute;cessaire pour v&eacute;rifier les signatures de paquets et g&eacute;rer les cl&eacute;s.</p><p id="-msazns_24"><code class="code" id="-msazns_41">htop</code> est un moniteur de processus interactif, bien plus lisible que <code class="code" id="-msazns_42">top</code>.</p><p id="-msazns_25"><code class="code" id="-msazns_43">jq</code> manipule le JSON en ligne de commande &mdash; indispensable pour travailler avec des API REST.</p><p id="-msazns_26"><code class="code" id="-msazns_44">lsof</code> (&quot;list open files&quot;) permet d'identifier quel processus utilise un fichier ou un port r&eacute;seau.</p><p id="-msazns_27"><code class="code" id="-msazns_45">net-tools</code> inclut <code class="code" id="-msazns_46">netstat</code> et d'autres outils r&eacute;seau classiques.</p><p id="-msazns_28"><code class="code" id="-msazns_47">tree</code> affiche les arborescences de fa&ccedil;on visuelle.</p><p id="-msazns_29"><code class="code" id="-msazns_48">unzip</code> et les outils d'archive permettent de manipuler les archives courantes.</p><p id="-msazns_30"><code class="code" id="-msazns_49">vim</code> est l'&eacute;diteur en ligne de commande disponible partout.</p><section class="chapter"><h4 id="exemple-pratique-base" data-toc="exemple-pratique-base">Exemple pratique</h4><p id="-msazns_50">V&eacute;rifier rapidement quels outils essentiels sont manquants sur un syst&egrave;me :</p><div class="code-block" data-lang="bash">
+# Script de vérification des outils de base
+TOOLS=&quot;curl wget git jq htop tree vim lsof&quot;
+
+echo &quot;Vérification des outils de base :&quot;
+for tool in $TOOLS; do
+    if command -v &quot;$tool&quot; &amp;&gt;/dev/null; then
+        echo &quot;  [OK] $tool : $(${tool} --version 2&gt;&amp;1 | head -1)&quot;
+    else
+        echo &quot;  [MANQUANT] $tool&quot;
+    fi
+done
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-msazns_52">Le script de v&eacute;rification ci-dessus a une limitation : la commande <code class="code" id="-msazns_54">--version</code> ne fonctionne pas de la m&ecirc;me fa&ccedil;on pour tous les outils (certains utilisent <code class="code" id="-msazns_55">-V</code>, <code class="code" id="-msazns_56">version</code>, ou n'ont pas du tout d'option de version). Modifiez le script pour simplement v&eacute;rifier si l'outil est pr&eacute;sent ou absent, sans chercher &agrave; afficher sa version. Ajoutez &agrave; la fin un compteur : &quot;X outils sur Y sont install&eacute;s.&quot;</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+
+# Vérification de la présence des outils de base
+TOOLS=&quot;curl wget git jq htop tree vim lsof unzip nc&quot;
+
+total=0
+installed=0
+
+echo &quot;=== Vérification de l'environnement ===&quot;
+echo &quot;&quot;
+
+for tool in $TOOLS; do
+    total=$((total + 1))
+    if command -v &quot;$tool&quot; &amp;&gt;/dev/null; then
+        installed=$((installed + 1))
+        echo &quot;  [OK]      $tool&quot;
+    else
+        echo &quot;  [ABSENT]  $tool&quot;
+    fi
+done
+
+echo &quot;&quot;
+echo &quot;${installed} outils sur ${total} sont installés.&quot;
+
+if [ &quot;$installed&quot; -lt &quot;$total&quot; ]; then
+    echo &quot;&quot;
+    echo &quot;Pour installer les outils manquants :&quot;
+    echo &quot;  sudo apt update &amp;&amp; sudo apt install -y &lt;liste&gt;&quot;
+fi
+</div><p id="-msazns_58"><span class="control" id="-msazns_61">Points d'attention</span>:</p><ul class="list _bullet" id="-msazns_59"><li class="list__item" id="-msazns_62"><p id="-msazns_65"><code class="code" id="-msazns_66">command -v</code> est la m&eacute;thode POSIX pour v&eacute;rifier si une commande existe &mdash; plus fiable que <code class="code" id="-msazns_67">which</code> dans les scripts</p></li><li class="list__item" id="-msazns_63"><p id="-msazns_68"><code class="code" id="-msazns_69">$((expression))</code>: syntaxe Bash pour l'arithm&eacute;tique enti&egrave;re</p></li><li class="list__item" id="-msazns_64"><p id="-msazns_70"><code class="code" id="-msazns_71">&amp;&gt;/dev/null</code> redirige stdout et stderr vers le n&eacute;ant pour silencer les sorties</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="docker-et-docker-compose" data-toc="docker-et-docker-compose">Docker et Docker Compose</h3><p id="-msazns_72">Docker est l'outil de conteneurisation incontournable dans le d&eacute;veloppement moderne. Il vous permet de faire tourner n'importe quelle application dans un conteneur isol&eacute;, sans polluer votre syst&egrave;me, et avec la garantie que le comportement sera identique en d&eacute;veloppement et en production.</p><p id="-msazns_73">L'installation de Docker ne se fait pas via les d&eacute;p&ocirc;ts Ubuntu par d&eacute;faut &mdash; la version disponible est souvent trop ancienne. Il faut utiliser le d&eacute;p&ocirc;t officiel Docker.</p><div class="code-block" data-lang="bash">
+# 1. Supprimer les anciennes versions éventuelles
+sudo apt remove -y docker docker.io containerd runc 2&gt;/dev/null || true
+
+# 2. Installer les prérequis
+sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+
+# 3. Ajouter la clé GPG officielle Docker
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+    | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+# 4. Configurer le dépôt
+echo \
+  &quot;deb [arch=$(dpkg --print-architecture) \
+  signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; \
+  | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+# 5. Installer Docker Engine et Docker Compose
+sudo apt update
+sudo apt install -y \
+    docker-ce \
+    docker-ce-cli \
+    containerd.io \
+    docker-buildx-plugin \
+    docker-compose-plugin
+
+# 6. Ajouter l'utilisateur courant au groupe docker
+# (évite de préfixer chaque commande docker avec sudo)
+sudo usermod -aG docker &quot;$USER&quot;
+
+# 7. Activer et démarrer le service
+sudo systemctl enable docker
+sudo systemctl start docker
+</div><aside class="prompt" data-type="note" data-title="" id="-msazns_75"><p>L'ajout au groupe `docker` ne prend effet qu'&agrave; la prochaine connexion. Pour l'activer imm&eacute;diatement dans la session courante sans se d&eacute;connecter : `newgrp docker`</p></aside><div class="code-block" data-lang="bash">
+# Vérification de l'installation
+docker --version
+docker compose version
+
+# Test rapide
+docker run --rm hello-world
+</div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1369.6875 94"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1369.6875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M268,47L272.167,47C276.333,47,284.667,47,290.917,47C297.167,47,301.333,47,304.833,47C308.333,47,311.167,47,312.583,47L314,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M540.406,47L544.573,47C548.74,47,557.073,47,563.323,47C569.573,47,573.74,47,577.24,47C580.74,47,583.573,47,584.99,47L586.406,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M847.516,47L851.682,47C855.849,47,864.182,47,870.432,47C876.682,47,880.849,47,884.349,47C887.849,47,890.682,47,892.099,47L893.516,47"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M1135.922,47L1140.089,47C1144.255,47,1152.589,47,1158.839,47C1165.089,47,1169.255,47,1172.755,47C1176.255,47,1179.089,47,1180.505,47L1181.922,47"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(138, 47)" id="flowchart-A-1109" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Suppression\nancienne version</p></span></div></foreignObject></g></g><g transform="translate(429.203125, 47)" id="flowchart-B-1110" class="node default"><rect height="54" width="222.40625" y="-27" x="-111.203125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-81.203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="162.40625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Dépôt officiel\nDocker</p></span></div></foreignObject></g></g><g transform="translate(718.9609375, 47)" id="flowchart-C-1112" class="node default"><rect height="54" width="257.109375" y="-27" x="-128.5546875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-98.5546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="197.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Installation\nDocker Engine</p></span></div></foreignObject></g></g><g transform="translate(1016.71875, 47)" id="flowchart-D-1114" class="node default"><rect height="54" width="238.40625" y="-27" x="-119.203125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-89.203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="178.40625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ajout au groupe\ndocker</p></span></div></foreignObject></g></g><g transform="translate(1273.8046875, 47)" id="flowchart-E-1116" class="node default"><rect height="54" width="175.765625" y="-27" x="-87.8828125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-57.8828125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="115.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Test hello-world</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-msazns_79">Apr&egrave;s avoir install&eacute; Docker, vous voulez v&eacute;rifier que tout fonctionne correctement sans avoir besoin de <code class="code" id="-msazns_81">sudo</code>. R&eacute;digez une s&eacute;quence de commandes qui : active les droits docker pour la session courante, v&eacute;rifie que vous pouvez lancer un conteneur sans sudo, et affiche les versions de docker et docker compose.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Activer le groupe docker pour la session courante
+newgrp docker
+
+# Vérifier les versions (sans sudo)
+docker --version
+docker compose version
+
+# Lancer un conteneur de test sans sudo
+docker run --rm hello-world
+
+# Si hello-world affiche le message de bienvenue Docker,
+# l'installation est correcte.
+
+# Lister les images téléchargées
+docker images
+
+# Supprimer l'image hello-world (nettoyage)
+docker rmi hello-world
+</div><p id="-msazns_83">Si <code class="code" id="-msazns_85">docker run</code> fonctionne sans <code class="code" id="-msazns_86">sudo</code>, c'est que l'ajout au groupe <code class="code" id="-msazns_87">docker</code> a bien &eacute;t&eacute; pris en compte. Si vous obtenez une erreur de permission, d&eacute;connectez-vous et reconnectez-vous &agrave; la session.</p></div></div></section></section></section><section class="chapter"><h3 id="node-js-python-et-java" data-toc="node-js-python-et-java">Node.js, Python et Java</h3><p id="-msazns_88">Ces trois runtimes couvrent la majorit&eacute; des stacks applicatives rencontr&eacute;es dans un contexte CDA. La m&eacute;thode d'installation varie selon les exigences du projet.</p><section class="chapter"><h4 id="node-js-via-nvm" data-toc="node-js-via-nvm">Node.js via nvm</h4><p id="-msazns_92">Pour le d&eacute;veloppement, nvm est fortement recommand&eacute; (cf. module 11-02). Pour un serveur de production sans besoin de gestion de versions multiples, le d&eacute;p&ocirc;t NodeSource est une alternative directe :</p><div class="code-block" data-lang="bash">
+# Via nvm (recommandé pour le développement)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+    | bash
+source ~/.bashrc
+nvm install --lts
+nvm alias default lts/*
+
+# Via NodeSource (pour un serveur, version fixe)
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+</div></section><section class="chapter"><h4 id="python-via-pyenv" data-toc="python-via-pyenv">Python via pyenv</h4><div class="code-block" data-lang="bash">
+# Installer les dépendances de compilation
+sudo apt install -y \
+    build-essential \
+    libbz2-dev \
+    libffi-dev \
+    liblzma-dev \
+    libreadline-dev \
+    libsqlite3-dev \
+    libssl-dev \
+    zlib1g-dev
+
+# Installer pyenv
+curl https://pyenv.run | bash
+
+# Configurer le PATH (ajouter dans ~/.bashrc)
+export PYENV_ROOT=&quot;$HOME/.pyenv&quot;
+export PATH=&quot;$PYENV_ROOT/bin:$PATH&quot;
+eval &quot;$(pyenv init -)&quot;
+
+source ~/.bashrc
+
+# Installer Python
+pyenv install 3.12.0
+pyenv global 3.12.0
+
+# Vérifier
+python --version
+pip --version
+</div></section><section class="chapter"><h4 id="java-via-sdkman" data-toc="java-via-sdkman">Java via SDKMAN</h4><div class="code-block" data-lang="bash">
+# Installer SDKMAN
+curl -s &quot;https://get.sdkman.io&quot; | bash
+source &quot;$HOME/.sdkman/bin/sdkman-init.sh&quot;
+
+# Installer OpenJDK 21 (LTS)
+sdk install java 21.0.2-open
+
+# Installer les outils de build
+sdk install maven
+sdk install gradle
+
+# Vérifier
+java --version
+mvn --version
+gradle --version
+</div></section></section><section class="chapter"><h3 id="diteurs-et-outils-de-d-veloppement" data-toc="diteurs-et-outils-de-d-veloppement">&Eacute;diteurs et outils de d&eacute;veloppement</h3><section class="chapter"><h4 id="visual-studio-code" data-toc="visual-studio-code">Visual Studio Code</h4><p id="-msazns_99">VS Code n'est pas un &eacute;diteur en ligne de commande, mais son int&eacute;gration avec le terminal en fait un outil central du workflow de d&eacute;veloppement. La commande <code class="code" id="-msazns_101">code</code> permet d'ouvrir VS Code depuis n'importe quel r&eacute;pertoire.</p><div class="code-block" data-lang="bash">
+# Ajouter le dépôt Microsoft
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc \
+    | gpg --dearmor &gt; packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg \
+    /etc/apt/keyrings/packages.microsoft.gpg
+
+echo &quot;deb [arch=amd64,arm64,armhf \
+signed-by=/etc/apt/keyrings/packages.microsoft.gpg] \
+https://packages.microsoft.com/repos/code stable main&quot; \
+    | sudo tee /etc/apt/sources.list.d/vscode.list &gt; /dev/null
+
+sudo apt update
+sudo apt install -y code
+
+# Utilisation depuis le terminal
+code .         # Ouvrir le répertoire courant
+code fichier   # Ouvrir un fichier spécifique
+</div></section><section class="chapter"><h4 id="outils-r-seau-et-diagnostic" data-toc="outils-r-seau-et-diagnostic">Outils r&eacute;seau et diagnostic</h4><div class="code-block" data-lang="bash">
+sudo apt install -y \
+    dnsutils \
+    net-tools \
+    netcat-openbsd \
+    nmap \
+    openssh-client \
+    traceroute
+</div><p id="-msazns_103"><code class="code" id="-msazns_105">dnsutils</code> fournit <code class="code" id="-msazns_106">dig</code> et <code class="code" id="-msazns_107">nslookup</code> pour les requ&ecirc;tes DNS. <code class="code" id="-msazns_108">netcat-openbsd</code> (commande <code class="code" id="-msazns_109">nc</code>) est un outil polyvalent pour tester les ports et les connexions. <code class="code" id="-msazns_110">nmap</code> analyse les ports ouverts d'un h&ocirc;te.</p></section></section><section class="chapter"><h3 id="script-de-provisioning-complet" data-toc="script-de-provisioning-complet">Script de provisioning complet</h3><p id="-msazns_111">Un script de provisioning est un fichier shell qui automatise la mise en place compl&egrave;te d'un environnement. C'est la forme la plus simple d'infrastructure-as-code, et une comp&eacute;tence directement applicable d&egrave;s le premier jour en entreprise.</p><section class="chapter"><h4 id="exemple-pratique-provisioning" data-toc="exemple-pratique-provisioning">Exemple pratique</h4><p id="-msazns_114">Script de provisioning pour un environnement de d&eacute;veloppement web complet sur Ubuntu 22.04 :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup-dev-environment.sh
+# Usage : bash setup-dev-environment.sh
+
+set -euo pipefail
+
+# Couleurs pour les messages
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+log() { echo -e &quot;${GREEN}[INFO]${NC} $1&quot;; }
+warn() { echo -e &quot;${YELLOW}[WARN]${NC} $1&quot;; }
+
+log &quot;=== Mise en place de l'environnement de développement ===&quot;
+
+# ---- Mise à jour du système ----
+log &quot;Mise à jour du système...&quot;
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+# ---- Outils de base ----
+log &quot;Installation des outils de base...&quot;
+sudo apt install -y \
+    build-essential \
+    ca-certificates \
+    curl \
+    git \
+    gnupg \
+    htop \
+    jq \
+    lsof \
+    tree \
+    unzip \
+    vim \
+    wget
+
+# ---- Configuration Git ----
+log &quot;Configuration de Git...&quot;
+git_name=$(git config --global user.name 2&gt;/dev/null || echo &quot;&quot;)
+if [ -z &quot;$git_name&quot; ]; then
+    warn &quot;Git n'est pas configuré. Pensez à exécuter :&quot;
+    warn &quot;  git config --global user.name 'Votre Nom'&quot;
+    warn &quot;  git config --global user.email 'votre@email.com'&quot;
+fi
+
+# ---- Docker ----
+log &quot;Installation de Docker...&quot;
+if ! command -v docker &amp;&gt;/dev/null; then
+    sudo install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+        | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+    echo \
+        &quot;deb [arch=$(dpkg --print-architecture) \
+        signed-by=/etc/apt/keyrings/docker.gpg] \
+        https://download.docker.com/linux/ubuntu \
+        $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; \
+        | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+    sudo apt update
+    sudo apt install -y \
+        docker-ce \
+        docker-ce-cli \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-compose-plugin
+
+    sudo usermod -aG docker &quot;$USER&quot;
+    sudo systemctl enable docker
+    log &quot;Docker installé. Déconnectez-vous pour activer le groupe docker.&quot;
+else
+    log &quot;Docker déjà installé : $(docker --version)&quot;
+fi
+
+# ---- nvm et Node.js ----
+log &quot;Installation de nvm...&quot;
+if [ ! -d &quot;$HOME/.nvm&quot; ]; then
+    curl -o- \
+        https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+        | bash
+
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+    nvm install --lts
+    nvm alias default lts/*
+    log &quot;Node.js installé : $(node --version)&quot;
+else
+    log &quot;nvm déjà installé.&quot;
+fi
+
+# ---- Résumé ----
+log &quot;&quot;
+log &quot;=== Installation terminée ===&quot;
+log &quot;Rechargez votre shell : source ~/.bashrc&quot;
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-msazns_116">Le script de provisioning ci-dessus ne v&eacute;rifie pas si nvm est d&eacute;j&agrave; install&eacute; avant de lancer son script d'installation. Ajoutez une v&eacute;rification similaire &agrave; celle de Docker : si nvm est d&eacute;j&agrave; pr&eacute;sent, afficher la version de Node.js active et passer &agrave; l'&eacute;tape suivante.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Remplacement de la section nvm du script
+
+# ---- nvm et Node.js ----
+log &quot;Vérification de nvm...&quot;
+if [ -d &quot;$HOME/.nvm&quot; ]; then
+    # nvm déjà installé : charger et afficher la version active
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+    if command -v node &amp;&gt;/dev/null; then
+        log &quot;nvm déjà installé. Node.js actif : $(node --version)&quot;
+    else
+        log &quot;nvm présent mais Node.js non installé. Installation LTS...&quot;
+        nvm install --lts
+        nvm alias default lts/*
+    fi
+else
+    log &quot;Installation de nvm...&quot;
+    curl -o- \
+        https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+        | bash
+
+    export NVM_DIR=&quot;$HOME/.nvm&quot;
+    [ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+    nvm install --lts
+    nvm alias default lts/*
+    log &quot;nvm et Node.js installés. Version : $(node --version)&quot;
+fi
+</div><p id="-msazns_119"><span class="control" id="-msazns_122">Principes de scripts de provisioning idempotents</span>:</p><ul class="list _bullet" id="-msazns_120"><li class="list__item" id="-msazns_123"><p id="-msazns_127">Un script est <span class="control" id="-msazns_128">idempotent</span> s'il peut &ecirc;tre ex&eacute;cut&eacute; plusieurs fois sans effets ind&eacute;sirables</p></li><li class="list__item" id="-msazns_124"><p id="-msazns_129">Toujours v&eacute;rifier si un outil est d&eacute;j&agrave; install&eacute; avant de le r&eacute;installer</p></li><li class="list__item" id="-msazns_125"><p id="-msazns_130">Utiliser <code class="code" id="-msazns_131">command -v outil</code> ou <code class="code" id="-msazns_132">[ -d &quot;~/.dossier&quot; ]</code> pour les v&eacute;rifications</p></li><li class="list__item" id="-msazns_126"><p id="-msazns_133">Afficher des messages clairs sur ce qui est fait ou saut&eacute;</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-msazns_134">Vous devez r&eacute;diger un guide d'installation rapide (sous forme de script comment&eacute;) pour un nouveau membre de l'&eacute;quipe qui rejoint le projet. L'environnement cible est Ubuntu 22.04. Le projet utilise une API Node.js (version 20), une base de donn&eacute;es PostgreSQL dans Docker, et des outils de d&eacute;ploiement Kubernetes (<code class="code" id="-msazns_137">kubectl</code>).</p><p id="-msazns_135">R&eacute;digez un script qui installe : les utilitaires de base, Docker, Node.js 20 via nvm, et <code class="code" id="-msazns_138">kubectl</code> (binaire pr&eacute;compil&eacute; depuis le site officiel Kubernetes). Le script doit &ecirc;tre idempotent et afficher un r&eacute;capitulatif des versions install&eacute;es &agrave; la fin.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# setup-projet.sh
+# Mise en place de l'environnement pour le projet XYZ
+# Compatible : Ubuntu 22.04 LTS
+# Usage : bash setup-projet.sh
+
+set -euo pipefail
+
+# ---- Fonctions utilitaires ----
+log()  { echo &quot;[INFO] $1&quot;; }
+warn() { echo &quot;[WARN] $1&quot;; }
+ok()   { echo &quot;[OK]   $1&quot;; }
+
+is_installed() { command -v &quot;$1&quot; &amp;&gt;/dev/null; }
+
+log &quot;===================================================&quot;
+log &quot;  Installation de l'environnement projet XYZ&quot;
+log &quot;===================================================&quot;
+echo &quot;&quot;
+
+# ---- 1. Utilitaires de base ----
+log &quot;1/4 - Installation des utilitaires de base...&quot;
+
+sudo apt update -q
+
+PACKAGES=&quot;build-essential ca-certificates curl git gnupg jq tree unzip wget&quot;
+MISSING=&quot;&quot;
+
+for pkg in $PACKAGES; do
+    if ! dpkg -s &quot;$pkg&quot; &amp;&gt;/dev/null 2&gt;&amp;1; then
+        MISSING=&quot;$MISSING $pkg&quot;
+    fi
+done
+
+if [ -n &quot;$MISSING&quot; ]; then
+    # shellcheck disable=SC2086
+    sudo apt install -y $MISSING
+    ok &quot;Paquets installés :$MISSING&quot;
+else
+    ok &quot;Utilitaires de base déjà installés.&quot;
+fi
+
+# ---- 2. Docker ----
+log &quot;&quot;
+log &quot;2/4 - Installation de Docker...&quot;
+
+if is_installed docker; then
+    ok &quot;Docker déjà installé : $(docker --version)&quot;
+else
+    sudo install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+        | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+    sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+    echo \
+        &quot;deb [arch=$(dpkg --print-architecture) \
+        signed-by=/etc/apt/keyrings/docker.gpg] \
+        https://download.docker.com/linux/ubuntu \
+        $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; \
+        | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+    sudo apt update -q
+    sudo apt install -y \
+        docker-ce \
+        docker-ce-cli \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-compose-plugin
+
+    sudo usermod -aG docker &quot;$USER&quot;
+    sudo systemctl enable docker --quiet
+    sudo systemctl start docker
+
+    ok &quot;Docker installé : $(docker --version)&quot;
+    warn &quot;Déconnectez-vous pour activer le groupe docker.&quot;
+fi
+
+# ---- 3. Node.js 20 via nvm ----
+log &quot;&quot;
+log &quot;3/4 - Installation de Node.js 20 via nvm...&quot;
+
+export NVM_DIR=&quot;$HOME/.nvm&quot;
+
+if [ ! -d &quot;$NVM_DIR&quot; ]; then
+    curl -o- \
+        https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh \
+        | bash
+fi
+
+[ -s &quot;$NVM_DIR/nvm.sh&quot; ] &amp;&amp; \. &quot;$NVM_DIR/nvm.sh&quot;
+
+if nvm list | grep -q &quot;v20&quot;; then
+    nvm use 20 --silent
+    ok &quot;Node.js 20 déjà installé : $(node --version)&quot;
+else
+    nvm install 20
+    nvm alias default 20
+    ok &quot;Node.js installé : $(node --version)&quot;
+fi
+
+# ---- 4. kubectl ----
+log &quot;&quot;
+log &quot;4/4 - Installation de kubectl...&quot;
+
+if is_installed kubectl; then
+    ok &quot;kubectl déjà installé : $(kubectl version --client --short 2&gt;/dev/null)&quot;
+else
+    KUBECTL_VERSION=$(curl -Ls \
+        https://dl.k8s.io/release/stable.txt)
+
+    curl -LO \
+        &quot;https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl&quot;
+
+    sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+    rm kubectl
+
+    ok &quot;kubectl installé : $(kubectl version --client --short 2&gt;/dev/null)&quot;
+fi
+
+# ---- Récapitulatif ----
+echo &quot;&quot;
+log &quot;===================================================&quot;
+log &quot;  Récapitulatif des versions installées&quot;
+log &quot;===================================================&quot;
+echo &quot;  Git         : $(git --version)&quot;
+echo &quot;  Docker      : $(docker --version)&quot;
+echo &quot;  Docker Comp : $(docker compose version)&quot;
+echo &quot;  Node.js     : $(node --version)&quot;
+echo &quot;  npm         : $(npm --version)&quot;
+echo &quot;  kubectl     : $(kubectl version --client --short 2&gt;/dev/null)&quot;
+echo &quot;&quot;
+log &quot;Script terminé. Lancez : source ~/.bashrc&quot;
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-msazns_140">&Eacute;quiper un environnement de d&eacute;veloppement professionnel est un art qui s'acquiert avec l'exp&eacute;rience. L'objectif n'est pas d'installer le plus de choses possible, mais de disposer exactement des outils n&eacute;cessaires au projet, install&eacute;s de fa&ccedil;on propre, document&eacute;e et reproductible.</p><p id="-msazns_141">Un script de provisioning bien &eacute;crit vaut bien plus qu'un long document &quot;Comment configurer son poste&quot; : il est ex&eacute;cutable, versionnable dans Git, et garantit que tous les membres de l'&eacute;quipe travaillent dans le m&ecirc;me environnement. C'est une forme d'infrastructure-as-code accessible imm&eacute;diatement, sans avoir besoin d'apprendre des outils plus complexes comme Ansible ou Terraform.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-11-02.html" class="navigation-links__prev">Installer des logiciels hors gestionnaire de paquets</a><a href="module-11-99-tp.html" class="navigation-links__next">TP : Automatiser la mise en place d'un environnement de d&eacute;veloppement</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

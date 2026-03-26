@@ -1,0 +1,359 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.12217"><title>Commandes r&eacute;seau de base | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Commandes r&eacute;seau de base | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-10-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Commandes r&eacute;seau de base | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-10-01.html#webpage",
+    "url": "writerside-documentation/module-10-01.html",
+    "name": "Commandes r&eacute;seau de base | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-10-01" data-main-title="Commandes réseau de base" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-10-00.md|Module 10 — Réseau"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-10-01" id="module-10-01.md">Commandes réseau de base</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="xkdi49_7">Vous venez de d&eacute;ployer votre application sur un serveur distant, mais elle ne r&eacute;pond pas. Est-ce un probl&egrave;me de code ? De configuration ? De r&eacute;seau ? Avant m&ecirc;me d'ouvrir un &eacute;diteur, vous devez r&eacute;pondre &agrave; une question simple : est-ce que la machine est joignable ? Si elle ne l'est pas, tout le reste est inutile.</p><p id="xkdi49_8">Pensez aux diagnostics d'une voiture en panne. Un bon m&eacute;canicien ne d&eacute;monte pas le moteur avant d'avoir v&eacute;rifi&eacute; s'il y a de l'essence dans le r&eacute;servoir. Il suit une m&eacute;thode : d'abord les v&eacute;rifications de base, puis on remonte la cha&icirc;ne jusqu'&agrave; trouver la panne. Les commandes r&eacute;seau Linux fonctionnent de la m&ecirc;me fa&ccedil;on : on commence par v&eacute;rifier la connectivit&eacute; de base, puis on inspecte la r&eacute;solution DNS, puis on teste les protocoles applicatifs.</p><p id="xkdi49_9">Ce module vous donne ces outils de diagnostic de base, que vous utiliserez dans cet ordre pr&eacute;cis lors de chaque incident r&eacute;seau.</p><section class="chapter"><h3 id="tester-la-connectivit-avec-ping" data-toc="tester-la-connectivit-avec-ping">Tester la connectivit&eacute; avec <code class="code" id="xkdi49_25">ping</code></h3><p id="xkdi49_16">Avez-vous d&eacute;j&agrave; cherch&eacute; &agrave; savoir si quelqu'un &eacute;tait chez lui avant de sonner &agrave; sa porte ? <code class="code" id="xkdi49_26">ping</code> fait exactement cela avec les serveurs. Il envoie des petits paquets de donn&eacute;es et attend une r&eacute;ponse. Si le serveur r&eacute;pond, il est joignable. S'il ne r&eacute;pond pas, le probl&egrave;me est quelque part entre vous et lui.</p><p id="xkdi49_17"><code class="code" id="xkdi49_27">ping</code> utilise le protocole ICMP (Internet Control Message Protocol), un protocole de couche r&eacute;seau distinct de TCP et UDP. Il n'&eacute;tablit pas de connexion &mdash; il envoie juste un signal et attend un &eacute;cho.</p><div class="code-block" data-lang="bash">
+# Envoyer 4 paquets vers un hôte
+ping -c 4 google.com
+
+# Résultat typique
+PING google.com (142.250.74.142) 56(84) bytes of data.
+64 bytes from fra16s52-in-f14.1e100.net: icmp_seq=1 ttl=116 time=12.3 ms
+64 bytes from fra16s52-in-f14.1e100.net: icmp_seq=2 ttl=116 time=11.8 ms
+64 bytes from fra16s52-in-f14.1e100.net: icmp_seq=3 ttl=116 time=12.1 ms
+64 bytes from fra16s52-in-f14.1e100.net: icmp_seq=4 ttl=116 time=12.0 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 11.8/12.0/12.3/0.2 ms
+</div><p id="xkdi49_19">Les informations &agrave; lire dans ce r&eacute;sultat :</p><ul class="list _bullet" id="xkdi49_20"><li class="list__item" id="xkdi49_28"><p id="xkdi49_31"><code class="code" id="xkdi49_32">time=12.3 ms</code>: la latence aller-retour. Sous 50ms c'est excellent, entre 50 et 150ms c'est acceptable pour la plupart des cas, au-del&agrave; cela peut poser des probl&egrave;mes pour des applications temps r&eacute;el.</p></li><li class="list__item" id="xkdi49_29"><p id="xkdi49_33"><code class="code" id="xkdi49_34">0% packet loss</code>: aucun paquet perdu. Des pertes indiquent une connexion instable.</p></li><li class="list__item" id="xkdi49_30"><p id="xkdi49_35">L'adresse IP r&eacute;solue : vous voyez que <code class="code" id="xkdi49_36">google.com</code> s'est r&eacute;solu en <code class="code" id="xkdi49_37">142.250.74.142</code>. Si la r&eacute;solution &eacute;choue, <code class="code" id="xkdi49_38">ping</code> vous le dit.</p></li></ul><div class="code-block" data-lang="bash">
+# Ping toutes les secondes indéfiniment (Ctrl+C pour arrêter)
+ping google.com
+
+# Ping avec un intervalle différent (toutes les 0.2 secondes)
+ping -i 0.2 -c 10 192.168.1.1
+
+# Ping vers une adresse IP directement (contourne le DNS)
+ping 8.8.8.8
+</div><aside class="prompt" data-type="tip" data-title="" id="xkdi49_22"><p id="xkdi49_39"><span class="control" id="xkdi49_40">Note</span>: Certains serveurs bloquent les requ&ecirc;tes ICMP par politique de s&eacute;curit&eacute;. Un <code class="code" id="xkdi49_41">ping</code> sans r&eacute;ponse ne signifie pas forc&eacute;ment que le serveur est &eacute;teint &mdash; il peut simplement ignorer ces requ&ecirc;tes. C'est pourquoi on ne s'arr&ecirc;te pas &agrave; <code class="code" id="xkdi49_42">ping</code> lors d'un diagnostic.</p></aside><section class="chapter"><h4 id="exemple-pratique-ping" data-toc="exemple-pratique-ping">Exemple pratique</h4><p id="xkdi49_43">Sc&eacute;nario : votre application ne peut pas joindre la base de donn&eacute;es PostgreSQL qui tourne sur <code class="code" id="xkdi49_45">db.monserveur.com</code>.</p><div class="code-block" data-lang="bash">
+# Étape 1 : est-ce que la machine répond ?
+ping -c 3 db.monserveur.com
+
+# Si ça répond : le serveur est joignable, le problème est ailleurs
+# Si ça ne répond pas : problème réseau ou ICMP bloqué
+ping -c 3 192.168.1.50   # tester avec l'IP directe
+
+# Étape 2 : est-ce que le DNS fonctionne ?
+dig db.monserveur.com
+# (voir section suivante)
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="xkdi49_46">Votre &eacute;quipe signale que l'application de staging ne r&eacute;pond plus. L'adresse du serveur est <code class="code" id="xkdi49_49">staging.monapp.local</code> (IP : <code class="code" id="xkdi49_50">10.0.1.15</code>).</p><p id="xkdi49_47">En utilisant uniquement <code class="code" id="xkdi49_51">ping</code>, formulez les deux commandes qui permettent de distinguer un probl&egrave;me DNS d'un probl&egrave;me de connectivit&eacute; r&eacute;seau pure. Expliquez ce que chaque r&eacute;sultat possible vous apprend.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Commande 1 : ping via le nom de domaine
+ping -c 3 staging.monapp.local
+
+# Commande 2 : ping via l'adresse IP directe
+ping -c 3 10.0.1.15
+</div><p id="xkdi49_53">L'interpr&eacute;tation des r&eacute;sultats :</p><ul class="list _bullet" id="xkdi49_54"><li class="list__item" id="xkdi49_56"><p id="xkdi49_60"><span class="control" id="xkdi49_61">Les deux &eacute;chouent</span>: probl&egrave;me r&eacute;seau pur entre vous et le serveur. V&eacute;rifiez votre connexion r&eacute;seau, les routes, les &eacute;ventuels pare-feux.</p></li><li class="list__item" id="xkdi49_57"><p id="xkdi49_62"><span class="control" id="xkdi49_63">Le ping IP r&eacute;ussit mais le ping nom &eacute;choue</span>: le serveur est joignable, mais la r&eacute;solution DNS est en panne. V&eacute;rifiez votre serveur DNS, le fichier <code class="code" id="xkdi49_64">/etc/hosts</code>, ou la configuration DNS locale.</p></li><li class="list__item" id="xkdi49_58"><p id="xkdi49_65"><span class="control" id="xkdi49_66">Les deux r&eacute;ussissent</span>: la connectivit&eacute; ICMP fonctionne. Le probl&egrave;me est au niveau applicatif &mdash; v&eacute;rifiez que le service tourne, qu'il &eacute;coute sur le bon port, et que le pare-feu n'en bloque pas l'acc&egrave;s.</p></li><li class="list__item" id="xkdi49_59"><p id="xkdi49_67"><span class="control" id="xkdi49_68">Ping IP r&eacute;ussit mais avec des pertes</span>: connexion instable. Peut provoquer des timeouts dans votre application.</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="tracer-le-chemin-r-seau-avec-traceroute" data-toc="tracer-le-chemin-r-seau-avec-traceroute">Tracer le chemin r&eacute;seau avec <code class="code" id="xkdi49_76">traceroute</code></h3><p id="xkdi49_70"><code class="code" id="xkdi49_77">ping</code> vous dit si une destination est joignable. <code class="code" id="xkdi49_78">traceroute</code> vous dit par o&ugrave; passent vos paquets pour l'atteindre. C'est comme demander un itin&eacute;raire d&eacute;taill&eacute; au lieu de juste savoir si la destination existe.</p><p id="xkdi49_71">Chaque ligne repr&eacute;sente un &quot;saut&quot; (hop) : un routeur interm&eacute;diaire par lequel transite votre trafic. Si <code class="code" id="xkdi49_79">traceroute</code> s'arr&ecirc;te &agrave; un certain saut, c'est l&agrave; que le probl&egrave;me se situe.</p><div class="code-block" data-lang="bash">
+# Tracer le chemin vers une destination
+traceroute google.com
+
+# Résultat typique
+traceroute to google.com (142.250.74.142), 30 hops max, 60 byte packets
+ 1  _gateway (192.168.1.1)  0.543 ms  0.489 ms  0.463 ms
+ 2  10.0.0.1 (10.0.0.1)  2.314 ms  2.287 ms  2.261 ms
+ 3  * * *
+ 4  194.149.160.1  8.421 ms  8.395 ms  8.369 ms
+ 5  72.14.215.165  11.234 ms  10.998 ms  11.102 ms
+ 6  142.250.74.142  12.342 ms  12.312 ms  12.287 ms
+
+# Alternative plus rapide (utilise UDP au lieu d'ICMP)
+tracepath google.com
+</div><p id="xkdi49_73">Les <code class="code" id="xkdi49_80">* * *</code> &agrave; la ligne 3 indiquent que ce routeur ne r&eacute;pond pas aux sondes ICMP &mdash; c'est courant et pas n&eacute;cessairement un probl&egrave;me.</p><div class="code-block" data-lang="bash">
+# Sur certains systèmes, la commande est tracert (Windows)
+# ou mtr pour une version interactive en temps réel
+mtr google.com
+</div></section><section class="chapter"><h3 id="r-solution-dns-avec-dig-et-host" data-toc="r-solution-dns-avec-dig-et-host">R&eacute;solution DNS avec <code class="code" id="xkdi49_89">dig</code> et <code class="code" id="xkdi49_90">host</code></h3><p id="xkdi49_82">Votre application appelle <code class="code" id="xkdi49_91">api.stripe.com</code> mais elle obtient une erreur de connexion. Est-ce que le probl&egrave;me vient du r&eacute;seau, ou de la r&eacute;solution du nom de domaine ? <code class="code" id="xkdi49_92">dig</code> vous donne une r&eacute;ponse pr&eacute;cise.</p><p id="xkdi49_83">DNS (Domain Name System) est l'annuaire t&eacute;l&eacute;phonique d'Internet : il traduit les noms lisibles (<code class="code" id="xkdi49_93">google.com</code>) en adresses IP (<code class="code" id="xkdi49_94">142.250.74.142</code>). Quand cette traduction &eacute;choue ou renvoie une mauvaise adresse, votre application ne peut pas joindre ses d&eacute;pendances.</p><div class="code-block" data-lang="bash">
+# Résoudre un nom de domaine
+dig google.com
+
+# Résultat simplifié
+;; ANSWER SECTION:
+google.com.             300     IN      A       142.250.74.142
+
+# Obtenir uniquement l'adresse IP (+short = résultat concis)
+dig +short google.com
+142.250.74.142
+
+# Interroger un serveur DNS spécifique (ici Google : 8.8.8.8)
+dig @8.8.8.8 google.com
+
+# Chercher un enregistrement MX (mail)
+dig MX gmail.com
+
+# Chercher un enregistrement CNAME (alias)
+dig CNAME www.github.com
+
+# Version simplifiée avec host
+host google.com
+google.com has address 142.250.74.142
+google.com mail is handled by 10 smtp.google.com.
+</div><p id="xkdi49_85">Cas d'usage concrets pour un CDA :</p><ul class="list _bullet" id="xkdi49_86"><li class="list__item" id="xkdi49_95"><p id="xkdi49_98">V&eacute;rifier que votre sous-domaine pointe bien vers le bon serveur apr&egrave;s une modification DNS</p></li><li class="list__item" id="xkdi49_96"><p id="xkdi49_99">Comparer la r&eacute;ponse d'un serveur DNS interne vs externe pour diagnostiquer un split-horizon DNS</p></li><li class="list__item" id="xkdi49_97"><p id="xkdi49_100">V&eacute;rifier les enregistrements MX avant de configurer l'envoi d'emails</p></li></ul><div class="code-block" data-lang="bash">
+# Cas pratique : votre domaine vient d'être configuré
+# Vérifier la propagation DNS depuis différents serveurs
+dig @8.8.8.8 +short monapp.com      # DNS Google
+dig @1.1.1.1 +short monapp.com      # DNS Cloudflare
+dig @208.67.222.222 +short monapp.com # DNS OpenDNS
+
+# Si les réponses diffèrent, la propagation DNS est encore en cours
+</div><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="xkdi49_101">Vous devez configurer un sous-domaine <code class="code" id="xkdi49_105">api.monentreprise.com</code> qui doit pointer vers <code class="code" id="xkdi49_106">192.168.10.50</code>. Apr&egrave;s avoir demand&eacute; au service IT de cr&eacute;er l'entr&eacute;e DNS, vous voulez v&eacute;rifier que la configuration est correcte.</p><p id="xkdi49_102">&Eacute;crivez les commandes <code class="code" id="xkdi49_107">dig</code> qui permettent de :</p><ol class="list _decimal" id="xkdi49_103" type="1"><li class="list__item" id="xkdi49_108"><p id="xkdi49_111">V&eacute;rifier l'enregistrement A du domaine</p></li><li class="list__item" id="xkdi49_109"><p id="xkdi49_112">V&eacute;rifier que le r&eacute;sultat est identique sur le DNS Google et Cloudflare</p></li><li class="list__item" id="xkdi49_110"><p id="xkdi49_113">Trouver quel serveur DNS fait autorit&eacute; pour ce domaine</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Vérifier l'enregistrement A (adresse IPv4)
+dig A api.monentreprise.com
+
+# Version concise pour un script de vérification
+dig +short A api.monentreprise.com
+# Doit afficher : 192.168.10.50
+
+# 2. Vérifier la cohérence sur plusieurs serveurs DNS
+echo &quot;=== DNS Google ===&quot;
+dig @8.8.8.8 +short A api.monentreprise.com
+
+echo &quot;=== DNS Cloudflare ===&quot;
+dig @1.1.1.1 +short A api.monentreprise.com
+
+echo &quot;=== DNS local ===&quot;
+dig +short A api.monentreprise.com
+
+# Si tous affichent la même IP, la propagation est terminée
+
+# 3. Trouver les serveurs DNS faisant autorité (NS records)
+dig NS monentreprise.com
+
+# Puis interroger directement ce serveur autoritaire
+# (remplacer ns1.monentreprise.com par le NS trouvé)
+dig @ns1.monentreprise.com A api.monentreprise.com
+</div><p id="xkdi49_115">Le serveur autoritaire est toujours &agrave; jour en premier. Si lui r&eacute;pond correctement mais que les autres non, c'est que la propagation est en cours (peut prendre jusqu'&agrave; 48h selon le TTL des enregistrements).</p></div></div></section></section></section><section class="chapter"><h3 id="requ-tes-http-avec-curl" data-toc="requ-tes-http-avec-curl">Requ&ecirc;tes HTTP avec <code class="code" id="xkdi49_127">curl</code></h3><p id="xkdi49_118"><code class="code" id="xkdi49_128">curl</code> est probablement l'outil r&eacute;seau que vous utiliserez le plus souvent en tant que d&eacute;veloppeur. Imaginez-le comme un navigateur web en ligne de commande : il peut faire des requ&ecirc;tes HTTP, HTTPS, FTP, et une dizaine d'autres protocoles. Mais contrairement &agrave; un navigateur, il est scriptable, sans interface graphique, et parfait pour tester des APIs.</p><div class="code-block" data-lang="bash">
+# Requête GET simple
+curl https://api.github.com/users/torvalds
+
+# Afficher uniquement les en-têtes de réponse
+curl -I https://google.com
+
+# Télécharger un fichier (output dans un fichier nommé automatiquement)
+curl -O https://releases.example.com/app-v2.1.tar.gz
+
+# Télécharger avec un nom de fichier spécifique
+curl -o mon-fichier.tar.gz https://releases.example.com/app-v2.1.tar.gz
+
+# Mode silencieux : supprimer la barre de progression
+curl -s https://api.example.com/status
+
+# Suivre les redirections (301, 302...)
+curl -L https://bit.ly/raccourci
+</div><p id="xkdi49_120">Pour tester des APIs REST (usage quotidien d'un CDA) :</p><div class="code-block" data-lang="bash">
+# Requête POST avec JSON
+curl -X POST \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;username&quot;: &quot;alice&quot;, &quot;password&quot;: &quot;secret&quot;}' \
+  https://api.monapp.com/auth/login
+
+# Requête POST avec un fichier JSON
+curl -X POST \
+  -H &quot;Content-Type: application/json&quot; \
+  -d @payload.json \
+  https://api.monapp.com/users
+
+# Requête PUT avec authentification Bearer
+curl -X PUT \
+  -H &quot;Authorization: Bearer eyJhbGci...&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;email&quot;: &quot;nouveau@email.com&quot;}' \
+  https://api.monapp.com/users/42
+
+# Requête DELETE
+curl -X DELETE \
+  -H &quot;Authorization: Bearer eyJhbGci...&quot; \
+  https://api.monapp.com/users/42
+
+# Afficher les en-têtes de réponse ET le corps
+curl -v https://api.monapp.com/health
+
+# Mode verbose complet (débogage TLS inclus)
+curl -vvv https://api.monapp.com/health
+</div><p id="xkdi49_122">Combiner <code class="code" id="xkdi49_129">curl</code> avec <code class="code" id="xkdi49_130">jq</code> pour traiter les r&eacute;ponses JSON :</p><div class="code-block" data-lang="bash">
+# Récupérer et formater du JSON
+curl -s https://api.github.com/users/torvalds | jq '.'
+
+# Extraire un champ spécifique
+curl -s https://api.github.com/users/torvalds | jq '.public_repos'
+
+# Itérer sur un tableau
+curl -s https://api.github.com/users/torvalds/repos | \
+  jq '.[].name'
+
+# Filtrer et reformater
+curl -s &quot;https://jsonplaceholder.typicode.com/users&quot; | \
+  jq '.[] | {name: .name, email: .email}'
+</div><div class="code-block" data-lang="bash">
+# Tester un endpoint avec mesure du temps de réponse
+curl -w &quot;\nTemps total: %{time_total}s\nCode HTTP: %{http_code}\n&quot; \
+  -o /dev/null -s \
+  https://api.monapp.com/health
+</div><section class="chapter"><h4 id="exemple-pratique-curl" data-toc="exemple-pratique-curl">Exemple pratique</h4><p id="xkdi49_131">Sc&eacute;nario : vous int&eacute;grez une API de paiement Stripe. Avant d'&eacute;crire du code, vous testez l'authentification et un premier appel depuis le terminal.</p><div class="code-block" data-lang="bash">
+# Tester l'authentification Stripe
+curl https://api.stripe.com/v1/charges \
+  -u sk_test_VOTRE_CLE_API:
+
+# Créer un PaymentIntent de test
+curl https://api.stripe.com/v1/payment_intents \
+  -u sk_test_VOTRE_CLE_API: \
+  -d amount=2000 \
+  -d currency=eur \
+  -d &quot;payment_method_types[]&quot;=card
+
+# Parser la réponse pour récupérer l'ID
+curl -s https://api.stripe.com/v1/payment_intents \
+  -u sk_test_VOTRE_CLE_API: \
+  -d amount=2000 \
+  -d currency=eur \
+  -d &quot;payment_method_types[]&quot;=card | jq '.id'
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="xkdi49_133">Vous d&eacute;veloppez un tableau de bord qui affiche les informations d'un d&eacute;p&ocirc;t GitHub public. Utilisez l'API publique GitHub (<code class="code" id="xkdi49_136">https://api.github.com</code>) pour :</p><ol class="list _decimal" id="xkdi49_134" type="1"><li class="list__item" id="xkdi49_137"><p id="xkdi49_140">R&eacute;cup&eacute;rer les informations du d&eacute;p&ocirc;t <code class="code" id="xkdi49_141">torvalds/linux</code></p></li><li class="list__item" id="xkdi49_138"><p id="xkdi49_142">Extraire uniquement le nombre d'&eacute;toiles (<code class="code" id="xkdi49_143">stargazers_count</code>) et la description</p></li><li class="list__item" id="xkdi49_139"><p id="xkdi49_144">Lister les 5 premiers contributeurs avec leur login et leur nombre de contributions</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Informations complètes du dépôt
+curl -s https://api.github.com/repos/torvalds/linux
+
+# 2. Extraire étoiles et description avec jq
+curl -s https://api.github.com/repos/torvalds/linux | \
+  jq '{
+    stars: .stargazers_count,
+    description: .description
+  }'
+
+# Résultat attendu :
+# {
+#   &quot;stars&quot;: 183000,
+#   &quot;description&quot;: &quot;Linux kernel source tree&quot;
+# }
+
+# 3. Liste des contributeurs (limité à 5)
+curl -s \
+  &quot;https://api.github.com/repos/torvalds/linux/contributors?per_page=5&quot; | \
+  jq '.[] | {login: .login, contributions: .contributions}'
+</div><p id="xkdi49_146">L'option <code class="code" id="xkdi49_148">-s</code> (silent) supprime la barre de progression, ce qui rend la sortie propre pour &ecirc;tre pars&eacute;e par <code class="code" id="xkdi49_149">jq</code>. C'est une bonne pratique syst&eacute;matique quand on combine <code class="code" id="xkdi49_150">curl</code> et <code class="code" id="xkdi49_151">jq</code> dans un script.</p></div></div></section></section></section><section class="chapter"><h3 id="t-l-charger-avec-wget" data-toc="t-l-charger-avec-wget">T&eacute;l&eacute;charger avec <code class="code" id="xkdi49_155">wget</code></h3><p id="xkdi49_153"><code class="code" id="xkdi49_156">wget</code> est une alternative &agrave; <code class="code" id="xkdi49_157">curl</code> sp&eacute;cialis&eacute;e dans le t&eacute;l&eacute;chargement. Il est moins polyvalent que <code class="code" id="xkdi49_158">curl</code> pour les APIs, mais excelle pour t&eacute;l&eacute;charger des fichiers, surtout en mode r&eacute;cursif ou avec reprise automatique.</p><div class="code-block" data-lang="bash">
+# Télécharger un fichier
+wget https://nodejs.org/dist/v20.0.0/node-v20.0.0-linux-x64.tar.xz
+
+# Télécharger en arrière-plan
+wget -b https://releases.example.com/large-file.iso
+
+# Reprendre un téléchargement interrompu
+wget -c https://releases.example.com/large-file.iso
+
+# Télécharger silencieusement (pour les scripts)
+wget -q -O - https://get.docker.com | sh
+
+# Télécharger un site entier (attention : à utiliser avec parcimonie)
+wget -r -l 2 https://docs.example.com
+</div></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="xkdi49_159">Vous rejoignez une &eacute;quipe qui signale un probl&egrave;me sur leur serveur de production. L'application Node.js ne r&eacute;pond plus depuis 10 minutes. Vous avez acc&egrave;s au serveur, qui est &agrave; l'adresse <code class="code" id="xkdi49_164">prod.monapp.com</code> (IP : <code class="code" id="xkdi49_165">203.0.113.42</code>). L'application tourne normalement sur le port <code class="code" id="xkdi49_166">3000</code>, derri&egrave;re un reverse proxy Nginx sur le port <code class="code" id="xkdi49_167">443</code>.</p><p id="xkdi49_160">R&eacute;digez un <span class="control" id="xkdi49_168">script de diagnostic r&eacute;seau</span> bash (<code class="code" id="xkdi49_169">diagnose-network.sh</code>) qui effectue dans l'ordre :</p><ol class="list _decimal" id="xkdi49_161" type="1"><li class="list__item" id="xkdi49_170"><p id="xkdi49_175">V&eacute;rifie que le serveur r&eacute;pond au ping (IP et nom DNS)</p></li><li class="list__item" id="xkdi49_171"><p id="xkdi49_176">Compare la r&eacute;solution DNS locale avec celle de Google (<code class="code" id="xkdi49_177">8.8.8.8</code>)</p></li><li class="list__item" id="xkdi49_172"><p id="xkdi49_178">Teste si le port <code class="code" id="xkdi49_179">443</code> (HTTPS) r&eacute;pond (sans SSH pour l'instant &mdash; utilisez <code class="code" id="xkdi49_180">curl</code>)</p></li><li class="list__item" id="xkdi49_173"><p id="xkdi49_181">Teste le health check de l'application (<code class="code" id="xkdi49_182">/api/health</code>)</p></li><li class="list__item" id="xkdi49_174"><p id="xkdi49_183">Produit un r&eacute;sum&eacute; lisible avec les r&eacute;sultats de chaque test</p></li></ol><p id="xkdi49_162">Le script doit afficher clairement <code class="code" id="xkdi49_184">[OK]</code> ou <code class="code" id="xkdi49_185">[ECHEC]</code> pour chaque v&eacute;rification, et retourner un code de sortie non nul si au moins un test a &eacute;chou&eacute;.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# diagnose-network.sh — Diagnostic réseau d'un serveur de production
+
+set -euo pipefail
+
+HOST=&quot;prod.monapp.com&quot;
+IP=&quot;203.0.113.42&quot;
+HEALTH_URL=&quot;https://${HOST}/api/health&quot;
+FAILURES=0
+
+# Couleurs pour lisibilité
+OK=&quot;[OK]&quot;
+FAIL=&quot;[ECHEC]&quot;
+
+echo &quot;=== Diagnostic réseau : ${HOST} ===&quot;
+echo &quot;Date : $(date)&quot;
+echo &quot;&quot;
+
+# Fonction utilitaire pour afficher le résultat
+check() {
+    local description=&quot;$1&quot;
+    local result=&quot;$2&quot;
+
+    if [ &quot;$result&quot; -eq 0 ]; then
+        echo &quot;${OK} ${description}&quot;
+    else
+        echo &quot;${FAIL} ${description}&quot;
+        FAILURES=$((FAILURES + 1))
+    fi
+}
+
+# Étape 1 : ping sur le nom DNS
+echo &quot;--- Test de connectivité ---&quot;
+ping -c 3 -q &quot;${HOST}&quot; &gt; /dev/null 2&gt;&amp;1
+check &quot;Ping DNS (${HOST})&quot; $?
+
+# Ping sur l'IP directe
+ping -c 3 -q &quot;${IP}&quot; &gt; /dev/null 2&gt;&amp;1
+check &quot;Ping IP (${IP})&quot; $?
+
+# Étape 2 : comparaison DNS local vs Google
+echo &quot;&quot;
+echo &quot;--- Résolution DNS ---&quot;
+DNS_LOCAL=$(dig +short A &quot;${HOST}&quot; 2&gt;/dev/null | head -1)
+DNS_GOOGLE=$(dig @8.8.8.8 +short A &quot;${HOST}&quot; 2&gt;/dev/null | head -1)
+
+echo &quot;DNS local : ${DNS_LOCAL:-non résolu}&quot;
+echo &quot;DNS Google (8.8.8.8) : ${DNS_GOOGLE:-non résolu}&quot;
+
+if [ &quot;${DNS_LOCAL}&quot; = &quot;${DNS_GOOGLE}&quot; ] &amp;&amp; [ -n &quot;${DNS_LOCAL}&quot; ]; then
+    echo &quot;${OK} DNS cohérent entre local et Google&quot;
+elif [ -z &quot;${DNS_LOCAL}&quot; ]; then
+    echo &quot;${FAIL} DNS local ne résout pas ${HOST}&quot;
+    FAILURES=$((FAILURES + 1))
+else
+    echo &quot;${FAIL} DNS incohérent : local=${DNS_LOCAL}, Google=${DNS_GOOGLE}&quot;
+    FAILURES=$((FAILURES + 1))
+fi
+
+# Étape 3 : test du port 443 (HTTPS)
+echo &quot;&quot;
+echo &quot;--- Test des ports ---&quot;
+HTTP_CODE=$(curl -s -o /dev/null -w &quot;%{http_code}&quot; \
+    --connect-timeout 5 \
+    -L &quot;https://${HOST}&quot; 2&gt;/dev/null || echo &quot;000&quot;)
+if [ &quot;${HTTP_CODE}&quot; != &quot;000&quot; ]; then
+    echo &quot;${OK} Port 443 HTTPS répond (code HTTP : ${HTTP_CODE})&quot;
+else
+    echo &quot;${FAIL} Port 443 HTTPS ne répond pas&quot;
+    FAILURES=$((FAILURES + 1))
+fi
+
+# Étape 4 : health check de l'application
+echo &quot;&quot;
+echo &quot;--- Test applicatif ---&quot;
+HEALTH_RESPONSE=$(curl -s --connect-timeout 5 \
+    -w &quot;\n%{http_code}&quot; \
+    &quot;${HEALTH_URL}&quot; 2&gt;/dev/null || echo -e &quot;\n000&quot;)
+
+HEALTH_CODE=$(echo &quot;${HEALTH_RESPONSE}&quot; | tail -1)
+HEALTH_BODY=$(echo &quot;${HEALTH_RESPONSE}&quot; | head -n -1)
+
+if [ &quot;${HEALTH_CODE}&quot; = &quot;200&quot; ]; then
+    echo &quot;${OK} Health check répond (200)&quot;
+    echo &quot;Corps de la réponse : ${HEALTH_BODY}&quot;
+else
+    echo &quot;${FAIL} Health check échoue (code : ${HEALTH_CODE})&quot;
+    FAILURES=$((FAILURES + 1))
+fi
+
+# Étape 5 : résumé
+echo &quot;&quot;
+echo &quot;=== RÉSUMÉ ===&quot;
+if [ &quot;${FAILURES}&quot; -eq 0 ]; then
+    echo &quot;Tous les tests sont passés. Le problème est probablement&quot;
+    echo &quot;applicatif (logs, processus, mémoire).&quot;
+    exit 0
+else
+    echo &quot;${FAILURES} test(s) en échec.&quot;
+    echo &quot;Commencer par résoudre les échecs dans l'ordre listés&quot;
+    echo &quot;ci-dessus.&quot;
+    exit 1
+fi
+</div><p id="xkdi49_187">Ce script illustre plusieurs bonnes pratiques : <code class="code" id="xkdi49_188">set -euo pipefail</code> pour la robustesse, une fonction utilitaire pour &eacute;viter la r&eacute;p&eacute;tition, un compteur d'&eacute;checs pour le code de retour, et des s&eacute;parations visuelles pour la lisibilit&eacute;. En production, on pourrait l'enrichir en envoyant les r&eacute;sultats vers un syst&egrave;me de monitoring ou de notification.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="xkdi49_189">Cette partie vous a donn&eacute; les quatre outils fondamentaux du diagnostic r&eacute;seau en ligne de commande. <code class="code" id="xkdi49_191">ping</code> pour la connectivit&eacute; de base, <code class="code" id="xkdi49_192">dig</code> pour la r&eacute;solution DNS, <code class="code" id="xkdi49_193">traceroute</code> pour tracer les chemins r&eacute;seau, et <code class="code" id="xkdi49_194">curl</code> pour tester les protocoles applicatifs.</p><p id="xkdi49_190">La m&eacute;thode est aussi importante que les outils : on progresse toujours du bas de la pile r&eacute;seau vers le haut. On v&eacute;rifie d'abord si la machine r&eacute;pond (couche r&eacute;seau), puis si le DNS fonctionne (couche r&eacute;solution), puis si les ports sont ouverts (couche transport), puis si l'application r&eacute;pond correctement (couche applicative). Cette approche syst&eacute;matique &eacute;vite de passer des heures &agrave; chercher un bug dans le code alors que le probl&egrave;me vient d'un enregistrement DNS mal configur&eacute;.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-10-00.html" class="navigation-links__prev">Module 10 &mdash; R&eacute;seau</a><a href="module-10-02.html" class="navigation-links__next">Ports et connexions</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

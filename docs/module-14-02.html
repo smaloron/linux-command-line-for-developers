@@ -1,0 +1,453 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.742216"><title>Partie 2 &mdash; Structures de contr&ocirc;le et boucles | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final-de-partie","level":0,"title":"Exercice final de partie","anchor":"#exercice-final-de-partie"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Structures de contr&ocirc;le et boucles | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-14-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Structures de contr&ocirc;le et boucles | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-14-02.html#webpage",
+    "url": "writerside-documentation/module-14-02.html",
+    "name": "Partie 2 &mdash; Structures de contr&ocirc;le et boucles | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-14-02" data-main-title="Partie 2 — Structures de contrôle et boucles" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-14-00.md|Module 14 — Scripting Bash"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-14-02" id="module-14-02.md">Partie 2 — Structures de contrôle et boucles</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="l8v80s_6">Un script qui ex&eacute;cute toujours les m&ecirc;mes commandes dans le m&ecirc;me ordre, sans jamais s'adapter &agrave; la situation, n'est pas bien plus utile qu'un alias. Ce qui rend un script vraiment puissant, c'est sa capacit&eacute; &agrave; prendre des d&eacute;cisions : &quot;si cette condition est vraie, fais ceci ; sinon, fais cela&quot;. Et sa capacit&eacute; &agrave; r&eacute;p&eacute;ter une action sur une collection de donn&eacute;es, qu'il y ait dix &eacute;l&eacute;ments ou dix mille.</p><p id="l8v80s_7">Pensez &agrave; un agent de s&eacute;curit&eacute; &agrave; l'entr&eacute;e d'un b&acirc;timent. Il ne laisse pas entrer tout le monde aveugl&eacute;ment &mdash; il v&eacute;rifie chaque badge. S'il est valide, il laisse passer ; s'il est expir&eacute;, il refuse. Et il fait cette v&eacute;rification pour chaque personne qui se pr&eacute;sente, autant de fois que n&eacute;cessaire. Vos scripts Bash peuvent faire exactement la m&ecirc;me chose : v&eacute;rifier des conditions, filtrer des fichiers, traiter chaque ligne d'un fichier de logs.</p><p id="l8v80s_8">Ma&icirc;triser les structures de contr&ocirc;le et les boucles vous permettra d'&eacute;crire des scripts capables de s'adapter &agrave; leur environnement et de traiter des volumes de donn&eacute;es variables &mdash; deux qualit&eacute;s indispensables dans un contexte professionnel.</p><section class="chapter"><h3 id="les-conditions-avec-if" data-toc="les-conditions-avec-if">Les conditions avec <code class="code" id="l8v80s_36">if</code></h3><p id="l8v80s_13">La structure <code class="code" id="l8v80s_37">if</code> est le c&oelig;ur de la prise de d&eacute;cision en Bash. Sa syntaxe peut para&icirc;tre d&eacute;routante au premier abord, notamment l'utilisation des crochets et le mot-cl&eacute; <code class="code" id="l8v80s_38">fi</code> (if &agrave; l'envers) qui ferme le bloc.</p><p id="l8v80s_14"><span class="control" id="l8v80s_39">Syntaxe de base</span></p><div class="code-block" data-lang="bash">
+if [ condition ]; then
+    # commandes si condition vraie
+elif [ autre_condition ]; then
+    # commandes si autre_condition vraie
+else
+    # commandes si aucune condition vraie
+fi
+</div><p id="l8v80s_16">Les crochets <code class="code" id="l8v80s_40">[ ]</code> sont en r&eacute;alit&eacute; une commande (alias de <code class="code" id="l8v80s_41">test</code>). Le r&eacute;sultat de cette commande &mdash; succ&egrave;s (0) ou &eacute;chec (non-0) &mdash; d&eacute;termine la branche emprunt&eacute;e.</p><p id="l8v80s_17"><span class="control" id="l8v80s_42">Tests sur les fichiers et r&eacute;pertoires</span></p><div class="code-block" data-lang="bash">
+fichier=&quot;/etc/nginx/nginx.conf&quot;
+
+if [ -f &quot;$fichier&quot; ]; then
+    echo &quot;Le fichier existe&quot;
+fi
+
+if [ -d &quot;/var/log&quot; ]; then
+    echo &quot;Le répertoire existe&quot;
+fi
+
+if [ -r &quot;$fichier&quot; ]; then
+    echo &quot;Le fichier est lisible&quot;
+fi
+
+if [ -x &quot;/usr/bin/node&quot; ]; then
+    echo &quot;Node.js est installé&quot;
+fi
+
+if [ -s &quot;$fichier&quot; ]; then
+    echo &quot;Le fichier n'est pas vide&quot;
+fi
+</div><p id="l8v80s_19">Tableau des tests fichiers les plus utiles :</p><div class="table-wrapper"><table class="wide" id="l8v80s_20"><thead><tr class="ijRowHead" id="l8v80s_43"><th id="l8v80s_52"><p>Test</p></th><th id="l8v80s_53"><p>Signification</p></th></tr></thead><tbody><tr id="l8v80s_44"><td id="l8v80s_54"><p><code class="code" id="l8v80s_56">-f</code></p></td><td id="l8v80s_55"><p>Existe et est un fichier ordinaire</p></td></tr><tr id="l8v80s_45"><td id="l8v80s_57"><p><code class="code" id="l8v80s_59">-d</code></p></td><td id="l8v80s_58"><p>Existe et est un r&eacute;pertoire</p></td></tr><tr id="l8v80s_46"><td id="l8v80s_60"><p><code class="code" id="l8v80s_62">-e</code></p></td><td id="l8v80s_61"><p>Existe (fichier, r&eacute;pertoire ou autre)</p></td></tr><tr id="l8v80s_47"><td id="l8v80s_63"><p><code class="code" id="l8v80s_65">-r</code></p></td><td id="l8v80s_64"><p>Existe et est lisible</p></td></tr><tr id="l8v80s_48"><td id="l8v80s_66"><p><code class="code" id="l8v80s_68">-w</code></p></td><td id="l8v80s_67"><p>Existe et est inscriptible</p></td></tr><tr id="l8v80s_49"><td id="l8v80s_69"><p><code class="code" id="l8v80s_71">-x</code></p></td><td id="l8v80s_70"><p>Existe et est ex&eacute;cutable</p></td></tr><tr id="l8v80s_50"><td id="l8v80s_72"><p><code class="code" id="l8v80s_74">-s</code></p></td><td id="l8v80s_73"><p>Existe et n'est pas vide (size &gt; 0)</p></td></tr><tr id="l8v80s_51"><td id="l8v80s_75"><p><code class="code" id="l8v80s_77">-L</code></p></td><td id="l8v80s_76"><p>Est un lien symbolique</p></td></tr></tbody></table></div><p id="l8v80s_21"><span class="control" id="l8v80s_78">Tests sur les cha&icirc;nes de caract&egrave;res</span></p><div class="code-block" data-lang="bash">
+nom=&quot;&quot;
+langue=&quot;fr&quot;
+
+if [ -z &quot;$nom&quot; ]; then
+    echo &quot;La variable nom est vide&quot;
+fi
+
+if [ -n &quot;$langue&quot; ]; then
+    echo &quot;La variable langue contient une valeur&quot;
+fi
+
+if [ &quot;$langue&quot; = &quot;fr&quot; ]; then
+    echo &quot;Langue française détectée&quot;
+fi
+
+if [ &quot;$langue&quot; != &quot;en&quot; ]; then
+    echo &quot;Ce n'est pas l'anglais&quot;
+fi
+</div><p id="l8v80s_23"><span class="control" id="l8v80s_79">Tests num&eacute;riques</span></p><div class="code-block" data-lang="bash">
+age=25
+seuil=18
+
+if [ &quot;$age&quot; -ge &quot;$seuil&quot; ]; then
+    echo &quot;Accès autorisé&quot;
+fi
+
+if [ &quot;$age&quot; -lt 0 ]; then
+    echo &quot;Valeur impossible&quot;
+fi
+</div><p id="l8v80s_25">Tableau des op&eacute;rateurs num&eacute;riques :</p><div class="table-wrapper"><table class="wide" id="l8v80s_26"><thead><tr class="ijRowHead" id="l8v80s_80"><th id="l8v80s_87"><p>Op&eacute;rateur</p></th><th id="l8v80s_88"><p>Signification</p></th></tr></thead><tbody><tr id="l8v80s_81"><td id="l8v80s_89"><p><code class="code" id="l8v80s_91">-eq</code></p></td><td id="l8v80s_90"><p>&Eacute;gal &agrave;</p></td></tr><tr id="l8v80s_82"><td id="l8v80s_92"><p><code class="code" id="l8v80s_94">-ne</code></p></td><td id="l8v80s_93"><p>Diff&eacute;rent de</p></td></tr><tr id="l8v80s_83"><td id="l8v80s_95"><p><code class="code" id="l8v80s_97">-lt</code></p></td><td id="l8v80s_96"><p>Inf&eacute;rieur &agrave;</p></td></tr><tr id="l8v80s_84"><td id="l8v80s_98"><p><code class="code" id="l8v80s_100">-le</code></p></td><td id="l8v80s_99"><p>Inf&eacute;rieur ou &eacute;gal &agrave;</p></td></tr><tr id="l8v80s_85"><td id="l8v80s_101"><p><code class="code" id="l8v80s_103">-gt</code></p></td><td id="l8v80s_102"><p>Sup&eacute;rieur &agrave;</p></td></tr><tr id="l8v80s_86"><td id="l8v80s_104"><p><code class="code" id="l8v80s_106">-ge</code></p></td><td id="l8v80s_105"><p>Sup&eacute;rieur ou &eacute;gal &agrave;</p></td></tr></tbody></table></div><p id="l8v80s_27"><span class="control" id="l8v80s_107">Double crochet <code class="code" id="l8v80s_108">[[ ]]</code>: la version am&eacute;lior&eacute;e</span></p><p id="l8v80s_28">La syntaxe <code class="code" id="l8v80s_109">[[ ]]</code> est une extension Bash plus puissante et plus s&ucirc;re que <code class="code" id="l8v80s_110">[ ]</code>:</p><div class="code-block" data-lang="bash">
+fichier=&quot;rapport.pdf&quot;
+
+# Correspondance de pattern (globbing)
+if [[ &quot;$fichier&quot; == *.pdf ]]; then
+    echo &quot;C'est un PDF&quot;
+fi
+
+# Expressions régulières
+if [[ &quot;$fichier&quot; =~ ^rapport ]]; then
+    echo &quot;Le nom commence par 'rapport'&quot;
+fi
+
+# Combinaisons logiques sans guillemets
+if [[ -f &quot;$fichier&quot; &amp;&amp; -r &quot;$fichier&quot; ]]; then
+    echo &quot;Le fichier existe et est lisible&quot;
+fi
+
+if [[ &quot;$1&quot; == &quot;start&quot; || &quot;$1&quot; == &quot;stop&quot; ]]; then
+    echo &quot;Commande valide&quot;
+fi
+</div><p id="l8v80s_30"><span class="control" id="l8v80s_111">Le <code class="code" id="l8v80s_112">case</code>: branchement multiple &eacute;l&eacute;gant</span></p><p id="l8v80s_31">Quand vous avez de nombreuses valeurs possibles &agrave; tester pour une m&ecirc;me variable, <code class="code" id="l8v80s_113">case</code> est bien plus lisible qu'une s&eacute;rie de <code class="code" id="l8v80s_114">if/elif</code>:</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# service_manager.sh
+# Gère un service en fonction de la commande passée en argument
+
+action=&quot;$1&quot;
+
+case &quot;$action&quot; in
+    start)
+        echo &quot;Démarrage du service...&quot;
+        systemctl start mon-service
+        ;;
+    stop)
+        echo &quot;Arrêt du service...&quot;
+        systemctl stop mon-service
+        ;;
+    restart)
+        echo &quot;Redémarrage du service...&quot;
+        systemctl restart mon-service
+        ;;
+    status)
+        systemctl status mon-service
+        ;;
+    *)
+        echo &quot;Usage : $0 {start|stop|restart|status}&quot;
+        exit 1
+        ;;
+esac
+</div><p id="l8v80s_33">Le <code class="code" id="l8v80s_115">*)</code> est le cas par d&eacute;faut (&eacute;quivalent du <code class="code" id="l8v80s_116">else</code>). Chaque branche se termine par <code class="code" id="l8v80s_117">;;</code>.</p><section class="chapter"><h4 id="exemple-pratique-3" data-toc="exemple-pratique-3">Exemple pratique</h4><p id="l8v80s_118">Un script qui v&eacute;rifie la validit&eacute; des arguments avant toute op&eacute;ration &mdash; une bonne pratique universelle :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy_check.sh
+# Vérifie l'environnement avant un déploiement
+
+ENV=&quot;$1&quot;
+CONFIG_FILE=&quot;config/${ENV}.env&quot;
+
+# Vérifier l'argument
+if [ -z &quot;$ENV&quot; ]; then
+    echo &quot;Erreur : Environnement non spécifié&quot;
+    echo &quot;Usage : $0 {staging|production}&quot;
+    exit 1
+fi
+
+# Vérifier que l'environnement est valide
+case &quot;$ENV&quot; in
+    staging|production)
+        echo &quot;Environnement : ${ENV}&quot;
+        ;;
+    *)
+        echo &quot;Erreur : Environnement inconnu '${ENV}'&quot;
+        echo &quot;Valeurs acceptées : staging, production&quot;
+        exit 1
+        ;;
+esac
+
+# Vérifier que le fichier de configuration existe
+if [ ! -f &quot;$CONFIG_FILE&quot; ]; then
+    echo &quot;Erreur : Fichier de configuration manquant&quot;
+    echo &quot;Attendu : ${CONFIG_FILE}&quot;
+    exit 1
+fi
+
+echo &quot;Vérifications réussies. Déploiement autorisé.&quot;
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="l8v80s_120">&Eacute;crivez un script <code class="code" id="l8v80s_123">check_disk.sh</code> qui v&eacute;rifie l'utilisation du disque sur la partition racine (<code class="code" id="l8v80s_124">/</code>). Le script doit :</p><ul class="list _bullet" id="l8v80s_121"><li class="list__item" id="l8v80s_125"><p id="l8v80s_128">R&eacute;cup&eacute;rer le pourcentage d'utilisation (sans le <code class="code" id="l8v80s_129">%</code>)</p></li><li class="list__item" id="l8v80s_126"><p id="l8v80s_130">Afficher un message adapt&eacute; selon le niveau :</p><ul class="list _bullet" id="l8v80s_131"><li class="list__item" id="l8v80s_132"><p id="l8v80s_135">En dessous de 70 % : &quot;Espace disque : OK (XX%)&quot;</p></li><li class="list__item" id="l8v80s_133"><p id="l8v80s_136">Entre 70 % et 89 % : &quot;Attention : espace disque &agrave; XX%&quot;</p></li><li class="list__item" id="l8v80s_134"><p id="l8v80s_137">90 % et plus : &quot;CRITIQUE : disque presque plein (XX%)&quot;</p></li></ul></li><li class="list__item" id="l8v80s_127"><p id="l8v80s_138">Quitter avec le code 0 si OK, 1 si attention, 2 si critique</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# check_disk.sh
+# Vérifie l'utilisation du disque et retourne un code approprié
+
+# Récupérer le pourcentage d'utilisation de /
+# df retourne quelque chose comme &quot;44%&quot;, on supprime le %
+usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+
+echo &quot;Utilisation du disque : ${usage}%&quot;
+
+if [ &quot;$usage&quot; -ge 90 ]; then
+    echo &quot;CRITIQUE : disque presque plein (${usage}%)&quot;
+    exit 2
+elif [ &quot;$usage&quot; -ge 70 ]; then
+    echo &quot;Attention : espace disque à ${usage}%&quot;
+    exit 1
+else
+    echo &quot;Espace disque : OK (${usage}%)&quot;
+    exit 0
+fi
+</div><p id="l8v80s_140"><span class="control" id="l8v80s_143">Points cl&eacute;s de la correction :</span></p><ul class="list _bullet" id="l8v80s_141"><li class="list__item" id="l8v80s_144"><p id="l8v80s_148"><code class="code" id="l8v80s_149">awk 'NR==2 {print $5}'</code>: prend la 2e ligne (donn&eacute;es) et extrait la 5e colonne (pourcentage)</p></li><li class="list__item" id="l8v80s_145"><p id="l8v80s_150"><code class="code" id="l8v80s_151">tr -d '%'</code>: supprime le caract&egrave;re <code class="code" id="l8v80s_152">%</code> pour obtenir un entier</p></li><li class="list__item" id="l8v80s_146"><p id="l8v80s_153">L'ordre des tests est crucial : tester d'abord le cas le plus s&eacute;v&egrave;re (&ge; 90) avant le moins s&eacute;v&egrave;re (&ge; 70)</p></li><li class="list__item" id="l8v80s_147"><p id="l8v80s_154">Les codes de retour (exit 0, 1, 2) permettent &agrave; d'autres scripts ou outils de monitoring d'interpr&eacute;ter le r&eacute;sultat</p></li></ul></div></div></section></section></section><section class="chapter"><h3 id="les-boucles" data-toc="les-boucles">Les boucles</h3><p id="l8v80s_155">Les boucles permettent de r&eacute;p&eacute;ter un bloc de commandes, soit sur une liste d'&eacute;l&eacute;ments, soit tant qu'une condition est vraie. C'est la fonctionnalit&eacute; qui transforme un script de &quot;traitement d'un fichier&quot; en &quot;traitement de tous les fichiers d'un r&eacute;pertoire&quot;.</p><p id="l8v80s_156"><span class="control" id="l8v80s_176">La boucle <code class="code" id="l8v80s_177">for</code> sur une liste</span></p><p id="l8v80s_157">La forme la plus courante : it&eacute;rer sur une liste de valeurs.</p><div class="code-block" data-lang="bash">
+# Itérer sur une liste littérale
+for langage in python javascript java rust; do
+    echo &quot;Langage : $langage&quot;
+done
+
+# Itérer sur les fichiers d'un répertoire (globbing)
+for fichier in /var/log/*.log; do
+    echo &quot;Analyse de : $fichier&quot;
+    wc -l &quot;$fichier&quot;
+done
+
+# Itérer sur une plage de nombres
+for i in {1..5}; do
+    echo &quot;Itération $i&quot;
+done
+
+# Avec un pas
+for i in {0..100..10}; do
+    echo &quot;$i&quot;
+done
+</div><p id="l8v80s_159"><span class="control" id="l8v80s_178">La boucle <code class="code" id="l8v80s_179">for</code> style C</span></p><p id="l8v80s_160">Pour les cas o&ugrave; l'on a besoin d'un compteur classique :</p><div class="code-block" data-lang="bash">
+for ((i = 0; i &lt; 10; i++)); do
+    echo &quot;i = $i&quot;
+done
+
+# Compter à rebours
+for ((i = 10; i &gt;= 0; i--)); do
+    echo &quot;Compte à rebours : $i&quot;
+done
+</div><p id="l8v80s_162"><span class="control" id="l8v80s_180">La boucle <code class="code" id="l8v80s_181">while</code></span></p><p id="l8v80s_163">La boucle <code class="code" id="l8v80s_182">while</code> s'ex&eacute;cute tant qu'une condition est vraie. Elle est particuli&egrave;rement utile pour lire des fichiers ligne par ligne ou attendre qu'un service soit disponible :</p><div class="code-block" data-lang="bash">
+# Lire un fichier ligne par ligne
+while IFS= read -r ligne; do
+    echo &quot;Ligne : $ligne&quot;
+done &lt; fichier.txt
+
+# Attendre qu'un service réponde
+max_tentatives=10
+tentative=0
+while ! curl -s http://localhost:3000/health &gt; /dev/null; do
+    ((tentative++))
+    if [ &quot;$tentative&quot; -ge &quot;$max_tentatives&quot; ]; then
+        echo &quot;Service non disponible après $max_tentatives tentatives&quot;
+        exit 1
+    fi
+    echo &quot;Attente du service... (tentative $tentative/$max_tentatives)&quot;
+    sleep 2
+done
+echo &quot;Service disponible !&quot;
+</div><p id="l8v80s_165"><span class="control" id="l8v80s_183">La boucle <code class="code" id="l8v80s_184">until</code></span></p><p id="l8v80s_166">L'inverse de <code class="code" id="l8v80s_185">while</code>: s'ex&eacute;cute tant que la condition est fausse.</p><div class="code-block" data-lang="bash">
+compteur=0
+until [ &quot;$compteur&quot; -ge 5 ]; do
+    echo &quot;Compteur : $compteur&quot;
+    ((compteur++))
+done
+</div><p id="l8v80s_168"><span class="control" id="l8v80s_186"><code class="code" id="l8v80s_187">break</code> et <code class="code" id="l8v80s_188">continue</code></span></p><p id="l8v80s_169">Pour contr&ocirc;ler le d&eacute;roulement d'une boucle :</p><div class="code-block" data-lang="bash">
+# break : quitter la boucle immédiatement
+for fichier in /tmp/*.tmp; do
+    taille=$(stat -c '%s' &quot;$fichier&quot; 2&gt;/dev/null)
+    if [ &quot;$taille&quot; -gt 1048576 ]; then  # &gt; 1 Mo
+        echo &quot;Fichier trop grand, arrêt : $fichier&quot;
+        break
+    fi
+    rm &quot;$fichier&quot;
+    echo &quot;Supprimé : $fichier&quot;
+done
+
+# continue : passer à l'itération suivante
+for log in /var/log/*.log; do
+    # Ignorer les fichiers d'erreur
+    if [[ &quot;$log&quot; == *error* ]]; then
+        echo &quot;Ignoré : $log&quot;
+        continue
+    fi
+    echo &quot;Traitement : $log&quot;
+done
+</div><p id="l8v80s_171"><span class="control" id="l8v80s_189">Combiner boucles et conditions</span></p><p id="l8v80s_172">C'est l&agrave; que la puissance se r&eacute;v&egrave;le vraiment : traiter une collection de donn&eacute;es avec des r&egrave;gles diff&eacute;rentes selon les cas.</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# process_logs.sh
+# Analyse et classe les fichiers de logs
+
+log_dir=&quot;/var/log/app&quot;
+ok_count=0
+error_count=0
+empty_count=0
+
+for log_file in &quot;${log_dir}&quot;/*.log; do
+    # Vérifier que le fichier existe (protection contre le glob vide)
+    [ -f &quot;$log_file&quot; ] || continue
+
+    # Vérifier si le fichier est vide
+    if [ ! -s &quot;$log_file&quot; ]; then
+        ((empty_count++))
+        echo &quot;[VIDE]   $log_file&quot;
+        continue
+    fi
+
+    # Compter les erreurs dans le fichier
+    errors=$(grep -c &quot;ERROR&quot; &quot;$log_file&quot; 2&gt;/dev/null || echo 0)
+
+    if [ &quot;$errors&quot; -gt 0 ]; then
+        ((error_count++))
+        echo &quot;[ERREUR] $log_file — $errors erreur(s)&quot;
+    else
+        ((ok_count++))
+        echo &quot;[OK]     $log_file&quot;
+    fi
+done
+
+echo &quot;&quot;
+echo &quot;=== Résumé ===&quot;
+echo &quot;OK      : $ok_count fichier(s)&quot;
+echo &quot;Erreurs : $error_count fichier(s)&quot;
+echo &quot;Vides   : $empty_count fichier(s)&quot;
+</div><section class="chapter"><h4 id="exemple-pratique-4" data-toc="exemple-pratique-4">Exemple pratique</h4><p id="l8v80s_190">Un script qui renomme en masse des fichiers en rempla&ccedil;ant les espaces par des tirets &mdash; cas courant lors de la r&eacute;ception de fichiers d'un client Windows :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# rename_spaces.sh
+# Remplace les espaces par des tirets dans les noms de fichiers
+
+target_dir=&quot;${1:-.}&quot;
+renamed=0
+skipped=0
+
+echo &quot;Traitement du répertoire : $target_dir&quot;
+echo &quot;&quot;
+
+for fichier in &quot;$target_dir&quot;/*; do
+    # Ignorer les répertoires
+    [ -f &quot;$fichier&quot; ] || continue
+
+    nom_base=$(basename &quot;$fichier&quot;)
+
+    # Passer si le nom ne contient pas d'espace
+    if [[ &quot;$nom_base&quot; != *&quot; &quot;* ]]; then
+        ((skipped++))
+        continue
+    fi
+
+    # Construire le nouveau nom
+    nouveau_nom=$(echo &quot;$nom_base&quot; | tr ' ' '-')
+    nouveau_chemin=&quot;${target_dir}/${nouveau_nom}&quot;
+
+    mv &quot;$fichier&quot; &quot;$nouveau_chemin&quot;
+    echo &quot;Renommé : '$nom_base' -&gt; '$nouveau_nom'&quot;
+    ((renamed++))
+done
+
+echo &quot;&quot;
+echo &quot;Renommés : $renamed | Inchangés : $skipped&quot;
+</div></section><section class="chapter"><h4 id="exercice-4" data-toc="exercice-4">Exercice 4</h4><p id="l8v80s_192">&Eacute;crivez un script <code class="code" id="l8v80s_195">backup_rotate.sh</code> qui simule une rotation de sauvegardes. Le script doit :</p><ul class="list _bullet" id="l8v80s_193"><li class="list__item" id="l8v80s_196"><p id="l8v80s_200">Accepter deux arguments : le r&eacute;pertoire de sauvegardes (<code class="code" id="l8v80s_201">$1</code>) et le nombre maximal de fichiers &agrave; conserver (<code class="code" id="l8v80s_202">$2</code>, d&eacute;faut : 5)</p></li><li class="list__item" id="l8v80s_197"><p id="l8v80s_203">Lister les fichiers du r&eacute;pertoire, tri&eacute;s par date (du plus ancien au plus r&eacute;cent)</p></li><li class="list__item" id="l8v80s_198"><p id="l8v80s_204">Supprimer les fichiers les plus anciens si le nombre total d&eacute;passe la limite</p></li><li class="list__item" id="l8v80s_199"><p id="l8v80s_205">Afficher chaque fichier supprim&eacute; et un r&eacute;sum&eacute; final</p></li></ul><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# backup_rotate.sh
+# Applique une rotation sur les fichiers de sauvegarde
+
+BACKUP_DIR=&quot;${1:-./backups}&quot;
+MAX_FILES=&quot;${2:-5}&quot;
+
+# Vérifier que le répertoire existe
+if [ ! -d &quot;$BACKUP_DIR&quot; ]; then
+    echo &quot;Erreur : Répertoire introuvable : $BACKUP_DIR&quot;
+    exit 1
+fi
+
+echo &quot;Rotation des sauvegardes dans : $BACKUP_DIR&quot;
+echo &quot;Nombre maximum de fichiers    : $MAX_FILES&quot;
+echo &quot;&quot;
+
+# Lister les fichiers triés du plus ancien au plus récent
+# ls -t trie du plus récent au plus ancien, on inverse avec tail
+mapfile -t fichiers &lt; &lt;(
+    ls -t &quot;$BACKUP_DIR&quot; | tail -r 2&gt;/dev/null \
+    || ls -t &quot;$BACKUP_DIR&quot; | tac
+)
+
+total=${#fichiers[@]}
+echo &quot;Fichiers trouvés : $total&quot;
+
+if [ &quot;$total&quot; -le &quot;$MAX_FILES&quot; ]; then
+    echo &quot;Aucune rotation nécessaire.&quot;
+    exit 0
+fi
+
+# Calculer le nombre de fichiers à supprimer
+a_supprimer=$((total - MAX_FILES))
+supprimes=0
+
+echo &quot;Fichiers à supprimer : $a_supprimer&quot;
+echo &quot;&quot;
+
+for ((i = 0; i &lt; a_supprimer; i++)); do
+    fichier=&quot;${BACKUP_DIR}/${fichiers[$i]}&quot;
+    if [ -f &quot;$fichier&quot; ]; then
+        rm &quot;$fichier&quot;
+        echo &quot;Supprimé : ${fichiers[$i]}&quot;
+        ((supprimes++))
+    fi
+done
+
+echo &quot;&quot;
+echo &quot;=== Rotation terminée ===&quot;
+echo &quot;Supprimés : $supprimes | Conservés : $((total - supprimes))&quot;
+</div><p id="l8v80s_207"><span class="control" id="l8v80s_210">Points cl&eacute;s de la correction :</span></p><ul class="list _bullet" id="l8v80s_208"><li class="list__item" id="l8v80s_211"><p id="l8v80s_215"><code class="code" id="l8v80s_216">mapfile -t fichiers &lt; &lt;(commande)</code>: charge la sortie d'une commande dans un tableau Bash &mdash; utile quand les noms de fichiers peuvent contenir des espaces</p></li><li class="list__item" id="l8v80s_212"><p id="l8v80s_217"><code class="code" id="l8v80s_218">${#fichiers[@]}</code>: nombre d'&eacute;l&eacute;ments dans le tableau</p></li><li class="list__item" id="l8v80s_213"><p id="l8v80s_219"><code class="code" id="l8v80s_220">tac</code> est l'alternative &agrave; <code class="code" id="l8v80s_221">tail -r</code> sur les syst&egrave;mes sans cette option (macOS vs Linux)</p></li><li class="list__item" id="l8v80s_214"><p id="l8v80s_222">L'arithm&eacute;tique <code class="code" id="l8v80s_223">$((total - MAX_FILES))</code> donne le nombre d'&eacute;l&eacute;ments &agrave; supprimer</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final-de-partie" data-toc="exercice-final-de-partie">Exercice final de partie</h2><p id="l8v80s_224">Votre &eacute;quipe g&eacute;n&egrave;re chaque nuit des fichiers de rapport au format <code class="code" id="l8v80s_228">rapport_YYYY-MM-DD.csv</code> dans <code class="code" id="l8v80s_229">/var/reports/</code>. Ces fichiers contiennent des entr&eacute;es de log avec les colonnes suivantes : <code class="code" id="l8v80s_230">timestamp,level,message</code>.</p><p id="l8v80s_225">&Eacute;crivez un script <code class="code" id="l8v80s_231">analyze_reports.sh</code> qui :</p><ol class="list _decimal" id="l8v80s_226" type="1"><li class="list__item" id="l8v80s_232"><p id="l8v80s_237">Parcourt tous les fichiers <code class="code" id="l8v80s_238">rapport_*.csv</code> du r&eacute;pertoire <code class="code" id="l8v80s_239">/var/reports/</code> (ou d'un chemin pass&eacute; en argument)</p></li><li class="list__item" id="l8v80s_233"><p id="l8v80s_240">Pour chaque fichier, compte le nombre d'entr&eacute;es de niveau <code class="code" id="l8v80s_241">ERROR</code>, <code class="code" id="l8v80s_242">WARNING</code> et <code class="code" id="l8v80s_243">INFO</code></p></li><li class="list__item" id="l8v80s_234"><p id="l8v80s_244">Affiche un tableau r&eacute;capitulatif par fichier</p></li><li class="list__item" id="l8v80s_235"><p id="l8v80s_245">&Agrave; la fin, affiche les totaux globaux et identifie le fichier qui contient le plus d'erreurs</p></li><li class="list__item" id="l8v80s_236"><p id="l8v80s_246">Si aucun fichier n'est trouv&eacute;, affiche un message explicite et quitte avec le code 1</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# analyze_reports.sh
+# Analyse les fichiers de rapport CSV et produit des statistiques
+
+REPORT_DIR=&quot;${1:-/var/reports}&quot;
+
+if [ ! -d &quot;$REPORT_DIR&quot; ]; then
+    echo &quot;Erreur : Répertoire introuvable : $REPORT_DIR&quot;
+    exit 1
+fi
+
+# Vérifier la présence de fichiers
+shopt -s nullglob
+rapports=(&quot;${REPORT_DIR}&quot;/rapport_*.csv)
+shopt -u nullglob
+
+if [ ${#rapports[@]} -eq 0 ]; then
+    echo &quot;Aucun fichier de rapport trouvé dans : $REPORT_DIR&quot;
+    exit 1
+fi
+
+echo &quot;=== Analyse des rapports : $REPORT_DIR ===&quot;
+echo &quot;&quot;
+printf &quot;%-30s %8s %8s %8s\n&quot; &quot;Fichier&quot; &quot;ERROR&quot; &quot;WARNING&quot; &quot;INFO&quot;
+printf &quot;%s\n&quot; &quot;$(printf '%.0s-' {1..60})&quot;
+
+# Totaux globaux
+total_errors=0
+total_warnings=0
+total_info=0
+max_errors=0
+max_errors_file=&quot;&quot;
+
+for rapport in &quot;${rapports[@]}&quot;; do
+    nom=$(basename &quot;$rapport&quot;)
+
+    # Compter chaque niveau (grep -c retourne 0 si rien trouvé)
+    errors=$(grep -c &quot;,ERROR,&quot; &quot;$rapport&quot; 2&gt;/dev/null || echo 0)
+    warnings=$(grep -c &quot;,WARNING,&quot; &quot;$rapport&quot; 2&gt;/dev/null || echo 0)
+    info=$(grep -c &quot;,INFO,&quot; &quot;$rapport&quot; 2&gt;/dev/null || echo 0)
+
+    printf &quot;%-30s %8s %8s %8s\n&quot; &quot;$nom&quot; &quot;$errors&quot; &quot;$warnings&quot; &quot;$info&quot;
+
+    ((total_errors += errors))
+    ((total_warnings += warnings))
+    ((total_info += info))
+
+    # Identifier le fichier avec le plus d'erreurs
+    if [ &quot;$errors&quot; -gt &quot;$max_errors&quot; ]; then
+        max_errors=$errors
+        max_errors_file=$nom
+    fi
+done
+
+printf &quot;%s\n&quot; &quot;$(printf '%.0s-' {1..60})&quot;
+printf &quot;%-30s %8s %8s %8s\n&quot; \
+    &quot;TOTAL&quot; &quot;$total_errors&quot; &quot;$total_warnings&quot; &quot;$total_info&quot;
+
+echo &quot;&quot;
+echo &quot;=== Résumé ===&quot;
+echo &quot;Fichiers analysés : ${#rapports[@]}&quot;
+echo &quot;Total erreurs     : $total_errors&quot;
+echo &quot;Total warnings    : $total_warnings&quot;
+echo &quot;Total info        : $total_info&quot;
+
+if [ -n &quot;$max_errors_file&quot; ] &amp;&amp; [ &quot;$max_errors&quot; -gt 0 ]; then
+    echo &quot;&quot;
+    echo &quot;Fichier le plus critique : $max_errors_file&quot;
+    echo &quot;  -&gt; $max_errors erreur(s)&quot;
+fi
+</div><p id="l8v80s_248"><span class="control" id="l8v80s_251">Points cl&eacute;s de la correction :</span></p><ul class="list _bullet" id="l8v80s_249"><li class="list__item" id="l8v80s_252"><p id="l8v80s_256"><code class="code" id="l8v80s_257">shopt -s nullglob</code>: &eacute;vite que le glob retourne le pattern litt&eacute;ral si aucun fichier ne correspond</p></li><li class="list__item" id="l8v80s_253"><p id="l8v80s_258"><code class="code" id="l8v80s_259">printf &quot;%-30s %8s ...&quot;</code>: formatage en colonnes align&eacute;es</p></li><li class="list__item" id="l8v80s_254"><p id="l8v80s_260"><code class="code" id="l8v80s_261">|| echo 0</code>: si <code class="code" id="l8v80s_262">grep -c</code> retourne une erreur (fichier vide ou autre), on fournit 0 comme valeur par d&eacute;faut</p></li><li class="list__item" id="l8v80s_255"><p id="l8v80s_263"><code class="code" id="l8v80s_264">((total_errors += errors))</code>: addition en place dans une variable</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="l8v80s_265">Vous disposez maintenant des structures de contr&ocirc;le essentielles du scripting Bash. Avec <code class="code" id="l8v80s_268">if/elif/else</code> et <code class="code" id="l8v80s_269">case</code>, vos scripts savent prendre des d&eacute;cisions intelligentes selon les valeurs des variables, l'&eacute;tat des fichiers ou les codes de retour des commandes. Avec <code class="code" id="l8v80s_270">for</code> et <code class="code" id="l8v80s_271">while</code>, ils peuvent traiter automatiquement des collections de fichiers ou attendre des &eacute;v&eacute;nements r&eacute;seau.</p><p id="l8v80s_266">La combinaison de ces structures &mdash; une boucle <code class="code" id="l8v80s_272">for</code> qui it&egrave;re sur des fichiers, avec un <code class="code" id="l8v80s_273">if</code> &agrave; l'int&eacute;rieur qui adapte le traitement selon l'&eacute;tat de chaque fichier &mdash; repr&eacute;sente le sch&eacute;ma le plus fr&eacute;quent dans les scripts d'automatisation professionnels.</p><p id="l8v80s_267">Dans la partie suivante, vous allez apprendre &agrave; organiser ces logiques en fonctions r&eacute;utilisables et &agrave; rendre vos scripts robustes face aux erreurs impr&eacute;vues.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-14-01.html" class="navigation-links__prev">Partie 1 &mdash; Bases du scripting et variables</a><a href="module-14-03.html" class="navigation-links__next">Partie 3 &mdash; Fonctions et gestion des erreurs</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

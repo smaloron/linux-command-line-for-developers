@@ -1,0 +1,202 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.209349"><title>Atelier 1 &mdash; Navigation et manipulation de fichiers | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-construire-l-environnement-de-d-part","level":0,"title":"Étape 1 : Construire l\u0027environnement de départ","anchor":"#tape-1-construire-l-environnement-de-d-part"},{"id":"tape-2-explorer-et-diagnostiquer","level":0,"title":"Étape 2 : Explorer et diagnostiquer","anchor":"#tape-2-explorer-et-diagnostiquer"},{"id":"tape-3-r-organiser-la-structure","level":0,"title":"Étape 3 : Réorganiser la structure","anchor":"#tape-3-r-organiser-la-structure"},{"id":"tape-4-cr-er-des-liens-symboliques","level":0,"title":"Étape 4 : Créer des liens symboliques","anchor":"#tape-4-cr-er-des-liens-symboliques"},{"id":"tape-5-v-rification-et-nettoyage-final","level":0,"title":"Étape 5 : Vérification et nettoyage final","anchor":"#tape-5-v-rification-et-nettoyage-final"},{"id":"correction-de-l-atelier","level":0,"title":"Correction de l\u0027atelier","anchor":"#correction-de-l-atelier"},{"id":"conclusion-de-l-atelier","level":0,"title":"Conclusion de l\u0027atelier","anchor":"#conclusion-de-l-atelier"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Atelier 1 &mdash; Navigation et manipulation de fichiers | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-20-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Atelier 1 &mdash; Navigation et manipulation de fichiers | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-20-01.html#webpage",
+    "url": "writerside-documentation/module-20-01.html",
+    "name": "Atelier 1 &mdash; Navigation et manipulation de fichiers | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-20-01" data-main-title="Atelier 1 — Navigation et manipulation de fichiers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-20-00.md|Module 20 — Ateliers pratiques"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-20-01" id="module-20-01.md">Atelier 1 — Navigation et manipulation de fichiers</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-8n42so_11">Vous venez d'&ecirc;tre embauch&eacute; comme d&eacute;veloppeur junior dans une PME qui d&eacute;veloppe des logiciels de gestion. Votre premier jour, on vous remet l'acc&egrave;s &agrave; un serveur de d&eacute;veloppement partag&eacute;. La personne qui occupait votre poste avant vous a laiss&eacute; un r&eacute;pertoire de projet dans un &eacute;tat catastrophique : des fichiers &eacute;parpill&eacute;s, des doublons, des noms incoh&eacute;rents, et personne ne sait exactement ce qui est utile ou non.</p><p id="-8n42so_12">Votre tech lead vous confie une mission simple mais concr&egrave;te : &quot;Mets de l'ordre dans ce r&eacute;pertoire, cr&eacute;e une structure propre, et retrouve les fichiers importants perdus dans la masse.&quot;</p><p id="-8n42so_13">Cet atelier vous place dans cette situation. Vous allez constituer une arborescence de projet r&eacute;aliste, la d&eacute;sorganiser volontairement, puis utiliser les commandes de navigation, de recherche et de manipulation pour la remettre en ordre. L'objectif n'est pas la vitesse, mais la pr&eacute;cision et la m&eacute;thode.</p><section class="chapter"><h3 id="objectifs-de-l-atelier" data-toc="objectifs-de-l-atelier">Objectifs de l'atelier</h3><ul class="list _bullet" id="-8n42so_17"><li class="list__item" id="-8n42so_18"><p id="-8n42so_23">Cr&eacute;er et naviguer dans une arborescence de projet complexe</p></li><li class="list__item" id="-8n42so_19"><p id="-8n42so_24">Rechercher des fichiers selon diff&eacute;rents crit&egrave;res avec <code class="code" id="-8n42so_25">find</code></p></li><li class="list__item" id="-8n42so_20"><p id="-8n42so_26">Copier, d&eacute;placer et renommer des fichiers en masse avec le globbing</p></li><li class="list__item" id="-8n42so_21"><p id="-8n42so_27">Utiliser les liens symboliques dans un contexte concret</p></li><li class="list__item" id="-8n42so_22"><p id="-8n42so_28">Appliquer une d&eacute;marche m&eacute;thodique face &agrave; un environnement d&eacute;sordonn&eacute;</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="-8n42so_29">90 minutes</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="-8n42so_30"><li class="list__item" id="-8n42so_32"><p id="-8n42so_34">Ma&icirc;trise des modules 2 (Navigation) et 3 (Gestion des fichiers)</p></li><li class="list__item" id="-8n42so_33"><p id="-8n42so_35">Un terminal Linux disponible (machine locale, WSL 2, ou machine virtuelle)</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-construire-l-environnement-de-d-part" data-toc="tape-1-construire-l-environnement-de-d-part">&Eacute;tape 1 : Construire l'environnement de d&eacute;part</h2><section class="chapter"><h3 id="1-1-cr-er-la-structure-de-travail" data-toc="1-1-cr-er-la-structure-de-travail">1.1 Cr&eacute;er la structure de travail</h3><p id="-8n42so_38">Commencez par cr&eacute;er un r&eacute;pertoire de travail isol&eacute; dans votre r&eacute;pertoire personnel. Tout l'atelier se d&eacute;roulera &agrave; l'int&eacute;rieur.</p><div class="code-block" data-lang="bash">
+mkdir -p ~/atelier-01
+cd ~/atelier-01
+</div><p id="-8n42so_40">Cr&eacute;ez ensuite la structure de projet d&eacute;sorganis&eacute;e que vous allez devoir corriger. Ex&eacute;cutez le bloc de commandes suivant en une seule fois :</p><div class="code-block" data-lang="bash">
+# Création de la structure chaotique
+mkdir -p projets/appli_ventes/{src,tests,build,old}
+mkdir -p projets/appli_ventes/src/{controllers,models,views,utils}
+mkdir -p projets/appli_ventes/old/backup_2022
+mkdir -p projets/appli_rh
+mkdir -p archives/2022/{janvier,fevrier,mars}
+mkdir -p archives/2023/{janvier,fevrier}
+mkdir -p tmp_files
+mkdir -p docs
+
+# Fichiers sources
+touch projets/appli_ventes/src/controllers/user_controller.js
+touch projets/appli_ventes/src/controllers/product_controller.js
+touch projets/appli_ventes/src/controllers/order_controller.js
+touch projets/appli_ventes/src/models/User.js
+touch projets/appli_ventes/src/models/Product.js
+touch projets/appli_ventes/src/models/Order.js
+touch projets/appli_ventes/src/views/dashboard.html
+touch projets/appli_ventes/src/views/login.html
+touch projets/appli_ventes/src/utils/helpers.js
+touch projets/appli_ventes/src/utils/validators.js
+touch projets/appli_ventes/src/index.js
+touch projets/appli_ventes/package.json
+
+# Fichiers de tests
+touch projets/appli_ventes/tests/user_controller.test.js
+touch projets/appli_ventes/tests/product_controller.test.js
+
+# Anciens fichiers abandonnés dans old/
+touch projets/appli_ventes/old/backup_2022/user_controller_OLD.js
+touch projets/appli_ventes/old/backup_2022/index_v1.js
+touch projets/appli_ventes/old/config_backup.json
+
+# Fichiers éparpillés au mauvais endroit
+touch projets/appli_ventes/README.md
+touch projets/appli_ventes/build/app.min.js
+touch projets/appli_ventes/build/styles.min.css
+
+# Fichiers temporaires qui ne devraient pas être là
+touch projets/appli_ventes/src/utils/test_temp.js
+touch projets/appli_ventes/src/models/Model_COPIE.js
+touch tmp_files/notes_reunion.txt
+touch tmp_files/todo.txt
+touch tmp_files/script_test.sh
+
+# Logs dispersés
+touch archives/2022/janvier/access.log
+touch archives/2022/fevrier/access.log
+touch archives/2022/mars/access.log
+touch archives/2023/janvier/access.log
+touch archives/2023/fevrier/access.log
+
+# Fichiers de configuration éparpillés
+touch projets/appli_ventes/.env.example
+touch projets/appli_ventes/config.json
+touch docs/spec_technique.md
+touch docs/guide_deploiement.md
+</div></section><section class="chapter"><h3 id="1-2-v-rifier-la-structure-cr-e" data-toc="1-2-v-rifier-la-structure-cr-e">1.2 V&eacute;rifier la structure cr&eacute;&eacute;e</h3><p id="-8n42so_42">Avant d'intervenir, prenez le temps d'observer l'&eacute;tat des lieux.</p><div class="code-block" data-lang="bash">
+# Observer l'arborescence complète
+tree ~/atelier-01
+</div><p id="-8n42so_44">Si <code class="code" id="-8n42so_48">tree</code> n'est pas install&eacute; :</p><div class="code-block" data-lang="bash">
+find ~/atelier-01 -type f | sort
+</div><p id="-8n42so_46">Notez mentalement (ou sur papier) ce qui semble d&eacute;sordonn&eacute; avant de continuer.</p></section></section><section class="chapter"><h2 id="tape-2-explorer-et-diagnostiquer" data-toc="tape-2-explorer-et-diagnostiquer">&Eacute;tape 2 : Explorer et diagnostiquer</h2><section class="chapter"><h3 id="2-1-compter-les-fichiers-par-type" data-toc="2-1-compter-les-fichiers-par-type">2.1 Compter les fichiers par type</h3><p id="-8n42so_51">Avant de r&eacute;organiser, vous devez comprendre ce que vous avez. R&eacute;pondez aux questions suivantes en utilisant uniquement des commandes <code class="code" id="-8n42so_60">find</code>:</p><p id="-8n42so_52"><span class="control" id="-8n42so_61">Question 1</span>: Combien de fichiers <code class="code" id="-8n42so_62">.js</code> contient le r&eacute;pertoire <code class="code" id="-8n42so_63">projets</code>?</p><div class="code-block" data-lang="bash">
+find ~/atelier-01/projets -name &quot;*.js&quot; -type f | wc -l
+</div><p id="-8n42so_54"><span class="control" id="-8n42so_64">Question 2</span>: Combien de fichiers <code class="code" id="-8n42so_65">.log</code> sont pr&eacute;sents dans les archives ?</p><div class="code-block" data-lang="bash">
+find ~/atelier-01/archives -name &quot;*.log&quot; -type f | wc -l
+</div><p id="-8n42so_56"><span class="control" id="-8n42so_66">Question 3</span>: Y a-t-il des fichiers qui contiennent &quot;_OLD&quot; ou &quot;_COPIE&quot; dans leur nom ? Ce sont des candidats &agrave; la suppression.</p><div class="code-block" data-lang="bash">
+find ~/atelier-01 -type f \( \
+    -name &quot;*_OLD*&quot; -o -name &quot;*_COPIE*&quot; \
+\)
+</div><p id="-8n42so_58"><span class="control" id="-8n42so_67">Question 4</span>: Quels fichiers se trouvent directement dans <code class="code" id="-8n42so_68">tmp_files</code>?</p><div class="code-block" data-lang="bash">
+find ~/atelier-01/tmp_files -maxdepth 1 -type f
+</div></section><section class="chapter"><h3 id="2-2-identifier-les-fichiers-r-cents" data-toc="2-2-identifier-les-fichiers-r-cents">2.2 Identifier les fichiers r&eacute;cents</h3><p id="-8n42so_69">Dans un vrai projet, on veut savoir quels fichiers ont &eacute;t&eacute; modifi&eacute;s r&eacute;cemment pour distinguer le travail en cours des archives mortes.</p><div class="code-block" data-lang="bash">
+# Fichiers modifiés dans la dernière minute (nos fichiers touch)
+find ~/atelier-01 -type f -mmin -1
+</div><aside class="prompt" data-type="note" data-title="" id="-8n42so_71"><p>Dans un contexte r&eacute;el, vous utiliseriez `-mtime -7` pour les 7 derniers jours, ou `-newer fichier_reference` pour trouver les fichiers plus r&eacute;cents qu'un fichier de r&eacute;f&eacute;rence connu.</p></aside></section></section><section class="chapter"><h2 id="tape-3-r-organiser-la-structure" data-toc="tape-3-r-organiser-la-structure">&Eacute;tape 3 : R&eacute;organiser la structure</h2><p id="-8n42so_73">Vous allez maintenant cr&eacute;er la structure cible propre, puis y d&eacute;placer les fichiers un par un (ou en masse). Voici la structure &agrave; atteindre :</p><div class="code-block" data-lang="none">
+~/atelier-01/
+├── projets/
+│   └── appli_ventes/
+│       ├── src/
+│       │   ├── controllers/
+│       │   ├── models/
+│       │   ├── views/
+│       │   └── utils/
+│       ├── tests/
+│       ├── docs/
+│       ├── config/
+│       ├── .env.example
+│       ├── package.json
+│       └── README.md
+├── archives/
+│   ├── 2022/
+│   └── 2023/
+└── corbeille/
+</div><section class="chapter"><h3 id="3-1-cr-er-les-nouveaux-r-pertoires" data-toc="3-1-cr-er-les-nouveaux-r-pertoires">3.1 Cr&eacute;er les nouveaux r&eacute;pertoires</h3><div class="code-block" data-lang="bash">
+mkdir -p ~/atelier-01/projets/appli_ventes/docs
+mkdir -p ~/atelier-01/projets/appli_ventes/config
+mkdir -p ~/atelier-01/corbeille
+</div></section><section class="chapter"><h3 id="3-2-d-placer-les-fichiers-de-documentation" data-toc="3-2-d-placer-les-fichiers-de-documentation">3.2 D&eacute;placer les fichiers de documentation</h3><div class="code-block" data-lang="bash">
+# Déplacer la doc dans le projet
+mv ~/atelier-01/docs/spec_technique.md \
+    ~/atelier-01/projets/appli_ventes/docs/
+mv ~/atelier-01/docs/guide_deploiement.md \
+    ~/atelier-01/projets/appli_ventes/docs/
+
+# Déplacer la config
+mv ~/atelier-01/projets/appli_ventes/config.json \
+    ~/atelier-01/projets/appli_ventes/config/
+</div></section><section class="chapter"><h3 id="3-3-envoyer-les-fichiers-douteux-la-corbeille" data-toc="3-3-envoyer-les-fichiers-douteux-la-corbeille">3.3 Envoyer les fichiers douteux &agrave; la corbeille</h3><p id="-8n42so_81">Ne supprimez jamais directement des fichiers suspects sur un vrai serveur. Envoyez-les dans un r&eacute;pertoire de quarantaine d'abord.</p><div class="code-block" data-lang="bash">
+# Déplacer les fichiers _OLD et _COPIE
+find ~/atelier-01/projets -type f \
+    \( -name &quot;*_OLD*&quot; -o -name &quot;*_COPIE*&quot; \) \
+    -exec mv {} ~/atelier-01/corbeille/ \;
+
+# Déplacer les temporaires
+mv ~/atelier-01/projets/appli_ventes/src/utils/test_temp.js \
+    ~/atelier-01/corbeille/
+
+# Déplacer le répertoire old complet
+mv ~/atelier-01/projets/appli_ventes/old \
+    ~/atelier-01/corbeille/old_backup
+</div></section><section class="chapter"><h3 id="3-4-renommer-les-fichiers-de-tests" data-toc="3-4-renommer-les-fichiers-de-tests">3.4 Renommer les fichiers de tests</h3><p id="-8n42so_83">La convention dans ce projet est que les fichiers de tests portent le nom du fichier test&eacute; avec le suffixe <code class="code" id="-8n42so_86">.test.js</code>. V&eacute;rifiez et renommez si n&eacute;cessaire.</p><div class="code-block" data-lang="bash">
+# Vérifier les tests existants
+ls ~/atelier-01/projets/appli_ventes/tests/
+
+# Les noms sont corrects, rien à faire ici.
+# En cas de renommage en masse, on utiliserait :
+# for f in tests/*.spec.js; do mv &quot;$f&quot; &quot;${f/.spec./.test.}&quot;; done
+</div></section></section><section class="chapter"><h2 id="tape-4-cr-er-des-liens-symboliques" data-toc="tape-4-cr-er-des-liens-symboliques">&Eacute;tape 4 : Cr&eacute;er des liens symboliques</h2><section class="chapter"><h3 id="4-1-lien-vers-la-configuration-partag-e" data-toc="4-1-lien-vers-la-configuration-partag-e">4.1 Lien vers la configuration partag&eacute;e</h3><p id="-8n42so_89">Dans un projet r&eacute;el avec plusieurs applications, un fichier de configuration commun est souvent partag&eacute;. Plut&ocirc;t que de dupliquer, on utilise un lien symbolique.</p><p id="-8n42so_90">Cr&eacute;ez une &quot;config partag&eacute;e&quot; dans le r&eacute;pertoire racine, puis liez-la dans le projet :</p><div class="code-block" data-lang="bash">
+# Créer un fichier de config partagée
+echo '{&quot;env&quot;: &quot;development&quot;, &quot;debug&quot;: true}' \
+    &gt; ~/atelier-01/shared_config.json
+
+# Créer le lien dans le projet
+ln -s ~/atelier-01/shared_config.json \
+    ~/atelier-01/projets/appli_ventes/config/shared.json
+
+# Vérifier le lien
+ls -la ~/atelier-01/projets/appli_ventes/config/
+</div><p id="-8n42so_92">Vous devez voir une ligne du type : <code class="code" id="-8n42so_93">shared.json -&gt; /home/user/atelier-01/shared_config.json</code></p></section><section class="chapter"><h3 id="4-2-comprendre-la-diff-rence-lien-symbolique-lien-physique" data-toc="4-2-comprendre-la-diff-rence-lien-symbolique-lien-physique">4.2 Comprendre la diff&eacute;rence lien symbolique / lien physique</h3><p id="-8n42so_94">Cr&eacute;ez un fichier test pour observer le comportement :</p><div class="code-block" data-lang="bash">
+# Créer un fichier source
+echo &quot;contenu original&quot; &gt; ~/atelier-01/fichier_source.txt
+
+# Créer un lien symbolique
+ln -s ~/atelier-01/fichier_source.txt \
+    ~/atelier-01/lien_symbolique.txt
+
+# Créer un lien physique
+ln ~/atelier-01/fichier_source.txt \
+    ~/atelier-01/lien_physique.txt
+
+# Observer les inodes
+ls -lai ~/atelier-01/fichier_source.txt \
+    ~/atelier-01/lien_symbolique.txt \
+    ~/atelier-01/lien_physique.txt
+</div><aside class="prompt" data-type="note" data-title="" id="-8n42so_96"><p>Le lien physique et le fichier source partagent le **m&ecirc;me inode** (m&ecirc;me num&eacute;ro dans la premi&egrave;re colonne). Le lien symbolique a son propre inode et pointe simplement vers un chemin.</p></aside><p id="-8n42so_97">Supprimez maintenant le fichier source et observez le comportement :</p><div class="code-block" data-lang="bash">
+rm ~/atelier-01/fichier_source.txt
+
+# Le lien physique fonctionne encore
+cat ~/atelier-01/lien_physique.txt
+
+# Le lien symbolique est cassé (dangling symlink)
+cat ~/atelier-01/lien_symbolique.txt
+# Erreur : No such file or directory
+</div></section></section><section class="chapter"><h2 id="tape-5-v-rification-et-nettoyage-final" data-toc="tape-5-v-rification-et-nettoyage-final">&Eacute;tape 5 : V&eacute;rification et nettoyage final</h2><section class="chapter"><h3 id="5-1-v-rifier-la-structure-finale" data-toc="5-1-v-rifier-la-structure-finale">5.1 V&eacute;rifier la structure finale</h3><div class="code-block" data-lang="bash">
+tree ~/atelier-01/projets
+</div><p id="-8n42so_104">La structure <code class="code" id="-8n42so_105">appli_ventes</code> doit &ecirc;tre propre, sans fichiers parasites.</p></section><section class="chapter"><h3 id="5-2-rechercher-des-anomalies-r-siduelles" data-toc="5-2-rechercher-des-anomalies-r-siduelles">5.2 Rechercher des anomalies r&eacute;siduelles</h3><div class="code-block" data-lang="bash">
+# Y a-t-il encore des fichiers temporaires dans src/ ?
+find ~/atelier-01/projets -name &quot;*temp*&quot; \
+    -o -name &quot;*tmp*&quot; \
+    -o -name &quot;*.bak&quot;
+
+# Y a-t-il des répertoires vides à supprimer ?
+find ~/atelier-01/projets -type d -empty
+</div><p id="-8n42so_107">Supprimez les r&eacute;pertoires vides inutiles :</p><div class="code-block" data-lang="bash">
+find ~/atelier-01/projets -type d -empty -delete
+</div></section><section class="chapter"><h3 id="5-3-bilan-de-l-atelier" data-toc="5-3-bilan-de-l-atelier">5.3 Bilan de l'atelier</h3><p id="-8n42so_109">V&eacute;rifiez que vous &ecirc;tes capable de r&eacute;pondre &agrave; ces questions sans regarder les corrections :</p><ul class="list _bullet" id="-8n42so_110"><li class="list__item" id="-8n42so_111"><p id="-8n42so_114">Quelle commande utiliseriez-vous pour trouver tous les fichiers <code class="code" id="-8n42so_115">.json</code> modifi&eacute;s dans les 30 derniers jours sous <code class="code" id="-8n42so_116">/etc</code>?</p></li><li class="list__item" id="-8n42so_112"><p id="-8n42so_117">Comment d&eacute;placeriez-vous en une seule commande tous les fichiers <code class="code" id="-8n42so_118">.log</code> d'un r&eacute;pertoire vers un r&eacute;pertoire d'archives ?</p></li><li class="list__item" id="-8n42so_113"><p id="-8n42so_119">Quelle est la diff&eacute;rence de comportement entre un lien symbolique et un lien physique quand le fichier source est supprim&eacute; ?</p></li></ul></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-de-l-atelier" data-toc="correction-de-l-atelier">Correction de l'atelier</h2></div><div class="collapse__content"><section class="chapter"><h3 id="r-ponses-aux-questions-de-bilan" data-toc="r-ponses-aux-questions-de-bilan">R&eacute;ponses aux questions de bilan</h3><p id="-8n42so_121"><span class="control" id="-8n42so_127">Fichiers <code class="code" id="-8n42so_128">.json</code> r&eacute;cents sous <code class="code" id="-8n42so_129">/etc</code></span>:</p><div class="code-block" data-lang="bash">
+find /etc -name &quot;*.json&quot; -type f -mtime -30
+</div><p id="-8n42so_123"><span class="control" id="-8n42so_130">D&eacute;placer tous les <code class="code" id="-8n42so_131">.log</code> en une commande</span>:</p><div class="code-block" data-lang="bash">
+find /var/log/appli -name &quot;*.log&quot; -exec mv {} /var/log/archives/ \;
+# Ou avec xargs pour de meilleures performances sur un grand volume :
+find /var/log/appli -name &quot;*.log&quot; | xargs -I {} mv {} /var/log/archives/
+</div><p id="-8n42so_125"><span class="control" id="-8n42so_132">Lien symbolique vs lien physique apr&egrave;s suppression de la source</span>:</p><p id="-8n42so_126">Le lien physique continue de fonctionner car il partage le m&ecirc;me inode que le fichier source. Tant qu'au moins un lien physique existe, les donn&eacute;es restent accessibles. Le lien symbolique devient &quot;cass&eacute;&quot; (dangling symlink) car il pointait vers un chemin qui n'existe plus.</p></section></div></div></section><section class="chapter"><h2 id="conclusion-de-l-atelier" data-toc="conclusion-de-l-atelier">Conclusion de l'atelier</h2><p id="-8n42so_133">Vous avez parcouru les op&eacute;rations fondamentales qu'un d&eacute;veloppeur r&eacute;alise r&eacute;guli&egrave;rement sur un serveur : explorer un r&eacute;pertoire inconnu, localiser des fichiers par crit&egrave;res multiples, r&eacute;organiser m&eacute;thodiquement une arborescence, et cr&eacute;er des liens pour &eacute;viter la duplication de fichiers.</p><p id="-8n42so_134">La commande <code class="code" id="-8n42so_135">find</code> est l'un des outils les plus puissants de la ligne de commande. Combin&eacute;e &agrave; <code class="code" id="-8n42so_136">-exec</code> ou &agrave; <code class="code" id="-8n42so_137">xargs</code>, elle permet de r&eacute;aliser des op&eacute;rations en masse sur des centaines de fichiers en une seule commande. Prenez l'habitude de l'utiliser : elle vous fera gagner un temps consid&eacute;rable face &agrave; des situations r&eacute;elles.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-20-00.html" class="navigation-links__prev">Module 20 &mdash; Ateliers pratiques</a><a href="module-20-02.html" class="navigation-links__next">Atelier 2 &mdash; Pipes, redirections et traitement de texte</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

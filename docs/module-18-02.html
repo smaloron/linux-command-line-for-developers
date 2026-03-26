@@ -1,0 +1,575 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.566918"><title>Certificats SSL/TLS | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Certificats SSL/TLS | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-18-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Certificats SSL/TLS | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-18-02.html#webpage",
+    "url": "writerside-documentation/module-18-02.html",
+    "name": "Certificats SSL/TLS | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-18-02" data-main-title="Certificats SSL/TLS" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-18-00.md|Module 18 – Sécurité de base"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-18-02" id="module-18-02.md">Certificats SSL/TLS</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z8xcaxs_6">Avez-vous d&eacute;j&agrave; remarqu&eacute; le petit cadenas dans la barre d'adresse de votre navigateur ? Ce symbole signifie que la connexion entre votre navigateur et le serveur est chiffr&eacute;e. Sans ce chiffrement, tout ce que vous envoyez &mdash; vos identifiants, vos donn&eacute;es personnelles, vos messages &mdash; transite sur le r&eacute;seau en clair, lisible par quiconque &eacute;couterait les communications.</p><p id="z8xcaxs_7">Pendant longtemps, obtenir un certificat SSL/TLS co&ucirc;tait plusieurs centaines d'euros par an et n&eacute;cessitait des d&eacute;marches administratives compliqu&eacute;es. Depuis 2016, Let's Encrypt a r&eacute;volutionn&eacute; le domaine en proposant des certificats gratuits, automatis&eacute;s et reconnus par tous les navigateurs. Il n'y a plus aucune excuse pour d&eacute;ployer une application sans HTTPS.</p><p id="z8xcaxs_8">Cette partie vous explique comment les certificats fonctionnent, comment en obtenir un avec Certbot, et comment les configurer sur Nginx.</p><section class="chapter"><h3 id="comprendre-ssl-tls-et-les-certificats" data-toc="comprendre-ssl-tls-et-les-certificats">Comprendre SSL/TLS et les certificats</h3><p id="z8xcaxs_13">Comment votre navigateur sait-il qu'il parle bien au vrai site de votre banque et non &agrave; un imposteur ? C'est le probl&egrave;me fondamental que r&eacute;solvent les certificats SSL/TLS.</p><p id="z8xcaxs_14"><span class="control" id="z8xcaxs_25">Le syst&egrave;me de confiance</span></p><p id="z8xcaxs_15">TLS (Transport Layer Security, successeur de SSL) repose sur une infrastructure de confiance hi&eacute;rarchique. Des organisations appel&eacute;es &quot;Autorit&eacute;s de Certification&quot; (CA, Certificate Authority) d&eacute;livrent des certificats apr&egrave;s avoir v&eacute;rifi&eacute; l'identit&eacute; du demandeur. Votre navigateur contient une liste de CA de confiance. Si votre site pr&eacute;sente un certificat sign&eacute; par l'une de ces CA, le navigateur fait confiance &agrave; votre identit&eacute;.</p><p id="z8xcaxs_16">Let's Encrypt est une CA &agrave; but non lucratif, reconnue par tous les navigateurs modernes. Elle d&eacute;livre des certificats gratuits et automatis&eacute;s, valables 90 jours (ce qui force un renouvellement r&eacute;gulier, rendant les certificats r&eacute;voqu&eacute;s rapidement obsol&egrave;tes).</p><p id="z8xcaxs_17"><span class="control" id="z8xcaxs_26">Ce que garantit un certificat HTTPS :</span></p><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-84 -10 876 626" style="max-width: 876px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g><rect class="actor actor-bottom" ry="3" rx="3" name="CA" height="65" width="150" stroke="#666" fill="#eaeaea" y="540" x="567"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="572.5" x="642"><tspan dy="0" x="642">Let's Encrypt</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="540" x="339"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="572.5" x="414"><tspan dy="0" x="414">Serveur</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="N" height="65" width="150" stroke="#666" fill="#eaeaea" y="540" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="572.5" x="75"><tspan dy="0" x="75">Navigateur</tspan></text></g><g><line name="CA" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="540" x2="642" y1="5" x1="642" id="actor76"></line><g id="root-76"><rect class="actor actor-top" ry="3" rx="3" name="CA" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="567"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="642"><tspan dy="0" x="642">Let's Encrypt</tspan></text></g></g><g><line name="S" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="540" x2="414" y1="5" x1="414" id="actor75"></line><g id="root-75"><rect class="actor actor-top" ry="3" rx="3" name="S" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="339"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="414"><tspan dy="0" x="414">Serveur</tspan></text></g></g><g><line name="N" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="540" x2="75" y1="5" x1="75" id="actor74"></line><g id="root-74"><rect class="actor actor-top" ry="3" rx="3" name="N" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="75"><tspan dy="0" x="75">Navigateur</tspan></text></g></g><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto-start-reverse" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" height="39" width="200" stroke="#666" fill="#EDF2AE" y="75" x="542"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="642"><tspan x="642">Autorité de certification</tspan></text></g><g><rect class="note" height="39" width="356" stroke="#666" fill="#EDF2AE" y="124" x="236"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="129" x="414"><tspan x="414">Possède un certificat signé par Let's Encrypt</tspan></text></g><g><rect class="note" height="58" width="218" stroke="#666" fill="#EDF2AE" y="365" x="-34"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="370" x="75"><tspan x="75">Vérifie la date d'expiration,</tspan></text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="389" x="75"><tspan x="75">le nom de domaine</tspan></text></g><g><rect class="note" height="39" width="389" stroke="#666" fill="#EDF2AE" y="481" x="50"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="486" x="245"><tspan x="245">Tout le trafic est maintenant chiffré</tspan></text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="178" x="243">Connexion HTTPS (TLS Handshake)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="211" x2="410" y1="211" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="226" x="246">Voici mon certificat</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="259" x2="79" y1="259" x1="413"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="274" x="357">Ce certificat est-il valide ?</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="307" x2="638" y1="307" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="322" x="360">Oui, je l'ai signé le [date]</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="355" x2="79" y1="355" x1="641"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="438" x="243">Connexion sécurisée établie</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="471" x2="410" y1="471" x1="76"></line></svg><p id="z8xcaxs_19"><span class="control" id="z8xcaxs_27">Vocabulaire essentiel :</span></p><div class="code-block" data-lang="none">
+Certificat SSL/TLS :
+  Fichier contenant la clé publique du serveur + informations
+  d'identité (domaine, organisation) + signature de la CA.
+
+Clé privée :
+  Fichier à garder secret sur le serveur. Ne doit JAMAIS être
+  partagé ni commité dans Git.
+
+CSR (Certificate Signing Request) :
+  Demande de certificat envoyée à la CA. Contient la clé publique
+  et les informations du domaine. Certbot gère cela automatiquement.
+
+Chaîne de certification :
+  Votre certificat + les certificats intermédiaires qui relient
+  votre certificat à la CA racine connue du navigateur.
+</div><p id="z8xcaxs_21"><span class="control" id="z8xcaxs_28">Comprendre la validation de domaine</span></p><p id="z8xcaxs_22">Let's Encrypt v&eacute;rifie que vous contr&ocirc;lez bien le domaine pour lequel vous demandez un certificat. Il utilise deux m&eacute;thodes principales :</p><div class="code-block" data-lang="none">
+Validation HTTP (--webroot ou --nginx) :
+  Let's Encrypt place un fichier sur votre serveur web dans un
+  répertoire spécifique. Let's Encrypt essaie ensuite d'accéder
+  à ce fichier via HTTP. Si ça fonctionne, vous contrôlez le domaine.
+
+  Exemple : http://monsite.fr/.well-known/acme-challenge/TOKEN
+
+Validation DNS :
+  Vous ajoutez un enregistrement TXT dans votre zone DNS.
+  Plus complexe, mais permet les certificats wildcard (*.monsite.fr).
+</div><section class="chapter"><h4 id="exemple-pratique-tls-concepts" data-toc="exemple-pratique-tls-concepts">Exemple pratique</h4><p id="z8xcaxs_29">Inspecter un certificat existant pour comprendre sa structure :</p><div class="code-block" data-lang="bash">
+# Voir le certificat d'un site quelconque
+echo | openssl s_client -connect example.com:443 2&gt;/dev/null \
+    | openssl x509 -text -noout | grep -E \
+    &quot;Subject:|Issuer:|Not Before:|Not After:|DNS:&quot;
+</div><p id="z8xcaxs_31">R&eacute;sultat type :</p><div class="code-block" data-lang="none">
+        Issuer: C=US, O=Let's Encrypt, CN=R10
+        Validity
+            Not Before: Jan  1 12:00:00 2025 GMT
+            Not After : Apr  1 12:00:00 2025 GMT
+        Subject: CN=example.com
+        DNS:example.com, DNS:www.example.com
+</div><p id="z8xcaxs_33">On voit que le certificat est &eacute;mis par Let's Encrypt (<code class="code" id="z8xcaxs_35">R10</code> est l'interm&eacute;diaire de Let's Encrypt), valable 90 jours, et couvre les domaines <code class="code" id="z8xcaxs_36">example.com</code> et <code class="code" id="z8xcaxs_37">www.example.com</code>.</p></section></section><section class="chapter"><h3 id="obtenir-un-certificat-avec-certbot" data-toc="obtenir-un-certificat-avec-certbot">Obtenir un certificat avec Certbot</h3><p id="z8xcaxs_38">Certbot est l'outil officiel de l'Electronic Frontier Foundation (EFF) pour automatiser l'obtention et le renouvellement des certificats Let's Encrypt. Il s'int&egrave;gre directement avec Nginx et Apache.</p><p id="z8xcaxs_39"><span class="control" id="z8xcaxs_62">Pr&eacute;requis indispensables :</span></p><ul class="list _bullet" id="z8xcaxs_40"><li class="list__item" id="z8xcaxs_63"><p id="z8xcaxs_66">Un nom de domaine pointant vers votre serveur (enregistrement DNS A).</p></li><li class="list__item" id="z8xcaxs_64"><p id="z8xcaxs_67">Le port 80 accessible depuis internet (pour la validation de domaine).</p></li><li class="list__item" id="z8xcaxs_65"><p id="z8xcaxs_68">Nginx install&eacute; et configur&eacute; avec un virtual host pour votre domaine.</p></li></ul><p id="z8xcaxs_41"><span class="control" id="z8xcaxs_69">Installation de Certbot :</span></p><div class="code-block" data-lang="bash">
+# Installer snap (si pas déjà présent)
+sudo apt install -y snapd
+
+# Installer Certbot via snap (méthode recommandée par l'EFF)
+sudo snap install --classic certbot
+
+# Créer le lien symbolique pour la commande certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+
+# Vérifier l'installation
+certbot --version
+# Résultat attendu : certbot 2.x.x
+</div><p id="z8xcaxs_43"><span class="control" id="z8xcaxs_70">Configuration Nginx pr&eacute;alable</span></p><p id="z8xcaxs_44">Avant de lancer Certbot, Nginx doit &ecirc;tre configur&eacute; pour votre domaine. Voici une configuration minimale pour un domaine :</p><div class="code-block" data-lang="nginx">
+# /etc/nginx/sites-available/monapp
+server {
+    listen 80;
+    server_name monapp.fr www.monapp.fr;
+
+    root /var/www/monapp;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+</div><div class="code-block" data-lang="bash">
+# Activer le site
+sudo ln -s /etc/nginx/sites-available/monapp \
+    /etc/nginx/sites-enabled/
+
+# Vérifier la syntaxe
+sudo nginx -t
+
+# Recharger Nginx
+sudo systemctl reload nginx
+</div><p id="z8xcaxs_47"><span class="control" id="z8xcaxs_71">Obtenir le certificat :</span></p><div class="code-block" data-lang="bash">
+# Mode automatique : Certbot modifie lui-même la config Nginx
+# et gère la validation de domaine
+sudo certbot --nginx -d monapp.fr -d www.monapp.fr
+
+# Certbot pose quelques questions :
+# - Votre e-mail (pour les alertes d'expiration)
+# - Acceptation des conditions d'utilisation
+# - Partage de l'e-mail avec l'EFF (optionnel)
+</div><p id="z8xcaxs_49">Apr&egrave;s ex&eacute;cution, Certbot a modifi&eacute; votre configuration Nginx pour activer HTTPS et rediriger HTTP vers HTTPS. Voici ce que la configuration ressemble apr&egrave;s la modification automatique :</p><div class="code-block" data-lang="nginx">
+# /etc/nginx/sites-available/monapp (après Certbot)
+server {
+    listen 80;
+    server_name monapp.fr www.monapp.fr;
+
+    # Redirection HTTP vers HTTPS (ajouté par Certbot)
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name monapp.fr www.monapp.fr;
+
+    # Chemins des certificats (ajoutés par Certbot)
+    ssl_certificate /etc/letsencrypt/live/monapp.fr/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /var/www/monapp;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+</div><p id="z8xcaxs_51"><span class="control" id="z8xcaxs_72">Structure des fichiers g&eacute;n&eacute;r&eacute;s par Certbot :</span></p><div class="code-block" data-lang="none">
+/etc/letsencrypt/
+├── live/
+│   └── monapp.fr/
+│       ├── cert.pem         → Votre certificat uniquement
+│       ├── chain.pem        → Certificats intermédiaires
+│       ├── fullchain.pem    → cert.pem + chain.pem (à utiliser)
+│       └── privkey.pem      → Clé privée (protégée, accès root)
+├── archive/
+│   └── monapp.fr/           → Historique des certificats
+└── renewal/
+    └── monapp.fr.conf       → Config de renouvellement automatique
+</div><aside class="prompt" data-type="warning" data-title="" id="z8xcaxs_53"><p>Le fichier privkey.pem ne doit jamais &ecirc;tre copi&eacute; dans un d&eacute;p&ocirc;t Git, m&ecirc;me priv&eacute;. Ne l'incluez jamais dans une archive ou un backup non chiffr&eacute;. Seul le processus Nginx en a besoin.</p></aside><p id="z8xcaxs_54"><span class="control" id="z8xcaxs_73">Configurer Nginx comme reverse proxy HTTPS</span></p><p id="z8xcaxs_55">Dans le cas d'une application Node.js ou d'une API, Nginx joue le r&ocirc;le de reverse proxy : il re&ccedil;oit les requ&ecirc;tes HTTPS et les transmet &agrave; l'application en HTTP local.</p><div class="code-block" data-lang="nginx">
+# /etc/nginx/sites-available/api
+server {
+    listen 80;
+    server_name api.monapp.fr;
+    # Redirection HTTPS (géré par Certbot)
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name api.monapp.fr;
+
+    ssl_certificate /etc/letsencrypt/live/api.monapp.fr/fullchain.pem;
+    ssl_certificate_key \
+        /etc/letsencrypt/live/api.monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # En-têtes de sécurité
+    add_header Strict-Transport-Security \
+        &quot;max-age=31536000; includeSubDomains&quot; always;
+    add_header X-Frame-Options &quot;SAMEORIGIN&quot; always;
+    add_header X-Content-Type-Options &quot;nosniff&quot; always;
+
+    location / {
+        # Transmission à l'application Node.js locale
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+
+        # En-têtes pour que l'application connaisse
+        # l'IP et le protocole d'origine
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Support des WebSockets si nécessaire
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+</div><div class="code-block" data-lang="bash">
+# Appliquer la configuration
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+</div><p id="z8xcaxs_58"><span class="control" id="z8xcaxs_74">Diagramme : architecture HTTPS avec Nginx reverse proxy</span></p><section class="chapter"><h4 id="exemple-pratique-certbot" data-toc="exemple-pratique-certbot">Exemple pratique</h4><p id="z8xcaxs_75">V&eacute;rifier l'&eacute;tat de vos certificats et simuler un renouvellement :</p><div class="code-block" data-lang="bash">
+# Lister tous les certificats gérés par Certbot
+sudo certbot certificates
+
+# Résultat type :
+# Found the following certs:
+#   Certificate Name: monapp.fr
+#     Domains: monapp.fr www.monapp.fr
+#     Expiry Date: 2025-04-01 (VALID: 89 days)
+#     Certificate Path: /etc/letsencrypt/live/monapp.fr/fullchain.pem
+#     Private Key Path: /etc/letsencrypt/live/monapp.fr/privkey.pem
+
+# Simuler un renouvellement (dry-run) sans toucher aux certificats
+sudo certbot renew --dry-run
+
+# Résultat attendu :
+# Congratulations, all simulated renewals succeeded:
+#   /etc/letsencrypt/live/monapp.fr/fullchain.pem (success)
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="z8xcaxs_77">Vous avez un serveur avec les domaines <code class="code" id="z8xcaxs_81">monportfolio.fr</code> et <code class="code" id="z8xcaxs_82">www.monportfolio.fr</code> qui pointent vers votre serveur. Nginx est install&eacute; mais n'a pas encore de configuration pour ce domaine.</p><p id="z8xcaxs_78">&Eacute;crivez dans l'ordre toutes les commandes n&eacute;cessaires pour :</p><ol class="list _decimal" id="z8xcaxs_79" type="1"><li class="list__item" id="z8xcaxs_83"><p id="z8xcaxs_86">Cr&eacute;er et activer la configuration Nginx pour votre domaine.</p></li><li class="list__item" id="z8xcaxs_84"><p id="z8xcaxs_87">Obtenir un certificat Let's Encrypt pour les deux domaines.</p></li><li class="list__item" id="z8xcaxs_85"><p id="z8xcaxs_88">V&eacute;rifier que le certificat est bien install&eacute;.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="z8xcaxs_89"><span class="control" id="z8xcaxs_98">&Eacute;tape 1 &mdash; Configuration Nginx initiale</span></p><div class="code-block" data-lang="bash">
+# Créer la configuration du site
+sudo nano /etc/nginx/sites-available/portfolio
+</div><div class="code-block" data-lang="nginx">
+server {
+    listen 80;
+    server_name monportfolio.fr www.monportfolio.fr;
+
+    root /var/www/portfolio;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+</div><div class="code-block" data-lang="bash">
+# Créer le répertoire web
+sudo mkdir -p /var/www/portfolio
+echo &quot;&lt;h1&gt;Portfolio&lt;/h1&gt;&quot; | sudo tee /var/www/portfolio/index.html
+
+# Activer le site
+sudo ln -s /etc/nginx/sites-available/portfolio \
+    /etc/nginx/sites-enabled/
+
+# Vérifier et recharger Nginx
+sudo nginx -t
+sudo systemctl reload nginx
+</div><p id="z8xcaxs_93"><span class="control" id="z8xcaxs_99">&Eacute;tape 2 &mdash; Obtenir le certificat</span></p><div class="code-block" data-lang="bash">
+sudo certbot --nginx \
+    -d monportfolio.fr \
+    -d www.monportfolio.fr
+</div><p id="z8xcaxs_95"><span class="control" id="z8xcaxs_100">&Eacute;tape 3 &mdash; V&eacute;rifications</span></p><div class="code-block" data-lang="bash">
+# Lister les certificats
+sudo certbot certificates
+
+# Tester le renouvellement
+sudo certbot renew --dry-run
+
+# Vérifier que HTTPS répond
+curl -I https://monportfolio.fr
+# En-tête attendu : HTTP/2 200
+
+# Vérifier la redirection HTTP → HTTPS
+curl -I http://monportfolio.fr
+# En-tête attendu : HTTP/1.1 301 Moved Permanently
+# Location: https://monportfolio.fr/
+</div></div></div></section></section></section><section class="chapter"><h3 id="renouvellement-automatique-des-certificats" data-toc="renouvellement-automatique-des-certificats">Renouvellement automatique des certificats</h3><p id="z8xcaxs_101">Les certificats Let's Encrypt expirent apr&egrave;s 90 jours. Certbot installe automatiquement un timer systemd (ou une t&acirc;che cron) qui renouvelle les certificats deux fois par jour. Cette fr&eacute;quence est volontairement haute : le renouvellement n'est effectif que si le certificat expire dans moins de 30 jours, mais des v&eacute;rifications fr&eacute;quentes garantissent qu'on ne passe jamais &agrave; c&ocirc;t&eacute;.</p><p id="z8xcaxs_102"><span class="control" id="z8xcaxs_122">V&eacute;rifier que le renouvellement automatique est en place :</span></p><div class="code-block" data-lang="bash">
+# Via systemd (méthode moderne)
+sudo systemctl status snap.certbot.renew.timer
+# Doit être &quot;active (waiting)&quot;
+
+sudo systemctl list-timers | grep certbot
+# Montre la prochaine exécution
+
+# Via cron (méthode alternative)
+sudo crontab -l | grep certbot
+# Ou
+cat /etc/cron.d/certbot 2&gt;/dev/null
+</div><p id="z8xcaxs_104"><span class="control" id="z8xcaxs_123">Tester le renouvellement automatique :</span></p><div class="code-block" data-lang="bash">
+# Simulation complète
+sudo certbot renew --dry-run
+
+# Si tout va bien :
+# Congratulations, all simulated renewals succeeded
+</div><p id="z8xcaxs_106"><span class="control" id="z8xcaxs_124">Que se passe-t-il lors d'un renouvellement ?</span></p><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-50 -10 1087 891" style="max-width: 1087px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid"><g><rect class="actor actor-bottom" ry="3" rx="3" name="N" height="65" width="150" stroke="#666" fill="#eaeaea" y="805" x="770"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="837.5" x="845"><tspan dy="0" x="845">Nginx</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="LE" height="65" width="150" stroke="#666" fill="#eaeaea" y="805" x="570"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="837.5" x="645"><tspan dy="0" x="645">Let's Encrypt</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="C" height="65" width="150" stroke="#666" fill="#eaeaea" y="805" x="263"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="837.5" x="338"><tspan dy="0" x="338">Certbot</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="T" height="65" width="150" stroke="#666" fill="#eaeaea" y="805" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="837.5" x="75"><tspan dy="-8" x="75">Timer systemd</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="837.5" x="75"><tspan dy="8" x="75">(2x par jour)</tspan></text></g><g><line name="N" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="805" x2="845" y1="5" x1="845" id="actor88"></line><g id="root-88"><rect class="actor actor-top" ry="3" rx="3" name="N" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="770"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="845"><tspan dy="0" x="845">Nginx</tspan></text></g></g><g><line name="LE" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="805" x2="645" y1="5" x1="645" id="actor87"></line><g id="root-87"><rect class="actor actor-top" ry="3" rx="3" name="LE" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="570"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="645"><tspan dy="0" x="645">Let's Encrypt</tspan></text></g></g><g><line name="C" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="805" x2="338" y1="5" x1="338" id="actor86"></line><g id="root-86"><rect class="actor actor-top" ry="3" rx="3" name="C" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="263"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="338"><tspan dy="0" x="338">Certbot</tspan></text></g></g><g><line name="T" stroke="#999" stroke-width="0.5px" class="actor-line 200" y2="805" x2="75" y1="5" x1="75" id="actor85"></line><g id="root-85"><rect class="actor actor-top" ry="3" rx="3" name="T" height="65" width="150" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="75"><tspan dy="-8" x="75">Timer systemd</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor actor-box" alignment-baseline="central" dominant-baseline="central" y="32.5" x="75"><tspan dy="8" x="75">(2x par jour)</tspan></text></g></g><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto-start-reverse" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" height="58" width="264" stroke="#666" fill="#EDF2AE" y="564" x="713"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="569" x="845"><tspan x="845">Charge les nouveaux certificats</tspan></text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="588" x="845"><tspan x="845">sans interrompre les connexions</tspan></text></g><g><line class="loopLine" y2="201" x2="987" y1="201" x1="184"></line><line class="loopLine" y2="785" x2="987" y1="201" x1="987"></line><line class="loopLine" y2="785" x2="987" y1="785" x1="184"></line><line class="loopLine" y2="785" x2="184" y1="201" x1="184"></line><line style="stroke-dasharray: 3, 3;" class="loopLine" y2="637" x2="987" y1="637" x1="184"></line><polygon class="labelBox" points="184,201 234,201 234,214 225.6,221 184,221"></polygon><text style="font-size: 16px; font-weight: 400;" class="labelText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="214" x="209">alt</text><text style="font-size: 16px; font-weight: 400;" class="loopText" text-anchor="middle" y="219" x="610.5"><tspan x="610.5">[Renouvellement nécessaire]</tspan></text><text style="font-size: 16px; font-weight: 400;" class="loopText" text-anchor="middle" y="655" x="585.5">[Renouvellement non nécessaire]</text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="205">Déclencher la vérification</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="113" x2="334" y1="113" x1="76"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="128" x="339">Certificat expire dans &lt; 30 jours ?</text><path style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" d="M 339,161 C 399,151 399,191 339,181"></path><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="251" x="490">Demande de nouveau certificat</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="284" x2="641" y1="284" x1="339"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="299" x="493">Défi de validation</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="332" x2="342" y1="332" x1="644"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="347" x="490">Réponse au défi</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="380" x2="641" y1="380" x1="339"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="395" x="493">Nouveau certificat émis</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="428" x2="342" y1="428" x1="644"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="443" x="339">Enregistrer dans /etc/letsencrypt/live/</text><path style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" d="M 339,476 C 399,466 399,506 339,496"></path><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="521" x="590">sudo systemctl reload nginx</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="554" x2="841" y1="554" x1="339"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="682" x="339">Aucune action</text><path style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" d="M 339,715 C 399,705 399,745 339,735"></path></svg><p id="z8xcaxs_108"><span class="control" id="z8xcaxs_125">Hooks de d&eacute;ploiement</span></p><p id="z8xcaxs_109">Certbot permet d'ex&eacute;cuter des scripts avant et apr&egrave;s le renouvellement. C'est utile pour notifier d'autres services ou effectuer des actions sp&eacute;cifiques.</p><div class="code-block" data-lang="bash">
+# Les hooks sont des scripts placés dans ces répertoires :
+ls /etc/letsencrypt/renewal-hooks/
+# pre/    → exécutés avant le renouvellement
+# deploy/ → exécutés après un renouvellement réussi
+# post/   → exécutés après la tentative (succès ou échec)
+</div><div class="code-block" data-lang="bash">
+# Créer un hook de déploiement pour recharger Nginx
+sudo nano /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+</div><div class="code-block" data-lang="bash">
+#!/bin/bash
+# Recharger Nginx après renouvellement du certificat
+systemctl reload nginx
+</div><div class="code-block" data-lang="bash">
+sudo chmod +x \
+    /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+</div><p id="z8xcaxs_114"><span class="control" id="z8xcaxs_126">Tester manuellement le renouvellement d'un certificat sp&eacute;cifique :</span></p><div class="code-block" data-lang="bash">
+# Forcer le renouvellement même si le certificat n'expire
+# pas encore (utile pour les tests)
+sudo certbot renew --force-renewal --cert-name monapp.fr
+
+# Révoquer un certificat (en cas de compromission de la clé privée)
+sudo certbot revoke --cert-path \
+    /etc/letsencrypt/live/monapp.fr/cert.pem
+</div><aside class="prompt" data-type="note" data-title="" id="z8xcaxs_116"><p>&Eacute;vitez d'utiliser --force-renewal en production sans raison valable. Let's Encrypt impose des limites de taux (5 certificats pour le m&ecirc;me domaine par semaine). L'utiliser trop souvent peut vous bloquer temporairement.</p></aside><p id="z8xcaxs_117"><span class="control" id="z8xcaxs_127">Surveiller l'expiration des certificats :</span></p><p id="z8xcaxs_118">M&ecirc;me avec le renouvellement automatique, il est judicieux de surveiller l'expiration. Voici un script de monitoring simple :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# check-cert.sh
+# Vérifie l'expiration d'un certificat et alerte si &lt; 14 jours
+# Usage : ./check-cert.sh monapp.fr
+
+DOMAIN=&quot;${1:-}&quot;
+SEUIL_JOURS=14
+
+if [[ -z &quot;$DOMAIN&quot; ]]; then
+    echo &quot;Usage : $0 &lt;domaine&gt;&quot;
+    exit 1
+fi
+
+# Obtenir la date d'expiration via openssl
+EXPIRY=$(echo | openssl s_client \
+    -connect &quot;${DOMAIN}:443&quot; \
+    -servername &quot;$DOMAIN&quot; 2&gt;/dev/null \
+    | openssl x509 -noout -enddate 2&gt;/dev/null \
+    | cut -d= -f2)
+
+if [[ -z &quot;$EXPIRY&quot; ]]; then
+    echo &quot;ERREUR: Impossible de vérifier le certificat de $DOMAIN&quot;
+    exit 2
+fi
+
+# Calculer le nombre de jours restants
+EXPIRY_EPOCH=$(date -d &quot;$EXPIRY&quot; +%s)
+NOW_EPOCH=$(date +%s)
+JOURS_RESTANTS=$(( (EXPIRY_EPOCH - NOW_EPOCH) / 86400 ))
+
+echo &quot;Certificat $DOMAIN expire dans $JOURS_RESTANTS jours ($EXPIRY)&quot;
+
+if [[ $JOURS_RESTANTS -lt $SEUIL_JOURS ]]; then
+    echo &quot;ALERTE: Moins de $SEUIL_JOURS jours avant expiration !&quot;
+    exit 1
+fi
+</div><div class="code-block" data-lang="bash">
+# Utilisation
+chmod +x check-cert.sh
+./check-cert.sh monapp.fr
+
+# Intégrer dans une crontab pour une alerte hebdomadaire
+# 0 8 * * 1 /home/deploy/scripts/check-cert.sh monapp.fr \
+#   | mail -s &quot;État certificat SSL&quot; admin@monapp.fr
+</div><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="z8xcaxs_128">Vous g&eacute;rez un serveur qui h&eacute;berge trois applications :</p><ul class="list _bullet" id="z8xcaxs_129"><li class="list__item" id="z8xcaxs_132"><p id="z8xcaxs_135"><code class="code" id="z8xcaxs_136">www.monapp.fr</code> (site vitrine statique)</p></li><li class="list__item" id="z8xcaxs_133"><p id="z8xcaxs_137"><code class="code" id="z8xcaxs_138">api.monapp.fr</code> (API Node.js sur le port 3000)</p></li><li class="list__item" id="z8xcaxs_134"><p id="z8xcaxs_139"><code class="code" id="z8xcaxs_140">admin.monapp.fr</code> (interface d'administration sur le port 4000, accessible uniquement depuis l'IP <code class="code" id="z8xcaxs_141">89.200.50.10</code>)</p></li></ul><p id="z8xcaxs_130">Pour chaque domaine, vous avez d&eacute;j&agrave; obtenu un certificat Certbot. R&eacute;digez les blocs de configuration Nginx complets pour ces trois serveurs, en incluant les redirections HTTP &rarr; HTTPS et les bonnes pratiques de s&eacute;curit&eacute;.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="nginx">
+# /etc/nginx/sites-available/monapp-complet
+
+# =========================================
+# Site vitrine : www.monapp.fr
+# =========================================
+server {
+    listen 80;
+    server_name monapp.fr www.monapp.fr;
+    return 301 https://www.monapp.fr$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name monapp.fr;
+    ssl_certificate \
+        /etc/letsencrypt/live/monapp.fr/fullchain.pem;
+    ssl_certificate_key \
+        /etc/letsencrypt/live/monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # Canonicaliser vers www
+    return 301 https://www.monapp.fr$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name www.monapp.fr;
+
+    ssl_certificate \
+        /etc/letsencrypt/live/monapp.fr/fullchain.pem;
+    ssl_certificate_key \
+        /etc/letsencrypt/live/monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security \
+        &quot;max-age=31536000; includeSubDomains&quot; always;
+
+    root /var/www/monapp;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+# =========================================
+# API Node.js : api.monapp.fr
+# =========================================
+server {
+    listen 80;
+    server_name api.monapp.fr;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name api.monapp.fr;
+
+    ssl_certificate \
+        /etc/letsencrypt/live/api.monapp.fr/fullchain.pem;
+    ssl_certificate_key \
+        /etc/letsencrypt/live/api.monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security \
+        &quot;max-age=31536000; includeSubDomains&quot; always;
+    add_header X-Content-Type-Options &quot;nosniff&quot; always;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For \
+            $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# =========================================
+# Admin : admin.monapp.fr (accès restreint)
+# =========================================
+server {
+    listen 80;
+    server_name admin.monapp.fr;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name admin.monapp.fr;
+
+    ssl_certificate \
+        /etc/letsencrypt/live/admin.monapp.fr/fullchain.pem;
+    ssl_certificate_key \
+        /etc/letsencrypt/live/admin.monapp.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # Restriction par IP
+    allow 89.200.50.10;
+    deny all;
+
+    add_header Strict-Transport-Security \
+        &quot;max-age=31536000&quot; always;
+
+    location / {
+        proxy_pass http://localhost:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For \
+            $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+</div><p id="z8xcaxs_143"><span class="control" id="z8xcaxs_147">Points importants de cette configuration :</span></p><p id="z8xcaxs_144">La directive <code class="code" id="z8xcaxs_148">allow 89.200.50.10; deny all;</code> dans le bloc <code class="code" id="z8xcaxs_149">server</code> applique le filtrage &agrave; toutes les <code class="code" id="z8xcaxs_150">location</code> du domaine, y compris les requ&ecirc;tes HTTPS. M&ecirc;me si quelqu'un acc&egrave;de au domaine depuis une autre IP, Nginx r&eacute;pond avec une erreur 403.</p><p id="z8xcaxs_145">La redirection de <code class="code" id="z8xcaxs_151">monapp.fr</code> vers <code class="code" id="z8xcaxs_152">www.monapp.fr</code> permet de ne g&eacute;rer qu'une seule URL canonique, ce qui est important pour le r&eacute;f&eacute;rencement et la coh&eacute;rence des liens.</p></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="z8xcaxs_153">Vous prenez en charge le serveur d'un client qui a un probl&egrave;me de s&eacute;curit&eacute; : son certificat SSL a expir&eacute; il y a 3 jours (le renouvellement automatique a &eacute;chou&eacute; car le port 80 &eacute;tait bloqu&eacute; par ufw). En plus de &ccedil;a, vous d&eacute;couvrez que l'application est accessible en HTTP non chiffr&eacute; sur le port 8080 directement depuis internet.</p><p id="z8xcaxs_154">R&eacute;digez un plan d'intervention en commandes Bash comment&eacute;es pour :</p><ol class="list _decimal" id="z8xcaxs_155" type="1"><li class="list__item" id="z8xcaxs_157"><p id="z8xcaxs_162">Diagnostiquer l'&eacute;tat actuel (certificats, pare-feu, Nginx).</p></li><li class="list__item" id="z8xcaxs_158"><p id="z8xcaxs_163">Corriger le pare-feu pour permettre le renouvellement.</p></li><li class="list__item" id="z8xcaxs_159"><p id="z8xcaxs_164">Renouveler le certificat.</p></li><li class="list__item" id="z8xcaxs_160"><p id="z8xcaxs_165">V&eacute;rifier et corriger la configuration Nginx pour fermer le port 8080 public et n'exposer l'application que via HTTPS.</p></li><li class="list__item" id="z8xcaxs_161"><p id="z8xcaxs_166">S'assurer que le renouvellement automatique fonctionnera &agrave; l'avenir.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# intervention-ssl.sh
+# Plan d'intervention commenté pour corriger un certificat expiré
+
+# =====================================================
+# PHASE 1 : DIAGNOSTIC
+# =====================================================
+
+echo &quot;=== ÉTAT DES CERTIFICATS ===&quot;
+# Lister tous les certificats et leurs dates d'expiration
+sudo certbot certificates
+
+echo &quot;&quot;
+echo &quot;=== ÉTAT DU PARE-FEU ===&quot;
+# Vérifier les règles ufw
+sudo ufw status numbered
+
+echo &quot;&quot;
+echo &quot;=== ÉTAT DE NGINX ===&quot;
+# Vérifier que Nginx fonctionne
+sudo systemctl status nginx --no-pager
+# Vérifier la syntaxe de la configuration
+sudo nginx -t
+
+echo &quot;&quot;
+echo &quot;=== PORTS EN ÉCOUTE ===&quot;
+# Identifier tous les ports exposés
+sudo ss -tlnp
+# Chercher spécifiquement le port 8080
+sudo ss -tlnp | grep 8080
+
+echo &quot;&quot;
+echo &quot;=== TEST CONNECTIVITÉ HTTPS ===&quot;
+# Tester si HTTPS répond (va échouer avec un certificat expiré)
+curl -k -I https://localhost 2&gt;&amp;1 | head -5
+# Le -k ignore les erreurs de certificat pour le diagnostic
+
+# =====================================================
+# PHASE 2 : CORRIGER LE PARE-FEU
+# =====================================================
+
+echo &quot;&quot;
+echo &quot;=== CORRECTION PARE-FEU ===&quot;
+# Autoriser le port 80 pour la validation Let's Encrypt
+# C'est indispensable : Certbot doit pouvoir répondre au défi HTTP
+sudo ufw allow 80/tcp
+sudo ufw status | grep 80
+
+# Le port 8080 ne doit PAS être autorisé dans ufw
+# Si une règle existe pour 8080, la supprimer
+sudo ufw delete allow 8080/tcp 2&gt;/dev/null || true
+
+# =====================================================
+# PHASE 3 : RENOUVELER LE CERTIFICAT
+# =====================================================
+
+echo &quot;&quot;
+echo &quot;=== RENOUVELLEMENT DU CERTIFICAT ===&quot;
+# D'abord une simulation pour s'assurer que ça va fonctionner
+sudo certbot renew --dry-run
+# Si dry-run passe, forcer le renouvellement car le certificat
+# est déjà expiré (le check de 30 jours ne s'applique plus)
+sudo certbot renew --force-renewal
+
+# Vérifier que les nouveaux certificats sont en place
+sudo certbot certificates
+
+# Recharger Nginx avec les nouveaux certificats
+sudo systemctl reload nginx
+
+# =====================================================
+# PHASE 4 : CORRIGER LA CONFIGURATION NGINX
+# =====================================================
+
+echo &quot;&quot;
+echo &quot;=== VÉRIFICATION CONFIGURATION NGINX ===&quot;
+# Chercher les configurations qui exposent le port 8080
+grep -r &quot;listen 8080&quot; /etc/nginx/sites-enabled/
+
+# Si trouvé, éditer le fichier concerné pour supprimer
+# ou commenter le bloc qui écoute sur 8080
+# Exemple : si le fichier est /etc/nginx/sites-enabled/monapp
+# sudo nano /etc/nginx/sites-enabled/monapp
+# Chercher &quot;listen 8080&quot; et supprimer ce bloc server
+
+# S'assurer que l'application interne n'est accessible
+# qu'en interne (proxy_pass vers localhost:8080 depuis le
+# bloc HTTPS, sans exposer 8080 directement)
+
+# Vérifier la config après modification
+sudo nginx -t
+sudo systemctl reload nginx
+
+# =====================================================
+# PHASE 5 : VÉRIFIER LE RENOUVELLEMENT AUTOMATIQUE
+# =====================================================
+
+echo &quot;&quot;
+echo &quot;=== RENOUVELLEMENT AUTOMATIQUE ===&quot;
+# Vérifier que le timer systemd de Certbot est actif
+sudo systemctl status snap.certbot.renew.timer --no-pager
+
+# Activer le timer s'il est inactif
+sudo systemctl enable --now snap.certbot.renew.timer
+
+# Simulation finale pour confirmer que tout est en ordre
+sudo certbot renew --dry-run
+
+echo &quot;&quot;
+echo &quot;=== RÉSUMÉ FINAL ===&quot;
+echo &quot;Certificats :&quot;
+sudo certbot certificates | grep -E &quot;Name:|Expiry&quot;
+echo &quot;&quot;
+echo &quot;Pare-feu :&quot;
+sudo ufw status numbered
+echo &quot;&quot;
+echo &quot;Ports en écoute :&quot;
+sudo ss -tlnp | grep -E ':80|:443|:8080'
+</div><p id="z8xcaxs_168"><span class="control" id="z8xcaxs_172">Points cl&eacute;s de l'intervention :</span></p><p id="z8xcaxs_169">La cause racine du probl&egrave;me est l'absence du port 80 dans ufw. La validation de domaine HTTP de Let's Encrypt n&eacute;cessite que le port 80 soit accessible depuis internet, m&ecirc;me si tout le trafic applicatif passe ensuite par HTTPS (port 443).</p><p id="z8xcaxs_170">Concernant le port 8080 public : il ne doit pas appara&icirc;tre dans <code class="code" id="z8xcaxs_173">ufw status</code>. S'il y avait une r&egrave;gle <code class="code" id="z8xcaxs_174">ufw allow 8080</code>, il faut la supprimer. L'application peut tout &agrave; fait &eacute;couter sur <code class="code" id="z8xcaxs_175">localhost:8080</code> &mdash; ce qui est correct pour un reverse proxy &mdash; mais ce port ne doit pas &ecirc;tre accessible depuis internet. C'est Nginx qui fait le pont entre le port 443 public et le port 8080 interne.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="z8xcaxs_176">HTTPS n'est plus une option depuis que les navigateurs modernes affichent des avertissements de s&eacute;curit&eacute; sur les sites non chiffr&eacute;s, et que Google p&eacute;nalise le r&eacute;f&eacute;rencement des sites HTTP. Let's Encrypt et Certbot ont supprim&eacute; les deux obstacles historiques &agrave; son adoption : le co&ucirc;t et la complexit&eacute;.</p><p id="z8xcaxs_177">Ce que vous venez d'apprendre &mdash; obtenir un certificat, configurer Nginx comme reverse proxy HTTPS, mettre en place le renouvellement automatique &mdash; est suffisant pour d&eacute;ployer des applications web dans des conditions conformes aux standards professionnels actuels.</p><p id="z8xcaxs_178">La s&eacute;curit&eacute; est un domaine en &eacute;volution constante. Les pratiques vues dans ce module constituent un socle solide, mais il existe de nombreuses am&eacute;liorations possibles : les en-t&ecirc;tes de s&eacute;curit&eacute; HTTP avanc&eacute;s (CSP, HSTS preloading), la rotation automatique des cl&eacute;s SSH, les outils de d&eacute;tection d'intrusion comme Fail2ban, ou les audits r&eacute;guliers de configuration. Ces sujets feront l'objet de votre propre approfondissement au fil de votre pratique professionnelle.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-18-01.html" class="navigation-links__prev">Bonnes pratiques de s&eacute;curit&eacute;</a><a href="module-18-99-tp.html" class="navigation-links__next">TP : S&eacute;curiser un serveur de d&eacute;ploiement</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

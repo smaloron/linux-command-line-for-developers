@@ -1,0 +1,203 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.218043"><title>Introduction &agrave; systemd | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Introduction &agrave; systemd | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-15-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Introduction &agrave; systemd | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-15-01.html#webpage",
+    "url": "writerside-documentation/module-15-01.html",
+    "name": "Introduction &agrave; systemd | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-15-01" data-main-title="Introduction à systemd" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-15-00.md|Module 15 – Services et systemd"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-15-01" id="module-15-01.md">Introduction à systemd</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-z3v6pu_6">Quand vous appuyez sur le bouton de d&eacute;marrage de votre serveur, que se passe-t-il exactement avant que vous puissiez vous y connecter ? Le noyau Linux se charge, d&eacute;tecte le mat&eacute;riel, puis passe la main &agrave; un programme charg&eacute; de d&eacute;marrer tous les services n&eacute;cessaires au fonctionnement du syst&egrave;me. Ce programme, c'est le <span class="control" id="-z3v6pu_13">processus d'init</span>, et depuis une d&eacute;cennie, sur la quasi-totalit&eacute; des distributions Linux modernes, ce programme s'appelle <span class="control" id="-z3v6pu_14">systemd</span>.</p><p id="-z3v6pu_7">Comprendre systemd, c'est comprendre comment votre serveur s'organise : quels programmes tournent en arri&egrave;re-plan, dans quel ordre ils d&eacute;marrent, comment ils communiquent entre eux. C'est aussi comprendre pourquoi une commande <code class="code" id="-z3v6pu_15">systemctl</code> suffit l&agrave; o&ugrave; il fallait autrefois jongler avec des scripts dans <code class="code" id="-z3v6pu_16">/etc/init.d</code>.</p><section class="chapter"><h3 id="le-processus-d-init-et-pid-1" data-toc="le-processus-d-init-et-pid-1">Le processus d'init et PID 1</h3><p id="-z3v6pu_17">Sur tout syst&egrave;me Linux, le premier processus lanc&eacute; par le noyau re&ccedil;oit le num&eacute;ro <span class="control" id="-z3v6pu_22">1</span> (PID 1). Tous les autres processus sont ses descendants. Ce processus est responsable de d&eacute;marrer le reste du syst&egrave;me, et s'il venait &agrave; mourir, le syst&egrave;me s'effondrerait avec lui.</p><p id="-z3v6pu_18">Pendant longtemps, diff&eacute;rents syst&egrave;mes d'init se sont succ&eacute;d&eacute; : SysVinit, Upstart, OpenRC. Chacun avait ses forces et ses limites. Systemd est apparu en 2010 et a &eacute;t&eacute; progressivement adopt&eacute; par Debian, Ubuntu, Fedora, CentOS, et la plupart des grandes distributions. Il est aujourd'hui le standard de fait.</p><div class="code-block" data-lang="bash">
+# Vérifier que systemd est bien le processus 1
+ps -p 1
+
+# Résultat attendu :
+#   PID TTY          TIME CMD
+#     1 ?        00:00:05 systemd
+</div><p id="-z3v6pu_20">Vous pouvez &eacute;galement v&eacute;rifier la version de systemd install&eacute;e :</p><div class="code-block" data-lang="bash">
+systemctl --version
+</div></section><section class="chapter"><h3 id="les-unit-s-systemd-units" data-toc="les-unit-s-systemd-units">Les unit&eacute;s systemd (units)</h3><p id="-z3v6pu_23">La force de systemd repose sur un concept central : les <span class="control" id="-z3v6pu_27">unit&eacute;s</span> (units). Une unit&eacute; est un fichier de configuration d&eacute;crivant une ressource &agrave; g&eacute;rer. Il en existe plusieurs types.</p><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 13
+
+rectangle &quot;Types d'unités systemd&quot; {
+    rectangle &quot;.service\nProgramme ou démon&quot; as service #lightblue
+    rectangle &quot;.timer\nTâche planifiée&quot; as timer #lightyellow
+    rectangle &quot;.socket\nSocket réseau ou IPC&quot; as socket #lightgreen
+    rectangle &quot;.target\nGroupe d'unités&quot; as target #lightsalmon
+    rectangle &quot;.mount\nPoint de montage&quot; as mount #lavender
+    rectangle &quot;.path\nSurveillance de fichier&quot; as path #lightcyan
+}
+@enduml
+</div><p id="-z3v6pu_25">Dans ce module, nous nous concentrons sur les unit&eacute;s <code class="code" id="-z3v6pu_28">.service</code>, les plus courantes en d&eacute;veloppement. Voici leur r&ocirc;le :</p><ul class="list _bullet" id="-z3v6pu_26"><li class="list__item" id="-z3v6pu_29"><p id="-z3v6pu_33"><span class="control" id="-z3v6pu_34"><code class="code" id="-z3v6pu_35">.service</code></span>: d&eacute;crit un processus ou un d&eacute;mon. C'est ce type que vous utiliserez pour Nginx, PostgreSQL, votre application Node.js</p></li><li class="list__item" id="-z3v6pu_30"><p id="-z3v6pu_36"><span class="control" id="-z3v6pu_37"><code class="code" id="-z3v6pu_38">.timer</code></span>: remplace les crons pour planifier des t&acirc;ches</p></li><li class="list__item" id="-z3v6pu_31"><p id="-z3v6pu_39"><span class="control" id="-z3v6pu_40"><code class="code" id="-z3v6pu_41">.socket</code></span>: activation par socket (le service ne d&eacute;marre que quand une connexion arrive)</p></li><li class="list__item" id="-z3v6pu_32"><p id="-z3v6pu_42"><span class="control" id="-z3v6pu_43"><code class="code" id="-z3v6pu_45">.target</code></span>: regroupe des unit&eacute;s (ex. <code class="code" id="-z3v6pu_44">multi-user.target</code> regroupe tout ce qui doit tourner en mode multi-utilisateur)</p></li></ul></section><section class="chapter"><h3 id="o-sont-stock-s-les-fichiers-d-unit-s" data-toc="o-sont-stock-s-les-fichiers-d-unit-s">O&ugrave; sont stock&eacute;s les fichiers d'unit&eacute;s</h3><p id="-z3v6pu_46">Systemd cherche ses fichiers d'unit&eacute;s dans plusieurs emplacements, par ordre de priorit&eacute; :</p><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 12
+
+rectangle &quot;/etc/systemd/system/&quot; as etc #lightblue {
+    note right : Priorité haute\nFichiers créés par l'administrateur\nModifications des services système
+}
+rectangle &quot;/run/systemd/system/&quot; as run #lightyellow {
+    note right : Priorité moyenne\nFichiers temporaires (runtime)
+}
+rectangle &quot;/lib/systemd/system/&quot; as lib #lightgreen {
+    note right : Priorité basse\nFichiers installés par les paquets
+}
+
+etc -down-&gt; run : Surcharge possible
+run -down-&gt; lib : Surcharge possible
+@enduml
+</div><p id="-z3v6pu_48">En pratique, quand vous installez Nginx via <code class="code" id="-z3v6pu_50">apt</code>, son fichier d'unit&eacute; arrive dans <code class="code" id="-z3v6pu_51">/lib/systemd/system/nginx.service</code>. Si vous voulez personnaliser son comportement, vous cr&eacute;ez un fichier dans <code class="code" id="-z3v6pu_52">/etc/systemd/system/</code> qui prend la priorit&eacute;.</p><div class="code-block" data-lang="bash">
+# Lister tous les fichiers d'unités disponibles
+systemctl list-unit-files --type=service
+
+# Voir où est stocké le fichier d'un service
+systemctl status nginx
+# La ligne &quot;Loaded:&quot; indique le chemin du fichier d'unité
+</div></section><section class="chapter"><h3 id="anatomie-d-un-fichier-d-unit-service" data-toc="anatomie-d-un-fichier-d-unit-service">Anatomie d'un fichier d'unit&eacute; <code class="code" id="-z3v6pu_60">.service</code></h3><p id="-z3v6pu_54">Avant de plonger dans la gestion des services, il est utile de comprendre &agrave; quoi ressemble un fichier d'unit&eacute;. Prenons l'exemple simplifi&eacute; d'un service Nginx :</p><div class="code-block" data-lang="ini">
+# /lib/systemd/system/nginx.service
+
+[Unit]
+# Description lisible par un humain
+Description=A high performance web server and a reverse proxy server
+# Ce service doit démarrer après le réseau
+After=network.target
+
+[Service]
+# Type du service (forking = le processus crée un enfant)
+Type=forking
+# Chemin vers le fichier contenant le PID
+PIDFile=/run/nginx.pid
+# Commande pour démarrer le service
+ExecStartPre=/usr/sbin/nginx -t -q -g 'daemon on; master_process on;'
+ExecStart=/usr/sbin/nginx -g 'daemon on; master_process on;'
+# Commande pour recharger la configuration
+ExecReload=/bin/kill -s HUP $MAINPID
+# Que faire si le service s'arrête ?
+KillSignal=SIGQUIT
+TimeoutStopSec=5
+# Redémarrer automatiquement en cas d'échec
+Restart=on-failure
+
+[Install]
+# Grouper dans la cible multi-utilisateur (démarrage normal)
+WantedBy=multi-user.target
+</div><p id="-z3v6pu_56">Ce fichier se compose de trois sections :</p><ul class="list _bullet" id="-z3v6pu_57"><li class="list__item" id="-z3v6pu_61"><p id="-z3v6pu_64"><span class="control" id="-z3v6pu_65"><code class="code" id="-z3v6pu_66">[Unit]</code></span>: m&eacute;tadonn&eacute;es et d&eacute;pendances (description, ordre de d&eacute;marrage, conditions)</p></li><li class="list__item" id="-z3v6pu_62"><p id="-z3v6pu_67"><span class="control" id="-z3v6pu_68"><code class="code" id="-z3v6pu_69">[Service]</code></span>: comportement du processus (commandes de d&eacute;marrage, arr&ecirc;t, rechargement, gestion des red&eacute;marrages)</p></li><li class="list__item" id="-z3v6pu_63"><p id="-z3v6pu_70"><span class="control" id="-z3v6pu_71"><code class="code" id="-z3v6pu_72">[Install]</code></span>: configuration pour l'activation au d&eacute;marrage</p></li></ul><section class="chapter"><h4 id="exemple-pratique-1" data-toc="exemple-pratique-1">Exemple pratique</h4><p id="-z3v6pu_73">Examinons le fichier d'unit&eacute; d'un service install&eacute; sur votre syst&egrave;me :</p><div class="code-block" data-lang="bash">
+# Afficher le fichier d'unité de SSH
+systemctl cat sshd
+
+# Ou, si le service s'appelle ssh sur votre distribution
+systemctl cat ssh
+</div><p id="-z3v6pu_75">Vous verrez la directive <code class="code" id="-z3v6pu_78">ExecStart</code> qui donne la commande exacte utilis&eacute;e pour d&eacute;marrer le d&eacute;mon SSH, les options de red&eacute;marrage automatique, et les cibles dont d&eacute;pend le service.</p><p id="-z3v6pu_76">Pour aller plus loin, la commande suivante affiche toutes les propri&eacute;t&eacute;s d'un service, y compris celles non pr&eacute;sentes dans le fichier d'unit&eacute; (valeurs par d&eacute;faut) :</p><div class="code-block" data-lang="bash">
+systemctl show nginx
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-z3v6pu_79">Installez Nginx sur votre machine si ce n'est pas d&eacute;j&agrave; fait (<code class="code" id="-z3v6pu_83">sudo apt install nginx</code>), puis explorez son fichier d'unit&eacute;.</p><p id="-z3v6pu_80">R&eacute;pondez aux questions suivantes en utilisant <code class="code" id="-z3v6pu_84">systemctl cat nginx</code> et <code class="code" id="-z3v6pu_85">systemctl show nginx</code>:</p><ol class="list _decimal" id="-z3v6pu_81" type="1"><li class="list__item" id="-z3v6pu_86"><p id="-z3v6pu_90">Quel est le type du service Nginx (<code class="code" id="-z3v6pu_91">Type=</code>) ?</p></li><li class="list__item" id="-z3v6pu_87"><p id="-z3v6pu_92">Quelle commande est ex&eacute;cut&eacute;e avant le d&eacute;marrage (<code class="code" id="-z3v6pu_93">ExecStartPre</code>) ?</p></li><li class="list__item" id="-z3v6pu_88"><p id="-z3v6pu_94">Dans quelle cible systemd Nginx est-il inclus (<code class="code" id="-z3v6pu_95">WantedBy</code>) ?</p></li><li class="list__item" id="-z3v6pu_89"><p id="-z3v6pu_96">Que se passe-t-il si Nginx s'arr&ecirc;te de mani&egrave;re inattendue (<code class="code" id="-z3v6pu_97">Restart=</code>) ?</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><p id="-z3v6pu_98">Voici les r&eacute;ponses attendues pour Nginx sur Ubuntu/Debian :</p><p id="-z3v6pu_99"><span class="control" id="-z3v6pu_111">1. Type du service</span></p><p id="-z3v6pu_100">La directive <code class="code" id="-z3v6pu_112">Type=forking</code> indique que Nginx fonctionne en mode &quot;forking&quot; : le processus de d&eacute;marrage lance un processus ma&icirc;tre, qui cr&eacute;e ensuite des processus enfants et se termine. C'est un comportement classique des serveurs web traditionnels.</p><p id="-z3v6pu_101"><span class="control" id="-z3v6pu_113">2. Commande ExecStartPre</span></p><div class="code-block" data-lang="bash">
+ExecStartPre=/usr/sbin/nginx -t -q -g 'daemon on; master_process on;'
+</div><p id="-z3v6pu_103">Cette commande ex&eacute;cute un test de configuration (<code class="code" id="-z3v6pu_114">-t</code>) avant le d&eacute;marrage. Si la configuration est invalide, le service ne d&eacute;marre pas. C'est une excellente pratique &agrave; imiter dans vos propres services.</p><p id="-z3v6pu_104"><span class="control" id="-z3v6pu_115">3. Cible WantedBy</span></p><div class="code-block" data-lang="none">
+WantedBy=multi-user.target
+</div><p id="-z3v6pu_106"><code class="code" id="-z3v6pu_116">multi-user.target</code> correspond au niveau de fonctionnement normal du serveur (mode multi-utilisateur, sans interface graphique). C'est la cible standard pour les services r&eacute;seau.</p><p id="-z3v6pu_107"><span class="control" id="-z3v6pu_117">4. Directive Restart</span></p><div class="code-block" data-lang="none">
+Restart=on-failure
+</div><p id="-z3v6pu_109">Nginx red&eacute;marre automatiquement uniquement en cas d'&eacute;chec (code de retour non nul). Il ne red&eacute;marre pas si on l'arr&ecirc;te volontairement avec <code class="code" id="-z3v6pu_118">systemctl stop nginx</code>.</p></div></div></section></section></section><section class="chapter"><h3 id="les-tats-d-un-service" data-toc="les-tats-d-un-service">Les &eacute;tats d'un service</h3><p id="-z3v6pu_119">Un service systemd peut se trouver dans diff&eacute;rents &eacute;tats. Comprendre ces &eacute;tats est essentiel pour diagnostiquer des probl&egrave;mes.</p><div class="code-block" data-lang="none">
+@startuml
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontSize 12
+
+[*] --&gt; inactive : Service installé
+
+inactive --&gt; activating : systemctl start
+activating --&gt; active : Démarrage réussi
+activating --&gt; failed : Erreur au démarrage
+active --&gt; deactivating : systemctl stop
+deactivating --&gt; inactive : Arrêt propre
+active --&gt; failed : Crash inattendu
+failed --&gt; inactive : systemctl reset-failed
+
+note right of active : running\nwaiting\nexited
+note right of failed : Le service a quitté\navec un code d'erreur
+@enduml
+</div><p id="-z3v6pu_121">Les &eacute;tats principaux que vous rencontrerez :</p><ul class="list _bullet" id="-z3v6pu_122"><li class="list__item" id="-z3v6pu_124"><p id="-z3v6pu_130"><span class="control" id="-z3v6pu_131">active (running)</span>: le service tourne normalement</p></li><li class="list__item" id="-z3v6pu_125"><p id="-z3v6pu_132"><span class="control" id="-z3v6pu_133">active (exited)</span>: le service a termin&eacute; son ex&eacute;cution avec succ&egrave;s (commun pour les services de type <code class="code" id="-z3v6pu_134">oneshot</code>)</p></li><li class="list__item" id="-z3v6pu_126"><p id="-z3v6pu_135"><span class="control" id="-z3v6pu_136">inactive (dead)</span>: le service est arr&ecirc;t&eacute;</p></li><li class="list__item" id="-z3v6pu_127"><p id="-z3v6pu_137"><span class="control" id="-z3v6pu_138">failed</span>: le service s'est arr&ecirc;t&eacute; avec une erreur</p></li><li class="list__item" id="-z3v6pu_128"><p id="-z3v6pu_139"><span class="control" id="-z3v6pu_140">activating</span>: en cours de d&eacute;marrage</p></li><li class="list__item" id="-z3v6pu_129"><p id="-z3v6pu_141"><span class="control" id="-z3v6pu_142">deactivating</span>: en cours d'arr&ecirc;t</p></li></ul><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-z3v6pu_143">Sur votre syst&egrave;me, identifiez un service dans chaque &eacute;tat suivant :</p><ol class="list _decimal" id="-z3v6pu_144" type="1"><li class="list__item" id="-z3v6pu_147"><p id="-z3v6pu_150">Un service en &eacute;tat <code class="code" id="-z3v6pu_151">active (running)</code></p></li><li class="list__item" id="-z3v6pu_148"><p id="-z3v6pu_152">Un service en &eacute;tat <code class="code" id="-z3v6pu_153">inactive (dead)</code></p></li><li class="list__item" id="-z3v6pu_149"><p id="-z3v6pu_154">Un service en &eacute;tat <code class="code" id="-z3v6pu_155">failed</code> (si aucun n'est en &eacute;chec, provoquez volontairement l'&eacute;tat <code class="code" id="-z3v6pu_156">failed</code> en modifiant temporairement la commande d'un service de test)</p></li></ol><p id="-z3v6pu_145">Utilisez <code class="code" id="-z3v6pu_157">systemctl list-units --type=service --all</code> pour voir tous les services quelle que soit leur &eacute;tat.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Lister tous les services avec leur état
+systemctl list-units --type=service --all
+
+# Filtrer par état avec grep
+systemctl list-units --type=service --all | grep running
+systemctl list-units --type=service --all | grep inactive
+systemctl list-units --type=service --all | grep failed
+</div><p id="-z3v6pu_159">Pour provoquer un &eacute;tat <code class="code" id="-z3v6pu_164">failed</code> sur un service de test :</p><div class="code-block" data-lang="bash">
+# Créer un service de test minimal
+sudo tee /etc/systemd/system/test-fail.service &gt; /dev/null &lt;&lt; 'EOF'
+[Unit]
+Description=Service de test pour provoquer un échec
+
+[Service]
+# Commande qui échoue intentionnellement
+ExecStart=/bin/false
+EOF
+
+# Recharger systemd pour prendre en compte le nouveau fichier
+sudo systemctl daemon-reload
+
+# Tenter de démarrer le service (il va échouer)
+sudo systemctl start test-fail.service
+
+# Vérifier l'état
+systemctl status test-fail.service
+
+# Réinitialiser l'état d'échec
+sudo systemctl reset-failed test-fail.service
+
+# Nettoyer le service de test
+sudo rm /etc/systemd/system/test-fail.service
+sudo systemctl daemon-reload
+</div><p id="-z3v6pu_161">Exemples typiques sur un serveur Ubuntu :</p><ul class="list _bullet" id="-z3v6pu_162"><li class="list__item" id="-z3v6pu_165"><p id="-z3v6pu_168"><span class="control" id="-z3v6pu_169">running</span>: <code class="code" id="-z3v6pu_170">ssh.service</code>, <code class="code" id="-z3v6pu_171">systemd-journald.service</code>, <code class="code" id="-z3v6pu_172">networkd-dispatcher.service</code></p></li><li class="list__item" id="-z3v6pu_166"><p id="-z3v6pu_173"><span class="control" id="-z3v6pu_174">inactive</span>: <code class="code" id="-z3v6pu_175">bluetooth.service</code> (si pas de mat&eacute;riel Bluetooth)</p></li><li class="list__item" id="-z3v6pu_167"><p id="-z3v6pu_176"><span class="control" id="-z3v6pu_177">failed</span>: peut appara&icirc;tre si un service a plant&eacute; sans &ecirc;tre red&eacute;marr&eacute; depuis</p></li></ul></div></div></section></section></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-z3v6pu_178">Vous prenez en charge le serveur d'un client qui h&eacute;berge une application web. Le client vous signale que son site est inaccessible depuis le red&eacute;marrage du serveur d'hier soir. Vous vous connectez en SSH et devez mener l'investigation.</p><p id="-z3v6pu_179"><span class="control" id="-z3v6pu_183">Contexte</span>: le serveur utilise Nginx comme serveur web et PostgreSQL comme base de donn&eacute;es. L'application est une API Node.js.</p><p id="-z3v6pu_180">R&eacute;digez la liste compl&egrave;te des commandes que vous ex&eacute;cuteriez pour :</p><ol class="list _decimal" id="-z3v6pu_181" type="1"><li class="list__item" id="-z3v6pu_184"><p id="-z3v6pu_188">V&eacute;rifier l'&eacute;tat de chaque composant (Nginx, PostgreSQL, et le service applicatif)</p></li><li class="list__item" id="-z3v6pu_185"><p id="-z3v6pu_189">Identifier lequel ou lesquels ne sont pas en cours d'ex&eacute;cution</p></li><li class="list__item" id="-z3v6pu_186"><p id="-z3v6pu_190">Comprendre pourquoi un service est en &eacute;tat <code class="code" id="-z3v6pu_191">failed</code> en consultant les informations disponibles dans <code class="code" id="-z3v6pu_192">systemctl status</code></p></li><li class="list__item" id="-z3v6pu_187"><p id="-z3v6pu_193">Comprendre la structure du fichier d'unit&eacute; de Nginx pour savoir si un rechargement de configuration est possible sans red&eacute;marrage</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Vérifier l'état de chaque composant
+systemctl status nginx
+systemctl status postgresql
+# Le nom du service applicatif dépend de comment il a été configuré
+# Exemple avec un service nommé &quot;monapp&quot;
+systemctl status monapp
+
+# Vue d'ensemble rapide de tous les services avec le mot &quot;fail&quot;
+systemctl list-units --type=service --state=failed
+
+# 2. Identifier les services arrêtés ou en échec
+systemctl list-units --type=service --all | grep -E &quot;failed|inactive&quot;
+
+# 3. Consulter les détails d'un service en échec
+# La sortie de &quot;status&quot; inclut :
+# - L'état actuel (Active:)
+# - Le PID du processus (s'il tourne)
+# - Les dernières lignes de logs
+systemctl status nginx
+# Chercher dans la sortie :
+# Active: failed (Result: exit-code)
+# Process: ... ExecStart=... (code=exited, status=1/FAILURE)
+# Et les dernières lignes de logs qui indiquent l'erreur
+
+# 4. Inspecter le fichier d'unité de Nginx
+systemctl cat nginx
+
+# La présence d'une directive ExecReload= indique qu'un rechargement
+# est possible sans redémarrage complet :
+# ExecReload=/bin/kill -s HUP $MAINPID
+# Ce qui se traduit par :
+systemctl reload nginx
+# plutôt que :
+systemctl restart nginx
+</div><p id="-z3v6pu_195"><span class="control" id="-z3v6pu_201">Analyse de la sortie <code class="code" id="-z3v6pu_202">systemctl status</code></span></p><p id="-z3v6pu_196">La commande <code class="code" id="-z3v6pu_203">systemctl status nginx</code> produit une sortie structur&eacute;e :</p><div class="code-block" data-lang="none">
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; ...)
+     Active: failed (Result: exit-code) since Mon 2024-01-15 03:42:11 UTC
+    Process: 1234 ExecStart=/usr/sbin/nginx ... (code=exited, status=1/FAILURE)
+
+Jan 15 03:42:11 serveur nginx[1234]: nginx: [emerg] bind() to 0.0.0.0:80 failed
+Jan 15 03:42:11 serveur nginx[1234]: nginx: configuration file test failed
+</div><p id="-z3v6pu_198">Dans cet exemple fictif, Nginx ne peut pas se lier au port 80, ce qui sugg&egrave;re soit qu'un autre processus occupe ce port, soit un probl&egrave;me de permissions. La commande suivante permet de confirmer :</p><div class="code-block" data-lang="bash">
+sudo ss -tlnp | grep :80
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-z3v6pu_204">Dans cette partie, vous avez d&eacute;couvert les fondations de systemd : son r&ocirc;le en tant que PID 1 et gestionnaire de l'ensemble des services du syst&egrave;me, le concept d'unit&eacute;s qui permet de d&eacute;crire n'importe quelle ressource g&eacute;r&eacute;e, et la structure des fichiers <code class="code" id="-z3v6pu_207">.service</code> avec leurs trois sections <code class="code" id="-z3v6pu_208">[Unit]</code>, <code class="code" id="-z3v6pu_209">[Service]</code> et <code class="code" id="-z3v6pu_210">[Install]</code>.</p><p id="-z3v6pu_205">Vous avez &eacute;galement vu les diff&eacute;rents &eacute;tats qu'un service peut traverser, de <code class="code" id="-z3v6pu_211">inactive</code> &agrave; <code class="code" id="-z3v6pu_212">active (running)</code> en passant par <code class="code" id="-z3v6pu_213">failed</code>. Cette compr&eacute;hension des &eacute;tats est indispensable pour diagnostiquer des probl&egrave;mes en production.</p><p id="-z3v6pu_206">Dans la partie suivante, vous passerez &agrave; la pratique : d&eacute;marrer, arr&ecirc;ter, activer des services, et surtout cr&eacute;er votre propre fichier d'unit&eacute; pour d&eacute;ployer une application.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-15-00.html" class="navigation-links__prev">Module 15 &ndash; Services et systemd</a><a href="module-15-02.html" class="navigation-links__next">Gestion des services avec systemctl</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

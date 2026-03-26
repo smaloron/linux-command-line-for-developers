@@ -1,0 +1,295 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.494615"><title>Obtenir de l'aide en ligne de commande | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Obtenir de l'aide en ligne de commande | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-01-03.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Obtenir de l'aide en ligne de commande | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-01-03.html#webpage",
+    "url": "writerside-documentation/module-01-03.html",
+    "name": "Obtenir de l'aide en ligne de commande | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-01-03" data-main-title="Obtenir de l'aide en ligne de commande" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-01-00.md|Introduction à Linux et au terminal"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-01-03" id="module-01-03.md">Obtenir de l'aide en ligne de commande</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="jf6l95_6">Personne ne m&eacute;morise toutes les commandes Linux et toutes leurs options. M&ecirc;me les administrateurs syst&egrave;mes exp&eacute;riment&eacute;s consultent r&eacute;guli&egrave;rement la documentation. La diff&eacute;rence entre un d&eacute;butant et un expert n'est pas la quantit&eacute; de commandes m&eacute;moris&eacute;es, mais la capacit&eacute; &agrave; trouver rapidement l'information dont on a besoin.</p><p id="jf6l95_7">Linux a &eacute;t&eacute; con&ccedil;u d&egrave;s l'origine avec un syst&egrave;me d'aide int&eacute;gr&eacute;, riche et accessible directement depuis le terminal. Ma&icirc;triser ces outils d'aide, c'est acqu&eacute;rir une autonomie qui vous permettra d'apprendre par vous-m&ecirc;me, de d&eacute;bloquer des situations inconnues et de progresser en continu tout au long de votre carri&egrave;re.</p><p id="jf6l95_8">Imaginez un m&eacute;decin urgentiste. Il ne conna&icirc;t pas par c&oelig;ur toutes les interactions m&eacute;dicamenteuses. En revanche, il sait exactement o&ugrave; chercher l'information, quelle r&eacute;f&eacute;rence consulter, et comment interpr&eacute;ter ce qu'il trouve. Cette capacit&eacute; &agrave; trouver l'information juste au bon moment est plus pr&eacute;cieuse que la m&eacute;moire seule. C'est exactement ce que cette partie vous apprend pour Linux.</p><section class="chapter"><h3 id="la-commande-man-le-manuel-du-syst-me" data-toc="la-commande-man-le-manuel-du-syst-me">La commande <code class="code" id="jf6l95_23">man</code>: le manuel du syst&egrave;me</h3><p id="jf6l95_15">Avez-vous d&eacute;j&agrave; achet&eacute; un appareil &eacute;lectronique sans lire la notice ? Vous finissez par utiliser 10 % des fonctionnalit&eacute;s et passer &agrave; c&ocirc;t&eacute; des r&eacute;glages les plus utiles. Linux est livr&eacute; avec une notice compl&egrave;te pour chaque commande : le manuel, accessible via <code class="code" id="jf6l95_24">man</code>.</p><p id="jf6l95_16"><code class="code" id="jf6l95_25">man</code> (abr&eacute;viation de <span class="emphasis" id="jf6l95_26">manual</span>) est le syst&egrave;me de documentation historique de Unix et Linux. Chaque commande, chaque fichier de configuration, chaque appel syst&egrave;me dispose d'une page de manuel r&eacute;dig&eacute;e par ses auteurs.</p><div class="code-block" data-lang="bash">
+# Afficher la page de manuel d'une commande
+man ls
+
+# Afficher la page de manuel de grep
+man grep
+
+# Afficher la page de manuel de man lui-même
+man man
+</div><section class="chapter"><h4 id="structure-d-une-page-de-manuel" data-toc="structure-d-une-page-de-manuel">Structure d'une page de manuel</h4><p id="jf6l95_27">Une page <code class="code" id="jf6l95_30">man</code> est structur&eacute;e en sections standardis&eacute;es :</p><div class="code-block" data-lang="none">
+NOM
+    ls - lister le contenu d'un répertoire
+
+SYNOPSIS
+    ls [OPTION]... [FICHIER]...
+
+DESCRIPTION
+    Liste les informations sur les FICHIER (le répertoire courant
+    par défaut). Trie les entrées alphabétiquement si aucune des
+    options -cftuvSUX ni --sort n'est indiquée.
+
+OPTIONS
+    -a, --all
+        ne pas ignorer les entrées débutant par .
+    ...
+</div><p id="jf6l95_29">La section <span class="control" id="jf6l95_31">SYNOPSIS</span> est particuli&egrave;rement utile : elle montre la syntaxe de la commande d'un seul coup d'&oelig;il. Les &eacute;l&eacute;ments entre crochets <code class="code" id="jf6l95_32">[]</code> sont optionnels ; les <code class="code" id="jf6l95_33">...</code> indiquent que l'option peut &ecirc;tre r&eacute;p&eacute;t&eacute;e.</p></section><section class="chapter"><h4 id="naviguer-dans-une-page-man" data-toc="naviguer-dans-une-page-man">Naviguer dans une page man</h4><p id="jf6l95_34">Les pages de manuel s'affichent dans un programme de pagination appel&eacute; <code class="code" id="jf6l95_37">less</code>. Voici les commandes de navigation essentielles :</p><div class="table-wrapper"><table class="wide" id="jf6l95_35"><thead><tr class="ijRowHead" id="jf6l95_38"><th id="jf6l95_49"><p>Touche</p></th><th id="jf6l95_50"><p>Action</p></th></tr></thead><tbody><tr id="jf6l95_39"><td id="jf6l95_51"><p><code class="code" id="jf6l95_53">Espace</code> ou <code class="code" id="jf6l95_54">f</code></p></td><td id="jf6l95_52"><p>Page suivante</p></td></tr><tr id="jf6l95_40"><td id="jf6l95_55"><p><code class="code" id="jf6l95_57">b</code></p></td><td id="jf6l95_56"><p>Page pr&eacute;c&eacute;dente</p></td></tr><tr id="jf6l95_41"><td id="jf6l95_58"><p><code class="code" id="jf6l95_60">j</code></p></td><td id="jf6l95_59"><p>Ligne suivante</p></td></tr><tr id="jf6l95_42"><td id="jf6l95_61"><p><code class="code" id="jf6l95_63">k</code></p></td><td id="jf6l95_62"><p>Ligne pr&eacute;c&eacute;dente</p></td></tr><tr id="jf6l95_43"><td id="jf6l95_64"><p><code class="code" id="jf6l95_66">g</code></p></td><td id="jf6l95_65"><p>Aller au d&eacute;but</p></td></tr><tr id="jf6l95_44"><td id="jf6l95_67"><p><code class="code" id="jf6l95_69">G</code></p></td><td id="jf6l95_68"><p>Aller &agrave; la fin</p></td></tr><tr id="jf6l95_45"><td id="jf6l95_70"><p><code class="code" id="jf6l95_72">/motif</code></p></td><td id="jf6l95_71"><p>Rechercher un motif</p></td></tr><tr id="jf6l95_46"><td id="jf6l95_73"><p><code class="code" id="jf6l95_75">n</code></p></td><td id="jf6l95_74"><p>Occurrence suivante</p></td></tr><tr id="jf6l95_47"><td id="jf6l95_76"><p><code class="code" id="jf6l95_78">N</code></p></td><td id="jf6l95_77"><p>Occurrence pr&eacute;c&eacute;dente</p></td></tr><tr id="jf6l95_48"><td id="jf6l95_79"><p><code class="code" id="jf6l95_81">q</code></p></td><td id="jf6l95_80"><p>Quitter</p></td></tr></tbody></table></div><p id="jf6l95_36">La recherche est particuli&egrave;rement puissante : sur une longue page de manuel, taper <code class="code" id="jf6l95_82">/recursive</code> puis <code class="code" id="jf6l95_83">n</code> pour naviguer entre toutes les occurrences du mot &quot;recursive&quot; vous permet de trouver l'information en secondes.</p></section><section class="chapter"><h4 id="les-sections-du-manuel" data-toc="les-sections-du-manuel">Les sections du manuel</h4><p id="jf6l95_84">Le manuel Linux est organis&eacute; en 9 sections num&eacute;rot&eacute;es. Quand une commande et un fichier de configuration partagent le m&ecirc;me nom, vous devez pr&eacute;ciser la section :</p><div class="code-block" data-lang="bash">
+# Section 1 : commandes utilisateur (par défaut)
+man passwd
+
+# Section 5 : fichiers de configuration
+man 5 passwd
+# Affiche la documentation du fichier /etc/passwd, pas la commande
+
+# Section 8 : commandes d'administration système
+man 8 mount
+</div><p id="jf6l95_86">Les sections les plus utiles pour un CDA :</p><ul class="list _bullet" id="jf6l95_87"><li class="list__item" id="jf6l95_88"><p id="jf6l95_91"><span class="control" id="jf6l95_92">1</span>: commandes utilisateur (le plus courant)</p></li><li class="list__item" id="jf6l95_89"><p id="jf6l95_93"><span class="control" id="jf6l95_94">5</span>: formats de fichiers et conventions</p></li><li class="list__item" id="jf6l95_90"><p id="jf6l95_95"><span class="control" id="jf6l95_96">8</span>: commandes d'administration</p></li></ul></section><section class="chapter"><h4 id="exemple-pratique-6" data-toc="exemple-pratique-6">Exemple pratique</h4><p id="jf6l95_97">Exercez-vous &agrave; utiliser <code class="code" id="jf6l95_100">man</code> pour r&eacute;pondre &agrave; ces questions :</p><div class="code-block" data-lang="bash">
+# Quel est le rôle de l'option -t de la commande ls ?
+man ls
+# puis taper /-t et naviguer avec n
+
+# Quelle option de grep affiche le numéro de ligne ?
+man grep
+# puis taper /-n
+
+# Comment fonctionne la commande wc ?
+man wc
+</div><p id="jf6l95_99">Vous remarquerez que le simple fait de chercher dans la documentation vous expose &agrave; d'autres options utiles que vous ne connaissiez pas. C'est l'un des b&eacute;n&eacute;fices de la consultation r&eacute;guli&egrave;re des pages man.</p></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="jf6l95_101">Sans ex&eacute;cuter de commande (uniquement avec <code class="code" id="jf6l95_104">man</code>), r&eacute;pondez aux questions suivantes :</p><ol class="list _decimal" id="jf6l95_102" type="1"><li class="list__item" id="jf6l95_105"><p id="jf6l95_108">Quelle option de <code class="code" id="jf6l95_109">cp</code> permet de pr&eacute;server les attributs du fichier (permissions, horodatage) lors de la copie ?</p></li><li class="list__item" id="jf6l95_106"><p id="jf6l95_110">Quelle option de <code class="code" id="jf6l95_111">ls</code> trie les fichiers par taille, du plus grand au plus petit ?</p></li><li class="list__item" id="jf6l95_107"><p id="jf6l95_112">Quel est le format exact du fichier <code class="code" id="jf6l95_113">/etc/passwd</code>? (chercher dans la section 5 du manuel)</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Question 1 : option de cp pour préserver les attributs
+man cp
+# Chercher /-p ou /--preserve
+# Réponse : l'option -p (ou --preserve) préserve les attributs.
+# Plus précisément, --preserve=all préserve tous les attributs.
+
+# Question 2 : tri par taille dans ls
+man ls
+# Chercher /-S
+# Réponse : l'option -S trie par taille (décroissante par défaut).
+# Pour inverser (croissant) : ls -lS -r ou ls -lSr
+
+# Question 3 : format de /etc/passwd
+man 5 passwd
+# La page décrit les champs séparés par des deux-points (:) :
+# login:password:UID:GID:GECOS:home:shell
+</div><p id="jf6l95_115">La cl&eacute; de l'exercice 3 est de penser &agrave; pr&eacute;ciser la section : sans <code class="code" id="jf6l95_117">man 5 passwd</code>, vous obtenez la documentation de la commande <code class="code" id="jf6l95_118">passwd</code> (changement de mot de passe), pas celle du fichier de configuration.</p></div></div></section></section></section><section class="chapter"><h3 id="l-aide-rapide-avec-help" data-toc="l-aide-rapide-avec-help">L'aide rapide avec <code class="code" id="jf6l95_125">--help</code></h3><p id="jf6l95_120">Parfois, vous n'avez pas besoin de lire toute la page de manuel. Vous voulez juste un rappel rapide des options disponibles. La plupart des commandes Linux acceptent l'option <code class="code" id="jf6l95_126">--help</code> (ou <code class="code" id="jf6l95_127">-h</code>) qui affiche un r&eacute;sum&eacute; concis.</p><div class="code-block" data-lang="bash">
+# Aide rapide de grep
+grep --help
+
+# Aide rapide de find
+find --help
+
+# Aide rapide de tar
+tar --help
+</div><p id="jf6l95_122">La sortie de <code class="code" id="jf6l95_128">--help</code> est plus courte et plus directe qu'une page <code class="code" id="jf6l95_129">man</code>. Elle est id&eacute;ale pour se rappeler une option dont on se souvient &agrave; moiti&eacute;.</p><aside class="prompt" data-type="tip" data-title="" id="jf6l95_123"><p>Si la sortie de `--help` est longue, combinez avec `less` pour naviguer : </p><div class="code-block" data-lang="bash">
+grep --help | less
+</div><p id="jf6l95_131">Ou filtrez directement ce que vous cherchez :</p><div class="code-block" data-lang="bash">
+# Trouver rapidement l'option pour les expressions régulières
+grep --help | grep -i &quot;regex\|expression&quot;
+</div></aside><section class="chapter"><h4 id="exemple-pratique-7" data-toc="exemple-pratique-7">Exemple pratique</h4><p id="jf6l95_133">Comparez la sortie de <code class="code" id="jf6l95_137">man ls</code> et de <code class="code" id="jf6l95_138">ls --help</code>. Observez les diff&eacute;rences :</p><div class="code-block" data-lang="bash">
+# Version complète (man)
+man ls
+
+# Version condensée (--help)
+ls --help
+</div><p id="jf6l95_135"><code class="code" id="jf6l95_139">man ls</code> donne une documentation d&eacute;taill&eacute;e avec des exemples et des explications de chaque option. <code class="code" id="jf6l95_140">ls --help</code> affiche un tableau compact de toutes les options, id&eacute;al comme aide-m&eacute;moire.</p></section></section><section class="chapter"><h3 id="whatis-et-apropos-chercher-une-commande" data-toc="whatis-et-apropos-chercher-une-commande"><code class="code" id="jf6l95_146">whatis</code> et <code class="code" id="jf6l95_147">apropos</code>: chercher une commande</h3><p id="jf6l95_142">Que faire quand vous ne connaissez pas le nom de la commande dont vous avez besoin ? Ou quand vous voulez v&eacute;rifier rapidement &agrave; quoi sert une commande que vous avez rencontr&eacute;e dans un script ?</p><section class="chapter"><h4 id="whatis-description-en-une-ligne" data-toc="whatis-description-en-une-ligne"><code class="code" id="jf6l95_152">whatis</code>: description en une ligne</h4><p id="jf6l95_149"><code class="code" id="jf6l95_153">whatis</code> affiche la description courte d'une commande, telle qu'elle appara&icirc;t dans la section NAME de sa page man.</p><div class="code-block" data-lang="bash">
+# Décrire la commande grep
+whatis grep
+# grep (1)  - print lines that match patterns
+
+# Décrire plusieurs commandes
+whatis ls pwd cd
+# ls (1)  - list directory contents
+# pwd (1) - print name of current/working directory
+# cd (1)  - change the shell working directory
+</div><p id="jf6l95_151">C'est l'outil id&eacute;al pour v&eacute;rifier rapidement qu'une commande fait bien ce que vous pensez, ou pour d&eacute;mystifier une commande rencontr&eacute;e dans un script &eacute;crit par quelqu'un d'autre.</p></section><section class="chapter"><h4 id="apropos-recherche-par-mot-cl" data-toc="apropos-recherche-par-mot-cl"><code class="code" id="jf6l95_158">apropos</code>: recherche par mot-cl&eacute;</h4><p id="jf6l95_155"><code class="code" id="jf6l95_159">apropos</code> r&eacute;sout un probl&egrave;me diff&eacute;rent et tr&egrave;s fr&eacute;quent : vous savez ce que vous voulez faire, mais pas le nom de la commande pour le faire. <code class="code" id="jf6l95_160">apropos</code> cherche dans les descriptions de toutes les pages de manuel.</p><div class="code-block" data-lang="bash">
+# Trouver les commandes liées à la compression
+apropos compress
+# gzip (1)      - compress or expand files
+# bzip2 (1)     - a block-sorting file compressor
+# zip (1)       - package and compress files
+# xz (1)        - compress or decompress .xz and .lzma files
+
+# Trouver les commandes de gestion des utilisateurs
+apropos &quot;user&quot;
+
+# Trouver les commandes réseau
+apropos network
+</div><aside class="prompt" data-type="note" data-title="" id="jf6l95_157"><p>Si `whatis` ou `apropos` retournent &quot;nothing appropriate&quot; ou une base de donn&eacute;es vide, c'est que la base de donn&eacute;es des pages man n'a pas encore &eacute;t&eacute; construite. Lancez : </p><div class="code-block" data-lang="bash">
+sudo mandb
+</div><p id="jf6l95_162">Cela peut prendre quelques secondes. Sur les syst&egrave;mes fra&icirc;chement install&eacute;s ou dans les conteneurs, cette &eacute;tape est parfois n&eacute;cessaire.</p></aside></section><section class="chapter"><h4 id="exemple-pratique-8" data-toc="exemple-pratique-8">Exemple pratique</h4><div class="code-block" data-lang="bash">
+# Scénario : vous voulez renommer des fichiers en masse,
+# mais vous ne connaissez pas la commande.
+apropos rename
+# rename (1) - renames multiple files
+# mv (1)     - move (rename) files
+
+# Maintenant que vous avez un candidat, vérifiez :
+whatis rename
+# rename (1) - renames multiple files
+
+# Et consultez le manuel pour les détails :
+man rename
+</div></section></section><section class="chapter"><h3 id="type-which-et-whereis-localiser-une-commande" data-toc="type-which-et-whereis-localiser-une-commande"><code class="code" id="jf6l95_172">type</code>, <code class="code" id="jf6l95_173">which</code> et <code class="code" id="jf6l95_174">whereis</code>: localiser une commande</h3><p id="jf6l95_166">Quand vous tapez une commande, d'o&ugrave; vient-elle exactement ? Est-ce un programme install&eacute; sur le disque, un alias que vous avez d&eacute;fini, une fonction du shell, ou une commande int&eacute;gr&eacute;e &agrave; Bash ? Ces outils r&eacute;pondent &agrave; cette question.</p><section class="chapter"><h4 id="type-la-vraie-nature-d-une-commande" data-toc="type-la-vraie-nature-d-une-commande"><code class="code" id="jf6l95_179">type</code>: la vraie nature d'une commande</h4><p id="jf6l95_176"><code class="code" id="jf6l95_180">type</code> r&eacute;v&egrave;le comment le shell va interpr&eacute;ter une commande donn&eacute;e.</p><div class="code-block" data-lang="bash">
+# Qu'est-ce que 'ls' ?
+type ls
+# ls est un alias de « ls --color=auto »
+# (sur Ubuntu, ls est aliasé par défaut pour afficher les couleurs)
+
+# Qu'est-ce que 'cd' ?
+type cd
+# cd est une primitive du shell
+# cd est une commande intégrée à Bash, pas un programme externe
+
+# Qu'est-ce que 'grep' ?
+type grep
+# grep est /usr/bin/grep
+# Chemin absolu vers le binaire
+
+# Qu'est-ce qu'une fonction définie dans .bashrc ?
+type ma_fonction
+# ma_fonction est une fonction
+</div><p id="jf6l95_178"><code class="code" id="jf6l95_181">type</code> est particuli&egrave;rement utile pour comprendre pourquoi une commande se comporte diff&eacute;remment selon le contexte, ou pour d&eacute;boguer un probl&egrave;me li&eacute; &agrave; un alias qui masque une commande.</p></section><section class="chapter"><h4 id="which-trouver-l-emplacement-d-un-ex-cutable" data-toc="which-trouver-l-emplacement-d-un-ex-cutable"><code class="code" id="jf6l95_186">which</code>: trouver l'emplacement d'un ex&eacute;cutable</h4><p id="jf6l95_183"><code class="code" id="jf6l95_187">which</code> cherche dans les r&eacute;pertoires du <code class="code" id="jf6l95_188">PATH</code> et retourne le chemin complet de l'ex&eacute;cutable d'une commande.</p><div class="code-block" data-lang="bash">
+# Où est installé Python ?
+which python3
+# /usr/bin/python3
+
+# Où est Node.js ?
+which node
+# /usr/local/bin/node  (si installé via nvm)
+# ou /usr/bin/node     (si installé via apt)
+
+# Où est git ?
+which git
+# /usr/bin/git
+</div><p id="jf6l95_185">Si <code class="code" id="jf6l95_189">which</code> ne retourne rien, c'est que la commande n'est pas dans votre <code class="code" id="jf6l95_190">PATH</code> &mdash; soit elle n'est pas install&eacute;e, soit son r&eacute;pertoire n'est pas dans la variable d'environnement <code class="code" id="jf6l95_191">PATH</code>.</p></section><section class="chapter"><h4 id="whereis-localiser-binaire-source-et-documentation" data-toc="whereis-localiser-binaire-source-et-documentation"><code class="code" id="jf6l95_196">whereis</code>: localiser binaire, source et documentation</h4><p id="jf6l95_193"><code class="code" id="jf6l95_197">whereis</code> est plus complet que <code class="code" id="jf6l95_198">which</code>: il cherche le binaire, le code source et les pages de manuel d'une commande.</p><div class="code-block" data-lang="bash">
+# Localiser tous les fichiers associés à grep
+whereis grep
+# grep: /usr/bin/grep /usr/share/man/man1/grep.1.gz
+
+# Localiser tous les fichiers associés à nginx
+whereis nginx
+# nginx: /usr/sbin/nginx /etc/nginx /usr/share/man/man8/nginx.8.gz
+</div><p id="jf6l95_195">Dans le cadre du CDA, <code class="code" id="jf6l95_199">whereis</code> est utile pour v&eacute;rifier qu'un logiciel est bien install&eacute; et localiser ses fichiers de configuration.</p></section><section class="chapter"><h4 id="exemple-pratique-9" data-toc="exemple-pratique-9">Exemple pratique</h4><div class="code-block" data-lang="bash">
+# Scénario courant : déboguer un problème de commande introuvable
+
+# 1. Vérifier si python3 est installé et où
+which python3
+
+# 2. Si la commande échoue, chercher toutes les versions de python
+whereis python
+# python: /usr/bin/python3 /usr/lib/python3 /usr/share/man/...
+
+# 3. Vérifier si 'll' est une commande ou un alias
+type ll
+# ll est un alias de « ls -alF »
+
+# 4. Trouver la vraie commande derrière un alias
+type -a ls
+# ls est un alias de « ls --color=auto »
+# ls est /usr/bin/ls
+# L'option -a montre toutes les occurrences
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="jf6l95_201">Dans un script partag&eacute; par un coll&egrave;gue, vous d&eacute;couvrez les commandes suivantes. Utilisez <code class="code" id="jf6l95_205">type</code>, <code class="code" id="jf6l95_206">which</code> et <code class="code" id="jf6l95_207">whatis</code> pour identifier la nature de chacune et ce qu'elle fait :</p><div class="code-block" data-lang="bash">
+awk
+sed
+tee
+nohup
+</div><p id="jf6l95_203">Pour chaque commande, notez : sa description courte, son chemin absolu et si c'est un binaire, un alias ou une commande int&eacute;gr&eacute;e.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Analyser awk
+whatis awk
+# awk (1) - pattern scanning and text processing language
+type awk
+# awk est /usr/bin/awk (binaire externe)
+which awk
+# /usr/bin/awk
+
+# Analyser sed
+whatis sed
+# sed (1) - stream editor for filtering and transforming text
+type sed
+# sed est /usr/bin/sed (binaire externe)
+which sed
+# /usr/bin/sed
+
+# Analyser tee
+whatis tee
+# tee (1) - read from standard input and write to standard output
+#           and files
+type tee
+# tee est /usr/bin/tee (binaire externe)
+
+# Analyser nohup
+whatis nohup
+# nohup (1) - run a command immune to hangups, with output to
+#             a non-tty
+type nohup
+# nohup est /usr/bin/nohup (binaire externe)
+</div><p id="jf6l95_209">R&eacute;sum&eacute; :</p><ul class="list _bullet" id="jf6l95_210"><li class="list__item" id="jf6l95_213"><p id="jf6l95_217"><span class="control" id="jf6l95_218">awk</span>: traitement de texte par colonnes &mdash; binaire dans <code class="code" id="jf6l95_219">/usr/bin/awk</code></p></li><li class="list__item" id="jf6l95_214"><p id="jf6l95_220"><span class="control" id="jf6l95_221">sed</span>: &eacute;diteur de flux pour transformer du texte &mdash; binaire dans <code class="code" id="jf6l95_222">/usr/bin/sed</code></p></li><li class="list__item" id="jf6l95_215"><p id="jf6l95_223"><span class="control" id="jf6l95_224">tee</span>: duplique la sortie vers l'&eacute;cran ET vers un fichier &mdash; binaire dans <code class="code" id="jf6l95_225">/usr/bin/tee</code></p></li><li class="list__item" id="jf6l95_216"><p id="jf6l95_226"><span class="control" id="jf6l95_227">nohup</span>: ex&eacute;cute une commande qui survit &agrave; la fermeture du terminal &mdash; binaire dans <code class="code" id="jf6l95_228">/usr/bin/nohup</code></p></li></ul><p id="jf6l95_211">Ces quatre commandes seront &eacute;tudi&eacute;es en d&eacute;tail dans les modules suivants. Vous venez de les d&eacute;couvrir vous-m&ecirc;me gr&acirc;ce aux outils d'aide.</p></div></div></section></section></section><section class="chapter"><h3 id="tldr-la-documentation-simplifi-e" data-toc="tldr-la-documentation-simplifi-e"><code class="code" id="jf6l95_239">tldr</code>: la documentation simplifi&eacute;e</h3><p id="jf6l95_230">Les pages <code class="code" id="jf6l95_240">man</code> sont exhaustives, mais parfois intimidantes. <code class="code" id="jf6l95_241">tldr</code> (Too Long; Didn't Read) propose des pages de manuel alternatives, r&eacute;dig&eacute;es par la communaut&eacute;, qui vont &agrave; l'essentiel : exemples pratiques, cas d'usage courants, syntaxe simplifi&eacute;e.</p><p id="jf6l95_231"><code class="code" id="jf6l95_242">tldr</code> n'est pas install&eacute; par d&eacute;faut. Il s'installe facilement :</p><div class="code-block" data-lang="bash">
+# Sur Ubuntu/Debian
+sudo apt install tldr
+
+# Mettre à jour la base de données des pages
+tldr --update
+</div><p id="jf6l95_233">Utilisation :</p><div class="code-block" data-lang="bash">
+# Page tldr de tar
+tldr tar
+
+# Page tldr de git
+tldr git
+
+# Page tldr de docker
+tldr docker
+</div><p id="jf6l95_235">Exemple de sortie pour <code class="code" id="jf6l95_243">tldr tar</code>:</p><div class="code-block" data-lang="none">
+tar
+Archiving utility.
+Often combined with a compression method, such as gzip or bzip2.
+More information: https://www.gnu.org/software/tar.
+
+- [c]reate an archive and write it to a [f]ile:
+  tar cf target.tar file1 file2 file3
+
+- [c]reate a g[z]ipped archive and write it to a [f]ile:
+  tar czf target.tar.gz file1 file2 file3
+
+- E[x]tract a (compressed) archive [f]ile into the current directory:
+  tar xf source.tar[.gz|.bz2|.xz]
+</div><aside class="prompt" data-type="tip" data-title="" id="jf6l95_237"><p>Utilisez `man` pour comprendre en profondeur une commande, et `tldr` pour un rappel rapide lors du travail quotidien. Ces deux outils sont compl&eacute;mentaires.</p></aside></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="jf6l95_244">Vous prenez en charge la maintenance d'un serveur Linux que vous ne connaissez pas. Vous d&eacute;couvrez dans un script de d&eacute;ploiement les commandes suivantes, dont vous ignorez la signification :</p><div class="code-block" data-lang="bash">
+rsync -avz --delete /var/app/ deploy@prod:/var/app/
+chmod 755 /var/app/public
+chown -R www-data:www-data /var/app/
+systemctl restart nginx
+journalctl -u nginx -n 50
+</div><p id="jf6l95_246">Sans ex&eacute;cuter ces commandes, utilisez uniquement les outils d'aide (<code class="code" id="jf6l95_249">man</code>, <code class="code" id="jf6l95_250">whatis</code>, <code class="code" id="jf6l95_251">tldr</code>, <code class="code" id="jf6l95_252">apropos</code>) pour :</p><ol class="list _decimal" id="jf6l95_247" type="1"><li class="list__item" id="jf6l95_253"><p id="jf6l95_257">Identifier le r&ocirc;le de chaque commande en une phrase</p></li><li class="list__item" id="jf6l95_254"><p id="jf6l95_258">Expliquer les options utilis&eacute;es pour <code class="code" id="jf6l95_259">rsync</code></p></li><li class="list__item" id="jf6l95_255"><p id="jf6l95_260">Identifier quel utilisateur et groupe sont d&eacute;finis par <code class="code" id="jf6l95_261">chown</code> dans ce contexte (indice : <code class="code" id="jf6l95_262">whatis www-data</code> ne fonctionnera pas &mdash; r&eacute;fl&eacute;chissez &agrave; o&ugrave; chercher)</p></li><li class="list__item" id="jf6l95_256"><p id="jf6l95_263">Expliquer ce que fait <code class="code" id="jf6l95_264">journalctl -u nginx -n 50</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><p id="jf6l95_265"><span class="control" id="jf6l95_280">1. R&ocirc;le de chaque commande</span></p><div class="code-block" data-lang="bash">
+whatis rsync
+# rsync (1) - a fast, versatile, remote (and local) file-copying tool
+
+whatis chmod
+# chmod (1) - change file mode bits
+
+whatis chown
+# chown (1) - change file owner and group
+
+whatis systemctl
+# systemctl (1) - Control the systemd system and service manager
+
+whatis journalctl
+# journalctl (1) - Query the systemd journal
+</div><p id="jf6l95_267"><span class="control" id="jf6l95_281">2. Options de <code class="code" id="jf6l95_282">rsync</code></span></p><div class="code-block" data-lang="bash">
+man rsync
+# Rechercher -a, -v, -z, --delete
+</div><ul class="list _bullet" id="jf6l95_269"><li class="list__item" id="jf6l95_283"><p id="jf6l95_287"><code class="code" id="jf6l95_288">-a</code> (archive) : pr&eacute;serve les permissions, horodatages, liens symboliques, propri&eacute;taires &mdash; &eacute;quivalent &agrave; <code class="code" id="jf6l95_289">-rlptgoD</code></p></li><li class="list__item" id="jf6l95_284"><p id="jf6l95_290"><code class="code" id="jf6l95_291">-v</code> (verbose) : affiche les fichiers transf&eacute;r&eacute;s</p></li><li class="list__item" id="jf6l95_285"><p id="jf6l95_292"><code class="code" id="jf6l95_293">-z</code>: compresse les donn&eacute;es pendant le transfert</p></li><li class="list__item" id="jf6l95_286"><p id="jf6l95_294"><code class="code" id="jf6l95_295">--delete</code>: supprime sur la destination les fichiers qui n'existent plus sur la source</p></li></ul><p id="jf6l95_270">La commande synchronise <code class="code" id="jf6l95_296">/var/app/</code> local vers <code class="code" id="jf6l95_297">/var/app/</code> sur le serveur <code class="code" id="jf6l95_298">prod</code> via SSH, avec compression, en gardant les deux r&eacute;pertoires strictement identiques.</p><p id="jf6l95_271"><span class="control" id="jf6l95_299">3. L'utilisateur <code class="code" id="jf6l95_300">www-data</code></span></p><p id="jf6l95_272"><code class="code" id="jf6l95_301">www-data</code> n'est pas une commande mais un utilisateur syst&egrave;me. Pour l'identifier :</p><div class="code-block" data-lang="bash">
+# Chercher www-data dans le fichier des utilisateurs
+grep www-data /etc/passwd
+# www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+
+# Ou chercher dans la documentation de nginx/apache
+apropos www-data
+man 5 passwd   # pour comprendre le format du fichier
+</div><p id="jf6l95_274"><code class="code" id="jf6l95_302">www-data</code> est l'utilisateur sous lequel tournent les serveurs web Nginx et Apache sur Debian/Ubuntu. Il n'a pas de shell de connexion (<code class="code" id="jf6l95_303">nologin</code>), ce qui est une bonne pratique de s&eacute;curit&eacute;. La commande <code class="code" id="jf6l95_304">chown -R www-data:www-data /var/app/</code> rend le serveur web propri&eacute;taire des fichiers de l'application.</p><p id="jf6l95_275"><span class="control" id="jf6l95_305">4. <code class="code" id="jf6l95_306">journalctl -u nginx -n 50</code></span></p><div class="code-block" data-lang="bash">
+man journalctl
+# Chercher -u et -n
+</div><ul class="list _bullet" id="jf6l95_277"><li class="list__item" id="jf6l95_307"><p id="jf6l95_309"><code class="code" id="jf6l95_310">-u nginx</code>: filtrer les logs du service <code class="code" id="jf6l95_311">nginx</code> uniquement</p></li><li class="list__item" id="jf6l95_308"><p id="jf6l95_312"><code class="code" id="jf6l95_313">-n 50</code>: afficher les 50 derni&egrave;res lignes de logs</p></li></ul><p id="jf6l95_278">La commande affiche les 50 derni&egrave;res entr&eacute;es du journal syst&egrave;me pour le service Nginx. C'est la commande de diagnostic de base pour comprendre pourquoi Nginx ne d&eacute;marre pas ou g&eacute;n&egrave;re des erreurs.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="jf6l95_314">Vous disposez maintenant d'un arsenal complet pour trouver de l'aide en autonomie : <code class="code" id="jf6l95_317">man</code> pour la documentation exhaustive, <code class="code" id="jf6l95_318">--help</code> pour un rappel rapide, <code class="code" id="jf6l95_319">whatis</code> pour identifier une commande inconnue, <code class="code" id="jf6l95_320">apropos</code> pour trouver la commande adapt&eacute;e &agrave; un besoin, <code class="code" id="jf6l95_321">type</code> et <code class="code" id="jf6l95_322">which</code> pour comprendre la nature d'une commande, et <code class="code" id="jf6l95_323">tldr</code> pour des exemples pratiques imm&eacute;diats.</p><p id="jf6l95_315">Ces outils sont votre filet de s&eacute;curit&eacute; permanent. Aucun d&eacute;veloppeur ne conna&icirc;t toutes les options de toutes les commandes par c&oelig;ur. Ce qui distingue un professionnel, c'est sa capacit&eacute; &agrave; trouver rapidement ce dont il a besoin, &agrave; lire la documentation efficacement, et &agrave; apprendre sur le tas.</p><p id="jf6l95_316">&Agrave; chaque nouvelle commande que vous rencontrerez dans ce cours, prenez l'habitude de consulter sa page <code class="code" id="jf6l95_324">man</code> ou son <code class="code" id="jf6l95_325">tldr</code>. C'est ainsi que vous construirez, progressivement et solidement, votre culture de la ligne de commande Linux.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-01-02.html" class="navigation-links__prev">Le shell : votre interpr&egrave;te de commandes</a><a href="module-01-conclusion.html" class="navigation-links__next">Conclusion du module 1</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

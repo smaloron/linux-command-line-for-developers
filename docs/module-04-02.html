@@ -1,0 +1,232 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.121432"><title>Partie 2 &mdash; Compter et analyser le contenu | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 2 &mdash; Compter et analyser le contenu | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-04-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 2 &mdash; Compter et analyser le contenu | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-04-02.html#webpage",
+    "url": "writerside-documentation/module-04-02.html",
+    "name": "Partie 2 &mdash; Compter et analyser le contenu | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-04-02" data-main-title="Partie 2 — Compter et analyser le contenu" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-04-00.md|Module 4 — Visualiser et manipuler le contenu des fichiers"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-04-02" id="module-04-02.md">Partie 2 — Compter et analyser le contenu</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-7kr91f_6">Lire un fichier, c'est bien. En extraire des informations utiles, c'est mieux. Combien de lignes contient ce fichier CSV ? Quelles sont les adresses IP qui reviennent le plus souvent dans ce log ? Quels sont les doublons dans cette liste d'emails ?</p><p id="-7kr91f_7">Ces questions se posent quotidiennement lorsqu'on travaille avec des donn&eacute;es textuelles. Et Linux dispose d'une bo&icirc;te &agrave; outils remarquable pour y r&eacute;pondre en quelques secondes.</p><p id="-7kr91f_8">Imaginez un biblioth&eacute;caire qui doit analyser un catalogue de 50 000 livres. Il ne va pas les parcourir un par un : il va utiliser des outils de comptage, de tri et de d&eacute;duplication. C'est exactement ce que font <code class="code" id="-7kr91f_14">wc</code>, <code class="code" id="-7kr91f_15">sort</code>, <code class="code" id="-7kr91f_16">uniq</code>, <code class="code" id="-7kr91f_17">cut</code> et leurs compagnons &mdash; mais sur des fichiers texte et en un seul appel de commande.</p><section class="chapter"><h3 id="la-commande-wc" data-toc="la-commande-wc">La commande <code class="code" id="-7kr91f_26">wc</code></h3><p id="-7kr91f_19">Avez-vous d&eacute;j&agrave; eu besoin de savoir combien de lignes contient un fichier avant de le traiter ? <code class="code" id="-7kr91f_27">wc</code> (word count) vous r&eacute;pond en une fraction de seconde.</p><p id="-7kr91f_20"><code class="code" id="-7kr91f_28">wc</code> compte les lignes, les mots et les caract&egrave;res d'un fichier (ou de l'entr&eacute;e standard). C'est simple, pr&eacute;cis, et utile dans de nombreux contextes : v&eacute;rifier la taille d'un export, compter des r&eacute;sultats de recherche, valider qu'un fichier n'est pas vide.</p><div class="code-block" data-lang="bash">
+# Tout afficher : lignes, mots, octets
+wc fichier.txt
+
+# Compter uniquement les lignes
+wc -l fichier.txt
+
+# Compter uniquement les mots
+wc -w fichier.txt
+
+# Compter uniquement les caractères (octets)
+wc -c fichier.txt
+
+# Compter les lignes de plusieurs fichiers
+wc -l *.log
+</div><p id="-7kr91f_22">La sortie de <code class="code" id="-7kr91f_29">wc</code> sans option ressemble &agrave; :</p><div class="code-block" data-lang="none">
+  1234   8765  52340 fichier.txt
+  ^^^^   ^^^^  ^^^^^
+lignes  mots  octets
+</div><section class="chapter"><h4 id="exemple-pratique-4" data-toc="exemple-pratique-4">Exemple pratique</h4><p id="-7kr91f_30">Vous avez export&eacute; une liste d'utilisateurs depuis votre base de donn&eacute;es. Vous voulez v&eacute;rifier combien d'utilisateurs sont dans le fichier avant de proc&eacute;der &agrave; un traitement en masse.</p><div class="code-block" data-lang="bash">
+# Compter les lignes (en soustrayant 1 pour l'en-tête)
+wc -l users_export.csv
+# Sortie : 10001 users_export.csv
+# Donc 10 000 utilisateurs (10001 - 1 ligne d'en-tête)
+
+# Compter via un pipe pour obtenir uniquement le nombre
+cat users_export.csv | wc -l
+# Sortie : 10001
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-7kr91f_32">Vous disposez d'un r&eacute;pertoire contenant plusieurs fichiers de logs (<code class="code" id="-7kr91f_35">app.log</code>, <code class="code" id="-7kr91f_36">error.log</code>, <code class="code" id="-7kr91f_37">access.log</code>). Vous voulez :</p><ol class="list _decimal" id="-7kr91f_33" type="1"><li class="list__item" id="-7kr91f_38"><p id="-7kr91f_41">Savoir combien de lignes contient chaque fichier individuellement</p></li><li class="list__item" id="-7kr91f_39"><p id="-7kr91f_42">Obtenir le total cumul&eacute; de toutes les lignes</p></li><li class="list__item" id="-7kr91f_40"><p id="-7kr91f_43">Compter combien de mots contient votre <code class="code" id="-7kr91f_44">README.md</code></p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Lignes par fichier
+wc -l app.log error.log access.log
+
+# Ou avec un glob
+wc -l *.log
+# Sortie :
+#   1234 app.log
+#   456 error.log
+#   8901 access.log
+#  10591 total
+
+# 2. wc avec plusieurs fichiers affiche automatiquement le total
+# La dernière ligne &quot;total&quot; est ajoutée par wc
+
+# 3. Compter les mots du README
+wc -w README.md
+</div><p id="-7kr91f_46">La commande <code class="code" id="-7kr91f_48">wc -l *.log</code> affiche automatiquement un total sur la derni&egrave;re ligne &mdash; comportement tr&egrave;s pratique quand on travaille avec plusieurs fichiers.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-sort" data-toc="la-commande-sort">La commande <code class="code" id="-7kr91f_56">sort</code></h3><p id="-7kr91f_50">Comment trieriez-vous une liste de 10 000 noms par ordre alphab&eacute;tique sans outil ? Ce serait un travail de titan. <code class="code" id="-7kr91f_57">sort</code> le fait en quelques millisecondes.</p><p id="-7kr91f_51"><code class="code" id="-7kr91f_58">sort</code> trie les lignes d'un fichier (ou de l'entr&eacute;e standard) selon diff&eacute;rents crit&egrave;res. C'est un outil fondamental dans les pipelines de traitement de donn&eacute;es.</p><div class="code-block" data-lang="bash">
+# Tri alphabétique (par défaut)
+sort noms.txt
+
+# Tri numérique
+sort -n tailles.txt
+
+# Tri inversé
+sort -r noms.txt
+
+# Tri numérique inversé (pour avoir le plus grand en premier)
+sort -rn scores.txt
+
+# Tri par le deuxième champ (colonnes séparées par espace)
+sort -k2 fichier.txt
+
+# Tri par le deuxième champ avec séparateur virgule (CSV)
+sort -t',' -k2 data.csv
+
+# Supprimer les doublons pendant le tri
+sort -u noms.txt
+
+# Tri insensible à la casse
+sort -f noms.txt
+</div><aside class="prompt" data-type="note" data-title="" id="-7kr91f_53"><p>`sort` trie les nombres en mode **texte** par d&eacute;faut : &quot;10&quot; vient avant &quot;9&quot; car &quot;1&quot; </p><p> &quot;9&quot; alphab&eacute;tiquement. Pour trier num&eacute;riquement, utilisez toujours l'option `-n`.</p></aside><section class="chapter"><h4 id="exemple-pratique-5" data-toc="exemple-pratique-5">Exemple pratique</h4><p id="-7kr91f_60">Vous avez un fichier CSV de ventes avec les colonnes <code class="code" id="-7kr91f_62">produit,quantite,prix</code>. Vous voulez trier par quantit&eacute; vendue pour identifier les produits les plus populaires.</p><div class="code-block" data-lang="bash">
+# Contenu de ventes.csv :
+# t-shirt,150,19.90
+# casquette,42,24.90
+# hoodie,87,49.90
+# chaussettes,320,8.90
+
+# Tri par quantité (2e colonne), ordre décroissant
+sort -t',' -k2 -rn ventes.csv
+
+# Résultat :
+# chaussettes,320,8.90
+# t-shirt,150,19.90
+# hoodie,87,49.90
+# casquette,42,24.90
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-7kr91f_63">Vous avez un fichier <code class="code" id="-7kr91f_67">ips.txt</code> contenant des adresses IP (une par ligne) ayant acc&eacute;d&eacute; &agrave; votre serveur. Certaines apparaissent plusieurs fois.</p><div class="code-block" data-lang="none">
+192.168.1.1
+10.0.0.5
+192.168.1.1
+172.16.0.1
+10.0.0.5
+10.0.0.5
+</div><p id="-7kr91f_65">Triez ces adresses IP par ordre alphab&eacute;tique, puis obtenez une liste sans doublons.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Tri alphabétique
+sort ips.txt
+# Résultat :
+# 10.0.0.5
+# 10.0.0.5
+# 10.0.0.5
+# 172.16.0.1
+# 192.168.1.1
+# 192.168.1.1
+
+# Tri sans doublons
+sort -u ips.txt
+# Résultat :
+# 10.0.0.5
+# 172.16.0.1
+# 192.168.1.1
+</div><p id="-7kr91f_69">Remarque : le tri d'adresses IP en mode texte fonctionne ici car les octets ont des longueurs similaires, mais pour un tri v&eacute;ritablement correct d'adresses IP, il faudrait des outils plus sp&eacute;cialis&eacute;s.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-uniq" data-toc="la-commande-uniq">La commande <code class="code" id="-7kr91f_78">uniq</code></h3><p id="-7kr91f_72"><code class="code" id="-7kr91f_79">sort -u</code> supprime les doublons, certes. Mais <code class="code" id="-7kr91f_80">uniq</code> va plus loin : elle peut aussi <span class="control" id="-7kr91f_81">compter</span> les occurrences. C'est l&agrave; que &ccedil;a devient vraiment int&eacute;ressant pour analyser des donn&eacute;es.</p><p id="-7kr91f_73"><code class="code" id="-7kr91f_82">uniq</code> op&egrave;re sur des lignes <span class="control" id="-7kr91f_83">cons&eacute;cutives</span> identiques. C'est pourquoi elle est presque toujours pr&eacute;c&eacute;d&eacute;e de <code class="code" id="-7kr91f_84">sort</code> dans un pipeline.</p><div class="code-block" data-lang="bash">
+# Supprimer les doublons consécutifs
+uniq fichier.txt
+
+# Afficher avec le compte d'occurrences
+uniq -c fichier.txt
+
+# Afficher uniquement les doublons
+uniq -d fichier.txt
+
+# Afficher uniquement les lignes uniques (sans doublons)
+uniq -u fichier.txt
+
+# Combinaison classique : trier, compter, retrier par fréquence
+sort fichier.txt | uniq -c | sort -rn
+</div><p id="-7kr91f_75">La combinaison <code class="code" id="-7kr91f_85">sort | uniq -c | sort -rn</code> est l'un des pipelines les plus utilis&eacute;s en analyse de logs : elle donne le &quot;top des occurrences&quot; de n'importe quelle liste.</p><section class="chapter"><h4 id="exemple-pratique-6" data-toc="exemple-pratique-6">Exemple pratique</h4><p id="-7kr91f_86">Vous analysez les logs d'acc&egrave;s de votre application pour trouver quelles URLs sont les plus consult&eacute;es.</p><div class="code-block" data-lang="bash">
+# Extraire les URLs depuis le log (champ 7)
+# puis compter et trier par fréquence
+cut -d' ' -f7 access.log | sort | uniq -c | sort -rn | head -10
+
+# Résultat attendu (top 10 des URLs les plus visitées) :
+#   8452 /api/users
+#   6123 /api/products
+#   4891 /
+#   2341 /api/login
+#    892 /about
+</div></section><section class="chapter"><h4 id="exercice-3" data-toc="exercice-3">Exercice 3</h4><p id="-7kr91f_88">Reprenez le fichier <code class="code" id="-7kr91f_92">ips.txt</code> de l'exercice pr&eacute;c&eacute;dent. Construisez un pipeline qui :</p><ol class="list _decimal" id="-7kr91f_89" type="1"><li class="list__item" id="-7kr91f_93"><p id="-7kr91f_96">Trie les adresses IP</p></li><li class="list__item" id="-7kr91f_94"><p id="-7kr91f_97">Compte les occurrences de chaque adresse</p></li><li class="list__item" id="-7kr91f_95"><p id="-7kr91f_98">Trie le r&eacute;sultat par nombre d'occurrences d&eacute;croissant</p></li></ol><p id="-7kr91f_90">Vous devez obtenir en premier l'adresse IP qui a fait le plus de requ&ecirc;tes.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+sort ips.txt | uniq -c | sort -rn
+</div><p id="-7kr91f_100">R&eacute;sultat avec notre fichier exemple :</p><div class="code-block" data-lang="none">
+      3 10.0.0.5
+      2 192.168.1.1
+      1 172.16.0.1
+</div><p id="-7kr91f_102">Ce pipeline en trois &eacute;tapes est un classique de l'analyse de logs : <code class="code" id="-7kr91f_104">sort</code> regroupe les lignes identiques (n&eacute;cessaire pour <code class="code" id="-7kr91f_105">uniq</code>), <code class="code" id="-7kr91f_106">uniq -c</code> pr&eacute;fixe chaque ligne par son nombre d'occurrences, et le dernier <code class="code" id="-7kr91f_107">sort -rn</code> trie num&eacute;riquement en ordre d&eacute;croissant pour mettre les valeurs les plus fr&eacute;quentes en premier.</p></div></div></section></section></section><section class="chapter"><h3 id="la-commande-cut" data-toc="la-commande-cut">La commande <code class="code" id="-7kr91f_113">cut</code></h3><p id="-7kr91f_109">Vos fichiers CSV ou les sorties de commandes ont souvent plusieurs colonnes. Vous n'en avez besoin que d'une ou deux. <code class="code" id="-7kr91f_114">cut</code> extrait pr&eacute;cis&eacute;ment les colonnes que vous voulez.</p><div class="code-block" data-lang="bash">
+# Extraire le premier champ (délimiteur tabulation par défaut)
+cut -f1 fichier.tsv
+
+# Extraire les champs 1 et 3 d'un CSV
+cut -d',' -f1,3 data.csv
+
+# Extraire les champs 1 à 3
+cut -d',' -f1-3 data.csv
+
+# Extraire les caractères 1 à 10 de chaque ligne
+cut -c1-10 fichier.txt
+</div><div class="code-block" data-lang="bash">
+# Exemple concret : extraire les noms d'utilisateurs depuis /etc/passwd
+# Format : nom:x:uid:gid:description:home:shell
+cut -d':' -f1 /etc/passwd
+
+# Extraire nom et shell par défaut (champs 1 et 7)
+cut -d':' -f1,7 /etc/passwd
+</div><section class="chapter"><h4 id="exemple-pratique-7" data-toc="exemple-pratique-7">Exemple pratique</h4><p id="-7kr91f_115">Vous avez un export CSV de votre base de donn&eacute;es clients :</p><div class="code-block" data-lang="none">
+id,nom,email,ville,date_inscription
+1,Alice Martin,alice@example.com,Paris,2023-01-15
+2,Bob Dupont,bob@example.com,Lyon,2023-02-20
+</div><p id="-7kr91f_117">Vous voulez extraire uniquement les emails pour envoyer une newsletter.</p><div class="code-block" data-lang="bash">
+# Extraire le champ email (3e colonne) en ignorant l'en-tête
+tail -n +2 clients.csv | cut -d',' -f3
+
+# Résultat :
+# alice@example.com
+# bob@example.com
+</div></section></section><section class="chapter"><h3 id="la-commande-tr" data-toc="la-commande-tr">La commande <code class="code" id="-7kr91f_125">tr</code></h3><p id="-7kr91f_121"><code class="code" id="-7kr91f_126">tr</code> (translate) transforme des caract&egrave;res un &agrave; un. Elle est id&eacute;ale pour des substitutions simples ou des suppressions de caract&egrave;res.</p><div class="code-block" data-lang="bash">
+# Convertir en majuscules
+echo &quot;bonjour monde&quot; | tr 'a-z' 'A-Z'
+# Résultat : BONJOUR MONDE
+
+# Convertir en minuscules
+echo &quot;BONJOUR MONDE&quot; | tr 'A-Z' 'a-z'
+
+# Supprimer des caractères (option -d)
+echo &quot;bon-jour-monde&quot; | tr -d '-'
+# Résultat : bonjourmonde
+
+# Supprimer les retours chariot Windows (\r)
+tr -d '\r' &lt; fichier_windows.txt &gt; fichier_unix.txt
+
+# Remplacer les espaces par des underscores
+echo &quot;mon fichier.txt&quot; | tr ' ' '_'
+# Résultat : mon_fichier.txt
+
+# Compresser les espaces répétés (option -s)
+echo &quot;un    mot    test&quot; | tr -s ' '
+# Résultat : un mot test
+</div><aside class="prompt" data-type="tip" data-title="" id="-7kr91f_123"><p>La suppression des `\r` (retours chariot Windows) avec `tr -d '\r'` est une op&eacute;ration tr&egrave;s courante quand on re&ccedil;oit des fichiers cr&eacute;&eacute;s sous Windows. Ces caract&egrave;res invisibles peuvent provoquer des erreurs myst&eacute;rieuses dans les scripts shell.</p></aside></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-7kr91f_127">Vous travaillez comme d&eacute;veloppeur backend dans une startup. Votre responsable technique vous demande d'analyser les logs d'acc&egrave;s de l'API pour pr&eacute;parer un rapport de performance.</p><p id="-7kr91f_128">Le fichier <code class="code" id="-7kr91f_133">api_access.log</code> a le format suivant (champs s&eacute;par&eacute;s par des espaces) :</p><div class="code-block" data-lang="none">
+DATE HEURE IP METHODE ENDPOINT CODE_HTTP DUREE_MS
+2024-03-15 10:23:01 192.168.1.42 GET /api/users 200 145
+2024-03-15 10:23:05 192.168.1.13 POST /api/login 500 892
+2024-03-15 10:23:07 10.0.0.5 GET /api/products 200 67
+2024-03-15 10:23:08 192.168.1.42 GET /api/users 200 132
+2024-03-15 10:23:10 172.16.0.1 GET /api/users 404 12
+</div><p id="-7kr91f_130">En utilisant les commandes de cette partie, construisez les pipelines permettant de r&eacute;pondre &agrave; ces questions :</p><ol class="list _decimal" id="-7kr91f_131" type="1"><li class="list__item" id="-7kr91f_134"><p id="-7kr91f_138">Combien de lignes contient le fichier (hors en-t&ecirc;te) ?</p></li><li class="list__item" id="-7kr91f_135"><p id="-7kr91f_139">Quels endpoints sont appel&eacute;s ? (liste sans doublons, tri&eacute;e)</p></li><li class="list__item" id="-7kr91f_136"><p id="-7kr91f_140">Quel endpoint est le plus appel&eacute; ? (avec le nombre d'appels)</p></li><li class="list__item" id="-7kr91f_137"><p id="-7kr91f_141">Quels codes HTTP diff&eacute;rents apparaissent dans le fichier ?</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# 1. Nombre de lignes de données (hors en-tête)
+tail -n +2 api_access.log | wc -l
+
+# 2. Liste des endpoints sans doublons
+cut -d' ' -f5 api_access.log | sort -u
+
+# 3. Endpoint le plus appelé
+cut -d' ' -f5 api_access.log | sort | uniq -c | sort -rn | head -1
+# Résultat : 3 /api/users
+
+# 4. Codes HTTP différents
+cut -d' ' -f6 api_access.log | sort -u
+# Résultat :
+# 200
+# 404
+# 500
+</div><p id="-7kr91f_143">Pour la question 3, d&eacute;taillons le pipeline :</p><ul class="list _bullet" id="-7kr91f_144"><li class="list__item" id="-7kr91f_145"><p id="-7kr91f_150"><code class="code" id="-7kr91f_151">cut -d' ' -f5</code> extrait le 5e champ (endpoint) de chaque ligne</p></li><li class="list__item" id="-7kr91f_146"><p id="-7kr91f_152"><code class="code" id="-7kr91f_153">sort</code> regroupe les lignes identiques (pr&eacute;requis pour <code class="code" id="-7kr91f_154">uniq</code>)</p></li><li class="list__item" id="-7kr91f_147"><p id="-7kr91f_155"><code class="code" id="-7kr91f_156">uniq -c</code> compte les occurrences et pr&eacute;fixe chaque ligne</p></li><li class="list__item" id="-7kr91f_148"><p id="-7kr91f_157"><code class="code" id="-7kr91f_158">sort -rn</code> trie num&eacute;riquement en ordre d&eacute;croissant</p></li><li class="list__item" id="-7kr91f_149"><p id="-7kr91f_159"><code class="code" id="-7kr91f_160">head -1</code> ne garde que la premi&egrave;re ligne (l'endpoint le plus fr&eacute;quent)</p></li></ul></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-7kr91f_161">Vous disposez maintenant d'un arsenal complet pour analyser des fichiers texte structur&eacute;s. <code class="code" id="-7kr91f_163">wc</code> pour compter, <code class="code" id="-7kr91f_164">sort</code> pour ordonner, <code class="code" id="-7kr91f_165">uniq</code> pour d&eacute;dupliquer et comptabiliser, <code class="code" id="-7kr91f_166">cut</code> pour extraire des colonnes, <code class="code" id="-7kr91f_167">tr</code> pour transformer des caract&egrave;res.</p><p id="-7kr91f_162">Le v&eacute;ritable apprentissage de cette partie, c'est la composition : ces outils s'associent via des pipes pour former des pipelines d'analyse qui r&eacute;pondent &agrave; des questions pr&eacute;cises sur des donn&eacute;es r&eacute;elles. Dans la partie suivante, vous ajouterez &agrave; cette bo&icirc;te &agrave; outils la recherche par motif avec <code class="code" id="-7kr91f_168">grep</code> &mdash; l'outil qui vous permettra de filtrer les lignes selon leur contenu.</p></section><div class="last-modified">26 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04-01.html" class="navigation-links__prev">Partie 1 &mdash; Afficher le contenu des fichiers</a><a href="module-04-03.html" class="navigation-links__next">Partie 3 &mdash; Rechercher dans le contenu</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.874121"><title>Partie 4 &mdash; Signaux et arr&ecirc;t des processus | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"exercice-final","level":0,"title":"Exercice final","anchor":"#exercice-final"},{"id":"conclusion-de-la-partie","level":0,"title":"Conclusion de la partie","anchor":"#conclusion-de-la-partie"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Partie 4 &mdash; Signaux et arr&ecirc;t des processus | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-04.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Partie 4 &mdash; Signaux et arr&ecirc;t des processus | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-04.html#webpage",
+    "url": "writerside-documentation/module-08-04.html",
+    "name": "Partie 4 &mdash; Signaux et arr&ecirc;t des processus | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08-04" data-main-title="Partie 4 — Signaux et arrêt des processus" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-08-00.md|Module 8 — Gestion des processus"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08-04" id="module-08-04.md">Partie 4 — Signaux et arrêt des processus</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="-jw8w5d_6">Jusqu'ici, vous avez appris &agrave; lancer et d&eacute;placer des processus. Mais comment communique-t-on avec eux ? Comment leur demande-t-on de s'arr&ecirc;ter, de se recharger, ou de changer de comportement ? Linux utilise un m&eacute;canisme &eacute;l&eacute;gant appel&eacute; les <span class="control" id="-jw8w5d_14">signaux</span>: de br&egrave;ves notifications envoy&eacute;es &agrave; un processus pour lui indiquer qu'un &eacute;v&eacute;nement s'est produit.</p><p id="-jw8w5d_7">Imaginez les signaux comme des panneaux de signalisation routi&egrave;re. Le panneau &quot;STOP&quot; demande de s'arr&ecirc;ter imm&eacute;diatement. Le panneau &quot;priorit&eacute; &agrave; droite&quot; demande de c&eacute;der le passage. Certains conducteurs peuvent ignorer certains panneaux (les signaux bloquables), mais pas tous : le panneau &quot;sens interdit&quot; ne se discute pas (SIGKILL).</p><section class="chapter"><h3 id="les-signaux-linux" data-toc="les-signaux-linux">Les signaux Linux</h3><p id="-jw8w5d_15">Qu'est-ce qu'un signal exactement, et combien en existe-t-il ?</p><p id="-jw8w5d_16">Un signal est un entier positif envoy&eacute; par le noyau ou par un processus &agrave; un autre processus. Le processus r&eacute;cepteur peut :</p><ul class="list _bullet" id="-jw8w5d_17"><li class="list__item" id="-jw8w5d_23"><p id="-jw8w5d_26">Ex&eacute;cuter un <span class="control" id="-jw8w5d_27">handler par d&eacute;faut</span> (l'action pr&eacute;vue par le syst&egrave;me)</p></li><li class="list__item" id="-jw8w5d_24"><p id="-jw8w5d_28">Ex&eacute;cuter un <span class="control" id="-jw8w5d_29">handler personnalis&eacute;</span> (d&eacute;fini dans le code)</p></li><li class="list__item" id="-jw8w5d_25"><p id="-jw8w5d_30"><span class="control" id="-jw8w5d_31">Ignorer</span> le signal (sauf SIGKILL et SIGSTOP)</p></li></ul><p id="-jw8w5d_18">Il existe 64 signaux num&eacute;rot&eacute;s sous Linux. Voici ceux que vous rencontrerez au quotidien :</p><div class="code-block" data-lang="bash">
+# Lister tous les signaux disponibles
+kill -l
+
+# Résultat (extrait) :
+#  1) SIGHUP       2) SIGINT       3) SIGQUIT
+#  9) SIGKILL     15) SIGTERM     18) SIGCONT
+# 19) SIGSTOP     20) SIGTSTP
+</div><div class="table-wrapper"><table class="wide" id="-jw8w5d_20"><thead><tr class="ijRowHead" id="-jw8w5d_32"><th id="-jw8w5d_41"><p>Signal</p></th><th id="-jw8w5d_42"><p>Num&eacute;ro</p></th><th id="-jw8w5d_43"><p>D&eacute;clencheur</p></th><th id="-jw8w5d_44"><p>Action par d&eacute;faut</p></th><th id="-jw8w5d_45"><p>Bloquable</p></th></tr></thead><tbody><tr id="-jw8w5d_33"><td id="-jw8w5d_46"><p>SIGHUP</p></td><td id="-jw8w5d_47"><p>1</p></td><td id="-jw8w5d_48"><p>Fermeture terminal</p></td><td id="-jw8w5d_49"><p>Terminer</p></td><td id="-jw8w5d_50"><p>Oui</p></td></tr><tr id="-jw8w5d_34"><td id="-jw8w5d_51"><p>SIGINT</p></td><td id="-jw8w5d_52"><p>2</p></td><td id="-jw8w5d_53"><p>Ctrl+C</p></td><td id="-jw8w5d_54"><p>Terminer</p></td><td id="-jw8w5d_55"><p>Oui</p></td></tr><tr id="-jw8w5d_35"><td id="-jw8w5d_56"><p>SIGQUIT</p></td><td id="-jw8w5d_57"><p>3</p></td><td id="-jw8w5d_58"><p>Ctrl+\</p></td><td id="-jw8w5d_59"><p>Terminer + core dump</p></td><td id="-jw8w5d_60"><p>Oui</p></td></tr><tr id="-jw8w5d_36"><td id="-jw8w5d_61"><p>SIGKILL</p></td><td id="-jw8w5d_62"><p>9</p></td><td id="-jw8w5d_63"><p><code class="code" id="-jw8w5d_66">kill -9</code></p></td><td id="-jw8w5d_64"><p>Terminer (forc&eacute;)</p></td><td id="-jw8w5d_65"><p><span class="control" id="-jw8w5d_67">Non</span></p></td></tr><tr id="-jw8w5d_37"><td id="-jw8w5d_68"><p>SIGTERM</p></td><td id="-jw8w5d_69"><p>15</p></td><td id="-jw8w5d_70"><p><code class="code" id="-jw8w5d_73">kill</code> (d&eacute;faut)</p></td><td id="-jw8w5d_71"><p>Terminer</p></td><td id="-jw8w5d_72"><p>Oui</p></td></tr><tr id="-jw8w5d_38"><td id="-jw8w5d_74"><p>SIGCONT</p></td><td id="-jw8w5d_75"><p>18</p></td><td id="-jw8w5d_76"><p><code class="code" id="-jw8w5d_79">bg</code>/<code class="code" id="-jw8w5d_80">fg</code></p></td><td id="-jw8w5d_77"><p>Reprendre</p></td><td id="-jw8w5d_78"><p>Oui</p></td></tr><tr id="-jw8w5d_39"><td id="-jw8w5d_81"><p>SIGSTOP</p></td><td id="-jw8w5d_82"><p>19</p></td><td id="-jw8w5d_83"><p>Noyau</p></td><td id="-jw8w5d_84"><p>Suspendre</p></td><td id="-jw8w5d_85"><p><span class="control" id="-jw8w5d_86">Non</span></p></td></tr><tr id="-jw8w5d_40"><td id="-jw8w5d_87"><p>SIGTSTP</p></td><td id="-jw8w5d_88"><p>20</p></td><td id="-jw8w5d_89"><p>Ctrl+Z</p></td><td id="-jw8w5d_90"><p>Suspendre</p></td><td id="-jw8w5d_91"><p>Oui</p></td></tr></tbody></table></div><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1472.03125 368.3125" height="368.3125" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1472.03125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M839.953,62L839.953,66.167C839.953,70.333,839.953,78.667,839.995,84.958C840.036,91.25,840.12,95.5,840.19,99.083C840.26,102.667,840.318,105.584,840.346,107.042L840.375,108.501"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M797.507,165.866L687.589,179.107C577.671,192.348,357.836,218.83,247.918,235.155C138,251.479,138,257.646,138,263.146C138,268.646,138,273.479,138,275.896L138,278.313"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M801.7,170.059L749.579,182.601C697.459,195.143,593.218,220.228,541.097,235.854C488.977,251.479,488.977,257.646,488.977,263.146C488.977,268.646,488.977,273.479,488.977,275.896L488.977,278.313"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_E_3" d="M840.453,208.813L840.37,214.896C840.286,220.979,840.12,233.146,840.036,242.313C839.953,251.479,839.953,257.646,839.953,263.146C839.953,268.646,839.953,273.479,839.953,275.896L839.953,278.313"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_F_4" d="M878.232,171.034L923.519,183.414C968.806,195.793,1059.379,220.553,1104.666,236.016C1149.953,251.479,1149.953,257.646,1149.953,263.146C1149.953,268.646,1149.953,273.479,1149.953,275.896L1149.953,278.313"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_G_5" d="M882.224,167.042L968.019,180.087C1053.813,193.132,1225.403,219.222,1311.197,236.351C1396.992,253.479,1396.992,261.646,1396.992,269.146C1396.992,276.646,1396.992,283.479,1396.992,286.896L1396.992,290.313"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(138, 245.3125)" class="edgeLabel"><g transform="translate(-47.5703125, -12)" class="label"><foreignObject height="24" width="95.140625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>SIGTERM (15)</p></span></div></foreignObject></g></g><g transform="translate(488.9765625, 245.3125)" class="edgeLabel"><g transform="translate(-38.734375, -12)" class="label"><foreignObject height="24" width="77.46875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>SIGKILL (9)</p></span></div></foreignObject></g></g><g transform="translate(839.953125, 245.3125)" class="edgeLabel"><g transform="translate(-38.828125, -12)" class="label"><foreignObject height="24" width="77.65625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>SIGHUP (1)</p></span></div></foreignObject></g></g><g transform="translate(1149.953125, 245.3125)" class="edgeLabel"><g transform="translate(-46.0625, -12)" class="label"><foreignObject height="24" width="92.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>SIGSTOP (19)</p></span></div></foreignObject></g></g><g transform="translate(1396.9921875, 245.3125)" class="edgeLabel"><g transform="translate(-48.0859375, -12)" class="label"><foreignObject height="24" width="96.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>SIGCONT (18)</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(839.953125, 35)" id="flowchart-A-1699" class="node default"><rect height="54" width="223.6875" y="-27" x="-111.84375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-81.84375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="163.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vous envoyez un signal</p></span></div></foreignObject></g></g><g transform="translate(839.953125, 160.15625)" id="flowchart-B-1700" class="node default"><polygon transform="translate(-48.15625,48.15625)" class="label-container" points="48.15625,0 96.3125,-48.15625 48.15625,-96.3125 0,-48.15625"></polygon><g transform="translate(-21.15625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="42.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Signal</p></span></div></foreignObject></g></g><g transform="translate(138, 321.3125)" id="flowchart-C-1702" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#d4edda !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Processus peut\nnettoyer et quitter</p></span></div></foreignObject></g></g><g transform="translate(488.9765625, 321.3125)" id="flowchart-D-1704" class="node default"><rect height="78" width="341.953125" y="-39" x="-170.9765625" data-et="node" data-id="abc" style="fill:#f8d7da !important" class="basic label-container"></rect><g transform="translate(-140.9765625, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="281.953125"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Noyau arrête\nimmédiatement\n(irréversible)</p></span></div></foreignObject></g></g><g transform="translate(839.953125, 321.3125)" id="flowchart-E-1706" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#fff3cd !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Recharger config\nou quitter</p></span></div></foreignObject></g></g><g transform="translate(1149.953125, 321.3125)" id="flowchart-F-1708" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Suspendre\n(ne peut pas ignorer)</p></span></div></foreignObject></g></g><g transform="translate(1396.9921875, 321.3125)" id="flowchart-G-1710" class="node default"><rect height="54" width="134.078125" y="-27" x="-67.0390625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-37.0390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="74.078125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Reprendre</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h3 id="la-commande-kill" data-toc="la-commande-kill">La commande <code class="code" id="-jw8w5d_98">kill</code></h3><p id="-jw8w5d_93">Malgr&eacute; son nom &eacute;vocateur, <code class="code" id="-jw8w5d_99">kill</code> n'est pas uniquement destin&eacute; &agrave; &quot;tuer&quot; des processus. Son r&ocirc;le pr&eacute;cis est <span class="control" id="-jw8w5d_100">d'envoyer un signal &agrave; un processus</span>. Par d&eacute;faut, il envoie SIGTERM (15) &mdash; un signal qui demande poliment au processus de se terminer.</p><div class="code-block" data-lang="bash">
+# Envoyer SIGTERM (arrêt propre, défaut)
+kill 1234
+kill -15 1234
+kill -TERM 1234
+kill -SIGTERM 1234   # toutes ces syntaxes sont équivalentes
+
+# Envoyer SIGKILL (arrêt forcé, dernier recours)
+kill -9 1234
+kill -KILL 1234
+
+# Envoyer SIGHUP (rechargement de configuration)
+kill -1 1234
+kill -HUP 1234
+
+# Envoyer SIGSTOP (suspendre)
+kill -19 1234
+kill -STOP 1234
+
+# Tuer plusieurs processus à la fois
+kill 1234 5678 9012
+
+# Vérifier si un processus existe (signal 0 = pas d'envoi)
+kill -0 1234
+echo $?   # 0 = processus existe, 1 = n'existe pas
+</div><section class="chapter"><h4 id="la-diff-rence-sigterm-sigkill-une-analogie" data-toc="la-diff-rence-sigterm-sigkill-une-analogie">La diff&eacute;rence SIGTERM / SIGKILL : une analogie</h4><p id="-jw8w5d_101"><span class="control" id="-jw8w5d_105">SIGTERM</span> est comme dire &agrave; quelqu'un : &quot;Il est l'heure de partir, tu peux prendre tes affaires.&quot; Le programme peut faire son m&eacute;nage : fermer ses connexions base de donn&eacute;es, vider ses buffers, &eacute;crire ses logs, lib&eacute;rer ses ressources proprement.</p><p id="-jw8w5d_102"><span class="control" id="-jw8w5d_106">SIGKILL</span> est comme couper l'&eacute;lectricit&eacute;. Le programme n'a aucune chance de r&eacute;agir. Le noyau r&eacute;cup&egrave;re imm&eacute;diatement toutes les ressources. Le risque : corruption de fichiers, transactions interrompues, connexions non ferm&eacute;es.</p><p id="-jw8w5d_103"><span class="control" id="-jw8w5d_107">R&egrave;gle d'or</span>: toujours commencer par SIGTERM, attendre quelques secondes, puis passer &agrave; SIGKILL si n&eacute;cessaire.</p><div class="code-block" data-lang="bash">
+# Bonne pratique : arrêt propre avec timeout
+PID=1234
+
+# Demander l'arrêt propre
+kill -TERM $PID
+
+# Attendre jusqu'à 10 secondes
+for i in $(seq 1 10); do
+    if ! kill -0 $PID 2&gt;/dev/null; then
+        echo &quot;Processus terminé proprement&quot;
+        break
+    fi
+    sleep 1
+done
+
+# Si toujours actif, forcer l'arrêt
+if kill -0 $PID 2&gt;/dev/null; then
+    echo &quot;Timeout : arrêt forcé&quot;
+    kill -9 $PID
+fi
+</div></section><section class="chapter"><h4 id="exemple-pratique-4" data-toc="exemple-pratique-4">Exemple pratique</h4><p id="-jw8w5d_108">Sc&eacute;nario : un serveur Node.js qui g&egrave;re une connexion PostgreSQL. Avec SIGTERM, il peut fermer proprement la connexion avant de quitter. Avec SIGKILL, la connexion resterait ouverte c&ocirc;t&eacute; serveur jusqu'au timeout.</p><div class="code-block" data-lang="bash">
+# Trouver le PID du serveur Node sur le port 3000
+NODE_PID=$(lsof -ti :3000)
+echo &quot;Serveur PID : $NODE_PID&quot;
+
+# Arrêt propre
+echo &quot;Envoi de SIGTERM...&quot;
+kill -TERM &quot;$NODE_PID&quot;
+
+# Attendre la fin
+WAIT_TIME=0
+while kill -0 &quot;$NODE_PID&quot; 2&gt;/dev/null; do
+    sleep 1
+    WAIT_TIME=$((WAIT_TIME + 1))
+    if [ $WAIT_TIME -ge 10 ]; then
+        echo &quot;Délai dépassé, arrêt forcé...&quot;
+        kill -9 &quot;$NODE_PID&quot;
+        break
+    fi
+done
+
+echo &quot;Serveur arrêté en ${WAIT_TIME}s&quot;
+</div></section><section class="chapter"><h4 id="exercice-1" data-toc="exercice-1">Exercice 1</h4><p id="-jw8w5d_110">Lancez <code class="code" id="-jw8w5d_113">sleep 999</code> en arri&egrave;re-plan. R&eacute;cup&eacute;rez son PID. Essayez les op&eacute;rations suivantes dans l'ordre :</p><ol class="list _decimal" id="-jw8w5d_111" type="1"><li class="list__item" id="-jw8w5d_114"><p id="-jw8w5d_118">Envoyez-lui SIGSTOP et v&eacute;rifiez son &eacute;tat avec <code class="code" id="-jw8w5d_119">ps</code></p></li><li class="list__item" id="-jw8w5d_115"><p id="-jw8w5d_120">Envoyez-lui SIGCONT et v&eacute;rifiez que l'&eacute;tat change</p></li><li class="list__item" id="-jw8w5d_116"><p id="-jw8w5d_121">Envoyez SIGTERM et v&eacute;rifiez que le processus se termine</p></li><li class="list__item" id="-jw8w5d_117"><p id="-jw8w5d_122">Relancez <code class="code" id="-jw8w5d_123">sleep 999</code> et envoyez directement SIGKILL. Observez la diff&eacute;rence de r&eacute;sultat avec SIGTERM.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# Lancer le processus
+sleep 999 &amp;
+SLEEP_PID=$!
+echo &quot;PID : $SLEEP_PID&quot;
+
+# Vérifier l'état initial
+ps -p $SLEEP_PID -o pid,stat,comm
+# Résultat : stat = S (sleeping)
+
+# 1. Suspendre avec SIGSTOP
+kill -STOP $SLEEP_PID
+ps -p $SLEEP_PID -o pid,stat,comm
+# Résultat : stat = T (stopped)
+
+# 2. Reprendre avec SIGCONT
+kill -CONT $SLEEP_PID
+ps -p $SLEEP_PID -o pid,stat,comm
+# Résultat : stat = S (sleeping, de nouveau)
+
+# 3. Terminer avec SIGTERM
+kill -TERM $SLEEP_PID
+sleep 0.1
+ps -p $SLEEP_PID -o pid,stat,comm 2&gt;/dev/null || \
+    echo &quot;Processus terminé&quot;
+# sleep répond immédiatement à SIGTERM car il
+# n'a pas de handler personnalisé
+
+# 4. Recommencer avec SIGKILL
+sleep 999 &amp;
+NEW_PID=$!
+
+# La différence : SIGKILL ne peut pas être capturé
+# Le résultat visible est similaire pour sleep,
+# mais un serveur avec handlers verra la différence
+kill -9 $NEW_PID
+# Le shell affiche : [1]+ Killed    sleep 999
+# Avec SIGTERM : [1]+ Terminated    sleep 999
+</div><p id="-jw8w5d_125"><span class="control" id="-jw8w5d_127">Observation</span>: pour un simple <code class="code" id="-jw8w5d_128">sleep</code>, SIGTERM et SIGKILL ont le m&ecirc;me effet visible. La diff&eacute;rence est cruciale pour les serveurs d'applications qui ont du code de nettoyage &agrave; ex&eacute;cuter.</p></div></div></section></section></section><section class="chapter"><h3 id="les-commandes-killall-et-pkill" data-toc="les-commandes-killall-et-pkill">Les commandes <code class="code" id="-jw8w5d_133">killall</code> et <code class="code" id="-jw8w5d_134">pkill</code></h3><p id="-jw8w5d_130">Quand vous avez plusieurs instances d'un m&ecirc;me processus, tuer chaque PID individuellement devient fastidieux. <code class="code" id="-jw8w5d_135">killall</code> et <code class="code" id="-jw8w5d_136">pkill</code> permettent de cibler des processus par leur nom.</p><div class="code-block" data-lang="bash">
+# killall : tuer tous les processus portant exactement ce nom
+killall node
+killall -9 java          # forcer
+killall -SIGHUP nginx    # recharger la config nginx
+
+# pkill : plus flexible, supporte les expressions régulières
+pkill node
+pkill -9 &quot;java&quot;
+pkill -f &quot;node server.js&quot;   # -f : cherche dans la ligne complète
+
+# Différence entre pkill et killall :
+# - killall cherche le nom exact du binaire
+# - pkill -f cherche dans toute la commande (args inclus)
+# Exemple :
+# killall node → cible &quot;node&quot; mais pas &quot;node_modules/.bin/webpack&quot;
+# pkill -f node → cible tout processus contenant &quot;node&quot;
+
+# Envoyer un signal sans tuer (pour recharger)
+pkill -HUP nginx    # Recharger la configuration Nginx
+pkill -USR1 php-fpm  # Recharger les workers PHP-FPM
+
+# Vérifier ce qui serait tué sans le faire (--echo)
+pkill --echo --dry-run -f &quot;node server&quot;
+</div><section class="chapter"><h4 id="le-signal-sighup-rechargement-de-configuration" data-toc="le-signal-sighup-rechargement-de-configuration">Le signal SIGHUP : rechargement de configuration</h4><p id="-jw8w5d_137">SIGHUP a une signification particuli&egrave;re pour les d&eacute;mons et serveurs : au lieu de terminer, ils rechargent leur fichier de configuration. C'est le moyen standard de mettre &agrave; jour la configuration de Nginx, PostgreSQL, ou SSH sans red&eacute;marrage.</p><div class="code-block" data-lang="bash">
+# Recharger la configuration Nginx sans interruption de service
+sudo kill -HUP $(pgrep nginx | head -1)
+# ou plus simplement :
+sudo pkill -HUP nginx
+# ou encore mieux avec systemctl :
+sudo systemctl reload nginx
+</div></section></section><section class="chapter"><h3 id="le-trap-dans-les-scripts-g-rer-les-signaux-proprement" data-toc="le-trap-dans-les-scripts-g-rer-les-signaux-proprement">Le <code class="code" id="-jw8w5d_148">trap</code> dans les scripts : g&eacute;rer les signaux proprement</h3><p id="-jw8w5d_141">Dans vos scripts Bash, vous pouvez intercepter des signaux pour ex&eacute;cuter du code de nettoyage avant de quitter. C'est la commande <code class="code" id="-jw8w5d_149">trap</code>.</p><div class="code-block" data-lang="bash">
+# Syntaxe : trap 'commande' SIGNAL [SIGNAL...]
+trap 'echo &quot;Signal reçu, nettoyage...&quot;' SIGTERM SIGINT
+</div><p id="-jw8w5d_143">Un exemple r&eacute;aliste : script qui cr&eacute;e des fichiers temporaires et les nettoie m&ecirc;me si on l'interrompt avec Ctrl+C :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# script-avec-trap.sh
+
+TEMP_FILE=&quot;/tmp/travail-$$&quot;
+
+# Fonction de nettoyage
+cleanup() {
+    echo &quot;Nettoyage en cours...&quot;
+    rm -f &quot;$TEMP_FILE&quot;
+    echo &quot;Terminé proprement&quot;
+    exit 0
+}
+
+# Intercepter Ctrl+C (SIGINT) et kill (SIGTERM)
+trap cleanup SIGINT SIGTERM
+
+# Intercepter la sortie normale du script
+trap cleanup EXIT
+
+echo &quot;Début du traitement (PID: $$)&quot;
+echo &quot;Fichier temporaire : $TEMP_FILE&quot;
+
+# Créer un fichier temporaire
+echo &quot;données de travail&quot; &gt; &quot;$TEMP_FILE&quot;
+
+# Simuler un traitement long
+echo &quot;Traitement en cours... (Ctrl+C pour interrompre)&quot;
+sleep 30
+
+echo &quot;Traitement terminé normalement&quot;
+</div><div class="code-block" data-lang="bash">
+# Tester l'interruption
+./script-avec-trap.sh
+# Appuyer Ctrl+C avant la fin
+# → Le trap nettoie le fichier temporaire
+</div><section class="chapter"><h4 id="exemple-pratique-4b" data-toc="exemple-pratique-4b">Exemple pratique</h4><p id="-jw8w5d_150">Un script de d&eacute;ploiement qui garantit le nettoyage en cas d'erreur :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# deploy-safe.sh
+
+set -euo pipefail
+
+LOCKFILE=&quot;/tmp/deploy.lock&quot;
+LOG_FILE=&quot;/var/log/deploy-$(date +%Y%m%d-%H%M%S).log&quot;
+
+# Nettoyage en cas d'interruption
+cleanup() {
+    local exit_code=$?
+    echo &quot;Nettoyage du déploiement...&quot; | tee -a &quot;$LOG_FILE&quot;
+    rm -f &quot;$LOCKFILE&quot;
+    if [ $exit_code -ne 0 ]; then
+        echo &quot;ÉCHEC du déploiement (code $exit_code)&quot; | \
+            tee -a &quot;$LOG_FILE&quot;
+    fi
+}
+
+trap cleanup EXIT
+
+# Vérifier qu'aucun déploiement n'est en cours
+if [ -f &quot;$LOCKFILE&quot; ]; then
+    echo &quot;Un déploiement est déjà en cours&quot;
+    exit 1
+fi
+
+# Créer le lock
+echo &quot;$$&quot; &gt; &quot;$LOCKFILE&quot;
+
+echo &quot;Déploiement démarré (PID: $$)&quot; | tee -a &quot;$LOG_FILE&quot;
+
+# Étapes du déploiement...
+echo &quot;git pull...&quot; | tee -a &quot;$LOG_FILE&quot;
+# git pull origin main
+
+echo &quot;build...&quot; | tee -a &quot;$LOG_FILE&quot;
+# npm run build
+
+echo &quot;restart...&quot; | tee -a &quot;$LOG_FILE&quot;
+# sudo systemctl restart myapp
+
+echo &quot;Déploiement réussi&quot; | tee -a &quot;$LOG_FILE&quot;
+</div></section><section class="chapter"><h4 id="exercice-2" data-toc="exercice-2">Exercice 2</h4><p id="-jw8w5d_152">&Eacute;crivez un script <code class="code" id="-jw8w5d_156">worker.sh</code> qui :</p><ol class="list _decimal" id="-jw8w5d_153" type="1"><li class="list__item" id="-jw8w5d_157"><p id="-jw8w5d_162">Affiche son PID au d&eacute;marrage</p></li><li class="list__item" id="-jw8w5d_158"><p id="-jw8w5d_163">Tourne en boucle infinie, affichant &quot;Travail en cours...&quot; toutes les 2 secondes</p></li><li class="list__item" id="-jw8w5d_159"><p id="-jw8w5d_164">Intercepte SIGTERM pour afficher &quot;Arr&ecirc;t propre re&ccedil;u&quot; et quitter</p></li><li class="list__item" id="-jw8w5d_160"><p id="-jw8w5d_165">Intercepte SIGINT (Ctrl+C) pour afficher &quot;Interruption utilisateur&quot; et quitter</p></li><li class="list__item" id="-jw8w5d_161"><p id="-jw8w5d_166">Intercepte SIGUSR1 pour afficher le nombre d'it&eacute;rations effectu&eacute;es sans quitter</p></li></ol><p id="-jw8w5d_154">Testez votre script en lui envoyant chaque signal depuis un autre terminal.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h5 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h5></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+#!/bin/bash
+# worker.sh
+
+ITERATIONS=0
+
+# Handler pour SIGTERM
+handle_term() {
+    echo
+    echo &quot;SIGTERM reçu : arrêt propre après $ITERATIONS itération(s)&quot;
+    exit 0
+}
+
+# Handler pour SIGINT (Ctrl+C)
+handle_int() {
+    echo
+    echo &quot;SIGINT reçu : interruption après $ITERATIONS itération(s)&quot;
+    exit 0
+}
+
+# Handler pour SIGUSR1 : afficher stats sans quitter
+handle_usr1() {
+    echo &quot;--- STATS : $ITERATIONS itération(s) effectuées ---&quot;
+}
+
+trap handle_term SIGTERM
+trap handle_int  SIGINT
+trap handle_usr1 SIGUSR1
+
+echo &quot;Worker démarré (PID: $$)&quot;
+echo &quot;Signaux disponibles :&quot;
+echo &quot;  kill -TERM $$  → arrêt propre&quot;
+echo &quot;  kill -USR1 $$  → afficher stats&quot;
+echo &quot;  Ctrl+C         → interruption&quot;
+echo
+
+while true; do
+    ITERATIONS=$((ITERATIONS + 1))
+    echo &quot;Itération $ITERATIONS en cours...&quot;
+    sleep 2
+done
+</div><div class="code-block" data-lang="bash">
+# Terminal 1 : lancer le worker
+./worker.sh
+
+# Terminal 2 : interagir
+WORKER_PID=$(pgrep -f worker.sh)
+
+# Afficher les stats sans arrêter
+kill -USR1 $WORKER_PID
+
+# Arrêt propre
+kill -TERM $WORKER_PID
+</div></div></div></section></section></section><section class="chapter"><h3 id="cas-d-usage-cda-diagnostiquer-un-port-occup" data-toc="cas-d-usage-cda-diagnostiquer-un-port-occup">Cas d'usage CDA : diagnostiquer un port occup&eacute;</h3><p id="-jw8w5d_170">Voici le workflow complet pour diagnostiquer et r&eacute;soudre le probl&egrave;me classique &quot;port d&eacute;j&agrave; utilis&eacute;&quot; :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# free-port.sh - Libérer un port occupé proprement
+# Usage : ./free-port.sh 3000
+
+PORT=&quot;${1:?Usage: $0 &lt;port&gt;}&quot;
+
+echo &quot;Recherche du processus sur le port $PORT...&quot;
+
+# Trouver le PID
+PID=$(lsof -ti &quot;:$PORT&quot; 2&gt;/dev/null || true)
+
+if [ -z &quot;$PID&quot; ]; then
+    echo &quot;Aucun processus n'occupe le port $PORT&quot;
+    exit 0
+fi
+
+# Afficher des informations
+echo &quot;Processus trouvé :&quot;
+ps -p &quot;$PID&quot; -o pid,ppid,user,stat,comm,args
+
+echo
+read -p &quot;Arrêter ce processus ? (o/N) : &quot; CONFIRM
+if [ &quot;${CONFIRM,,}&quot; != &quot;o&quot; ]; then
+    echo &quot;Annulé&quot;
+    exit 0
+fi
+
+# Arrêt propre d'abord
+echo &quot;Envoi de SIGTERM...&quot;
+kill -TERM &quot;$PID&quot;
+
+# Attendre 5 secondes
+for i in $(seq 1 5); do
+    if ! kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+        echo &quot;Processus terminé proprement&quot;
+        exit 0
+    fi
+    echo &quot;  Attente... ($i/5)&quot;
+    sleep 1
+done
+
+# Forcer si nécessaire
+echo &quot;Timeout : envoi de SIGKILL...&quot;
+kill -9 &quot;$PID&quot;
+echo &quot;Processus terminé de force&quot;
+</div></section></section><section class="chapter"><h2 id="exercice-final" data-toc="exercice-final">Exercice final</h2><p id="-jw8w5d_172">Un serveur de production semble pr&eacute;senter des probl&egrave;mes. Vous devez diagnostiquer et r&eacute;soudre chaque situation en utilisant les signaux appropri&eacute;s.</p><p id="-jw8w5d_173"><span class="control" id="-jw8w5d_178">Situation 1</span>: Nginx semble avoir charg&eacute; une ancienne configuration. Le service tourne mais ne prend pas en compte la mise &agrave; jour du <code class="code" id="-jw8w5d_179">/etc/nginx/nginx.conf</code>. Comment lui demander de recharger sa config sans interruption de service ?</p><p id="-jw8w5d_174"><span class="control" id="-jw8w5d_180">Situation 2</span>: Un processus Java consomme 95 % du CPU depuis 10 minutes. Vous voulez d'abord l'examiner (thread dump) puis d&eacute;cider s'il faut l'arr&ecirc;ter. Quels signaux utiliser et dans quel ordre ?</p><p id="-jw8w5d_175"><span class="control" id="-jw8w5d_181">Situation 3</span>: Vous avez trois instances de <code class="code" id="-jw8w5d_182">node worker.js</code> qui tournent, lanc&eacute;es par diff&eacute;rents utilisateurs. Vous devez toutes les arr&ecirc;ter proprement, puis v&eacute;rifier qu'elles sont bien termin&eacute;es.</p><p id="-jw8w5d_176">&Eacute;crivez les commandes pour chaque situation.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-final" data-toc="correction-exercice-final">Correction exercice final</h3></div><div class="collapse__content"><div class="code-block" data-lang="bash">
+# ===================================================
+# Situation 1 : Recharger Nginx sans interruption
+# ===================================================
+
+# Méthode 1 : via systemctl (recommandée en production)
+sudo systemctl reload nginx
+
+# Méthode 2 : via SIGHUP directement au processus master
+sudo kill -HUP &quot;$(cat /var/run/nginx.pid)&quot;
+# ou
+sudo pkill -HUP nginx
+
+# Vérifier que la nouvelle config est active
+nginx -t   # tester la config avant reload
+sudo systemctl status nginx
+
+# ===================================================
+# Situation 2 : Thread dump Java puis décision
+# ===================================================
+
+# Trouver le PID du processus Java
+JAVA_PID=$(pgrep -f &quot;java worker&quot; | head -1)
+echo &quot;PID Java : $JAVA_PID&quot;
+
+# Étape 1 : demander un thread dump (SIGQUIT sur JVM)
+# SIGQUIT sur Java ne tue pas le processus, il affiche
+# l'état de tous les threads dans stderr/stdout
+kill -QUIT $JAVA_PID
+# Ou : kill -3 $JAVA_PID (SIGQUIT = 3)
+
+# Attendre quelques secondes et lire le dump dans les logs
+sleep 2
+tail -100 /var/log/myapp/app.log | grep -A 5 &quot;Full thread dump&quot;
+
+# Étape 2 : si le processus doit être arrêté
+# D'abord proprement
+kill -TERM $JAVA_PID
+sleep 10
+
+# Puis en force si nécessaire
+if kill -0 $JAVA_PID 2&gt;/dev/null; then
+    echo &quot;Forçage de l'arrêt&quot;
+    kill -9 $JAVA_PID
+fi
+
+# ===================================================
+# Situation 3 : Arrêter toutes les instances node
+# ===================================================
+
+# Voir qui fait tourner des instances node worker.js
+ps aux | grep &quot;node worker.js&quot;
+
+# Arrêt propre de toutes les instances par nom complet
+pkill -TERM -f &quot;node worker.js&quot;
+
+# Attendre et vérifier
+sleep 5
+
+# Vérifier combien restent
+REMAINING=$(pgrep -c -f &quot;node worker.js&quot; || true)
+echo &quot;Instances restantes : $REMAINING&quot;
+
+# Forcer si nécessaire
+if [ &quot;$REMAINING&quot; -gt 0 ]; then
+    echo &quot;Forçage...&quot;
+    pkill -9 -f &quot;node worker.js&quot;
+fi
+
+# Vérification finale
+pgrep -f &quot;node worker.js&quot; || echo &quot;Toutes les instances sont arrêtées&quot;
+</div><p id="-jw8w5d_184"><span class="control" id="-jw8w5d_185">Point important sur la situation 2</span>: SIGQUIT (signal 3) a un comportement sp&eacute;cial pour la JVM Java &mdash; il g&eacute;n&egrave;re un thread dump sans terminer le processus. C'est diff&eacute;rent du comportement par d&eacute;faut de SIGQUIT sur les autres processus (qui terminerait avec core dump). Cela illustre comment les processus peuvent red&eacute;finir le comportement des signaux.</p></div></div></section></section><section class="chapter"><h2 id="conclusion-de-la-partie" data-toc="conclusion-de-la-partie">Conclusion de la partie</h2><p id="-jw8w5d_186">Vous comprenez maintenant le m&eacute;canisme de communication le plus fondamental entre le syst&egrave;me et ses processus : les signaux. SIGTERM pour une demande d'arr&ecirc;t poli, SIGKILL comme dernier recours incontournable, SIGHUP pour recharger une configuration sans interruption de service, <code class="code" id="-jw8w5d_188">trap</code> pour &eacute;crire des scripts robustes qui nettoient leurs ressources.</p><p id="-jw8w5d_187">Ces connaissances vous permettront de g&eacute;rer des situations que tout d&eacute;veloppeur rencontre en production : processus bloqu&eacute;s, ports occup&eacute;s, services &agrave; recharger. Le module suivant vous donnera une vue d'ensemble sur la gestion des services via systemd, qui automatise une grande partie de ce travail pour les applications en production.</p></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-08-03.html" class="navigation-links__prev">Partie 3 &mdash; G&eacute;rer les processus</a><a href="module-08-99-tp.html" class="navigation-links__next">TP &mdash; Diagnostiquer et g&eacute;rer les processus d'un serveur de staging</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

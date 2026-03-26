@@ -1,0 +1,503 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-26T13:39:07.671614"><title>TP : Configurer un environnement de d&eacute;veloppement complet | Ligne de commande Linux - complet</title><script type="application/json" id="virtual-toc-data">[{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"tape-1-initialiser-la-structure-du-projet","level":0,"title":"Étape 1 : Initialiser la structure du projet","anchor":"#tape-1-initialiser-la-structure-du-projet"},{"id":"tape-2-configurer-les-fichiers-env","level":0,"title":"Étape 2 : Configurer les fichiers .env","anchor":"#tape-2-configurer-les-fichiers-env"},{"id":"tape-3-personnaliser-le-shell-pour-le-projet","level":0,"title":"Étape 3 : Personnaliser le shell pour le projet","anchor":"#tape-3-personnaliser-le-shell-pour-le-projet"},{"id":"tape-4-crire-le-script-de-setup","level":0,"title":"Étape 4 : Écrire le script de setup","anchor":"#tape-4-crire-le-script-de-setup"},{"id":"correction-du-tp","level":0,"title":"Correction du TP","anchor":"#correction-du-tp"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="TP : Configurer un environnement de d&eacute;veloppement complet | Ligne de commande Linux - complet"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Ligne de commande Linux - complet Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-12-99-tp.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="TP : Configurer un environnement de d&eacute;veloppement complet | Ligne de commande Linux - complet"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-12-99-tp.html#webpage",
+    "url": "writerside-documentation/module-12-99-tp.html",
+    "name": "TP : Configurer un environnement de d&eacute;veloppement complet | Ligne de commande Linux - complet",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Ligne de commande Linux - complet Help"
+}</script><!-- End Schema.org --></head><body data-id="module-12-99-TP" data-main-title="TP : Configurer un environnement de développement complet" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="module-12-00.md|Module 12 — Variables d'environnement et configuration du shell"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Ligne de commande Linux - complet  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-12-99-TP" id="module-12-99-TP.md">TP : Configurer un environnement de développement complet</h1><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><section class="chapter"><h3 id="contexte-du-tp" data-toc="contexte-du-tp">Contexte du TP</h3><p id="z55ruat_13">Vous venez d'&ecirc;tre recrut&eacute; dans une startup qui d&eacute;veloppe une application de gestion de t&acirc;ches collaboratives. Le projet existe d&eacute;j&agrave; : il comprend une API Node.js/Express, un frontend Vue.js, et une base de donn&eacute;es PostgreSQL. Tout tourne localement avec Docker Compose.</p><p id="z55ruat_14">Votre premier jour, votre responsable technique vous confie la mission suivante : &quot;Mets en place ton environnement de d&eacute;veloppement complet. Il faut que tu puisses coder efficacement, que ta configuration soit propre et s&eacute;curis&eacute;e, et que tu pr&eacute;pares un script d'initialisation pour les prochains d&eacute;veloppeurs qui rejoindront l'&eacute;quipe.&quot;</p><p id="z55ruat_15">Vous allez devoir configurer votre shell, g&eacute;rer les variables d'environnement du projet, cr&eacute;er des raccourcis de travail adapt&eacute;s &agrave; ce projet, et produire un script de setup r&eacute;utilisable.</p></section><section class="chapter"><h3 id="objectifs-du-tp" data-toc="objectifs-du-tp">Objectifs du TP</h3><ul class="list _bullet" id="z55ruat_16"><li class="list__item" id="z55ruat_17"><p id="z55ruat_22">Mettre en place une configuration shell compl&egrave;te et persistante</p></li><li class="list__item" id="z55ruat_18"><p id="z55ruat_23">G&eacute;rer les fichiers <code class="code" id="z55ruat_24">.env</code> de fa&ccedil;on s&eacute;curis&eacute;e pour un projet multi-services</p></li><li class="list__item" id="z55ruat_19"><p id="z55ruat_25">Cr&eacute;er des alias et fonctions adapt&eacute;s au workflow du projet</p></li><li class="list__item" id="z55ruat_20"><p id="z55ruat_26">&Eacute;crire un script de setup de l'environnement de d&eacute;veloppement</p></li><li class="list__item" id="z55ruat_21"><p id="z55ruat_27">Appliquer les bonnes pratiques de s&eacute;curit&eacute; autour des secrets</p></li></ul></section><section class="chapter"><h3 id="dur-e-estim-e" data-toc="dur-e-estim-e">Dur&eacute;e estim&eacute;e</h3><p id="z55ruat_28">2 &agrave; 3 heures</p></section><section class="chapter"><h3 id="pr-requis-techniques" data-toc="pr-requis-techniques">Pr&eacute;requis techniques</h3><ul class="list _bullet" id="z55ruat_29"><li class="list__item" id="z55ruat_31"><p id="z55ruat_35">Bash fonctionnel (Linux ou WSL2)</p></li><li class="list__item" id="z55ruat_32"><p id="z55ruat_36">Git install&eacute;</p></li><li class="list__item" id="z55ruat_33"><p id="z55ruat_37">Docker et Docker Compose install&eacute;s (optionnel pour les &eacute;tapes avanc&eacute;es)</p></li><li class="list__item" id="z55ruat_34"><p id="z55ruat_38">Acc&egrave;s en &eacute;criture &agrave; votre r&eacute;pertoire home</p></li></ul></section></section><section class="chapter"><h2 id="tape-1-initialiser-la-structure-du-projet" data-toc="tape-1-initialiser-la-structure-du-projet">&Eacute;tape 1 : Initialiser la structure du projet</h2><section class="chapter"><h3 id="1-1-cr-er-l-arborescence-du-projet" data-toc="1-1-cr-er-l-arborescence-du-projet">1.1 Cr&eacute;er l'arborescence du projet</h3><p id="z55ruat_41">Commencez par cr&eacute;er la structure du projet qui simule le d&eacute;p&ocirc;t de la startup :</p><div class="code-block" data-lang="bash">
+# Créer le répertoire racine du projet
+mkdir ~/todoapp &amp;&amp; cd ~/todoapp
+
+# Créer la structure multi-services
+mkdir -p api/{src,config,scripts}
+mkdir -p frontend/{src,public}
+mkdir -p infra/{docker,nginx}
+mkdir -p scripts
+
+# Initialiser Git
+git init
+</div></section><section class="chapter"><h3 id="1-2-cr-er-les-fichiers-de-base" data-toc="1-2-cr-er-les-fichiers-de-base">1.2 Cr&eacute;er les fichiers de base</h3><p id="z55ruat_43">Cr&eacute;ez les fichiers de configuration minimaux pour simuler un vrai projet :</p><div class="code-block" data-lang="bash">
+# Fichier Docker Compose factice
+cat &gt; docker-compose.yml &lt;&lt; 'EOF'
+services:
+  api:
+    build: ./api
+    ports:
+      - &quot;${API_PORT:-3000}:3000&quot;
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+    env_file:
+      - .env
+
+  frontend:
+    build: ./frontend
+    ports:
+      - &quot;${FRONTEND_PORT:-5173}:5173&quot;
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
+    env_file:
+      - .env.frontend
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+EOF
+
+# Script de santé factice pour l'API
+cat &gt; api/scripts/healthcheck.sh &lt;&lt; 'EOF'
+#!/bin/bash
+curl -sf http://localhost:${PORT:-3000}/health || exit 1
+EOF
+chmod +x api/scripts/healthcheck.sh
+</div></section></section><section class="chapter"><h2 id="tape-2-configurer-les-fichiers-env" data-toc="tape-2-configurer-les-fichiers-env">&Eacute;tape 2 : Configurer les fichiers .env</h2><section class="chapter"><h3 id="2-1-cr-er-les-fichiers-env-example" data-toc="2-1-cr-er-les-fichiers-env-example">2.1 Cr&eacute;er les fichiers .env.example</h3><p id="z55ruat_49">Cr&eacute;ez les templates de configuration (ces fichiers seront commit&eacute;s) :</p><div class="code-block" data-lang="bash">
+# Template principal pour le backend
+cat &gt; .env.example &lt;&lt; 'EOF'
+# =====================================================
+# Configuration du backend TodoApp
+# Copier en .env et remplir avec vos valeurs locales
+# =====================================================
+
+# Environnement d'exécution
+NODE_ENV=development
+
+# Ports des services
+API_PORT=3000
+FRONTEND_PORT=5173
+
+# Base de données PostgreSQL
+DB_NAME=todoapp_dev
+DB_USER=todoapp
+DB_PASSWORD=
+DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@localhost:5432/${DB_NAME}
+
+# Authentification JWT (générer avec : openssl rand -base64 32)
+JWT_SECRET=
+JWT_EXPIRY=7d
+
+# CORS
+CORS_ORIGIN=http://localhost:5173
+
+# Logs
+LOG_LEVEL=debug
+EOF
+
+# Template pour le frontend
+cat &gt; .env.frontend.example &lt;&lt; 'EOF'
+# Configuration du frontend Vue.js
+VITE_API_URL=http://localhost:3000
+VITE_APP_TITLE=TodoApp
+VITE_ENABLE_DEVTOOLS=true
+EOF
+</div></section><section class="chapter"><h3 id="2-2-cr-er-vos-fichiers-env-locaux" data-toc="2-2-cr-er-vos-fichiers-env-locaux">2.2 Cr&eacute;er vos fichiers .env locaux</h3><p id="z55ruat_51">Cr&eacute;ez les fichiers avec vos vraies valeurs de d&eacute;veloppement :</p><div class="code-block" data-lang="bash">
+# Backend
+cat &gt; .env &lt;&lt; 'EOF'
+NODE_ENV=development
+API_PORT=3000
+FRONTEND_PORT=5173
+DB_NAME=todoapp_dev
+DB_USER=todoapp
+DB_PASSWORD=devpassword123
+DATABASE_URL=postgresql://todoapp:devpassword123@localhost:5432/todoapp_dev
+JWT_SECRET=dev-jwt-secret-suffisamment-long-pour-development-ok
+JWT_EXPIRY=7d
+CORS_ORIGIN=http://localhost:5173
+LOG_LEVEL=debug
+EOF
+
+# Frontend
+cat &gt; .env.frontend &lt;&lt; 'EOF'
+VITE_API_URL=http://localhost:3000
+VITE_APP_TITLE=TodoApp (Dev)
+VITE_ENABLE_DEVTOOLS=true
+EOF
+</div></section><section class="chapter"><h3 id="2-3-configurer-gitignore" data-toc="2-3-configurer-gitignore">2.3 Configurer .gitignore</h3><p id="z55ruat_53">Cr&eacute;ez un <code class="code" id="z55ruat_56">.gitignore</code> complet :</p><div class="code-block" data-lang="bash">
+cat &gt; .gitignore &lt;&lt; 'EOF'
+# Variables d'environnement (JAMAIS commités)
+.env
+.env.local
+.env.*.local
+.env.frontend
+.env.backend
+
+# Dépendances
+node_modules/
+vendor/
+
+# Build
+dist/
+build/
+.next/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+EOF
+
+# Vérifier que .env est bien ignoré
+git status
+# .env.example et .env.frontend.example doivent apparaître
+# .env et .env.frontend ne doivent PAS apparaître
+</div></section></section><section class="chapter"><h2 id="tape-3-personnaliser-le-shell-pour-le-projet" data-toc="tape-3-personnaliser-le-shell-pour-le-projet">&Eacute;tape 3 : Personnaliser le shell pour le projet</h2><section class="chapter"><h3 id="3-1-cr-er-un-fichier-de-configuration-du-projet" data-toc="3-1-cr-er-un-fichier-de-configuration-du-projet">3.1 Cr&eacute;er un fichier de configuration du projet</h3><p id="z55ruat_59">Cr&eacute;ez un fichier <code class="code" id="z55ruat_61">scripts/dev-aliases.sh</code> qui sera sourc&eacute; dans votre <code class="code" id="z55ruat_62">~/.bashrc</code>:</p><div class="code-block" data-lang="bash">
+cat &gt; scripts/dev-aliases.sh &lt;&lt; 'EOF'
+#!/bin/bash
+# dev-aliases.sh : alias et fonctions pour le projet TodoApp
+# Usage : source ~/todoapp/scripts/dev-aliases.sh
+
+# ── Variables du projet ───────────────────────────────────────
+export TODOAPP_ROOT=&quot;$HOME/todoapp&quot;
+
+# ── Navigation ────────────────────────────────────────────────
+alias todo='cd $TODOAPP_ROOT'
+alias todo-api='cd $TODOAPP_ROOT/api'
+alias todo-front='cd $TODOAPP_ROOT/frontend'
+
+# ── Docker Compose ────────────────────────────────────────────
+alias dc='docker compose'
+alias up='cd $TODOAPP_ROOT &amp;&amp; docker compose up -d'
+alias down='cd $TODOAPP_ROOT &amp;&amp; docker compose down'
+alias restart='cd $TODOAPP_ROOT &amp;&amp; docker compose restart'
+alias logs-api='docker compose logs -f api'
+alias logs-db='docker compose logs -f postgres'
+alias ps-todo='docker compose ps'
+
+# ── Base de données ───────────────────────────────────────────
+alias db-connect='docker compose exec postgres psql -U todoapp -d todoapp_dev'
+
+# ── Git (conventions de l'équipe) ────────────────────────────
+alias gs='git status'
+alias gl='git log --oneline --graph --decorate --all'
+alias gp='git push'
+alias gpl='git pull --rebase'
+
+# ── Fonctions ─────────────────────────────────────────────────
+
+# Créer une nouvelle branche feature selon la convention
+feature() {
+    if [ -z &quot;$1&quot; ]; then
+        echo &quot;Usage : feature &lt;nom-de-la-fonctionnalité&gt;&quot;
+        return 1
+    fi
+    git checkout -b &quot;feature/$1&quot;
+    echo &quot;Branche feature/$1 créée&quot;
+}
+
+# Créer une branche de correction de bug
+bugfix() {
+    if [ -z &quot;$1&quot; ]; then
+        echo &quot;Usage : bugfix &lt;description-du-bug&gt;&quot;
+        return 1
+    fi
+    git checkout -b &quot;bugfix/$1&quot;
+    echo &quot;Branche bugfix/$1 créée&quot;
+}
+
+# Charger les variables d'environnement du projet
+load-env() {
+    local env_file=&quot;${1:-$TODOAPP_ROOT/.env}&quot;
+    if [ -f &quot;$env_file&quot; ]; then
+        set -a
+        source &quot;$env_file&quot;
+        set +a
+        echo &quot;Variables chargées depuis $env_file&quot;
+    else
+        echo &quot;Erreur : $env_file introuvable&quot;
+        return 1
+    fi
+}
+
+echo &quot;Alias TodoApp chargés. Tapez 'todo' pour accéder au projet.&quot;
+EOF
+</div></section><section class="chapter"><h3 id="3-2-ajouter-le-chargement-automatique-dans-bashrc" data-toc="3-2-ajouter-le-chargement-automatique-dans-bashrc">3.2 Ajouter le chargement automatique dans ~/.bashrc</h3><div class="code-block" data-lang="bash">
+# Ajouter à la fin de ~/.bashrc
+cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
+
+# ── TodoApp (projet startup) ───────────────────────────────────
+if [ -f &quot;$HOME/todoapp/scripts/dev-aliases.sh&quot; ]; then
+    source &quot;$HOME/todoapp/scripts/dev-aliases.sh&quot;
+fi
+EOF
+
+# Recharger la configuration
+source ~/.bashrc
+
+# Tester les alias
+type feature
+type load-env
+alias | grep todo
+</div></section></section><section class="chapter"><h2 id="tape-4-crire-le-script-de-setup" data-toc="tape-4-crire-le-script-de-setup">&Eacute;tape 4 : &Eacute;crire le script de setup</h2><p id="z55ruat_65">Vous allez maintenant &eacute;crire le script que les prochains d&eacute;veloppeurs utiliseront pour configurer leur environnement en une seule commande.</p><section class="chapter"><h3 id="4-1-cr-er-le-script-setup-sh" data-toc="4-1-cr-er-le-script-setup-sh">4.1 Cr&eacute;er le script setup.sh</h3><div class="code-block" data-lang="bash">
+cat &gt; setup.sh &lt;&lt; 'SETUP'
+#!/bin/bash
+# setup.sh : initialisation de l'environnement de développement TodoApp
+# Usage : bash setup.sh [--skip-git]
+
+set -euo pipefail
+
+# ── Couleurs pour l'affichage ─────────────────────────────────
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'  # No Color
+
+ok()   { echo -e &quot;${GREEN}[OK]${NC} $1&quot;; }
+warn() { echo -e &quot;${YELLOW}[ATTENTION]${NC} $1&quot;; }
+err()  { echo -e &quot;${RED}[ERREUR]${NC} $1&quot;; }
+
+# ── En-tête ──────────────────────────────────────────────────
+echo &quot;&quot;
+echo &quot;===================================================&quot;
+echo &quot;  Setup environnement développement — TodoApp&quot;
+echo &quot;===================================================&quot;
+echo &quot;&quot;
+
+# ── Étape 1 : vérifier les prérequis ─────────────────────────
+echo &quot;--- Vérification des prérequis ---&quot;
+
+check_tool() {
+    if command -v &quot;$1&quot; &amp;&gt;/dev/null; then
+        ok &quot;$1 est installé ($(command -v &quot;$1&quot;))&quot;
+    else
+        err &quot;$1 n'est pas installé ou absent du PATH&quot;
+        return 1
+    fi
+}
+
+tools_ok=true
+for tool in git node npm docker; do
+    check_tool &quot;$tool&quot; || tools_ok=false
+done
+
+if [ &quot;$tools_ok&quot; = false ]; then
+    err &quot;Des outils manquants empêchent la configuration.&quot;
+    err &quot;Installez-les et relancez ce script.&quot;
+    exit 1
+fi
+
+echo &quot;&quot;
+
+# ── Étape 2 : créer le fichier .env ──────────────────────────
+echo &quot;--- Configuration des variables d'environnement ---&quot;
+
+if [ -f &quot;.env&quot; ]; then
+    warn &quot;.env existe déjà — il ne sera pas écrasé.&quot;
+else
+    if [ ! -f &quot;.env.example&quot; ]; then
+        err &quot;.env.example introuvable. Êtes-vous dans le bon répertoire ?&quot;
+        exit 1
+    fi
+
+    cp .env.example .env
+    ok &quot;.env créé depuis .env.example&quot;
+    warn &quot;Pensez à remplir les valeurs manquantes dans .env !&quot;
+fi
+
+# ── Étape 3 : vérifier les variables requises ─────────────────
+echo &quot;&quot;
+echo &quot;--- Vérification des variables d'environnement ---&quot;
+
+REQUIRED=(
+    &quot;NODE_ENV&quot;
+    &quot;DATABASE_URL&quot;
+    &quot;JWT_SECRET&quot;
+)
+
+missing_vars=0
+for var in &quot;${REQUIRED[@]}&quot;; do
+    if [ -z &quot;${!var:-}&quot; ]; then
+        warn &quot;Variable non définie : $var&quot;
+        missing_vars=$((missing_vars + 1))
+    else
+        ok &quot;$var est définie&quot;
+    fi
+done
+
+if [ &quot;$missing_vars&quot; -gt 0 ]; then
+    warn &quot;$missing_vars variable(s) à configurer dans .env&quot;
+fi
+
+# ── Étape 4 : configurer les alias shell ──────────────────────
+echo &quot;&quot;
+echo &quot;--- Configuration des alias shell ---&quot;
+
+BASHRC=&quot;$HOME/.bashrc&quot;
+ALIASES_SOURCE=&quot;source $PWD/scripts/dev-aliases.sh&quot;
+
+if grep -q &quot;dev-aliases.sh&quot; &quot;$BASHRC&quot; 2&gt;/dev/null; then
+    ok &quot;Alias déjà configurés dans $BASHRC&quot;
+else
+    echo &quot;&quot; &gt;&gt; &quot;$BASHRC&quot;
+    echo &quot;# TodoApp aliases&quot; &gt;&gt; &quot;$BASHRC&quot;
+    echo &quot;[ -f \&quot;$PWD/scripts/dev-aliases.sh\&quot; ] &amp;&amp; $ALIASES_SOURCE&quot; \
+        &gt;&gt; &quot;$BASHRC&quot;
+    ok &quot;Alias ajoutés dans $BASHRC&quot;
+    warn &quot;Lancez : source ~/.bashrc pour activer les alias&quot;
+fi
+
+# ── Résumé final ──────────────────────────────────────────────
+echo &quot;&quot;
+echo &quot;===================================================&quot;
+echo &quot;  Setup terminé !&quot;
+echo &quot;===================================================&quot;
+echo &quot;&quot;
+echo &quot;Prochaines étapes :&quot;
+echo &quot;  1. Éditer .env et remplir les valeurs manquantes&quot;
+echo &quot;  2. Relancer : source ~/.bashrc&quot;
+echo &quot;  3. Démarrer les services : docker compose up -d&quot;
+echo &quot;&quot;
+SETUP
+
+chmod +x setup.sh
+ok &quot;setup.sh créé et rendu exécutable&quot;
+</div></section><section class="chapter"><h3 id="4-2-tester-le-script" data-toc="4-2-tester-le-script">4.2 Tester le script</h3><div class="code-block" data-lang="bash">
+# Tester le script (depuis le répertoire du projet)
+cd ~/todoapp
+
+# Charger d'abord le .env pour que les variables soient disponibles
+set -a &amp;&amp; source .env &amp;&amp; set +a
+
+# Lancer le script
+bash setup.sh
+
+# Observer la sortie et vérifier chaque étape
+</div></section></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h2 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h2></div><div class="collapse__content"><section class="chapter"><h3 id="v-rifications-et-points-d-attention" data-toc="v-rifications-et-points-d-attention">V&eacute;rifications et points d'attention</h3><p id="z55ruat_72"><span class="control" id="z55ruat_83">&Eacute;tape 1 &mdash; Structure du projet</span></p><div class="code-block" data-lang="bash">
+# Vérifier l'arborescence créée
+tree ~/todoapp -L 3
+# Résultat attendu :
+# todoapp/
+# ├── api/
+# │   ├── config/
+# │   ├── scripts/
+# │   │   └── healthcheck.sh
+# │   └── src/
+# ├── docker-compose.yml
+# ├── frontend/
+# │   ├── public/
+# │   └── src/
+# ├── infra/
+# ├── scripts/
+# │   └── dev-aliases.sh
+# ├── setup.sh
+# ├── .env
+# ├── .env.example
+# ├── .env.frontend
+# ├── .env.frontend.example
+# └── .gitignore
+</div><p id="z55ruat_74"><span class="control" id="z55ruat_84">&Eacute;tape 2 &mdash; S&eacute;curit&eacute; des .env</span></p><div class="code-block" data-lang="bash">
+# Vérification critique : .env ne doit pas être suivi par Git
+cd ~/todoapp
+git status
+
+# La commande doit lister dans &quot;Untracked files&quot; :
+# .env.example
+# .env.frontend.example
+# .gitignore
+# docker-compose.yml
+# setup.sh
+# scripts/
+# api/
+# frontend/
+# infra/
+
+# Elle ne doit PAS lister :
+# .env          ← doit être absent (dans .gitignore)
+# .env.frontend ← doit être absent (dans .gitignore)
+
+# Vérification via git check-ignore
+git check-ignore -v .env
+# Résultat attendu :
+# .gitignore:4:.env    .env
+</div><p id="z55ruat_76"><span class="control" id="z55ruat_85">&Eacute;tape 3 &mdash; Alias fonctionnels</span></p><div class="code-block" data-lang="bash">
+# Recharger la configuration
+source ~/.bashrc
+
+# Vérifier que les alias existent
+alias | grep -E &quot;^alias (todo|up|down|dc|gs)=&quot;
+
+# Vérifier les fonctions
+type feature
+type bugfix
+type load-env
+
+# Tester la navigation
+todo          # doit vous amener dans ~/todoapp
+todo-api      # doit vous amener dans ~/todoapp/api
+cd ~/         # retour à la racine
+todo          # retour au projet
+</div><p id="z55ruat_78"><span class="control" id="z55ruat_86">&Eacute;tape 4 &mdash; Script de setup</span></p><p id="z55ruat_79">Points importants dans le script :</p><div class="code-block" data-lang="bash">
+# En-tête robuste
+set -euo pipefail
+# -e : arrêt à la première erreur
+# -u : erreur sur variable non définie
+# -o pipefail : propager les erreurs dans les pipes
+
+# Test d'existence d'un outil
+command -v &quot;$1&quot; &amp;&gt;/dev/null
+# Plus portable que &quot;which&quot; dans les scripts
+
+# Indirection pour tester des variables par nom
+${!var:-}
+# Lit la variable dont le nom est dans $var
+# Sans erreur si non définie (grâce au :-)
+
+# Ajouter dans .bashrc sans doublons
+if grep -q &quot;dev-aliases.sh&quot; &quot;$BASHRC&quot; 2&gt;/dev/null; then
+    # Déjà présent : ne rien faire
+    ...
+</div><p id="z55ruat_81"><span class="control" id="z55ruat_87">V&eacute;rification finale du setup</span></p><div class="code-block" data-lang="bash">
+# Simuler l'arrivée d'un nouveau développeur
+cd ~/todoapp
+rm .env    # Supprimer le .env existant pour tester le setup
+
+# Charger les variables depuis le .env vide créé par setup
+set -a &amp;&amp; source .env &amp;&amp; set +a
+
+# Lancer le setup
+bash setup.sh
+
+# Observer :
+# - Les prérequis vérifiés
+# - .env créé depuis .env.example
+# - Alerte sur les variables manquantes
+# - Alias configurés dans ~/.bashrc
+
+# Recréer le .env avec les vraies valeurs
+cat &gt; .env &lt;&lt; 'EOF'
+NODE_ENV=development
+API_PORT=3000
+DATABASE_URL=postgresql://todoapp:devpassword123@localhost:5432/todoapp_dev
+JWT_SECRET=dev-jwt-secret-suffisamment-long-pour-development-ok
+CORS_ORIGIN=http://localhost:5173
+EOF
+
+# Recharger et relancer
+set -a &amp;&amp; source .env &amp;&amp; set +a
+bash setup.sh
+# Cette fois, toutes les variables requises doivent être validées
+</div></section></div></div></section><div class="last-modified">27 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-12-03.html" class="navigation-links__prev">Partie 3 &mdash; Fichiers .env et gestion des secrets</a><a href="module-12-conclusion.html" class="navigation-links__next">Conclusion du Module 12</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>
